@@ -1,0 +1,172 @@
+#!/usr/bin/env python3
+"""Validate a monetized release's defines and actual native application ID.
+
+This is a local, read-only gate. It does not upload, sign, purchase, or contact
+any service. Pass the SAME JSON file to Flutter --dart-define-from-file.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import plistlib
+import re
+import sys
+import xml.etree.ElementTree as ET
+from pathlib import Path
+from urllib.parse import urlsplit
+
+ROOT = Path(__file__).resolve().parents[1]
+ANDROID = "{http://schemas.android.com/apk/res/android}"
+TEST_PUBLISHER = "3940256099942544"
+
+
+def enabled(value: object) -> bool:
+    return value is True or (isinstance(value, str) and value.lower() == "true")
+
+
+def real_ad_id(value: object, separator: str) -> bool:
+    return (
+        isinstance(value, str)
+        and re.fullmatch(r"ca-app-pub-\d{16}" + re.escape(separator) + r"\d{10}", value)
+        is not None
+        and TEST_PUBLISHER not in value
+    )
+
+
+def validate_defines(config: dict, platform: str) -> list[str]:
+    errors: list[str] = []
+    if not enabled(config.get("ENABLE_PRODUCTION_ADS")):
+        errors.append("ENABLE_PRODUCTION_ADS must be true for this monetized-release check.")
+    if enabled(config.get("ENABLE_TEST_ADS")):
+        errors.append("ENABLE_TEST_ADS must be false for a production release.")
+    prefix = "ANDROID" if platform == "android" else "IOS"
+    for suffix, separator in [("APP_ID", "~"), ("INTERSTITIAL_ID", "/")]:
+        key = f"ADMOB_{prefix}_{suffix}"
+        if not real_ad_id(config.get(key), separator):
+            errors.append(f"{key} must be a real AdMob ID, not a sample or placeholder.")
+    product = config.get("REMOVE_ADS_PRODUCT_ID", "")
+    if not isinstance(product, str) or re.fullmatch(r"[a-z0-9][a-z0-9._]{2,}", product) is None:
+        errors.append("REMOVE_ADS_PRODUCT_ID must be the active store product ID.")
+    endpoint = config.get("PURCHASE_VERIFICATION_URL", "")
+    try:
+        uri = urlsplit(endpoint if isinstance(endpoint, str) else "")
+        host = uri.hostname or ""
+        reserved = (
+            host in {"localhost", "127.0.0.1", "::1"}
+            or host.endswith((".test", ".invalid", ".localhost"))
+            or any(host == name or host.endswith("." + name) for name in ["example.com", "example.net", "example.org"])
+        )
+        if uri.scheme != "https" or not host or uri.username or uri.password or uri.fragment or reserved:
+            raise ValueError("not a production HTTPS endpoint")
+    except (ValueError, TypeError):
+        errors.append("PURCHASE_VERIFICATION_URL must be the real HTTPS verifier endpoint.")
+    package_key = "ANDROID_APPLICATION_ID" if platform == "android" else "IOS_BUNDLE_ID"
+    package = config.get(package_key, "")
+    if (
+        not isinstance(package, str)
+        or re.fullmatch(r"[A-Za-z][A-Za-z0-9_]*(?:\.[A-Za-z][A-Za-z0-9_-]*)+", package) is None
+        or package.startswith("com.example.")
+    ):
+        errors.append(f"{package_key} must match the permanent store application identity.")
+    return errors
+
+
+def android_metadata(root: ET.Element, key: str) -> str | None:
+    app = root.find("application")
+    if app is None:
+        return None
+    for metadata in app.findall("meta-data"):
+        if metadata.get(ANDROID + "name") == key:
+            return metadata.get(ANDROID + "value")
+    return None
+
+
+def validate_android(config: dict, artifact: Path | None) -> list[str]:
+    errors: list[str] = []
+    source = ET.parse(ROOT / "android/app/src/main/AndroidManifest.xml").getroot()
+    if android_metadata(source, "com.google.android.gms.ads.APPLICATION_ID") != "${admobAppId}":
+        errors.append("Source Android manifest must use the admobAppId placeholder.")
+    if android_metadata(source, "com.google.android.gms.ads.DELAY_APP_MEASUREMENT_INIT") != "true":
+        errors.append("Android measurement initialization must be delayed.")
+    gradle = (ROOT / "android/app/build.gradle.kts").read_text()
+    if "admobAppId" not in gradle or "ADMOB_ANDROID_APP_ID" not in gradle:
+        errors.append("Gradle must wire admobAppId from the ADMOB_ANDROID_APP_ID define.")
+    if re.search(r'signingConfig\s*=\s*signingConfigs\.getByName\("debug"\)', gradle):
+        errors.append("Release Gradle configuration still selects the debug signing key.")
+    if artifact is None:
+        return errors
+    root = ET.parse(artifact).getroot()
+    native_id = android_metadata(root, "com.google.android.gms.ads.APPLICATION_ID")
+    if native_id != config.get("ADMOB_ANDROID_APP_ID") or not real_ad_id(native_id, "~"):
+        errors.append("Built Android manifest AdMob app ID differs from production defines or is a test ID.")
+    if android_metadata(root, "com.google.android.gms.ads.DELAY_APP_MEASUREMENT_INIT") != "true":
+        errors.append("Built Android manifest does not delay measurement initialization.")
+    if root.get("package") != config.get("ANDROID_APPLICATION_ID"):
+        errors.append("Built Android package ID differs from ANDROID_APPLICATION_ID.")
+    app = root.find("application")
+    if app is None or app.get(ANDROID + "debuggable", "false") != "false":
+        errors.append("Built Android application is missing or debuggable.")
+    sdk = root.find("uses-sdk")
+    try:
+        if sdk is None or int(sdk.get(ANDROID + "targetSdkVersion", "0")) < 36:
+            errors.append("Built Android target SDK must be at least 36.")
+        if sdk is None or int(sdk.get(ANDROID + "minSdkVersion", "0")) < 24:
+            errors.append("Built Android minimum SDK must be at least 24 for this ads plugin.")
+    except ValueError:
+        errors.append("Built Android SDK values are not concrete numeric values.")
+    return errors
+
+
+def validate_ios(config: dict, artifact: Path | None) -> list[str]:
+    errors: list[str] = []
+    with (ROOT / "ios/Runner/Info.plist").open("rb") as handle:
+        source = plistlib.load(handle)
+    if source.get("GADDelayAppMeasurementInit") is not True:
+        errors.append("iOS measurement initialization must be delayed.")
+    if artifact is None:
+        if source.get("GADApplicationIdentifier") != config.get("ADMOB_IOS_APP_ID"):
+            errors.append("Configure the iOS plist with the real production AdMob app ID before archiving.")
+        return errors
+    with artifact.open("rb") as handle:
+        native = plistlib.load(handle)
+    native_id = native.get("GADApplicationIdentifier")
+    if native_id != config.get("ADMOB_IOS_APP_ID") or not real_ad_id(native_id, "~"):
+        errors.append("Built iOS Info.plist AdMob app ID differs from production defines or is a test ID.")
+    if native.get("GADDelayAppMeasurementInit") is not True:
+        errors.append("Built iOS Info.plist does not delay measurement initialization.")
+    if native.get("CFBundleIdentifier") != config.get("IOS_BUNDLE_ID"):
+        errors.append("Built iOS bundle ID differs from IOS_BUNDLE_ID.")
+    return errors
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--config", type=Path, required=True, help="The JSON passed to --dart-define-from-file.")
+    parser.add_argument("--platform", choices=["android", "ios"], default="android")
+    mode = parser.add_mutually_exclusive_group(required=True)
+    mode.add_argument("--native-artifact", type=Path, help="Release merged AndroidManifest.xml or built iOS app Info.plist.")
+    mode.add_argument("--source-only", action="store_true", help="Preflight only; does not validate a built app.")
+    args = parser.parse_args()
+    try:
+        config = json.loads(args.config.read_text())
+        if not isinstance(config, dict):
+            raise ValueError("configuration must be a JSON object")
+        errors = validate_defines(config, args.platform)
+        validator = validate_android if args.platform == "android" else validate_ios
+        errors.extend(validator(config, args.native_artifact))
+    except (OSError, ValueError, ET.ParseError, plistlib.InvalidFileException) as error:
+        print(f"Release configuration check failed: {error}", file=sys.stderr)
+        return 2
+    if errors:
+        print("Release configuration blocked:", file=sys.stderr)
+        for error in errors:
+            print(f"- {error}", file=sys.stderr)
+        return 1
+    scope = "Source preflight" if args.source_only else "Native release configuration"
+    print(f"{scope} checks passed. Store verification, signing-certificate inspection, purchase/consent device QA and 16 KiB checks remain separate.")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

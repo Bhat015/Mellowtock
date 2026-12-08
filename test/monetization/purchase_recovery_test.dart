@@ -1,0 +1,217 @@
+import 'dart:async';
+import 'dart:collection';
+
+import 'package:flutter_test/flutter_test.dart';
+import 'package:in_app_purchase/in_app_purchase.dart';
+import 'package:pocket_mayhem/services/monetization/monetization_controller.dart';
+import 'package:pocket_mayhem/services/monetization/purchase_store.dart';
+import 'package:pocket_mayhem/services/monetization/purchase_verifier.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+class _Store implements PurchaseStore {
+  final events = StreamController<List<PurchaseDetails>>.broadcast(sync: true);
+  final restores = Queue<Future<void> Function()>();
+  int restoreCount = 0;
+  int completionCount = 0;
+
+  @override
+  Stream<List<PurchaseDetails>> get purchases => events.stream;
+  @override
+  Future<bool> isAvailable() async => true;
+  @override
+  Future<ProductDetailsResponse> queryProducts(Set<String> ids) async =>
+      ProductDetailsResponse(
+        productDetails: [
+          ProductDetails(
+            id: 'remove_ads',
+            title: 'Remove ads',
+            description: 'Test fixture only',
+            price: '₹149',
+            rawPrice: 149,
+            currencyCode: 'INR',
+          ),
+        ],
+        notFoundIDs: [],
+      );
+  @override
+  Future<void> restore() async {
+    restoreCount++;
+    if (restores.isNotEmpty) {
+      await restores.removeFirst()();
+    } else {
+      events.add([]);
+    }
+  }
+
+  @override
+  Future<bool> buy(ProductDetails product) async => true;
+  @override
+  Future<void> complete(PurchaseDetails purchase) async => completionCount++;
+}
+
+class _Verifier implements PurchaseVerifier {
+  final statuses = Queue<VerificationStatus>();
+  final evidence = <String>[];
+
+  @override
+  Future<PurchaseVerification> verify(PurchaseDetails purchase) async {
+    evidence.add(purchase.verificationData.serverVerificationData);
+    return PurchaseVerification(
+      statuses.isEmpty ? VerificationStatus.valid : statuses.removeFirst(),
+    );
+  }
+}
+
+PurchaseDetails _restoredPurchase() => PurchaseDetails(
+  purchaseID: 'test-transaction',
+  productID: 'remove_ads',
+  verificationData: PurchaseVerificationData(
+    localVerificationData: '',
+    serverVerificationData: 'test-store-evidence',
+    source: 'google_play',
+  ),
+  transactionDate: null,
+  status: PurchaseStatus.restored,
+)..pendingCompletePurchase = true;
+
+MonetizationController _controller(
+  _Store store,
+  _Verifier verifier, {
+  Duration timeout = const Duration(seconds: 1),
+}) => MonetizationController(
+  store: store,
+  verifier: verifier,
+  billingEnabled: true,
+  productId: 'remove_ads',
+  restoreTimeout: timeout,
+);
+
+void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+  setUp(() => SharedPreferences.setMockInitialValues({}));
+
+  test(
+    'native completion without its delayed batch keeps ownership unknown',
+    () async {
+      final store = _Store()..restores.add(() async {});
+      final controller = _controller(store, _Verifier());
+      await controller.initialize();
+      await Future<void>.delayed(Duration.zero);
+      expect(controller.ownershipUnresolved, isTrue);
+      expect(controller.purchaseAvailable, isFalse);
+      expect(controller.adsRemoved, isFalse);
+      store.events.add([_restoredPurchase()]);
+      await controller.platformServicesReady;
+      expect(controller.adsRemoved, isTrue);
+      expect(controller.ownershipUnresolved, isFalse);
+      expect(store.completionCount, 1);
+      controller.dispose();
+      await store.events.close();
+    },
+  );
+
+  test(
+    'missing batch times out to unknown, never absence of ownership',
+    () async {
+      final store = _Store()..restores.add(() async {});
+      final controller = _controller(
+        store,
+        _Verifier(),
+        timeout: const Duration(milliseconds: 10),
+      );
+      await controller.initialize();
+      await controller.platformServicesReady;
+      expect(controller.ownershipUnresolved, isTrue);
+      expect(controller.adsRemoved, isFalse);
+      expect(controller.statusMessage, contains('Could not check'));
+      controller.dispose();
+      await store.events.close();
+    },
+  );
+
+  test(
+    'two simultaneous restore requests produce only one native restore',
+    () async {
+      final store = _Store();
+      final controller = _controller(store, _Verifier());
+      await controller.initialize();
+      await controller.platformServicesReady;
+      store.restores.add(() async {});
+      final first = controller.restorePurchases();
+      final second = controller.restorePurchases();
+      await Future<void>.delayed(Duration.zero);
+      expect(store.restoreCount, 2); // One initial check and one user request.
+      store.events.add([]);
+      await Future.wait([first, second]);
+      expect(controller.ownershipUnresolved, isFalse);
+      controller.dispose();
+      await store.events.close();
+    },
+  );
+
+  test(
+    'empty restore re-verifies cached evidence and applies server revocation',
+    () async {
+      final store = _Store();
+      store.restores.add(() async => store.events.add([_restoredPurchase()]));
+      final verifier = _Verifier()
+        ..statuses.addAll([
+          VerificationStatus.valid,
+          VerificationStatus.revoked,
+        ]);
+      final controller = _controller(store, verifier);
+      await controller.initialize();
+      await controller.platformServicesReady;
+      expect(controller.adsRemoved, isTrue);
+      await controller
+          .restorePurchases(); // Store now returns an empty snapshot.
+      expect(verifier.evidence, ['test-store-evidence', 'test-store-evidence']);
+      expect(controller.adsRemoved, isFalse);
+      expect(controller.ownershipUnresolved, isFalse);
+      expect(store.completionCount, 1); // Cached evidence is not a transaction.
+      controller.dispose();
+      await store.events.close();
+    },
+  );
+
+  test(
+    'cached evidence across restart grants nothing while verifier is offline',
+    () async {
+      final store = _Store();
+      store.restores.add(() async => store.events.add([_restoredPurchase()]));
+      final first = _controller(store, _Verifier());
+      await first.initialize();
+      await first.platformServicesReady;
+      expect(first.adsRemoved, isTrue);
+      first.dispose();
+      await Future<void>.delayed(Duration.zero);
+      final secondStore = _Store();
+      final unavailable = _Verifier()
+        ..statuses.add(VerificationStatus.unavailable);
+      final second = _controller(secondStore, unavailable);
+      await second.initialize();
+      await second.platformServicesReady;
+      expect(unavailable.evidence, ['test-store-evidence']);
+      expect(second.adsRemoved, isFalse);
+      expect(second.ownershipUnresolved, isTrue);
+      expect(secondStore.completionCount, 0);
+      second.dispose();
+      await store.events.close();
+      await secondStore.events.close();
+    },
+  );
+
+  test('unverified purchase is neither granted nor acknowledged', () async {
+    final store = _Store();
+    store.restores.add(() async => store.events.add([_restoredPurchase()]));
+    final verifier = _Verifier()..statuses.add(VerificationStatus.unavailable);
+    final controller = _controller(store, verifier);
+    await controller.initialize();
+    await controller.platformServicesReady;
+    expect(controller.adsRemoved, isFalse);
+    expect(controller.ownershipUnresolved, isTrue);
+    expect(store.completionCount, 0);
+    controller.dispose();
+    await store.events.close();
+  });
+}
