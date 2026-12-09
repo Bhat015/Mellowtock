@@ -16,9 +16,9 @@ The final source baseline passes **153 Flutter tests (99 physics/content, 17 mon
 - An optimized ARM64 APK of approximately 25 MB was separately signed with the Android development key and saved locally as `artifacts/pocket-mayhem-preview.apk`. Build artifacts are not included in Git. Production release configuration has no debug-signing fallback.
 - The preview passed native smoke testing on the dedicated `PocketMayhem_API34` emulator: launch, actual tutorial delivery, next puzzle, wrong-arrangement failure, retry, and persisted progress. The emulator was stopped afterward.
 - The optimized browser build passed smoke testing with zero JavaScript errors. Native and browser screenshots were inspected.
-- Physical Android devices, an API 36 runtime, iOS builds/devices, and real billing/consent remain untested. Play Console and AdMob accounts do not yet exist.
+- Physical Android devices, an API 36 runtime, iOS builds/devices, and real billing/consent remain untested. Store publication and production monetization configuration remain release work.
 
-The browser preview is served locally from `build/web` at `http://127.0.0.1:8765`. See the [README](../README.md) for reproduction commands and [Architecture](ARCHITECTURE.md) for technical limits.
+The browser preview can be served locally from `build/web` at `http://127.0.0.1:8765`. See the [README](../README.md) for reproduction commands and [Architecture](ARCHITECTURE.md) for technical limits.
 
 ### Actual puzzle registry
 

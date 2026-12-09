@@ -6,7 +6,7 @@
 
 Games for a few spare minutes, a clever idea, and one more try.
 
-[Explore Pocket Mayhem](games/pocket_mayhem/README.md) · [Run locally](#run-locally) · [Inside the project](#inside-the-project)
+[Explore Pocket Mayhem](games/pocket_mayhem/README.md) · [Studio website](apps/website/README.md) · [Run locally](#run-locally) · [Inside the project](#inside-the-project)
 
 </div>
 
@@ -38,6 +38,21 @@ The current preview includes ramps, springs, fans, saved progress, hints, and da
 
 [Game overview and controls →](games/pocket_mayhem/README.md) · [What is implemented →](games/pocket_mayhem/docs/IMPLEMENTATION_STATUS.md)
 
+## Studio website
+
+[![Mellowtock Games studio homepage](apps/website/docs/media/studio.webp)](https://mellowtock.web.app/)
+
+The [Mellowtock Games website](apps/website/README.md) introduces the studio and
+Pocket Mayhem, with actual gameplay footage, support details, a privacy policy
+and terms. It is a static site built with Node.js 20 or newer and no npm
+dependencies. It is live at
+[mellowtock.web.app](https://mellowtock.web.app); the website README documents
+build, preview, validation and Firebase Hosting deployment commands.
+
+The website presents the current preview and development plans. It does not
+host a playable game or sell products. Public support is available at
+[ganeshbhat051@gmail.com](mailto:ganeshbhat051@gmail.com).
+
 ## Run locally
 
 Install Flutter and use a compatible SDK; this project currently uses Flutter 3.41.4 / Dart 3.11.1. Starting from this monorepo's root:
@@ -57,6 +72,11 @@ For Android builds, device setup, and verification commands, see the [game READM
 ```text
 Mellowtock/
 ├── README.md
+├── apps/
+│   └── website/        # Static studio, game, support and policy pages
+│       ├── src/        # HTML templates, shared metadata and policy content
+│       ├── public/     # Self-hosted artwork, footage, fonts and scripts
+│       └── tools/      # Build, local preview and validation
 └── games/
     └── pocket_mayhem/
         ├── lib/        # Gameplay, interface, and platform services
@@ -69,10 +89,13 @@ Mellowtock/
         └── web/
 ```
 
-Each game lives in its own directory with its own dependencies, documentation, and build commands. Pocket Mayhem is the first project in this monorepo.
+Each game lives in its own directory with its own dependencies, documentation,
+and build commands. Studio applications live under `apps/`. Pocket Mayhem is
+the first game in this monorepo.
 
 | Explore | What you will find |
 | --- | --- |
+| [Studio website](apps/website/README.md) | Static-site development, asset provenance, policy scope and Firebase Hosting deployment. |
 | [Architecture](games/pocket_mayhem/docs/ARCHITECTURE.md) | The fixed-step physics kernel, rendering, local saves, and platform boundaries. |
 | [Game design](games/pocket_mayhem/docs/GAME_DESIGN.md) | The experience, visual direction, and product goals. |
 | [Content plan](games/pocket_mayhem/docs/CONTENT_PLAN.md) | The planned campaign, mastery objectives, and authored puzzle workflow. |

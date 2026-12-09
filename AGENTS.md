@@ -1,9 +1,11 @@
 # Mellowtock Games monorepo
 
-This repository contains independent games published under Mellowtock Games.
+This repository contains independent games and studio applications published
+under Mellowtock Games.
 Each game lives at `games/<game_slug>/` with its own dependencies, build tools,
 tests, README and detailed instructions. Keep one Git repository at this root;
-do not create nested repositories or submodules for games.
+do not create nested repositories or submodules for games or studio apps.
+Studio applications live at `apps/<app_slug>/`.
 
 ## Current game
 
@@ -34,14 +36,47 @@ gameplay captures for screenshots or clips. Label generated key art separately.
 Do not link ignored local APKs/build directories as if GitHub hosts them.
 
 The public GitHub destination is `https://github.com/Bhat015/Mellowtock`.
-The user explicitly authorized this monorepo migration, README/media updates,
-commits and push while they create the developer account. Account setup does not
-block this repository work. The next gameplay milestone follows account setup.
+The user explicitly authorized the monorepo migration, README/media updates,
+commits and push, and building and deploying the studio website to the existing
+Firebase Hosting project/site `mellowtock`. Account setup does not block these
+authorized repository and website tasks.
 
-Domain/account creation is not confirmed complete. Treat Mellowtock Games as the
-selected publisher brand, not as a registered legal company. Preserve licensing
-for bundled third-party assets; publishing source does not authorize choosing an
+The Google Play developer account has been created. Identity verification is
+pending, and phone verification is currently gated. Store publication is not
+complete. Purchase/connection of the selected `mellowtock.com` domain remains
+unconfirmed. Treat Mellowtock Games as the selected publisher brand of an
+individual in India, not as a registered legal company. Preserve licensing for
+bundled third-party assets; publishing source does not authorize choosing an
 open-source license on the owner's behalf.
+
+## Studio website
+
+Read `apps/website/README.md` before changing the site. It uses Node.js 20 or
+newer, built-in Node modules and no npm dependencies. Run its commands from
+`apps/website`; edit `src/` and `public/`, then regenerate `dist/`. Do not edit
+generated pages as the source of truth.
+
+The canonical origin is `https://mellowtock.web.app`. Public routes are `/`,
+`/games/pocket-mayhem`, `/support`, `/privacy` and `/terms`. The approved public
+support address is `ganeshbhat051@gmail.com`. The site presents recorded
+gameplay, not an embedded playable game or an app-store release.
+
+Keep fonts, artwork and video self-hosted; preserve the asset provenance and
+font licenses. Label generated key art separately from actual gameplay
+captures. Do not introduce analytics, advertising, accounts, forms or added
+browser storage without accounting for their behavior in the policy and scope.
+
+Policy content describes the current website and development preview. Do not
+claim zero data collection: Firebase Hosting processes request IP addresses,
+support messages contain sender-provided information, and native SDK behavior
+still requires review before commercial app disclosures. Ads and purchases are
+disabled in ordinary preview builds. Do not claim completed store/privacy
+certification, an incorporated company, or an unconfirmed custom domain.
+
+Run `npm run build` and `npm run check`, then inspect the pages in a browser.
+Deployment uses `npm run deploy`, explicitly limited to Firebase Hosting in
+project `mellowtock`. Verify public routes and policy links after deployment;
+do not report deployment success from configuration or local build output.
 
 Never commit signing keys, passwords, purchase receipts, account-verification
 documents or service-account credentials. Production ads/purchases remain gated
