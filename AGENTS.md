@@ -5,6 +5,11 @@ eventual Android deployment, with iOS later. Work in deliverable milestones,
 without arbitrary week-by-week scheduling. User wants good visuals/animations,
 substantial content and restrained interstitial ads with one-time Remove Ads.
 Neither Google Play Console nor AdMob is set up yet (confirmed 2026-12-08).
+On 2026-12-09 the user selected Mellowtock Games / mellowtock.com as the
+publisher brand and domain to register, and confirmed individual residence in
+India without a company. Domain purchase and account creation are not yet
+confirmed. Guide account setup first; user requested the next gameplay
+milestone after setup. Do not treat the brand as a registered legal entity.
 
 Read README.md and docs/IMPLEMENTATION_STATUS.md first. Design intent lives in
 docs/GAME_DESIGN.md and docs/CONTENT_PLAN.md. Future 144-level briefs are not

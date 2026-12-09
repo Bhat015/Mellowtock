@@ -2,6 +2,8 @@
 
 A warm physics puzzle game: adjust a few pieces, press **Let it roll**, and deliver a biscuit through an unnecessarily clever machine.
 
+Publisher brand selected: **Mellowtock Games**. Domain and individual Play Console setup are in progress; see [Account setup](docs/ACCOUNT_SETUP.md).
+
 **Current preview: 24 authored puzzles. Planned release: 144 puzzles across six worlds.** Android is first. The Flutter project keeps an iOS path open, but iOS has not been built or tested.
 
 ## Play the preview
