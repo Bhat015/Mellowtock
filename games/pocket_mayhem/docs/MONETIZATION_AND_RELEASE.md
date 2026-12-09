@@ -34,6 +34,13 @@ The quota is consumed only after the SDK reports that the ad actually showed. A 
 
 The final level should lead to the campaign-completion screen without invoking the ad hook. Do not add an ad between a win and its share/replay action. If no ad can be shown, continue immediately.
 
+**Pending release fix:** `GameScreen._next()` currently invokes
+`beforeNextLevel()` before checking whether the completed level is the last
+campaign level. An otherwise eligible final completion could therefore reach
+the ad hook. Move that boundary check ahead of the hook and verify the behavior
+before production advertising is enabled. This discrepancy remains unfixed;
+the current account/configuration work does not change game behavior.
+
 This placement follows AdMob's guidance to use natural content breaks, avoid surprising users during a task, and preload rather than displaying an ad after the next screen has already appeared. Our numerical caps are product choices, not Google-mandated thresholds. [Interstitial policy](https://support.google.com/admob/answer/6201362?hl=en), [Flutter interstitial implementation](https://developers.google.com/admob/flutter/interstitial).
 
 ## Implemented service boundary
@@ -64,6 +71,11 @@ Restoration waits for both successful native method completion and an explicit r
 ## Build modes and configuration
 
 An ordinary build has **advertising and purchases disabled**. It has no fake price, fake buy success, or development entitlement toggle. The game is fully playable in that mode.
+
+Owner-supplied Android AdMob IDs are recorded, with both ad flags disabled, in
+[`config/android.pending.json`](../config/android.pending.json). Account and
+release requirements remain incomplete; see the [pending setup record](../config/README.md).
+The generic production example and ordinary-build defaults are unchanged.
 
 To exercise the real advertising adapter in a development build, set `--dart-define=ENABLE_TEST_ADS=true`. The controller then uses Google's platform-specific interstitial test units:
 

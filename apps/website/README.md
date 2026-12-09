@@ -33,10 +33,26 @@ The approved public support address is **ganeshbhat051@gmail.com**. A custom
 domain purchase or connection is not yet confirmed; `mellowtock.web.app` is the
 configured canonical origin.
 
-The owner's Google Search Console HTML verification tag is included in the
+The owner completed website verification in Search Console and Play Console on
+9 December 2026. The Google Search Console HTML verification tag remains in the
 generated HTML head. Keep it in `src/site.mjs` and future deployments to preserve
-the verification method. Publishing the tag does not itself complete Search
-Console or Play Console verification; the owner must finish those console steps.
+the verification method. Play developer identity verification is still pending.
+
+## Advertising seller declaration
+
+`public/app-ads.txt` contains the exact personalized AdMob seller line supplied
+by the owner for publisher `pub-6377179369797212`. The build copies it to
+`/app-ads.txt`, served as plain text at the root of this website. It authorizes
+Google to sell the publisher's app ad inventory; it does not add advertising or
+tracking to this website, or enable production ads in the game.
+
+AdMob discovery also requires `https://mellowtock.web.app/` in each app's public
+store-listing website field. The verified private Play account website field
+does not replace that listing field. File publication alone does not confirm
+AdMob app verification or readiness approval. The owner's AdMob screenshots on
+9 December 2026 show the Android app and interstitial created, but payment
+setup incomplete; high-engagement and consent-message settings are unconfirmed.
+See [Google's app-ads.txt setup instructions](https://support.google.com/admob/answer/9363762).
 
 ## Build and preview
 

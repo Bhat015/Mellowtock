@@ -43,8 +43,13 @@ authorized repository and website tasks.
 
 The Google Play developer account has been created. Identity verification is
 pending, and phone verification is currently gated. Store publication is not
-complete. Purchase/connection of the selected `mellowtock.com` domain remains
-unconfirmed. Treat Mellowtock Games as the selected publisher brand of an
+complete. Website ownership verification in Search Console and Play Console is
+complete. AdMob's Android Pocket Mayhem app and interstitial were created on
+9 December 2026; the owner supplied their public IDs and seller declaration.
+AdMob payment setup remains incomplete. High-engagement ads being disabled,
+consent-message publication, app-ads.txt verification and app readiness approval
+are not yet confirmed. Purchase/connection of the selected `mellowtock.com`
+domain remains unconfirmed. Treat Mellowtock Games as the selected publisher brand of an
 individual in India, not as a registered legal company. Preserve licensing for
 bundled third-party assets; publishing source does not authorize choosing an
 open-source license on the owner's behalf.
