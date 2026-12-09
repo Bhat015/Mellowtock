@@ -13,7 +13,7 @@ The canonical current registry is [`lib/game/levels.dart`](../lib/game/levels.da
 The final source baseline passes **153 Flutter tests (99 physics/content, 17 monetization, 37 UI/persistence)** and **5 Python release-configuration tests**. `flutter analyze` reports no issues. The 37-test subsection below describes its UI, gesture, and save coverage.
 
 - Android debug build succeeded with JDK 17 through `tools/build_android.sh`, without changing globally configured Java 25.
-- An optimized ARM64 APK of approximately 25 MB was separately signed with the Android development key: [`artifacts/pocket-mayhem-preview.apk`](../artifacts/pocket-mayhem-preview.apk). Production release configuration has no debug-signing fallback.
+- An optimized ARM64 APK of approximately 25 MB was separately signed with the Android development key and saved locally as `artifacts/pocket-mayhem-preview.apk`. Build artifacts are not included in Git. Production release configuration has no debug-signing fallback.
 - The preview passed native smoke testing on the dedicated `PocketMayhem_API34` emulator: launch, actual tutorial delivery, next puzzle, wrong-arrangement failure, retry, and persisted progress. The emulator was stopped afterward.
 - The optimized browser build passed smoke testing with zero JavaScript errors. Native and browser screenshots were inspected.
 - Physical Android devices, an API 36 runtime, iOS builds/devices, and real billing/consent remain untested. Play Console and AdMob accounts do not yet exist.

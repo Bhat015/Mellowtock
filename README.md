@@ -1,110 +1,86 @@
-# Pocket Mayhem
+<div align="center">
 
-A warm physics puzzle game: adjust a few pieces, press **Let it roll**, and deliver a biscuit through an unnecessarily clever machine.
+# Mellowtock Games
 
-Publisher brand selected: **Mellowtock Games**. Domain and individual Play Console setup are in progress; see [Account setup](docs/ACCOUNT_SETUP.md).
+**Little games. Lovely moments.**
 
-**Current preview: 24 authored puzzles. Planned release: 144 puzzles across six worlds.** Android is first. The Flutter project keeps an iOS path open, but iOS has not been built or tested.
+Games for a few spare minutes, a clever idea, and one more try.
 
-## Play the preview
+[Explore Pocket Mayhem](games/pocket_mayhem/README.md) · [Run locally](#run-locally) · [Inside the project](#inside-the-project)
 
-[Android preview APK](artifacts/pocket-mayhem-preview.apk) — approximately **25 MB**, for **ARM64 Android devices, API 24+**. This optimized build is signed with an Android development key for local installation. It is not a Play Store upload artifact. Ads and purchases are disabled.
+</div>
 
-SHA-256: `2fd4dc10ccba5501cf0995e6b84ad5762c196ec33349c2045ce22d6a1ce398dd`
+## Meet Pocket Mayhem
 
-The APK passed a smoke test on the dedicated `PocketMayhem_API34` emulator: launch, tutorial delivery, next puzzle, wrong-arrangement failure, retry, and persisted progress. Physical Android devices and an API 36 runtime have not yet been tested. Progress is local; uninstalling a played preview removes it.
+A biscuit. A few clever changes. An unnecessarily brilliant machine.
 
-The browser preview is at **http://127.0.0.1:8765** while its local server is running. The optimized browser smoke passed with zero JavaScript errors. Native and browser screenshots were inspected. Browser play does not verify native billing, consent, audio, or device performance.
+**Pocket Mayhem** is a cozy contraption puzzle game. Position a ramp, aim a fan, give a spring a little tilt, and watch your biscuit find its way into the bowl. Experiment, undo, and try again at your own pace.
 
-## What is playable
+**24 playable puzzles** · **Android first** · **Flutter + Dart** · **Offline core**
 
-- Twenty-four individual boards with authored starting arrangements and canonical solutions.
-- Three actual mechanism types: ramps, springs, and fans.
-- Socket movement, drag/tap placement, discrete rotation, undo, immediate retry, and pause.
-- Saved progress and drafts, hints, best results, and prototype stars.
-- A daily replay selected from existing campaign puzzles.
-- Illustrated workshop art, mascot, effects, sound cues, and separate sound/haptics/reduced-motion settings.
+<p align="center">
+  <img src="games/pocket_mayhem/docs/media/gameplay.gif" width="300" alt="Actual Pocket Mayhem gameplay: arranging a contraption and delivering a biscuit into its bowl">
+</p>
 
-Dominoes, gates, levers, six complete worlds, authored alternate-route mastery, and a separate daily remix catalog remain planned. Daily replay is not a unique new puzzle every day. The proposed 8–12 hour experience remains unmeasured.
+<p align="center">
+  <a href="games/pocket_mayhem/docs/media/gameplay.mp4">Watch the gameplay video</a>
+</p>
+
+<p align="center">
+  <img src="games/pocket_mayhem/docs/media/home.png" width="220" alt="Pocket Mayhem workshop home screen">
+  <img src="games/pocket_mayhem/docs/media/puzzle.png" width="220" alt="A playable biscuit contraption with ramp, rotation, and launch controls">
+  <img src="games/pocket_mayhem/docs/media/delivery.png" width="220" alt="A successful delivery and the next-puzzle action">
+</p>
+
+<p align="center"><em>Actual screenshots and gameplay from the current browser preview.</em></p>
+
+The current preview includes ramps, springs, fans, saved progress, hints, and daily replays. The larger campaign targets **144 puzzles across six worlds**; those additional puzzles and mechanisms are still in development. iOS support is planned, with its scaffold present but untested. The game is not yet available in an app store.
+
+[Game overview and controls →](games/pocket_mayhem/README.md) · [What is implemented →](games/pocket_mayhem/docs/IMPLEMENTATION_STATUS.md)
 
 ## Run locally
 
-Run commands from the repository root with Flutter on `PATH`. The baseline is Flutter 3.41.4, Dart 3.11.1, Android SDK 36, and JDK 17 for Gradle. Resolved dependencies are recorded in `pubspec.lock`.
-
-Development web preview:
+Install Flutter and use a compatible SDK; this project currently uses Flutter 3.41.4 / Dart 3.11.1. Starting from this monorepo's root:
 
 ```sh
+cd games/pocket_mayhem
 flutter pub get
 flutter run -d web-server --web-hostname 127.0.0.1 --web-port 8765
 ```
 
-Alternatively, reproduce the optimized preview currently being served:
+Open **http://127.0.0.1:8765** after the server starts. This address is local to your computer; it is not a hosted public demo.
 
-```sh
-flutter build web --release
-python3 -m http.server 8765 --bind 127.0.0.1 --directory build/web
+For Android builds, device setup, and verification commands, see the [game README](games/pocket_mayhem/README.md#development).
+
+## Inside the project
+
+```text
+Mellowtock/
+├── README.md
+└── games/
+    └── pocket_mayhem/
+        ├── lib/        # Gameplay, interface, and platform services
+        ├── assets/     # Art, fonts, and sound
+        ├── docs/       # Design, architecture, release guides, and media
+        ├── test/       # Physics, UI, persistence, and monetization tests
+        ├── tools/      # Builds, captures, and validation
+        ├── android/
+        ├── ios/
+        └── web/
 ```
 
-Only one server can occupy that port. Both commands bind to this machine's loopback interface.
+Each game lives in its own directory with its own dependencies, documentation, and build commands. Pocket Mayhem is the first project in this monorepo.
 
-## Android builds
-
-The verified debug build uses this helper. It selects an installed **JDK 17** without changing the global Flutter configuration, which currently points to Java 25:
-
-```sh
-bash tools/build_android.sh
-```
-
-To select another installed JDK 17, provide its directory through `POCKET_MAYHEM_JAVA_HOME`. The helper runs the debug Gradle build; APK outputs are under `build/app/outputs/`.
-
-Production signing has **no debug-key fallback**. Without the owner's `android/key.properties`, a release stays unsigned. The preview was signed separately with the development key. Production needs a private upload key, signed Android App Bundle, completed configuration, and store testing.
-
-## Verification
-
-Completed on 8 December 2026: **153 Flutter tests and 5 Python tests passed**, plus browser and native API 34 emulator smoke checks.
-
-| Suite | Passing tests | Coverage |
-| --- | ---: | --- |
-| Physics/content | 99 | Solutions, failures, collisions/goals, fixed-step consistency. |
-| Monetization | 17 | Ad policy, ownership/verification state, default-disabled behavior. |
-| UI/persistence | 37 | Real wins, controls, navigation, pause, small screens, enlarged text, stable framing, drag/swap/cancel gestures, saves, corrupt-data recovery. |
-| Python configuration | 5 | Rejecting invalid production configuration. |
-
-```sh
-flutter analyze
-flutter test
-python3 tools/test_release_config.py
-```
-
-UI tests load the shipped fonts and check 320 × 640 and 390 × 844 viewports at 1.0× and 1.5× text scale. Every current board is checked for reachable controls at the smaller size with enlarged text. These tests do not establish live payments or real ad rendering.
-
-The browser harness uses installed Brave and a running preview:
-
-```sh
-npm --prefix tools/browser ci
-node tools/browser/smoke.cjs
-```
-
-It records screenshots under `artifacts/screenshots/` and reports browser errors. Its Brave path is specific to this Mac. `tools/android_smoke.py` targets the dedicated Android test emulator; inspect its arguments before running it. The emulator was stopped after the successful check.
-
-## Backend and public release
-
-Core play and saves need **no Firebase project or backend**. AdMob, consent, one-time Remove Ads, and restoration adapters exist, but ordinary builds keep ads and sales off.
-
-Production sales require a secure service that verifies store evidence with Google. The HTTP client exists; the backend is not deployed. Firebase is a possible hosting choice, not a gameplay dependency.
-
-Neither Play Console nor AdMob accounts exist yet. Follow [Account setup](docs/ACCOUNT_SETUP.md). Account verification, required closed testing, real purchase/ad/consent tests, physical-device QA, production signing, and store review remain release gates. iOS work remains separate.
-
-## Project guide
-
-| Document | Purpose |
+| Explore | What you will find |
 | --- | --- |
-| [Implementation status](docs/IMPLEMENTATION_STATUS.md) | Actual inventory, completed checks, remaining work. |
-| [Architecture](docs/ARCHITECTURE.md) | Code boundaries, physics limits, engine evaluation before complex mechanisms. |
-| [Game design](docs/GAME_DESIGN.md) | Goals, controls, visuals, commercial promises, acceptance gates. |
-| [Content plan](docs/CONTENT_PLAN.md) | Future 144-puzzle editorial plan, mastery, daily catalog, duration hypotheses. |
-| [Art direction](docs/ART_DIRECTION.md) | Asset provenance, identity, remaining polish. |
-| [Monetization and release](docs/MONETIZATION_AND_RELEASE.md) | Exact policy, verification contract, configuration, release checks. |
-| [Account setup](docs/ACCOUNT_SETUP.md) | Owner steps for Play Console and AdMob. |
+| [Architecture](games/pocket_mayhem/docs/ARCHITECTURE.md) | The fixed-step physics kernel, rendering, local saves, and platform boundaries. |
+| [Game design](games/pocket_mayhem/docs/GAME_DESIGN.md) | The experience, visual direction, and product goals. |
+| [Content plan](games/pocket_mayhem/docs/CONTENT_PLAN.md) | The planned campaign, mastery objectives, and authored puzzle workflow. |
+| [Art direction](games/pocket_mayhem/docs/ART_DIRECTION.md) | Visual identity and asset provenance. |
+| [Release guide](games/pocket_mayhem/docs/MONETIZATION_AND_RELEASE.md) | Store configuration, purchase verification, and release requirements. |
 
-Next: player testing, editorial refinement, an engine decision for articulated mechanisms, campaign production, commercial setup, and device/store verification. These are acceptance gates, not a weekly schedule.
+## Project status
+
+Pocket Mayhem's validation baseline is **153 Flutter tests and 5 Python tests**, with browser and Android API 34 emulator smoke checks. Physical-device profiling, iOS testing, the complete campaign, and commercial release work remain ahead.
+
+Core gameplay needs no account or backend. Ads and purchases are disabled by default. The intended commercial model is occasional interstitials plus a one-time Remove Ads purchase; real sales require store setup and a secure purchase-verification service.

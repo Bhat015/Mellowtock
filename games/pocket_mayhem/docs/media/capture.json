@@ -1,0 +1,56 @@
+{
+  "source": "Real Flutter web preview in Brave; fresh browser context",
+  "previewUrl": "http://127.0.0.1:8765",
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "pngPixels": {
+    "width": 780,
+    "height": 1688
+  },
+  "durationSeconds": 15.59,
+  "capturedFrames": 371,
+  "scenes": [
+    {
+      "name": "Fresh workshop home",
+      "seconds": 0
+    },
+    {
+      "name": "Puzzle 1: authored tutorial setup",
+      "seconds": 2.41
+    },
+    {
+      "name": "Puzzle 1: live physics simulation",
+      "seconds": 3.8
+    },
+    {
+      "name": "Puzzle 1: actual delivery",
+      "seconds": 5.88
+    },
+    {
+      "name": "Puzzle 2: initial ramp faces away from the bowl",
+      "seconds": 7.4
+    },
+    {
+      "name": "Puzzle 2: ramp rotated with the actual control",
+      "seconds": 9.88
+    },
+    {
+      "name": "Puzzle 2: live physics simulation",
+      "seconds": 10.95
+    },
+    {
+      "name": "Puzzle 2: actual delivery",
+      "seconds": 12.82
+    }
+  ],
+  "browserErrors": [],
+  "files": {
+    "home.png": 629095,
+    "puzzle.png": 209370,
+    "delivery.png": 208327,
+    "gameplay.gif": 845069,
+    "gameplay.mp4": 230216
+  }
+}

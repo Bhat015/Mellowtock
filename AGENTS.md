@@ -1,44 +1,48 @@
-# Pocket Mayhem working context
+# Mellowtock Games monorepo
 
-The user chose this concept and authorized design, implementation, testing and
-eventual Android deployment, with iOS later. Work in deliverable milestones,
-without arbitrary week-by-week scheduling. User wants good visuals/animations,
-substantial content and restrained interstitial ads with one-time Remove Ads.
-Neither Google Play Console nor AdMob is set up yet (confirmed 2026-12-08).
-On 2026-12-09 the user selected Mellowtock Games / mellowtock.com as the
-publisher brand and domain to register, and confirmed individual residence in
-India without a company. Domain purchase and account creation are not yet
-confirmed. Guide account setup first; user requested the next gameplay
-milestone after setup. Do not treat the brand as a registered legal entity.
+This repository contains independent games published under Mellowtock Games.
+Each game lives at `games/<game_slug>/` with its own dependencies, build tools,
+tests, README and detailed instructions. Keep one Git repository at this root;
+do not create nested repositories or submodules for games.
 
-Read README.md and docs/IMPLEMENTATION_STATUS.md first. Design intent lives in
-docs/GAME_DESIGN.md and docs/CONTENT_PLAN.md. Future 144-level briefs are not
-implemented levels: the actual first-playable registry has 24 validated boards.
-Never claim the full campaign, duration, additional mechanisms or store payments
-are finished without evidence. All modes must remain playable offline.
+## Current game
 
-Core gameplay and UI have Android and web previews. Actual iOS testing, real
-store-backed purchases, production signing, complete campaign content and physical
-device profiling remain pending. Preserve existing level IDs/save compatibility.
-Do not inflate content count with mirrored copies or unsolved random boards.
+Read `games/pocket_mayhem/AGENTS.md`, its README and implementation status before
+changing Pocket Mayhem. It has 24 playable puzzles; 144 puzzles across six
+worlds remain the production target. Never report planned features as shipped.
 
-Use installed Flutter/Dart and project-local tools. Notify the user of substantial
-downloads or resource use; do not change global SDK/JDK settings unnecessarily.
-The machine's global Flutter JDK setting is incompatible with this Gradle version;
-tools/build_android.sh runs Gradle with installed JDK17 without changing it.
+Run game commands from that game's directory:
 
-Checks: flutter analyze; flutter test; python3 tools/test_release_config.py.
-The native smoke runner only allows the dedicated PocketMayhem_API34 emulator.
-tools/android_smoke.py --reset clears only that app's emulator test data.
+```sh
+cd games/pocket_mayhem
+flutter pub get
+flutter analyze
+flutter test
+python3 tools/test_release_config.py
+```
 
-The current physics kernel intentionally supports only a circle, segments,
-springs and fan forces. Follow the architecture gate before adding articulated
-or multi-body machinery. Keep visuals consistent with actual collision behavior.
+Pocket Mayhem targets Android first, with iOS validation still pending. Use its
+JDK 17 Android helper on the current development Mac instead of changing global
+SDK configuration. Keep per-game lockfiles. Introduce shared packages only when
+there is an actual shared implementation, not speculative abstractions.
 
-Monetization is disabled by default. Test configuration uses official test IDs.
-Never fake purchase success, trust a local entitlement flag, log receipt tokens,
-or include private keys in Git. Production requires the documented verifier and
-store configuration. The preview APK is development-signed and is not a Play
-upload. User authorization for end-to-end work persists; request only information
-actually needed to configure external accounts/services, not repeated permission
-for already authorized development.
+## Documentation and publication
+
+Keep the root game catalog and each game's README consistent. Use repository-
+relative links, committed media under each game's `docs/media/`, and actual
+gameplay captures for screenshots or clips. Label generated key art separately.
+Do not link ignored local APKs/build directories as if GitHub hosts them.
+
+The public GitHub destination is `https://github.com/Bhat015/Mellowtock`.
+The user explicitly authorized this monorepo migration, README/media updates,
+commits and push while they create the developer account. Account setup does not
+block this repository work. The next gameplay milestone follows account setup.
+
+Domain/account creation is not confirmed complete. Treat Mellowtock Games as the
+selected publisher brand, not as a registered legal company. Preserve licensing
+for bundled third-party assets; publishing source does not authorize choosing an
+open-source license on the owner's behalf.
+
+Never commit signing keys, passwords, purchase receipts, account-verification
+documents or service-account credentials. Production ads/purchases remain gated
+on the documented real-store and server verification requirements.

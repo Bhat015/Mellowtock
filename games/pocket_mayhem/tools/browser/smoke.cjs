@@ -4,7 +4,8 @@ const path = require('path');
 
 (async () => {
   const browser = await chromium.launch({
-    executablePath: '/Applications/Brave Browser.app/Contents/MacOS/Brave Browser',
+    executablePath: process.env.POCKET_MAYHEM_BROWSER ||
+      '/Applications/Brave Browser.app/Contents/MacOS/Brave Browser',
     headless: true,
     args: ['--disable-gpu', '--no-first-run', '--disable-features=BraveRewards'],
   });
@@ -13,7 +14,8 @@ const path = require('path');
   page.on('pageerror', e=>errors.push(e.message));
   const out=path.resolve(__dirname,'../../artifacts/screenshots');
   fs.mkdirSync(out,{recursive:true});
-  await page.goto('http://127.0.0.1:8765',{waitUntil:'networkidle'});
+  await page.goto(process.env.POCKET_MAYHEM_PREVIEW_URL || 'http://127.0.0.1:8765',
+    {waitUntil:'networkidle'});
   await page.waitForTimeout(3000);
   await page.screenshot({path:path.join(out,'home-mobile.png')});
   await page.locator('flt-semantics-placeholder').evaluateAll(nodes=>nodes.forEach(n=>n.click()));

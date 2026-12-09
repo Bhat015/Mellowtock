@@ -1,27 +1,32 @@
-# Flutter / Dart
-.dart_tool/
-.flutter-plugins*
-.packages
-.pub-cache/
-.pub/
-build/
-coverage/
-*.iml
-.idea/
+# Local operating-system/editor state
 .DS_Store
-android/local.properties
-android/.gradle/
-android/key.properties
-*.jks
-*.keystore
-ios/Pods/
-ios/.symlinks/
-ios/Flutter/Generated.xcconfig
-ios/Flutter/flutter_export_environment.sh
-macos/Pods/
-macos/Flutter/ephemeral/
-tools/browser/node_modules/
-tools/browser/.profile/
-tools/browser/*.log
-artifacts/
+.idea/
+.vscode/
 *.log
+
+# Build outputs and dependencies belong to their individual games.
+**/node_modules/
+**/.dart_tool/
+**/build/
+**/coverage/
+**/artifacts/
+__pycache__/
+*.py[cod]
+
+# Credentials and signing material must never enter the public repository.
+.env
+.env.*
+!.env.example
+!.env.*.example
+**/key.properties
+*.keystore
+*.jks
+*.p12
+*.p8
+*.pem
+*.mobileprovision
+**/service-account*.json
+**/service_account*.json
+**/*firebase-adminsdk*.json
+**/credentials*.json
+**/config/production.json
