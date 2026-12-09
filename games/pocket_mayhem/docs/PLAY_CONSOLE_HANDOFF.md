@@ -65,6 +65,35 @@ Artwork and footage must depict the shipped build. Mastery exists only where a
 validated optional goal is authored; do not advertise 432 goals or infinite levels.
 Do not promise an 8–12-hour duration until player sessions establish it.
 
+## Start with the testing build
+
+Use the current signed 1.0.0+2 AAB for the internal installation check. The
+[testing submission pack](store/README.md#testing-submission-pack) contains copy,
+release notes, an invitation template and an empty feedback log. Its listing
+correctly says ads and sales are disabled. The commercial listing above is for
+the later enabled build.
+
+Before closed-track submission, confirm the actual target audience and complete
+SDK/data-disclosure review. The packaged release still includes the native ads
+SDK, its initialization provider and advertising permissions despite the Dart
+feature flags being off. Do not equate these flags with proof of zero SDK data
+transmission. Closed testing requires Data safety; an app exclusively on internal
+testing is exempt. [Official Data safety scope](https://support.google.com/googleplay/android-developer/answer/10787469?hl=en).
+
+The first closed test should use one track with approximately 15–20 recruited
+testers as an operational buffer. Google's actual minimum is 12 people opted
+in continuously for the preceding 14 days when applying for production access.
+Recruitment is not enrollment: each tester must use the opt-in link with their
+eligible Google account. Keep actual feedback and fixes; the numeric threshold
+is not automatic public-release approval. [Official testing requirements](https://support.google.com/googleplay/android-developer/answer/14151465?hl=en).
+
+For later purchase testing, prepare a dedicated billing-enabled signed test
+artifact with the real verifier endpoint and ad requests disabled or official
+test ads only. The present preview cannot test purchases. The release helper
+currently offers only preview and production modes; it needs a separate test
+configuration/build path before this step. License-test tokens also require
+the backend's explicit test acceptance setting.
+
 ## Upload and commercial setup
 
 1. Create the game using the identity above. Upload the signed AAB to the chosen

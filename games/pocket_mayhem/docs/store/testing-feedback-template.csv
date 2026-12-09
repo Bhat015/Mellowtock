@@ -1,0 +1,1 @@
+report_id,reported_at,app_version,device_model,android_version,puzzle_or_feature,reproduction_steps,expected_result,actual_result,severity,status,fix_version,retest_result

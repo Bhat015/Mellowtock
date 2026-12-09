@@ -34,3 +34,16 @@ PNGs to the corresponding `phone-*` names here, then restore display size with
 
 The feature graphic is RGB PNG; the 512px icon is RGBA PNG. Prepared screenshots
 and graphics are local submission assets, not evidence of Play acceptance.
+
+## Testing submission pack
+
+- `short-description.txt`: ready-to-paste short description.
+- `full-description-testing.txt`: current ad-free/sales-disabled test listing, under 4,000 characters. Replace its testing paragraph before a commercial launch.
+- `release-notes-testing.txt`: locale-tagged notes for version 1.0.0+2.
+- `tester-invitation.txt`: message template; replace the explicit opt-in-link placeholder after the closed track is available. Nothing has been sent to testers.
+- `testing-feedback-template.csv`: empty issue log. Keep actual tester addresses and private reports outside the public repository.
+
+The copy describes the actual preview. It does not certify the target-audience,
+Advertising ID or Data safety declarations. The packaged native ad SDK and its
+permissions still require disclosure review before closed-track submission.
+Internal-only testing can start while that review and audience decisions finish.

@@ -1,0 +1,6 @@
+<en-US>
+Initial testing release of Pocket Mayhem.
+144 campaign puzzles across six worlds, 30 rotating daily puzzles, optional mastery goals and collectible biscuit styles.
+Offline progress, free hints and retries, music and accessibility settings.
+Advertising and in-app purchases are disabled in this build.
+</en-US>
