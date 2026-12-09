@@ -29,6 +29,9 @@ class Simulation {
   int impactCount = 0;
   final List<Impact> impacts = [];
   final Set<String> touchedParts = {};
+  final Set<String> triggeredSwitches = {};
+  final Set<String> collectedCheckpoints = {};
+  final Map<String, double> _switchTimes = {};
   double _accumulator = 0;
   double _stillTime = 0;
   final Map<String, double> _lastSpring = {};
@@ -64,6 +67,59 @@ class Simulation {
 
   bool get finished => status != SimulationStatus.running;
 
+  /// Switches latch for the current attempt. Delays are simulation time only.
+  double switchProgress(String id) {
+    final triggered = _switchTimes[id];
+    if (triggered == null) return 0;
+    final matches = level.switches.where((zone) => zone.id == id);
+    if (matches.isEmpty) return 0;
+    final delay = matches.first.delay;
+    return delay <= 0 ? 1 : ((elapsed - triggered) / delay).clamp(0.0, 1.0);
+  }
+
+  bool isPartActive(Part part) {
+    final id = part.switchId;
+    if (id == null) return true;
+    final activated = triggeredSwitches.contains(id) && switchProgress(id) >= 1;
+    return part.kind == PartKind.gate ? !activated : activated;
+  }
+
+  bool meets(MasteryGoal goal) =>
+      status == SimulationStatus.won &&
+      goal.requiredCheckpointIds.every(collectedCheckpoints.contains) &&
+      !goal.forbiddenPartIds.any(touchedParts.contains) &&
+      (goal.maxGadgetsUsed == null ||
+          parts.where((p) => p.movable && touchedParts.contains(p.id)).length <=
+              goal.maxGadgetsUsed!);
+
+  /// Swept-circle sensor detection avoids skipping a thin target at high speed.
+  bool _crossesZone(Vec2 previous, Vec2 center, double radius) {
+    final travel = ballPosition - previous;
+    final amount = travel.lengthSquared < 1e-12
+        ? 0.0
+        : ((center - previous).dot(travel) / travel.lengthSquared).clamp(
+            0.0,
+            1.0,
+          );
+    return (center - (previous + travel * amount)).length <=
+        radius + biscuitRadius;
+  }
+
+  void _sensors(Vec2 previous) {
+    for (final zone in level.switches) {
+      if (!triggeredSwitches.contains(zone.id) &&
+          _crossesZone(previous, zone.position, zone.radius)) {
+        triggeredSwitches.add(zone.id);
+        _switchTimes[zone.id] = elapsed;
+      }
+    }
+    for (final checkpoint in level.checkpoints) {
+      if (_crossesZone(previous, checkpoint.position, checkpoint.radius)) {
+        collectedCheckpoints.add(checkpoint.id);
+      }
+    }
+  }
+
   /// Excess wall time is deliberately discarded: backgrounding never skips a run.
   void advance(double seconds) {
     if (finished || !seconds.isFinite || seconds <= 0) return;
@@ -85,7 +141,7 @@ class Simulation {
     final previousPosition = ballPosition;
     var acceleration = const Vec2(0, gravity);
     for (final part in parts) {
-      if (part.kind != PartKind.fan) continue;
+      if (part.kind != PartKind.fan || !isPartActive(part)) continue;
       final relative = ballPosition - part.position;
       final forward = relative.dot(part.direction);
       final side = relative.dot(part.direction.perpendicular).abs();
@@ -99,10 +155,11 @@ class Simulation {
     ballVelocity = (ballVelocity + acceleration * fixedStep) * .9995;
     if (ballVelocity.length > 700) ballVelocity = ballVelocity.normalized * 700;
     ballPosition = ballPosition + ballVelocity * fixedStep;
+    _sensors(previousPosition);
     // Two passes resolve corners without accumulating unstable forces.
     for (var pass = 0; pass < 2; pass++) {
       for (final part in parts) {
-        if (part.kind != PartKind.fan) _collide(part);
+        if (part.kind != PartKind.fan && isPartActive(part)) _collide(part);
       }
       for (final wall in _bowlWalls) {
         _collide(wall);
@@ -121,6 +178,10 @@ class Simulation {
       const clearance = biscuitRadius + 3;
       if (entryX >= level.goal.left + clearance &&
           entryX <= level.goal.right - clearance) {
+        if (!level.requiredCheckpointIds.every(collectedCheckpoints.contains)) {
+          _lose('Visit every marked delivery ring before the bowl.');
+          return;
+        }
         status = SimulationStatus.won;
         return;
       }
@@ -164,8 +225,23 @@ class Simulation {
     final springReady =
         part.kind == PartKind.spring &&
         elapsed - (_lastSpring[part.id] ?? -100) > .12;
-    final restitution = springReady ? .95 : .18;
+    final restitution = springReady
+        ? .95
+        : part.kind == PartKind.bumper
+        ? .82
+        : .18;
     ballVelocity = ballVelocity - normal * ((1 + restitution) * approach);
+    if (part.kind == PartKind.belt) {
+      // A fixed belt applies bounded tangent drive only while in contact.
+      final tangentSpeed = ballVelocity.dot(part.direction);
+      ballVelocity =
+          ballVelocity +
+          part.direction *
+              ((part.strength - tangentSpeed).clamp(
+                -1200 * fixedStep,
+                1200 * fixedStep,
+              ));
+    }
     if (springReady && approach < -25) {
       // A loaded spring returns stored energy as a finite normal impulse.
       ballVelocity = ballVelocity + normal * part.strength;

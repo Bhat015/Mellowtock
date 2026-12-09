@@ -16,7 +16,7 @@ A biscuit. A few clever changes. An unnecessarily brilliant machine.
 
 **Pocket Mayhem** is a cozy contraption puzzle game. Position a ramp, aim a fan, give a spring a little tilt, and watch your biscuit find its way into the bowl. Experiment, undo, and try again at your own pace.
 
-**24 playable puzzles** · **Android first** · **Flutter + Dart** · **Offline core**
+**144 campaign puzzles · 30 daily puzzles** · **Android first** · **Flutter + Dart** · **Offline core**
 
 <p align="center">
   <img src="games/pocket_mayhem/docs/media/gameplay.gif" width="300" alt="Actual Pocket Mayhem gameplay: arranging a contraption and delivering a biscuit into its bowl">
@@ -34,7 +34,21 @@ A biscuit. A few clever changes. An unnecessarily brilliant machine.
 
 <p align="center"><em>Actual screenshots and gameplay from the current browser preview.</em></p>
 
-The current preview includes ramps, springs, fans, saved progress, hints, and daily replays. The larger campaign targets **144 puzzles across six worlds**; those additional puzzles and mechanisms are still in development. iOS support is planned, with its scaffold present but untested. The game is not yet available in an app store.
+<p align="center">
+  <img src="games/pocket_mayhem/docs/media/world-factory-running.png" width="220" alt="A biscuit moving through the Toybox Factory machine">
+  <img src="games/pocket_mayhem/docs/media/world-finale.png" width="220" alt="The Grand Contraption finale with linked switches and shutters">
+</p>
+
+Later-world captures use a documented progress fixture to open the boards; arrangements and wins use the actual controls and physics. [Capture details](games/pocket_mayhem/docs/media/world-provenance.md).
+
+The game includes six worlds, ramps, springs, fans, bounce pads, conveyor belts,
+lettered switches and timed shutters. Optional authored mastery routes, nine
+earned biscuit styles, a seven-day daily archive and local saves give players
+reasons to return. The daily collection rotates; it is not infinite generated
+content. Android release artifacts are built locally, with advertising and sales
+gated until the Play product and verification service are configured. iOS has a
+scaffold but remains a later native-validation and release step. There is no
+public app-store release yet.
 
 [Game overview and controls →](games/pocket_mayhem/README.md) · [What is implemented →](games/pocket_mayhem/docs/IMPLEMENTATION_STATUS.md)
 
@@ -49,7 +63,7 @@ dependencies. It is live at
 [mellowtock.web.app](https://mellowtock.web.app); the website README documents
 build, preview, validation and Firebase Hosting deployment commands.
 
-The website presents the current preview and development plans. It does not
+The website presents the current game and release status. It does not
 host a playable game or sell products. Public support is available at
 [ganeshbhat051@gmail.com](mailto:ganeshbhat051@gmail.com).
 
@@ -77,6 +91,8 @@ Mellowtock/
 │       ├── src/        # HTML templates, shared metadata and policy content
 │       ├── public/     # Self-hosted artwork, footage, fonts and scripts
 │       └── tools/      # Build, local preview and validation
+├── services/
+│   └── purchase_verifier/ # Google Play verification, refunds and recovery
 └── games/
     └── pocket_mayhem/
         ├── lib/        # Gameplay, interface, and platform services
@@ -98,12 +114,21 @@ the first game in this monorepo.
 | [Studio website](apps/website/README.md) | Static-site development, asset provenance, policy scope and Firebase Hosting deployment. |
 | [Architecture](games/pocket_mayhem/docs/ARCHITECTURE.md) | The fixed-step physics kernel, rendering, local saves, and platform boundaries. |
 | [Game design](games/pocket_mayhem/docs/GAME_DESIGN.md) | The experience, visual direction, and product goals. |
-| [Content plan](games/pocket_mayhem/docs/CONTENT_PLAN.md) | The planned campaign, mastery objectives, and authored puzzle workflow. |
+| [Content plan](games/pocket_mayhem/docs/CONTENT_PLAN.md) | Original campaign direction, mastery objectives, and authored puzzle workflow. |
 | [Art direction](games/pocket_mayhem/docs/ART_DIRECTION.md) | Visual identity and asset provenance. |
 | [Release guide](games/pocket_mayhem/docs/MONETIZATION_AND_RELEASE.md) | Store configuration, purchase verification, and release requirements. |
 
 ## Project status
 
-Pocket Mayhem's validation baseline is **153 Flutter tests and 5 Python tests**, with browser and Android API 34 emulator smoke checks. Physical-device profiling, iOS testing, the complete campaign, and commercial release work remain ahead.
+Pocket Mayhem passes **1,308 Flutter tests and 5 Python configuration tests**, with browser and Android API 34 emulator smoke checks. The purchase service also passes 19 unit/adapter tests and 3 Firestore emulator tests. The full campaign is implemented. Physical-device profiling, API 36 / 16 KiB runtime checks, iOS validation and real-store acceptance remain release work.
 
 Core gameplay needs no account or backend. Ads and purchases are disabled by default. The intended commercial model is occasional interstitials plus a one-time Remove Ads purchase; real sales require store setup and a secure purchase-verification service.
+
+## Purchase verification
+
+The [Android purchase service](services/purchase_verifier/README.md) implements
+Google Play verification, durable acknowledgements, refund notifications and
+recovery. Its local tests pass; deployment, Play permissions and real store
+acceptance tests remain part of commercial setup. Gameplay needs no backend.
+
+[Play Console handoff →](games/pocket_mayhem/docs/PLAY_CONSOLE_HANDOFF.md)

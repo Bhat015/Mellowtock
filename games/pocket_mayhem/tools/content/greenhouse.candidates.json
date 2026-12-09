@@ -1,0 +1,2770 @@
+[
+  {
+    "id": 25,
+    "title": "Leaf drift",
+    "subtitle": "Turn the breeze across the falling path, not along the floor.",
+    "worldIndex": 1,
+    "parTime": 3.0,
+    "source": {
+      "x": 150.0,
+      "y": 45.0
+    },
+    "sourceVelocity": {
+      "x": 0.0,
+      "y": 0.0
+    },
+    "goal": [
+      215.51110531596967,
+      440.0,
+      68.0,
+      34.0
+    ],
+    "fixedParts": [],
+    "gadgets": [
+      {
+        "id": "fan1",
+        "kind": "fan",
+        "length": 112.0,
+        "angles": [
+          -1.57,
+          -0.78,
+          0.0,
+          0.78,
+          1.57,
+          3.14
+        ],
+        "strength": 700.0
+      }
+    ],
+    "sockets": [
+      {
+        "x": 40.0,
+        "y": 190.0
+      },
+      {
+        "x": 270.0,
+        "y": 190.0
+      },
+      {
+        "x": 180.0,
+        "y": 330.0
+      }
+    ],
+    "initialPlacements": [
+      [
+        "fan1",
+        0,
+        0
+      ]
+    ],
+    "solution": [
+      [
+        "fan1",
+        0,
+        1
+      ]
+    ],
+    "switches": [],
+    "checkpoints": [],
+    "requiredCheckpointIds": [],
+    "hints": [
+      "Turn the breeze across the falling path, not along the floor.",
+      "Watch how the fan sends the biscuit toward the next part of the route.",
+      "Try fan at spot 1, aimed -45°. Then follow the rest of the route."
+    ],
+    "decision": "Turn the breeze across the falling path, not along the floor."
+  },
+  {
+    "id": 26,
+    "title": "Glass corridor",
+    "subtitle": "Keep the push inside the glass corridor until the opening below.",
+    "worldIndex": 1,
+    "parTime": 3.0,
+    "source": {
+      "x": 195.0,
+      "y": 40.0
+    },
+    "sourceVelocity": {
+      "x": 0.0,
+      "y": 0.0
+    },
+    "goal": [
+      212.36075474463004,
+      440.0,
+      68.0,
+      34.0
+    ],
+    "fixedParts": [
+      {
+        "id": "glass-left",
+        "kind": "ramp",
+        "position": {
+          "x": 120.0,
+          "y": 225.0
+        },
+        "rotation": 1.5707963267948966,
+        "length": 210.0,
+        "strength": 560.0
+      },
+      {
+        "id": "glass-right",
+        "kind": "ramp",
+        "position": {
+          "x": 310.0,
+          "y": 225.0
+        },
+        "rotation": 1.5707963267948966,
+        "length": 210.0,
+        "strength": 560.0
+      }
+    ],
+    "gadgets": [
+      {
+        "id": "fan1",
+        "kind": "fan",
+        "length": 112.0,
+        "angles": [
+          -1.57,
+          -0.78,
+          0.0,
+          0.78,
+          1.57,
+          3.14
+        ],
+        "strength": 700.0
+      },
+      {
+        "id": "fan2",
+        "kind": "fan",
+        "length": 112.0,
+        "angles": [
+          -1.57,
+          -0.78,
+          0.0,
+          0.78,
+          1.57,
+          3.14
+        ],
+        "strength": 700.0
+      }
+    ],
+    "sockets": [
+      {
+        "x": 85.0,
+        "y": 160.0
+      },
+      {
+        "x": 310.0,
+        "y": 300.0
+      },
+      {
+        "x": 70.0,
+        "y": 320.0
+      },
+      {
+        "x": 230.0,
+        "y": 380.0
+      },
+      {
+        "x": 45.0,
+        "y": 220.0
+      }
+    ],
+    "initialPlacements": [
+      [
+        "fan1",
+        0,
+        0
+      ],
+      [
+        "fan2",
+        1,
+        0
+      ]
+    ],
+    "solution": [
+      [
+        "fan1",
+        0,
+        1
+      ],
+      [
+        "fan2",
+        1,
+        5
+      ]
+    ],
+    "switches": [],
+    "checkpoints": [],
+    "requiredCheckpointIds": [],
+    "hints": [
+      "Keep the push inside the glass corridor until the opening below.",
+      "Watch how the fan sends the biscuit toward the next part of the route.",
+      "Try fan at spot 1, aimed -45°. Then follow the rest of the route."
+    ],
+    "decision": "Keep the push inside the glass corridor until the opening below."
+  },
+  {
+    "id": 27,
+    "title": "Under the canopy",
+    "subtitle": "Use a low airflow entry to avoid the canopy above the bowl.",
+    "worldIndex": 1,
+    "parTime": 4.0,
+    "source": {
+      "x": 90.0,
+      "y": 45.0
+    },
+    "sourceVelocity": {
+      "x": 0.0,
+      "y": 0.0
+    },
+    "goal": [
+      310.7269322598538,
+      440.0,
+      68.0,
+      34.0
+    ],
+    "fixedParts": [
+      {
+        "id": "canopy",
+        "kind": "ramp",
+        "position": {
+          "x": 255.0,
+          "y": 135.0
+        },
+        "rotation": 0.0,
+        "length": 180.0,
+        "strength": 560.0
+      }
+    ],
+    "gadgets": [
+      {
+        "id": "ramp1",
+        "kind": "ramp",
+        "length": 112.0,
+        "angles": [
+          -0.65,
+          -0.3,
+          0.3,
+          0.65
+        ],
+        "strength": 70.0
+      },
+      {
+        "id": "fan2",
+        "kind": "fan",
+        "length": 112.0,
+        "angles": [
+          -1.57,
+          -0.78,
+          0.0,
+          0.78,
+          1.57,
+          3.14
+        ],
+        "strength": 700.0
+      }
+    ],
+    "sockets": [
+      {
+        "x": 90.0,
+        "y": 170.0
+      },
+      {
+        "x": 230.0,
+        "y": 300.0
+      },
+      {
+        "x": 310.0,
+        "y": 220.0
+      },
+      {
+        "x": 55.0,
+        "y": 340.0
+      }
+    ],
+    "initialPlacements": [
+      [
+        "ramp1",
+        0,
+        0
+      ],
+      [
+        "fan2",
+        1,
+        0
+      ]
+    ],
+    "solution": [
+      [
+        "ramp1",
+        0,
+        2
+      ],
+      [
+        "fan2",
+        1,
+        2
+      ]
+    ],
+    "switches": [],
+    "checkpoints": [],
+    "requiredCheckpointIds": [],
+    "hints": [
+      "Use a low airflow entry to avoid the canopy above the bowl.",
+      "Watch how the ramp sends the biscuit toward the next part of the route.",
+      "Try ramp at spot 1, aimed 17°. Then follow the rest of the route."
+    ],
+    "decision": "Use a low airflow entry to avoid the canopy above the bowl."
+  },
+  {
+    "id": 28,
+    "title": "Seedling hop",
+    "subtitle": "Let the spring clear the pot divider before the breeze catches the biscuit.",
+    "worldIndex": 1,
+    "parTime": 3.0,
+    "source": {
+      "x": 90.0,
+      "y": 82.0
+    },
+    "sourceVelocity": {
+      "x": 0.0,
+      "y": 0.0
+    },
+    "goal": [
+      140.79644545975108,
+      440.0,
+      68.0,
+      34.0
+    ],
+    "fixedParts": [
+      {
+        "id": "pot",
+        "kind": "ramp",
+        "position": {
+          "x": 210.0,
+          "y": 370.0
+        },
+        "rotation": 1.5707963267948966,
+        "length": 130.0,
+        "strength": 560.0
+      }
+    ],
+    "gadgets": [
+      {
+        "id": "spring1",
+        "kind": "spring",
+        "length": 86.0,
+        "angles": [
+          -0.3,
+          -0.12,
+          0.12,
+          0.3
+        ],
+        "strength": 70.0
+      },
+      {
+        "id": "fan2",
+        "kind": "fan",
+        "length": 112.0,
+        "angles": [
+          -1.57,
+          -0.78,
+          0.0,
+          0.78,
+          1.57,
+          3.14
+        ],
+        "strength": 700.0
+      }
+    ],
+    "sockets": [
+      {
+        "x": 90.0,
+        "y": 230.0
+      },
+      {
+        "x": 280.0,
+        "y": 200.0
+      },
+      {
+        "x": 60.0,
+        "y": 350.0
+      },
+      {
+        "x": 290.0,
+        "y": 380.0
+      }
+    ],
+    "initialPlacements": [
+      [
+        "spring1",
+        0,
+        0
+      ],
+      [
+        "fan2",
+        1,
+        0
+      ]
+    ],
+    "solution": [
+      [
+        "spring1",
+        2,
+        3
+      ],
+      [
+        "fan2",
+        0,
+        3
+      ]
+    ],
+    "switches": [],
+    "checkpoints": [],
+    "requiredCheckpointIds": [],
+    "hints": [
+      "Let the spring clear the pot divider before the breeze catches the biscuit.",
+      "Watch how the spring sends the biscuit toward the next part of the route.",
+      "Try spring at spot 3, aimed 17°. Then follow the rest of the route."
+    ],
+    "decision": "Let the spring clear the pot divider before the breeze catches the biscuit."
+  },
+  {
+    "id": 29,
+    "title": "Soft headwind",
+    "subtitle": "A headwind can shorten a ramp delivery that otherwise goes too far.",
+    "worldIndex": 1,
+    "parTime": 4.0,
+    "source": {
+      "x": 310.0,
+      "y": 40.0
+    },
+    "sourceVelocity": {
+      "x": 0.0,
+      "y": 0.0
+    },
+    "goal": [
+      231.76602614942362,
+      440.0,
+      68.0,
+      34.0
+    ],
+    "fixedParts": [],
+    "gadgets": [
+      {
+        "id": "ramp1",
+        "kind": "ramp",
+        "length": 112.0,
+        "angles": [
+          -0.65,
+          -0.3,
+          0.3,
+          0.65
+        ],
+        "strength": 70.0
+      },
+      {
+        "id": "fan2",
+        "kind": "fan",
+        "length": 112.0,
+        "angles": [
+          -1.57,
+          -0.78,
+          0.0,
+          0.78,
+          1.57,
+          3.14
+        ],
+        "strength": 700.0
+      }
+    ],
+    "sockets": [
+      {
+        "x": 305.0,
+        "y": 165.0
+      },
+      {
+        "x": 170.0,
+        "y": 295.0
+      },
+      {
+        "x": 55.0,
+        "y": 230.0
+      },
+      {
+        "x": 320.0,
+        "y": 350.0
+      }
+    ],
+    "initialPlacements": [
+      [
+        "ramp1",
+        0,
+        0
+      ],
+      [
+        "fan2",
+        1,
+        0
+      ]
+    ],
+    "solution": [
+      [
+        "ramp1",
+        0,
+        0
+      ],
+      [
+        "fan2",
+        1,
+        1
+      ]
+    ],
+    "switches": [],
+    "checkpoints": [],
+    "requiredCheckpointIds": [],
+    "hints": [
+      "A headwind can shorten a ramp delivery that otherwise goes too far.",
+      "Watch how the fan sends the biscuit toward the next part of the route.",
+      "Try fan at spot 2, aimed -45°. Then follow the rest of the route."
+    ],
+    "decision": "A headwind can shorten a ramp delivery that otherwise goes too far."
+  },
+  {
+    "id": 30,
+    "title": "The watering shelf",
+    "subtitle": "Carry the biscuit around the end of the watering shelf.",
+    "worldIndex": 1,
+    "parTime": 4.0,
+    "source": {
+      "x": 185.0,
+      "y": 45.0
+    },
+    "sourceVelocity": {
+      "x": 0.0,
+      "y": 0.0
+    },
+    "goal": [
+      314.3725534363706,
+      440.0,
+      68.0,
+      34.0
+    ],
+    "fixedParts": [
+      {
+        "id": "shelf",
+        "kind": "ramp",
+        "position": {
+          "x": 145.0,
+          "y": 325.0
+        },
+        "rotation": 0.0,
+        "length": 175.0,
+        "strength": 560.0
+      }
+    ],
+    "gadgets": [
+      {
+        "id": "spring1",
+        "kind": "spring",
+        "length": 86.0,
+        "angles": [
+          -0.3,
+          -0.12,
+          0.12,
+          0.3
+        ],
+        "strength": 70.0
+      },
+      {
+        "id": "fan2",
+        "kind": "fan",
+        "length": 112.0,
+        "angles": [
+          -1.57,
+          -0.78,
+          0.0,
+          0.78,
+          1.57,
+          3.14
+        ],
+        "strength": 700.0
+      }
+    ],
+    "sockets": [
+      {
+        "x": 175.0,
+        "y": 175.0
+      },
+      {
+        "x": 60.0,
+        "y": 290.0
+      },
+      {
+        "x": 310.0,
+        "y": 350.0
+      },
+      {
+        "x": 290.0,
+        "y": 160.0
+      }
+    ],
+    "initialPlacements": [
+      [
+        "spring1",
+        0,
+        0
+      ],
+      [
+        "fan2",
+        1,
+        0
+      ]
+    ],
+    "solution": [
+      [
+        "spring1",
+        1,
+        3
+      ],
+      [
+        "fan2",
+        3,
+        5
+      ]
+    ],
+    "switches": [],
+    "checkpoints": [],
+    "requiredCheckpointIds": [],
+    "hints": [
+      "Carry the biscuit around the end of the watering shelf.",
+      "Watch how the spring sends the biscuit toward the next part of the route.",
+      "Try spring at spot 2, aimed 17°. Then follow the rest of the route."
+    ],
+    "decision": "Carry the biscuit around the end of the watering shelf."
+  },
+  {
+    "id": 31,
+    "title": "Two kinds of lift",
+    "subtitle": "A bounce changes direction once; a fan keeps pushing through its air zone.",
+    "worldIndex": 1,
+    "parTime": 3.0,
+    "source": {
+      "x": 95.0,
+      "y": 50.0
+    },
+    "sourceVelocity": {
+      "x": 0.0,
+      "y": 0.0
+    },
+    "goal": [
+      275.77643071301947,
+      440.0,
+      68.0,
+      34.0
+    ],
+    "fixedParts": [],
+    "gadgets": [
+      {
+        "id": "bumper1",
+        "kind": "bumper",
+        "length": 112.0,
+        "angles": [
+          -0.65,
+          -0.3,
+          0.3,
+          0.65
+        ],
+        "strength": 70.0
+      },
+      {
+        "id": "fan2",
+        "kind": "fan",
+        "length": 112.0,
+        "angles": [
+          -1.57,
+          -0.78,
+          0.0,
+          0.78,
+          1.57,
+          3.14
+        ],
+        "strength": 700.0
+      }
+    ],
+    "sockets": [
+      {
+        "x": 95.0,
+        "y": 190.0
+      },
+      {
+        "x": 245.0,
+        "y": 290.0
+      },
+      {
+        "x": 330.0,
+        "y": 180.0
+      },
+      {
+        "x": 75.0,
+        "y": 350.0
+      }
+    ],
+    "initialPlacements": [
+      [
+        "bumper1",
+        0,
+        0
+      ],
+      [
+        "fan2",
+        1,
+        0
+      ]
+    ],
+    "solution": [
+      [
+        "bumper1",
+        0,
+        3
+      ],
+      [
+        "fan2",
+        2,
+        5
+      ]
+    ],
+    "switches": [],
+    "checkpoints": [],
+    "requiredCheckpointIds": [],
+    "hints": [
+      "A bounce changes direction once; a fan keeps pushing through its air zone.",
+      "Watch how the bumper sends the biscuit toward the next part of the route.",
+      "Try bumper at spot 1, aimed 37°. Then follow the rest of the route."
+    ],
+    "decision": "A bounce changes direction once; a fan keeps pushing through its air zone."
+  },
+  {
+    "id": 32,
+    "title": "Window breeze",
+    "subtitle": "Guide the biscuit through the broad gap between two glass panes.",
+    "worldIndex": 1,
+    "parTime": 3.0,
+    "source": {
+      "x": 300.0,
+      "y": 45.0
+    },
+    "sourceVelocity": {
+      "x": 0.0,
+      "y": 0.0
+    },
+    "goal": [
+      9.229874257795892,
+      440.0,
+      68.0,
+      34.0
+    ],
+    "fixedParts": [
+      {
+        "id": "pane-top",
+        "kind": "ramp",
+        "position": {
+          "x": 215.0,
+          "y": 115.0
+        },
+        "rotation": 1.5707963267948966,
+        "length": 130.0,
+        "strength": 560.0
+      },
+      {
+        "id": "pane-bottom",
+        "kind": "ramp",
+        "position": {
+          "x": 215.0,
+          "y": 390.0
+        },
+        "rotation": 1.5707963267948966,
+        "length": 115.0,
+        "strength": 560.0
+      }
+    ],
+    "gadgets": [
+      {
+        "id": "ramp1",
+        "kind": "ramp",
+        "length": 112.0,
+        "angles": [
+          -0.65,
+          -0.3,
+          0.3,
+          0.65
+        ],
+        "strength": 70.0
+      },
+      {
+        "id": "fan2",
+        "kind": "fan",
+        "length": 112.0,
+        "angles": [
+          -1.57,
+          -0.78,
+          0.0,
+          0.78,
+          1.57,
+          3.14
+        ],
+        "strength": 700.0
+      }
+    ],
+    "sockets": [
+      {
+        "x": 300.0,
+        "y": 165.0
+      },
+      {
+        "x": 165.0,
+        "y": 275.0
+      },
+      {
+        "x": 60.0,
+        "y": 350.0
+      },
+      {
+        "x": 280.0,
+        "y": 375.0
+      }
+    ],
+    "initialPlacements": [
+      [
+        "ramp1",
+        0,
+        1
+      ],
+      [
+        "fan2",
+        1,
+        1
+      ]
+    ],
+    "solution": [
+      [
+        "ramp1",
+        0,
+        0
+      ],
+      [
+        "fan2",
+        1,
+        0
+      ]
+    ],
+    "switches": [],
+    "checkpoints": [],
+    "requiredCheckpointIds": [],
+    "hints": [
+      "Guide the biscuit through the broad gap between two glass panes.",
+      "Watch how the ramp sends the biscuit toward the next part of the route.",
+      "Try ramp at spot 1, aimed -37°. Then follow the rest of the route."
+    ],
+    "decision": "Guide the biscuit through the broad gap between two glass panes."
+  },
+  {
+    "id": 33,
+    "title": "The long gust",
+    "subtitle": "Start the push early enough for a second fan to receive the biscuit.",
+    "worldIndex": 1,
+    "parTime": 3.0,
+    "source": {
+      "x": 185.0,
+      "y": 60.0
+    },
+    "sourceVelocity": {
+      "x": 0.0,
+      "y": 0.0
+    },
+    "goal": [
+      258.2245467924688,
+      440.0,
+      68.0,
+      34.0
+    ],
+    "fixedParts": [],
+    "gadgets": [
+      {
+        "id": "fan1",
+        "kind": "fan",
+        "length": 112.0,
+        "angles": [
+          -1.57,
+          -0.78,
+          0.0,
+          0.78,
+          1.57,
+          3.14
+        ],
+        "strength": 700.0
+      },
+      {
+        "id": "fan2",
+        "kind": "fan",
+        "length": 112.0,
+        "angles": [
+          -1.57,
+          -0.78,
+          0.0,
+          0.78,
+          1.57,
+          3.14
+        ],
+        "strength": 700.0
+      }
+    ],
+    "sockets": [
+      {
+        "x": 65.0,
+        "y": 155.0
+      },
+      {
+        "x": 320.0,
+        "y": 270.0
+      },
+      {
+        "x": 65.0,
+        "y": 350.0
+      },
+      {
+        "x": 280.0,
+        "y": 390.0
+      }
+    ],
+    "initialPlacements": [
+      [
+        "fan1",
+        0,
+        0
+      ],
+      [
+        "fan2",
+        1,
+        0
+      ]
+    ],
+    "solution": [
+      [
+        "fan1",
+        0,
+        1
+      ],
+      [
+        "fan2",
+        1,
+        5
+      ]
+    ],
+    "switches": [],
+    "checkpoints": [],
+    "requiredCheckpointIds": [],
+    "hints": [
+      "Start the push early enough for a second fan to receive the biscuit.",
+      "Watch how the fan sends the biscuit toward the next part of the route.",
+      "Try fan at spot 1, aimed -45°. Then follow the rest of the route."
+    ],
+    "decision": "Start the push early enough for a second fan to receive the biscuit."
+  },
+  {
+    "id": 34,
+    "title": "Pot to pot",
+    "subtitle": "The first sloping surface feeds a breeze beside the second pot.",
+    "worldIndex": 1,
+    "parTime": 4.0,
+    "source": {
+      "x": 70.0,
+      "y": 45.0
+    },
+    "sourceVelocity": {
+      "x": 0.0,
+      "y": 0.0
+    },
+    "goal": [
+      170.6673756099481,
+      440.0,
+      68.0,
+      34.0
+    ],
+    "fixedParts": [
+      {
+        "id": "pot-rim",
+        "kind": "ramp",
+        "position": {
+          "x": 275.0,
+          "y": 400.0
+        },
+        "rotation": 0.0,
+        "length": 115.0,
+        "strength": 560.0
+      }
+    ],
+    "gadgets": [
+      {
+        "id": "ramp1",
+        "kind": "ramp",
+        "length": 112.0,
+        "angles": [
+          -0.65,
+          -0.3,
+          0.3,
+          0.65
+        ],
+        "strength": 70.0
+      },
+      {
+        "id": "fan2",
+        "kind": "fan",
+        "length": 112.0,
+        "angles": [
+          -1.57,
+          -0.78,
+          0.0,
+          0.78,
+          1.57,
+          3.14
+        ],
+        "strength": 700.0
+      }
+    ],
+    "sockets": [
+      {
+        "x": 75.0,
+        "y": 165.0
+      },
+      {
+        "x": 190.0,
+        "y": 285.0
+      },
+      {
+        "x": 330.0,
+        "y": 360.0
+      },
+      {
+        "x": 50.0,
+        "y": 345.0
+      },
+      {
+        "x": 300.0,
+        "y": 145.0
+      }
+    ],
+    "initialPlacements": [
+      [
+        "ramp1",
+        0,
+        0
+      ],
+      [
+        "fan2",
+        1,
+        0
+      ]
+    ],
+    "solution": [
+      [
+        "ramp1",
+        0,
+        2
+      ],
+      [
+        "fan2",
+        4,
+        5
+      ]
+    ],
+    "switches": [],
+    "checkpoints": [],
+    "requiredCheckpointIds": [],
+    "hints": [
+      "The first sloping surface feeds a breeze beside the second pot.",
+      "Watch how the ramp sends the biscuit toward the next part of the route.",
+      "Try ramp at spot 1, aimed 17°. Then follow the rest of the route."
+    ],
+    "decision": "The first sloping surface feeds a breeze beside the second pot."
+  },
+  {
+    "id": 35,
+    "title": "Rain catcher",
+    "subtitle": "Redirect the fall, then use an upward-facing breeze to soften the landing.",
+    "worldIndex": 1,
+    "parTime": 3.0,
+    "source": {
+      "x": 315.0,
+      "y": 50.0
+    },
+    "sourceVelocity": {
+      "x": 0.0,
+      "y": 0.0
+    },
+    "goal": [
+      12.38617472347331,
+      440.0,
+      68.0,
+      34.0
+    ],
+    "fixedParts": [],
+    "gadgets": [
+      {
+        "id": "bumper1",
+        "kind": "bumper",
+        "length": 112.0,
+        "angles": [
+          -0.65,
+          -0.3,
+          0.3,
+          0.65
+        ],
+        "strength": 70.0
+      },
+      {
+        "id": "fan2",
+        "kind": "fan",
+        "length": 112.0,
+        "angles": [
+          -1.57,
+          -0.78,
+          0.0,
+          0.78,
+          1.57,
+          3.14
+        ],
+        "strength": 700.0
+      }
+    ],
+    "sockets": [
+      {
+        "x": 310.0,
+        "y": 180.0
+      },
+      {
+        "x": 180.0,
+        "y": 280.0
+      },
+      {
+        "x": 70.0,
+        "y": 355.0
+      },
+      {
+        "x": 320.0,
+        "y": 370.0
+      }
+    ],
+    "initialPlacements": [
+      [
+        "bumper1",
+        0,
+        2
+      ],
+      [
+        "fan2",
+        1,
+        0
+      ]
+    ],
+    "solution": [
+      [
+        "bumper1",
+        0,
+        0
+      ],
+      [
+        "fan2",
+        1,
+        1
+      ]
+    ],
+    "switches": [],
+    "checkpoints": [],
+    "requiredCheckpointIds": [],
+    "hints": [
+      "Redirect the fall, then use an upward-facing breeze to soften the landing.",
+      "Watch how the bumper sends the biscuit toward the next part of the route.",
+      "Try bumper at spot 1, aimed -37°. Then follow the rest of the route."
+    ],
+    "decision": "Redirect the fall, then use an upward-facing breeze to soften the landing."
+  },
+  {
+    "id": 36,
+    "title": "Little greenhouse",
+    "subtitle": "Find the ramp, bounce and breeze order through the greenhouse frame.",
+    "worldIndex": 1,
+    "parTime": 4.0,
+    "source": {
+      "x": 80.0,
+      "y": 45.0
+    },
+    "sourceVelocity": {
+      "x": 0.0,
+      "y": 0.0
+    },
+    "goal": [
+      319.54770682542744,
+      440.0,
+      68.0,
+      34.0
+    ],
+    "fixedParts": [
+      {
+        "id": "frame",
+        "kind": "ramp",
+        "position": {
+          "x": 200.0,
+          "y": 120.0
+        },
+        "rotation": 1.5707963267948966,
+        "length": 100.0,
+        "strength": 560.0
+      }
+    ],
+    "gadgets": [
+      {
+        "id": "ramp1",
+        "kind": "ramp",
+        "length": 112.0,
+        "angles": [
+          -0.65,
+          -0.3,
+          0.3,
+          0.65
+        ],
+        "strength": 70.0
+      },
+      {
+        "id": "spring2",
+        "kind": "spring",
+        "length": 86.0,
+        "angles": [
+          -0.3,
+          -0.12,
+          0.12,
+          0.3
+        ],
+        "strength": 70.0
+      },
+      {
+        "id": "fan3",
+        "kind": "fan",
+        "length": 112.0,
+        "angles": [
+          -1.57,
+          -0.78,
+          0.0,
+          0.78,
+          1.57,
+          3.14
+        ],
+        "strength": 700.0
+      }
+    ],
+    "sockets": [
+      {
+        "x": 80.0,
+        "y": 160.0
+      },
+      {
+        "x": 205.0,
+        "y": 285.0
+      },
+      {
+        "x": 320.0,
+        "y": 390.0
+      },
+      {
+        "x": 55.0,
+        "y": 340.0
+      },
+      {
+        "x": 300.0,
+        "y": 160.0
+      }
+    ],
+    "initialPlacements": [
+      [
+        "ramp1",
+        0,
+        0
+      ],
+      [
+        "spring2",
+        1,
+        0
+      ],
+      [
+        "fan3",
+        2,
+        0
+      ]
+    ],
+    "solution": [
+      [
+        "ramp1",
+        0,
+        3
+      ],
+      [
+        "spring2",
+        1,
+        0
+      ],
+      [
+        "fan3",
+        3,
+        1
+      ]
+    ],
+    "switches": [],
+    "checkpoints": [],
+    "requiredCheckpointIds": [],
+    "hints": [
+      "Find the ramp, bounce and breeze order through the greenhouse frame.",
+      "Watch how the ramp sends the biscuit toward the next part of the route.",
+      "Try ramp at spot 1, aimed 37°. Then follow the rest of the route."
+    ],
+    "decision": "Find the ramp, bounce and breeze order through the greenhouse frame."
+  },
+  {
+    "id": 37,
+    "title": "Below the leaves",
+    "subtitle": "A shallow ramp reaches the lower air zone without striking the leaves.",
+    "worldIndex": 1,
+    "parTime": 3.0,
+    "source": {
+      "x": 280.0,
+      "y": 60.0
+    },
+    "sourceVelocity": {
+      "x": 0.0,
+      "y": 0.0
+    },
+    "goal": [
+      116.67465444708603,
+      440.0,
+      68.0,
+      34.0
+    ],
+    "fixedParts": [
+      {
+        "id": "leaves",
+        "kind": "ramp",
+        "position": {
+          "x": 115.0,
+          "y": 145.0
+        },
+        "rotation": 0.0,
+        "length": 155.0,
+        "strength": 560.0
+      }
+    ],
+    "gadgets": [
+      {
+        "id": "ramp1",
+        "kind": "ramp",
+        "length": 112.0,
+        "angles": [
+          -0.65,
+          -0.3,
+          0.3,
+          0.65
+        ],
+        "strength": 70.0
+      },
+      {
+        "id": "fan2",
+        "kind": "fan",
+        "length": 112.0,
+        "angles": [
+          -1.57,
+          -0.78,
+          0.0,
+          0.78,
+          1.57,
+          3.14
+        ],
+        "strength": 700.0
+      }
+    ],
+    "sockets": [
+      {
+        "x": 280.0,
+        "y": 180.0
+      },
+      {
+        "x": 170.0,
+        "y": 290.0
+      },
+      {
+        "x": 55.0,
+        "y": 370.0
+      },
+      {
+        "x": 320.0,
+        "y": 340.0
+      }
+    ],
+    "initialPlacements": [
+      [
+        "ramp1",
+        0,
+        1
+      ],
+      [
+        "fan2",
+        1,
+        0
+      ]
+    ],
+    "solution": [
+      [
+        "ramp1",
+        0,
+        0
+      ],
+      [
+        "fan2",
+        1,
+        2
+      ]
+    ],
+    "switches": [],
+    "checkpoints": [],
+    "requiredCheckpointIds": [],
+    "hints": [
+      "A shallow ramp reaches the lower air zone without striking the leaves.",
+      "Watch how the ramp sends the biscuit toward the next part of the route.",
+      "Try ramp at spot 1, aimed -37°. Then follow the rest of the route."
+    ],
+    "decision": "A shallow ramp reaches the lower air zone without striking the leaves."
+  },
+  {
+    "id": 38,
+    "title": "Breeze exchange",
+    "subtitle": "Hand the biscuit from one fan to another instead of chasing it with one gust.",
+    "worldIndex": 1,
+    "parTime": 3.0,
+    "source": {
+      "x": 225.0,
+      "y": 45.0
+    },
+    "sourceVelocity": {
+      "x": 0.0,
+      "y": 0.0
+    },
+    "goal": [
+      242.6800635164783,
+      440.0,
+      68.0,
+      34.0
+    ],
+    "fixedParts": [],
+    "gadgets": [
+      {
+        "id": "fan1",
+        "kind": "fan",
+        "length": 112.0,
+        "angles": [
+          -1.57,
+          -0.78,
+          0.0,
+          0.78,
+          1.57,
+          3.14
+        ],
+        "strength": 700.0
+      },
+      {
+        "id": "fan2",
+        "kind": "fan",
+        "length": 112.0,
+        "angles": [
+          -1.57,
+          -0.78,
+          0.0,
+          0.78,
+          1.57,
+          3.14
+        ],
+        "strength": 700.0
+      }
+    ],
+    "sockets": [
+      {
+        "x": 95.0,
+        "y": 165.0
+      },
+      {
+        "x": 315.0,
+        "y": 285.0
+      },
+      {
+        "x": 60.0,
+        "y": 350.0
+      },
+      {
+        "x": 220.0,
+        "y": 390.0
+      }
+    ],
+    "initialPlacements": [
+      [
+        "fan1",
+        0,
+        0
+      ],
+      [
+        "fan2",
+        1,
+        0
+      ]
+    ],
+    "solution": [
+      [
+        "fan1",
+        0,
+        2
+      ],
+      [
+        "fan2",
+        1,
+        5
+      ]
+    ],
+    "switches": [],
+    "checkpoints": [],
+    "requiredCheckpointIds": [],
+    "hints": [
+      "Hand the biscuit from one fan to another instead of chasing it with one gust.",
+      "Watch how the fan sends the biscuit toward the next part of the route.",
+      "Try fan at spot 1, aimed 0°. Then follow the rest of the route."
+    ],
+    "decision": "Hand the biscuit from one fan to another instead of chasing it with one gust."
+  },
+  {
+    "id": 39,
+    "title": "High planter",
+    "subtitle": "Use the spring to deliver into a planter above the ordinary floor.",
+    "worldIndex": 1,
+    "parTime": 4.0,
+    "source": {
+      "x": 315.0,
+      "y": 65.0
+    },
+    "sourceVelocity": {
+      "x": 0.0,
+      "y": 0.0
+    },
+    "goal": [
+      172.28134172914787,
+      360.0,
+      68.0,
+      34.0
+    ],
+    "fixedParts": [
+      {
+        "id": "planter-shelf",
+        "kind": "ramp",
+        "position": {
+          "x": 165.0,
+          "y": 410.0
+        },
+        "rotation": 0.0,
+        "length": 140.0,
+        "strength": 560.0
+      }
+    ],
+    "gadgets": [
+      {
+        "id": "spring1",
+        "kind": "spring",
+        "length": 86.0,
+        "angles": [
+          -0.3,
+          -0.12,
+          0.12,
+          0.3
+        ],
+        "strength": 70.0
+      },
+      {
+        "id": "fan2",
+        "kind": "fan",
+        "length": 112.0,
+        "angles": [
+          -1.57,
+          -0.78,
+          0.0,
+          0.78,
+          1.57,
+          3.14
+        ],
+        "strength": 700.0
+      }
+    ],
+    "sockets": [
+      {
+        "x": 310.0,
+        "y": 210.0
+      },
+      {
+        "x": 180.0,
+        "y": 310.0
+      },
+      {
+        "x": 60.0,
+        "y": 190.0
+      },
+      {
+        "x": 320.0,
+        "y": 365.0
+      }
+    ],
+    "initialPlacements": [
+      [
+        "spring1",
+        0,
+        0
+      ],
+      [
+        "fan2",
+        1,
+        0
+      ]
+    ],
+    "solution": [
+      [
+        "spring1",
+        0,
+        1
+      ],
+      [
+        "fan2",
+        2,
+        2
+      ]
+    ],
+    "switches": [],
+    "checkpoints": [],
+    "requiredCheckpointIds": [],
+    "hints": [
+      "Use the spring to deliver into a planter above the ordinary floor.",
+      "Watch how the spring sends the biscuit toward the next part of the route.",
+      "Try spring at spot 1, aimed -7°. Then follow the rest of the route."
+    ],
+    "decision": "Use the spring to deliver into a planter above the ordinary floor."
+  },
+  {
+    "id": 40,
+    "title": "Around the stem",
+    "subtitle": "The tall stem blocks the direct drift; bend the route around its tip.",
+    "worldIndex": 1,
+    "parTime": 4.0,
+    "source": {
+      "x": 75.0,
+      "y": 45.0
+    },
+    "sourceVelocity": {
+      "x": 0.0,
+      "y": 0.0
+    },
+    "goal": [
+      261.9043680223911,
+      440.0,
+      68.0,
+      34.0
+    ],
+    "fixedParts": [
+      {
+        "id": "stem",
+        "kind": "ramp",
+        "position": {
+          "x": 210.0,
+          "y": 355.0
+        },
+        "rotation": 1.5707963267948966,
+        "length": 135.0,
+        "strength": 560.0
+      }
+    ],
+    "gadgets": [
+      {
+        "id": "spring1",
+        "kind": "spring",
+        "length": 86.0,
+        "angles": [
+          -0.3,
+          -0.12,
+          0.12,
+          0.3
+        ],
+        "strength": 70.0
+      },
+      {
+        "id": "fan2",
+        "kind": "fan",
+        "length": 112.0,
+        "angles": [
+          -1.57,
+          -0.78,
+          0.0,
+          0.78,
+          1.57,
+          3.14
+        ],
+        "strength": 700.0
+      }
+    ],
+    "sockets": [
+      {
+        "x": 80.0,
+        "y": 180.0
+      },
+      {
+        "x": 195.0,
+        "y": 300.0
+      },
+      {
+        "x": 320.0,
+        "y": 195.0
+      },
+      {
+        "x": 65.0,
+        "y": 350.0
+      }
+    ],
+    "initialPlacements": [
+      [
+        "spring1",
+        0,
+        0
+      ],
+      [
+        "fan2",
+        1,
+        4
+      ]
+    ],
+    "solution": [
+      [
+        "spring1",
+        0,
+        2
+      ],
+      [
+        "fan2",
+        1,
+        1
+      ]
+    ],
+    "switches": [],
+    "checkpoints": [],
+    "requiredCheckpointIds": [],
+    "hints": [
+      "The tall stem blocks the direct drift; bend the route around its tip.",
+      "Watch how the spring sends the biscuit toward the next part of the route.",
+      "Try spring at spot 1, aimed 7°. Then follow the rest of the route."
+    ],
+    "decision": "The tall stem blocks the direct drift; bend the route around its tip."
+  },
+  {
+    "id": 41,
+    "title": "Crossing currents",
+    "subtitle": "Use the first current to cross, and the second to control the descent.",
+    "worldIndex": 1,
+    "parTime": 3.0,
+    "source": {
+      "x": 145.0,
+      "y": 50.0
+    },
+    "sourceVelocity": {
+      "x": 0.0,
+      "y": 0.0
+    },
+    "goal": [
+      191.35683434784096,
+      440.0,
+      68.0,
+      34.0
+    ],
+    "fixedParts": [],
+    "gadgets": [
+      {
+        "id": "fan1",
+        "kind": "fan",
+        "length": 112.0,
+        "angles": [
+          -1.57,
+          -0.78,
+          0.0,
+          0.78,
+          1.57,
+          3.14
+        ],
+        "strength": 700.0
+      },
+      {
+        "id": "fan2",
+        "kind": "fan",
+        "length": 112.0,
+        "angles": [
+          -1.57,
+          -0.78,
+          0.0,
+          0.78,
+          1.57,
+          3.14
+        ],
+        "strength": 700.0
+      }
+    ],
+    "sockets": [
+      {
+        "x": 35.0,
+        "y": 160.0
+      },
+      {
+        "x": 290.0,
+        "y": 230.0
+      },
+      {
+        "x": 60.0,
+        "y": 340.0
+      },
+      {
+        "x": 285.0,
+        "y": 385.0
+      }
+    ],
+    "initialPlacements": [
+      [
+        "fan1",
+        0,
+        0
+      ],
+      [
+        "fan2",
+        1,
+        0
+      ]
+    ],
+    "solution": [
+      [
+        "fan1",
+        0,
+        1
+      ],
+      [
+        "fan2",
+        1,
+        5
+      ]
+    ],
+    "switches": [],
+    "checkpoints": [],
+    "requiredCheckpointIds": [],
+    "hints": [
+      "Use the first current to cross, and the second to control the descent.",
+      "Watch how the fan sends the biscuit toward the next part of the route.",
+      "Try fan at spot 1, aimed -45°. Then follow the rest of the route."
+    ],
+    "decision": "Use the first current to cross, and the second to control the descent."
+  },
+  {
+    "id": 42,
+    "title": "The glass elbow",
+    "subtitle": "Bank off the glass elbow before entering the final breeze.",
+    "worldIndex": 1,
+    "parTime": 4.0,
+    "source": {
+      "x": 315.0,
+      "y": 45.0
+    },
+    "sourceVelocity": {
+      "x": 0.0,
+      "y": 0.0
+    },
+    "goal": [
+      89.49803518500275,
+      440.0,
+      68.0,
+      34.0
+    ],
+    "fixedParts": [
+      {
+        "id": "elbow-top",
+        "kind": "ramp",
+        "position": {
+          "x": 140.0,
+          "y": 225.0
+        },
+        "rotation": 0.0,
+        "length": 150.0,
+        "strength": 560.0
+      },
+      {
+        "id": "elbow-side",
+        "kind": "ramp",
+        "position": {
+          "x": 65.0,
+          "y": 295.0
+        },
+        "rotation": 1.5707963267948966,
+        "length": 140.0,
+        "strength": 560.0
+      }
+    ],
+    "gadgets": [
+      {
+        "id": "bumper1",
+        "kind": "bumper",
+        "length": 112.0,
+        "angles": [
+          -0.65,
+          -0.3,
+          0.3,
+          0.65
+        ],
+        "strength": 70.0
+      },
+      {
+        "id": "fan2",
+        "kind": "fan",
+        "length": 112.0,
+        "angles": [
+          -1.57,
+          -0.78,
+          0.0,
+          0.78,
+          1.57,
+          3.14
+        ],
+        "strength": 700.0
+      }
+    ],
+    "sockets": [
+      {
+        "x": 315.0,
+        "y": 160.0
+      },
+      {
+        "x": 200.0,
+        "y": 290.0
+      },
+      {
+        "x": 65.0,
+        "y": 340.0
+      },
+      {
+        "x": 320.0,
+        "y": 380.0
+      },
+      {
+        "x": 135.0,
+        "y": 150.0
+      }
+    ],
+    "initialPlacements": [
+      [
+        "bumper1",
+        0,
+        0
+      ],
+      [
+        "fan2",
+        1,
+        0
+      ]
+    ],
+    "solution": [
+      [
+        "bumper1",
+        3,
+        0
+      ],
+      [
+        "fan2",
+        0,
+        3
+      ]
+    ],
+    "switches": [],
+    "checkpoints": [],
+    "requiredCheckpointIds": [],
+    "hints": [
+      "Bank off the glass elbow before entering the final breeze.",
+      "Watch how the bumper sends the biscuit toward the next part of the route.",
+      "Try bumper at spot 4, aimed -37°. Then follow the rest of the route."
+    ],
+    "decision": "Bank off the glass elbow before entering the final breeze."
+  },
+  {
+    "id": 43,
+    "title": "A spring in the rain",
+    "subtitle": "Put the bounce inside the useful part of the wind, not beyond it.",
+    "worldIndex": 1,
+    "parTime": 5.0,
+    "source": {
+      "x": 200.0,
+      "y": 45.0
+    },
+    "sourceVelocity": {
+      "x": 0.0,
+      "y": 0.0
+    },
+    "goal": [
+      298.2675574222948,
+      440.0,
+      68.0,
+      34.0
+    ],
+    "fixedParts": [],
+    "gadgets": [
+      {
+        "id": "spring1",
+        "kind": "spring",
+        "length": 86.0,
+        "angles": [
+          -0.3,
+          -0.12,
+          0.12,
+          0.3
+        ],
+        "strength": 70.0
+      },
+      {
+        "id": "fan2",
+        "kind": "fan",
+        "length": 112.0,
+        "angles": [
+          -1.57,
+          -0.78,
+          0.0,
+          0.78,
+          1.57,
+          3.14
+        ],
+        "strength": 700.0
+      }
+    ],
+    "sockets": [
+      {
+        "x": 200.0,
+        "y": 230.0
+      },
+      {
+        "x": 65.0,
+        "y": 145.0
+      },
+      {
+        "x": 320.0,
+        "y": 300.0
+      },
+      {
+        "x": 100.0,
+        "y": 380.0
+      }
+    ],
+    "initialPlacements": [
+      [
+        "spring1",
+        0,
+        0
+      ],
+      [
+        "fan2",
+        1,
+        0
+      ]
+    ],
+    "solution": [
+      [
+        "spring1",
+        0,
+        1
+      ],
+      [
+        "fan2",
+        1,
+        2
+      ]
+    ],
+    "switches": [],
+    "checkpoints": [],
+    "requiredCheckpointIds": [],
+    "hints": [
+      "Put the bounce inside the useful part of the wind, not beyond it.",
+      "Watch how the spring sends the biscuit toward the next part of the route.",
+      "Try spring at spot 1, aimed -7°. Then follow the rest of the route."
+    ],
+    "decision": "Put the bounce inside the useful part of the wind, not beyond it."
+  },
+  {
+    "id": 44,
+    "title": "The open roof",
+    "subtitle": "Choose a spring and breeze route beneath the two roof edges.",
+    "worldIndex": 1,
+    "parTime": 4.0,
+    "source": {
+      "x": 100.0,
+      "y": 170.0
+    },
+    "sourceVelocity": {
+      "x": 0.0,
+      "y": 0.0
+    },
+    "goal": [
+      241.9395575425612,
+      440.0,
+      68.0,
+      34.0
+    ],
+    "fixedParts": [
+      {
+        "id": "roof-left",
+        "kind": "ramp",
+        "position": {
+          "x": 80.0,
+          "y": 120.0
+        },
+        "rotation": 0.0,
+        "length": 140.0,
+        "strength": 560.0
+      },
+      {
+        "id": "roof-right",
+        "kind": "ramp",
+        "position": {
+          "x": 310.0,
+          "y": 120.0
+        },
+        "rotation": 0.0,
+        "length": 140.0,
+        "strength": 560.0
+      }
+    ],
+    "gadgets": [
+      {
+        "id": "spring1",
+        "kind": "spring",
+        "length": 86.0,
+        "angles": [
+          -0.3,
+          -0.12,
+          0.12,
+          0.3
+        ],
+        "strength": 70.0
+      },
+      {
+        "id": "fan2",
+        "kind": "fan",
+        "length": 112.0,
+        "angles": [
+          -1.57,
+          -0.78,
+          0.0,
+          0.78,
+          1.57,
+          3.14
+        ],
+        "strength": 700.0
+      }
+    ],
+    "sockets": [
+      {
+        "x": 100.0,
+        "y": 335.0
+      },
+      {
+        "x": 280.0,
+        "y": 260.0
+      },
+      {
+        "x": 60.0,
+        "y": 250.0
+      },
+      {
+        "x": 310.0,
+        "y": 390.0
+      }
+    ],
+    "initialPlacements": [
+      [
+        "spring1",
+        0,
+        0
+      ],
+      [
+        "fan2",
+        1,
+        0
+      ]
+    ],
+    "solution": [
+      [
+        "spring1",
+        0,
+        1
+      ],
+      [
+        "fan2",
+        2,
+        3
+      ]
+    ],
+    "switches": [],
+    "checkpoints": [],
+    "requiredCheckpointIds": [],
+    "hints": [
+      "Choose a spring and breeze route beneath the two roof edges.",
+      "Watch how the spring sends the biscuit toward the next part of the route.",
+      "Try spring at spot 1, aimed -7°. Then follow the rest of the route."
+    ],
+    "decision": "Choose a spring and breeze route beneath the two roof edges."
+  },
+  {
+    "id": 45,
+    "title": "Three little nudges",
+    "subtitle": "Join a ramp, bounce and final headwind into one short delivery.",
+    "worldIndex": 1,
+    "parTime": 4.0,
+    "source": {
+      "x": 300.0,
+      "y": 50.0
+    },
+    "sourceVelocity": {
+      "x": 0.0,
+      "y": 0.0
+    },
+    "goal": [
+      226.7929654895251,
+      440.0,
+      68.0,
+      34.0
+    ],
+    "fixedParts": [],
+    "gadgets": [
+      {
+        "id": "ramp1",
+        "kind": "ramp",
+        "length": 112.0,
+        "angles": [
+          -0.65,
+          -0.3,
+          0.3,
+          0.65
+        ],
+        "strength": 70.0
+      },
+      {
+        "id": "bumper2",
+        "kind": "bumper",
+        "length": 112.0,
+        "angles": [
+          -0.65,
+          -0.3,
+          0.3,
+          0.65
+        ],
+        "strength": 70.0
+      },
+      {
+        "id": "fan3",
+        "kind": "fan",
+        "length": 112.0,
+        "angles": [
+          -1.57,
+          -0.78,
+          0.0,
+          0.78,
+          1.57,
+          3.14
+        ],
+        "strength": 700.0
+      }
+    ],
+    "sockets": [
+      {
+        "x": 300.0,
+        "y": 170.0
+      },
+      {
+        "x": 180.0,
+        "y": 290.0
+      },
+      {
+        "x": 65.0,
+        "y": 365.0
+      },
+      {
+        "x": 320.0,
+        "y": 360.0
+      },
+      {
+        "x": 90.0,
+        "y": 150.0
+      }
+    ],
+    "initialPlacements": [
+      [
+        "ramp1",
+        0,
+        0
+      ],
+      [
+        "bumper2",
+        1,
+        0
+      ],
+      [
+        "fan3",
+        2,
+        0
+      ]
+    ],
+    "solution": [
+      [
+        "ramp1",
+        0,
+        0
+      ],
+      [
+        "bumper2",
+        2,
+        3
+      ],
+      [
+        "fan3",
+        1,
+        0
+      ]
+    ],
+    "switches": [],
+    "checkpoints": [],
+    "requiredCheckpointIds": [],
+    "hints": [
+      "Join a ramp, bounce and final headwind into one short delivery.",
+      "Watch how the bumper sends the biscuit toward the next part of the route.",
+      "Try bumper at spot 3, aimed 37°. Then follow the rest of the route."
+    ],
+    "decision": "Join a ramp, bounce and final headwind into one short delivery."
+  },
+  {
+    "id": 46,
+    "title": "The hanging basket",
+    "subtitle": "Reach the raised basket after a spring-assisted crossing.",
+    "worldIndex": 1,
+    "parTime": 4.0,
+    "source": {
+      "x": 85.0,
+      "y": 60.0
+    },
+    "sourceVelocity": {
+      "x": 0.0,
+      "y": 0.0
+    },
+    "goal": [
+      159.22044427588912,
+      375.0,
+      68.0,
+      34.0
+    ],
+    "fixedParts": [
+      {
+        "id": "basket-support",
+        "kind": "ramp",
+        "position": {
+          "x": 300.0,
+          "y": 430.0
+        },
+        "rotation": 0.0,
+        "length": 145.0,
+        "strength": 560.0
+      }
+    ],
+    "gadgets": [
+      {
+        "id": "spring1",
+        "kind": "spring",
+        "length": 86.0,
+        "angles": [
+          -0.3,
+          -0.12,
+          0.12,
+          0.3
+        ],
+        "strength": 70.0
+      },
+      {
+        "id": "fan2",
+        "kind": "fan",
+        "length": 112.0,
+        "angles": [
+          -1.57,
+          -0.78,
+          0.0,
+          0.78,
+          1.57,
+          3.14
+        ],
+        "strength": 700.0
+      }
+    ],
+    "sockets": [
+      {
+        "x": 85.0,
+        "y": 215.0
+      },
+      {
+        "x": 230.0,
+        "y": 300.0
+      },
+      {
+        "x": 315.0,
+        "y": 180.0
+      },
+      {
+        "x": 55.0,
+        "y": 365.0
+      }
+    ],
+    "initialPlacements": [
+      [
+        "spring1",
+        0,
+        0
+      ],
+      [
+        "fan2",
+        1,
+        0
+      ]
+    ],
+    "solution": [
+      [
+        "spring1",
+        0,
+        2
+      ],
+      [
+        "fan2",
+        2,
+        5
+      ]
+    ],
+    "switches": [],
+    "checkpoints": [],
+    "requiredCheckpointIds": [],
+    "hints": [
+      "Reach the raised basket after a spring-assisted crossing.",
+      "Watch how the spring sends the biscuit toward the next part of the route.",
+      "Try spring at spot 1, aimed 7°. Then follow the rest of the route."
+    ],
+    "decision": "Reach the raised basket after a spring-assisted crossing."
+  },
+  {
+    "id": 47,
+    "title": "Through the branches",
+    "subtitle": "Read the clear space between branches before choosing the fan angle.",
+    "worldIndex": 1,
+    "parTime": 4.0,
+    "source": {
+      "x": 300.0,
+      "y": 40.0
+    },
+    "sourceVelocity": {
+      "x": 0.0,
+      "y": 0.0
+    },
+    "goal": [
+      311.7399347001642,
+      440.0,
+      68.0,
+      34.0
+    ],
+    "fixedParts": [
+      {
+        "id": "branch",
+        "kind": "ramp",
+        "position": {
+          "x": 180.0,
+          "y": 150.0
+        },
+        "rotation": 0.0,
+        "length": 95.0,
+        "strength": 560.0
+      },
+      {
+        "id": "trunk",
+        "kind": "ramp",
+        "position": {
+          "x": 225.0,
+          "y": 360.0
+        },
+        "rotation": 1.5707963267948966,
+        "length": 120.0,
+        "strength": 560.0
+      }
+    ],
+    "gadgets": [
+      {
+        "id": "ramp1",
+        "kind": "ramp",
+        "length": 112.0,
+        "angles": [
+          -0.65,
+          -0.3,
+          0.3,
+          0.65
+        ],
+        "strength": 70.0
+      },
+      {
+        "id": "spring2",
+        "kind": "spring",
+        "length": 86.0,
+        "angles": [
+          -0.3,
+          -0.12,
+          0.12,
+          0.3
+        ],
+        "strength": 70.0
+      },
+      {
+        "id": "fan3",
+        "kind": "fan",
+        "length": 112.0,
+        "angles": [
+          -1.57,
+          -0.78,
+          0.0,
+          0.78,
+          1.57,
+          3.14
+        ],
+        "strength": 700.0
+      }
+    ],
+    "sockets": [
+      {
+        "x": 300.0,
+        "y": 175.0
+      },
+      {
+        "x": 185.0,
+        "y": 290.0
+      },
+      {
+        "x": 55.0,
+        "y": 190.0
+      },
+      {
+        "x": 80.0,
+        "y": 370.0
+      },
+      {
+        "x": 320.0,
+        "y": 380.0
+      }
+    ],
+    "initialPlacements": [
+      [
+        "ramp1",
+        0,
+        0
+      ],
+      [
+        "spring2",
+        1,
+        0
+      ],
+      [
+        "fan3",
+        2,
+        0
+      ]
+    ],
+    "solution": [
+      [
+        "ramp1",
+        0,
+        0
+      ],
+      [
+        "spring2",
+        1,
+        2
+      ],
+      [
+        "fan3",
+        2,
+        2
+      ]
+    ],
+    "switches": [],
+    "checkpoints": [],
+    "requiredCheckpointIds": [],
+    "hints": [
+      "Read the clear space between branches before choosing the fan angle.",
+      "Watch how the spring sends the biscuit toward the next part of the route.",
+      "Try spring at spot 2, aimed 7°. Then follow the rest of the route."
+    ],
+    "decision": "Read the clear space between branches before choosing the fan angle."
+  },
+  {
+    "id": 48,
+    "title": "Greenhouse flourish",
+    "subtitle": "Deliver through the complete spring-and-wind machine beside the broad glass wall.",
+    "worldIndex": 1,
+    "parTime": 5.0,
+    "source": {
+      "x": 90.0,
+      "y": 45.0
+    },
+    "sourceVelocity": {
+      "x": 0.0,
+      "y": 0.0
+    },
+    "goal": [
+      317.6703081318405,
+      440.0,
+      68.0,
+      34.0
+    ],
+    "fixedParts": [
+      {
+        "id": "glass",
+        "kind": "ramp",
+        "position": {
+          "x": 200.0,
+          "y": 115.0
+        },
+        "rotation": 1.5707963267948966,
+        "length": 100.0,
+        "strength": 560.0
+      },
+      {
+        "id": "low-shelf",
+        "kind": "ramp",
+        "position": {
+          "x": 150.0,
+          "y": 395.0
+        },
+        "rotation": 0.0,
+        "length": 90.0,
+        "strength": 560.0
+      }
+    ],
+    "gadgets": [
+      {
+        "id": "ramp1",
+        "kind": "ramp",
+        "length": 112.0,
+        "angles": [
+          -0.65,
+          -0.3,
+          0.3,
+          0.65
+        ],
+        "strength": 70.0
+      },
+      {
+        "id": "spring2",
+        "kind": "spring",
+        "length": 86.0,
+        "angles": [
+          -0.3,
+          -0.12,
+          0.12,
+          0.3
+        ],
+        "strength": 70.0
+      },
+      {
+        "id": "fan3",
+        "kind": "fan",
+        "length": 112.0,
+        "angles": [
+          -1.57,
+          -0.78,
+          0.0,
+          0.78,
+          1.57,
+          3.14
+        ],
+        "strength": 700.0
+      }
+    ],
+    "sockets": [
+      {
+        "x": 90.0,
+        "y": 175.0
+      },
+      {
+        "x": 230.0,
+        "y": 285.0
+      },
+      {
+        "x": 315.0,
+        "y": 390.0
+      },
+      {
+        "x": 55.0,
+        "y": 340.0
+      },
+      {
+        "x": 300.0,
+        "y": 150.0
+      }
+    ],
+    "initialPlacements": [
+      [
+        "ramp1",
+        0,
+        0
+      ],
+      [
+        "spring2",
+        1,
+        0
+      ],
+      [
+        "fan3",
+        2,
+        0
+      ]
+    ],
+    "solution": [
+      [
+        "ramp1",
+        1,
+        0
+      ],
+      [
+        "spring2",
+        0,
+        2
+      ],
+      [
+        "fan3",
+        3,
+        2
+      ]
+    ],
+    "switches": [],
+    "checkpoints": [],
+    "requiredCheckpointIds": [],
+    "hints": [
+      "Deliver through the complete spring-and-wind machine beside the broad glass wall.",
+      "Watch how the ramp sends the biscuit toward the next part of the route.",
+      "Try ramp at spot 2, aimed -37°. Then follow the rest of the route."
+    ],
+    "decision": "Deliver through the complete spring-and-wind machine beside the broad glass wall."
+  }
+]

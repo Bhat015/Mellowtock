@@ -1,0 +1,49 @@
+{
+  "source": "Actual local studio website in Chromium",
+  "checked": [
+    {
+      "width": 390,
+      "route": "/"
+    },
+    {
+      "width": 390,
+      "route": "/games/pocket-mayhem"
+    },
+    {
+      "width": 390,
+      "route": "/support"
+    },
+    {
+      "width": 390,
+      "route": "/privacy"
+    },
+    {
+      "width": 390,
+      "route": "/terms"
+    },
+    {
+      "width": 1440,
+      "route": "/"
+    },
+    {
+      "width": 1440,
+      "route": "/games/pocket-mayhem"
+    },
+    {
+      "width": 1440,
+      "route": "/support"
+    },
+    {
+      "width": 1440,
+      "route": "/privacy"
+    },
+    {
+      "width": 1440,
+      "route": "/terms"
+    }
+  ],
+  "browserErrors": [],
+  "externalRequests": [],
+  "videoPlayback": true,
+  "addedStorage": false
+}

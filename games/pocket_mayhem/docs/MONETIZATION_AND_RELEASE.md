@@ -1,6 +1,6 @@
 # Pocket Mayhem: monetization and release
 
-Decision record and implementation contract. Researched December 8, 2026.
+Decision record and implementation contract. Researched December 8, 2026; implementation status reconciled December 9, 2026.
 
 ## Product promise
 
@@ -32,14 +32,11 @@ Active play means foreground time on the playable board, while placing objects o
 
 The quota is consumed only after the SDK reports that the ad actually showed. A failed request, failed presentation, or skipped opportunity neither consumes quota nor forces an ad later. Eligibility is reconsidered at a future qualifying Next action. Reloading the app does not erase frequency history. Device-clock rollback retains future-dated entries conservatively. Local frequency records are not an anti-tamper system.
 
-The final level should lead to the campaign-completion screen without invoking the ad hook. Do not add an ad between a win and its share/replay action. If no ad can be shown, continue immediately.
+The final level returns to the workshop without invoking the ad hook. Do not add an ad between a win and its share/replay action. If no ad can be shown, continue immediately.
 
-**Pending release fix:** `GameScreen._next()` currently invokes
-`beforeNextLevel()` before checking whether the completed level is the last
-campaign level. An otherwise eligible final completion could therefore reach
-the ad hook. Move that boundary check ahead of the hook and verify the behavior
-before production advertising is enabled. This discrepancy remains unfixed;
-the current account/configuration work does not change game behavior.
+`GameScreen._next()` checks daily/final-campaign exits before invoking the ad
+hook. Replays also consult saved campaign completion, so an older or recovered
+ad-policy record cannot make an already-solved puzzle an ad opportunity.
 
 This placement follows AdMob's guidance to use natural content breaks, avoid surprising users during a task, and preload rather than displaying an ad after the next screen has already appeared. Our numerical caps are product choices, not Google-mandated thresholds. [Interstitial policy](https://support.google.com/admob/answer/6201362?hl=en), [Flutter interstitial implementation](https://developers.google.com/admob/flutter/interstitial).
 
@@ -73,9 +70,8 @@ Restoration waits for both successful native method completion and an explicit r
 An ordinary build has **advertising and purchases disabled**. It has no fake price, fake buy success, or development entitlement toggle. The game is fully playable in that mode.
 
 Owner-supplied Android AdMob IDs are recorded, with both ad flags disabled, in
-[`config/android.pending.json`](../config/android.pending.json). Account and
-release requirements remain incomplete; see the [pending setup record](../config/README.md).
-The generic production example and ordinary-build defaults are unchanged.
+[`config/android.pending.json`](../config/android.pending.json). Play account verification and AdMob payments are complete; app/product creation, consent publication and commercial service configuration remain pending. See the [pending setup record](../config/README.md).
+The signed preview helper reads this file explicitly; ordinary builds keep ads disabled.
 
 To exercise the real advertising adapter in a development build, set `--dart-define=ENABLE_TEST_ADS=true`. The controller then uses Google's platform-specific interstitial test units:
 
@@ -117,9 +113,9 @@ Provide a public privacy-policy page and an in-app link, a support contact, accu
 
 ## Secure verification service: release gate for sales
 
-The HTTP client exists; **a deployed verification backend does not yet exist**. An arbitrary endpoint returning success is not purchase verification. Leave sales disabled until the server and store tests below work.
+The HTTP client and Android verification backend are implemented. The service in [`services/purchase_verifier`](../../../services/purchase_verifier/README.md) passes 19 unit/adapter tests and 3 Firestore emulator tests, including acknowledgement recovery and refund ordering. **It is not deployed or authorized in Play yet.** Leave sales disabled until deployment, store configuration and live acceptance tests are complete.
 
-A small Cloud Run service or Firebase HTTPS function is sufficient. Firebase is a practical option if the owner wants one project for later operations; a paid billing account may be needed for the chosen hosting option. No backend is needed to play. Do not enable a billing plan or create paid infrastructure implicitly: first choose and configure the concrete deployment with the owner.
+The implemented service uses Firebase Functions and a server-only Firestore purchase ledger. Its runbook covers the concrete deployment, service identity, permissions, notifications and cost controls. Core gameplay remains independent of this service. Deploying paid infrastructure and configuring access are separate from the completed local implementation.
 
 Request contract sent by the app:
 
@@ -183,12 +179,12 @@ Billing 7's new-app/update extension ended November 1, 2026. Billing 8 remains s
 - Verify 16 KiB native-library alignment and run on a 16 KiB Android environment. Flutter and third-party SDKs contain native code, so do not assume this is automatically handled by a Dart-only game. Current Android guidance requires 16 KiB compatibility for apps targeting API 35 or higher and gives February 1, 2027 as the update-release enforcement date. Validate the new release now. [16 KiB guidance](https://developer.android.com/guide/practices/page-sizes).
 - Run the game on a real Android phone; check slow/low-memory devices, background/resume, interrupted simulations, audio, haptics, offline launch, save recovery and readable touch targets. Use Play's pre-launch report on the candidate AAB.
 - Complete actual audience/content-rating, Ads, Data safety, privacy policy, support contact, screenshots, icon, feature graphic and store-description entries. Declare only implemented and tested features.
-- If using a personal Play account created after November 13, 2023, recruit at least 12 testers continuously opted in for 14 days, then apply for production access. Account type/date has not been verified. Public launch is therefore distinct from generating a working build or uploading a test build. [Testing requirements](https://support.google.com/googleplay/android-developer/answer/14151465?hl=en).
+- If using a personal Play account created after November 13, 2023, recruit at least 12 testers continuously opted in for 14 days, then apply for production access. The owner selected a personal account and has completed verification. Confirm the required testing track and production-access gate in that account’s Console; public launch remains distinct from generating or uploading a working build. [Testing requirements](https://support.google.com/googleplay/android-developer/answer/14151465?hl=en).
 - Allow for Google review: it can take up to seven days and longer exceptionally. [Publishing review guidance](https://support.google.com/googleplay/android-developer/answer/9859751?hl=en).
 
 ## Monetization acceptance tests before enabling production
 
-The repository tests cover policy thresholds/persistence, response validation, honest default-disabled behavior, delayed/missing restoration batches, duplicate restore calls, persisted-evidence recovery, explicit revocation after an empty snapshot, and withholding acknowledgment when verification is unavailable. They do not prove native ad rendering, store payments, backend verification or store compliance. Complete these device/store tests with official test ads and licensed/sandbox store accounts:
+The repository tests cover policy thresholds/persistence, response validation, honest default-disabled behavior, delayed/missing restoration batches, duplicate restore calls, persisted-evidence recovery, explicit revocation after an empty snapshot, and withholding acknowledgment when verification is unavailable. They do not prove native ad rendering, store payments, live store verification or store compliance. Complete these device/store tests with official test ads and licensed/sandbox store accounts:
 
 | Scenario | Required result |
 |---|---|
@@ -208,7 +204,7 @@ The repository tests cover policy thresholds/persistence, response validation, h
 
 ## Owner-provided release inputs
 
-The user can provide these through the appropriate account setup when the playable build is ready: a verified Play developer account and permanent package identity; the active remove-ads product and regional pricing; AdMob app/unit IDs and privacy-message setup; a public support/privacy-policy destination; purchase-verifier hosting and server-side Play API access; and testers if the account requires closed testing.
+Already confirmed: the verified Play account, permanent package `com.mellowtock.pocketmayhem`, version `1.0.0+2`, AdMob app/unit IDs and completed payments, disabled high-engagement ads, a saved consent draft, and live support/privacy pages at `https://mellowtock.web.app`. Remaining inputs/actions are the Play app entry, activation/pricing for `pocket_mayhem_remove_ads`, applicable merchant setup, consent publication, verifier deployment and server-side Play API access, and the required test group.
 
 No credentials should be pasted into source files. App and ad-unit IDs are safe configuration; service-account private keys and signing secrets are not. Account creation, identity checks, payment-profile setup and store review are external steps. Keep a working ad-free development build available while those steps proceed.
 

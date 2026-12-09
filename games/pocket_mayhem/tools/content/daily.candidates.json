@@ -1,0 +1,4551 @@
+[
+  {
+    "id": 1001,
+    "title": "A different breakfast",
+    "subtitle": "Reroute the ramp delivery toward the new cup on the left; the old arrangement misses it.",
+    "worldIndex": 0,
+    "parTime": 3.0,
+    "source": {
+      "x": 80.0,
+      "y": 45.0
+    },
+    "sourceVelocity": {
+      "x": 0.0,
+      "y": 0.0
+    },
+    "goal": [
+      141.64835516677374,
+      385.0,
+      68.0,
+      34.0
+    ],
+    "fixedParts": [],
+    "gadgets": [
+      {
+        "id": "ramp",
+        "kind": "ramp",
+        "length": 112.0,
+        "angles": [
+          -0.65,
+          0.0,
+          0.65
+        ],
+        "strength": 560.0
+      }
+    ],
+    "sockets": [
+      {
+        "x": 80.0,
+        "y": 170.0
+      },
+      {
+        "x": 220.0,
+        "y": 270.0
+      },
+      {
+        "x": 80.0,
+        "y": 330.0
+      }
+    ],
+    "initialPlacements": [
+      [
+        "ramp",
+        0,
+        2
+      ]
+    ],
+    "solution": [
+      [
+        "ramp",
+        2,
+        2
+      ]
+    ],
+    "switches": [],
+    "checkpoints": [],
+    "requiredCheckpointIds": [],
+    "hints": [
+      "Aim for the cup near the center. The starting arrangement sends the biscuit elsewhere.",
+      "Make the ramp meet the biscuit before it drops toward the new cup.",
+      "Move the ramp from spot 1 to spot 3, then watch its next run."
+    ],
+    "decision": "Reroute the ramp delivery toward the new cup on the left; the old arrangement misses it.",
+    "authoring": {
+      "family": "foundational",
+      "sourceCampaignId": 1,
+      "sourceSolution": [
+        [
+          "ramp",
+          0,
+          2
+        ]
+      ],
+      "originalGoal": [
+        260.0,
+        445.0,
+        56.0,
+        34.0
+      ],
+      "minimumGoalDisplacement": 65,
+      "validatedFrameRates": [
+        30,
+        60,
+        120
+      ],
+      "sourcePerturbation": 1.5
+    }
+  },
+  {
+    "id": 1002,
+    "title": "Second shelf snack",
+    "subtitle": "Reroute the ramp delivery toward the new cup on the left; the old arrangement misses it.",
+    "worldIndex": 0,
+    "parTime": 3.0,
+    "source": {
+      "x": 170.0,
+      "y": 45.0
+    },
+    "sourceVelocity": {
+      "x": 0.0,
+      "y": 0.0
+    },
+    "goal": [
+      18.708408909319033,
+      385.0,
+      68.0,
+      34.0
+    ],
+    "fixedParts": [
+      {
+        "id": "divider",
+        "kind": "ramp",
+        "position": {
+          "x": 230.0,
+          "y": 165.0
+        },
+        "rotation": 1.5707963267948966,
+        "length": 210.0,
+        "strength": 560.0
+      }
+    ],
+    "gadgets": [
+      {
+        "id": "ramp",
+        "kind": "ramp",
+        "length": 112.0,
+        "angles": [
+          -0.65,
+          0.0,
+          0.65
+        ],
+        "strength": 560.0
+      }
+    ],
+    "sockets": [
+      {
+        "x": 170.0,
+        "y": 300.0
+      },
+      {
+        "x": 170.0,
+        "y": 160.0
+      },
+      {
+        "x": 280.0,
+        "y": 240.0
+      }
+    ],
+    "initialPlacements": [
+      [
+        "ramp",
+        0,
+        2
+      ]
+    ],
+    "solution": [
+      [
+        "ramp",
+        0,
+        0
+      ]
+    ],
+    "switches": [],
+    "checkpoints": [],
+    "requiredCheckpointIds": [],
+    "hints": [
+      "Aim for the cup near the left side. The starting arrangement sends the biscuit elsewhere.",
+      "Make the ramp meet the biscuit before it drops toward the new cup.",
+      "Turn the ramp at spot 1 to -37°, then watch its exit."
+    ],
+    "decision": "Reroute the ramp delivery toward the new cup on the left; the old arrangement misses it.",
+    "authoring": {
+      "family": "foundational",
+      "sourceCampaignId": 3,
+      "sourceSolution": [
+        [
+          "ramp",
+          0,
+          2
+        ]
+      ],
+      "originalGoal": [
+        304.0,
+        445.0,
+        56.0,
+        34.0
+      ],
+      "minimumGoalDisplacement": 65,
+      "validatedFrameRates": [
+        30,
+        60,
+        120
+      ],
+      "sourcePerturbation": 1.5
+    }
+  },
+  {
+    "id": 1003,
+    "title": "Corner delivery",
+    "subtitle": "Reroute the spring delivery toward the new cup on the left; the old arrangement misses it.",
+    "worldIndex": 0,
+    "parTime": 4.0,
+    "source": {
+      "x": 190.0,
+      "y": 130.0
+    },
+    "sourceVelocity": {
+      "x": 0.0,
+      "y": 0.0
+    },
+    "goal": [
+      13.789157684000806,
+      345.0,
+      68.0,
+      34.0
+    ],
+    "fixedParts": [],
+    "gadgets": [
+      {
+        "id": "spring",
+        "kind": "spring",
+        "length": 86.0,
+        "angles": [
+          -0.1,
+          0.0,
+          0.1
+        ],
+        "strength": 45.0
+      }
+    ],
+    "sockets": [
+      {
+        "x": 190.0,
+        "y": 320.0
+      },
+      {
+        "x": 80.0,
+        "y": 300.0
+      },
+      {
+        "x": 300.0,
+        "y": 300.0
+      }
+    ],
+    "initialPlacements": [
+      [
+        "spring",
+        0,
+        2
+      ]
+    ],
+    "solution": [
+      [
+        "spring",
+        0,
+        0
+      ]
+    ],
+    "switches": [],
+    "checkpoints": [],
+    "requiredCheckpointIds": [],
+    "hints": [
+      "Aim for the raised cup near the left side. The starting arrangement sends the biscuit elsewhere.",
+      "Make the spring meet the biscuit before it drops toward the new cup.",
+      "Turn the spring at spot 1 to -6°, then watch its exit."
+    ],
+    "decision": "Reroute the spring delivery toward the new cup on the left; the old arrangement misses it.",
+    "authoring": {
+      "family": "foundational",
+      "sourceCampaignId": 5,
+      "sourceSolution": [
+        [
+          "spring",
+          0,
+          2
+        ]
+      ],
+      "originalGoal": [
+        322.0,
+        445.0,
+        56.0,
+        34.0
+      ],
+      "minimumGoalDisplacement": 65,
+      "validatedFrameRates": [
+        30,
+        60,
+        120
+      ],
+      "sourcePerturbation": 1.5
+    }
+  },
+  {
+    "id": 1004,
+    "title": "The return cup",
+    "subtitle": "Reroute the ramp and ramp delivery toward the new cup on the right; the old arrangement misses it.",
+    "worldIndex": 0,
+    "parTime": 3.0,
+    "source": {
+      "x": 80.0,
+      "y": 45.0
+    },
+    "sourceVelocity": {
+      "x": 0.0,
+      "y": 0.0
+    },
+    "goal": [
+      313.671279922677,
+      345.0,
+      68.0,
+      34.0
+    ],
+    "fixedParts": [],
+    "gadgets": [
+      {
+        "id": "ramp",
+        "kind": "ramp",
+        "length": 112.0,
+        "angles": [
+          -0.65,
+          0.0,
+          0.65
+        ],
+        "strength": 560.0
+      },
+      {
+        "id": "ramp2",
+        "kind": "ramp",
+        "length": 112.0,
+        "angles": [
+          -0.65,
+          0.0,
+          0.65
+        ],
+        "strength": 560.0
+      }
+    ],
+    "sockets": [
+      {
+        "x": 80.0,
+        "y": 150.0
+      },
+      {
+        "x": 190.0,
+        "y": 280.0
+      },
+      {
+        "x": 290.0,
+        "y": 390.0
+      },
+      {
+        "x": 240.0,
+        "y": 170.0
+      },
+      {
+        "x": 100.0,
+        "y": 360.0
+      }
+    ],
+    "initialPlacements": [
+      [
+        "ramp",
+        0,
+        0
+      ],
+      [
+        "ramp2",
+        1,
+        1
+      ]
+    ],
+    "solution": [
+      [
+        "ramp",
+        0,
+        2
+      ],
+      [
+        "ramp2",
+        1,
+        1
+      ]
+    ],
+    "switches": [],
+    "checkpoints": [],
+    "requiredCheckpointIds": [],
+    "hints": [
+      "Aim for the raised cup near the right side. The starting arrangement sends the biscuit elsewhere.",
+      "The first ramp needs to feed the next one. Watch the gap between them.",
+      "Turn the ramp at spot 1 to 37°, then watch its exit."
+    ],
+    "decision": "Reroute the ramp and ramp delivery toward the new cup on the right; the old arrangement misses it.",
+    "authoring": {
+      "family": "foundational",
+      "sourceCampaignId": 6,
+      "sourceSolution": [
+        [
+          "ramp",
+          0,
+          2
+        ],
+        [
+          "ramp2",
+          2,
+          0
+        ]
+      ],
+      "originalGoal": [
+        171.0,
+        445.0,
+        54.0,
+        34.0
+      ],
+      "minimumGoalDisplacement": 65,
+      "validatedFrameRates": [
+        30,
+        60,
+        120
+      ],
+      "sourcePerturbation": 1.5
+    }
+  },
+  {
+    "id": 1005,
+    "title": "A gentler landing",
+    "subtitle": "Reroute the ramp and spring delivery toward the new cup on the right; the old arrangement misses it.",
+    "worldIndex": 0,
+    "parTime": 3.0,
+    "source": {
+      "x": 310.0,
+      "y": 45.0
+    },
+    "sourceVelocity": {
+      "x": 0.0,
+      "y": 0.0
+    },
+    "goal": [
+      160.81147291391778,
+      345.0,
+      68.0,
+      34.0
+    ],
+    "fixedParts": [],
+    "gadgets": [
+      {
+        "id": "ramp",
+        "kind": "ramp",
+        "length": 112.0,
+        "angles": [
+          -0.65,
+          0.0,
+          0.65
+        ],
+        "strength": 560.0
+      },
+      {
+        "id": "spring",
+        "kind": "spring",
+        "length": 86.0,
+        "angles": [
+          -0.48,
+          0.0,
+          0.48
+        ],
+        "strength": 110.0
+      }
+    ],
+    "sockets": [
+      {
+        "x": 310.0,
+        "y": 170.0
+      },
+      {
+        "x": 200.0,
+        "y": 300.0
+      },
+      {
+        "x": 90.0,
+        "y": 380.0
+      },
+      {
+        "x": 190.0,
+        "y": 170.0
+      },
+      {
+        "x": 300.0,
+        "y": 390.0
+      }
+    ],
+    "initialPlacements": [
+      [
+        "ramp",
+        0,
+        0
+      ],
+      [
+        "spring",
+        2,
+        2
+      ]
+    ],
+    "solution": [
+      [
+        "ramp",
+        1,
+        0
+      ],
+      [
+        "spring",
+        4,
+        0
+      ]
+    ],
+    "switches": [],
+    "checkpoints": [],
+    "requiredCheckpointIds": [],
+    "hints": [
+      "Aim for the raised cup near the center. The starting arrangement sends the biscuit elsewhere.",
+      "The spring should act before the ramp. Each piece has a part in this delivery.",
+      "Move the spring from spot 3 to spot 5, then watch its next run."
+    ],
+    "decision": "Reroute the ramp and spring delivery toward the new cup on the right; the old arrangement misses it.",
+    "authoring": {
+      "family": "foundational",
+      "sourceCampaignId": 9,
+      "sourceSolution": [
+        [
+          "ramp",
+          0,
+          0
+        ],
+        [
+          "spring",
+          2,
+          2
+        ]
+      ],
+      "originalGoal": [
+        165.0,
+        445.0,
+        48.0,
+        34.0
+      ],
+      "minimumGoalDisplacement": 65,
+      "validatedFrameRates": [
+        30,
+        60,
+        120
+      ],
+      "sourcePerturbation": 1.5
+    }
+  },
+  {
+    "id": 1006,
+    "title": "Biscuit detour",
+    "subtitle": "Reroute the ramp and spring delivery toward the new cup on the right; the old arrangement misses it.",
+    "worldIndex": 0,
+    "parTime": 4.0,
+    "source": {
+      "x": 85.0,
+      "y": 40.0
+    },
+    "sourceVelocity": {
+      "x": 0.0,
+      "y": 0.0
+    },
+    "goal": [
+      206.12757714507035,
+      330.0,
+      68.0,
+      34.0
+    ],
+    "fixedParts": [
+      {
+        "id": "ledge",
+        "kind": "ramp",
+        "position": {
+          "x": 200.0,
+          "y": 230.0
+        },
+        "rotation": 0.0,
+        "length": 160.0,
+        "strength": 560.0
+      }
+    ],
+    "gadgets": [
+      {
+        "id": "ramp",
+        "kind": "ramp",
+        "length": 112.0,
+        "angles": [
+          -0.65,
+          0.0,
+          0.65
+        ],
+        "strength": 560.0
+      },
+      {
+        "id": "spring",
+        "kind": "spring",
+        "length": 86.0,
+        "angles": [
+          -0.3,
+          0.0,
+          0.3
+        ],
+        "strength": 70.0
+      }
+    ],
+    "sockets": [
+      {
+        "x": 85.0,
+        "y": 340.0
+      },
+      {
+        "x": 290.0,
+        "y": 430.0
+      },
+      {
+        "x": 85.0,
+        "y": 150.0
+      },
+      {
+        "x": 300.0,
+        "y": 150.0
+      },
+      {
+        "x": 190.0,
+        "y": 400.0
+      }
+    ],
+    "initialPlacements": [
+      [
+        "ramp",
+        3,
+        0
+      ],
+      [
+        "spring",
+        2,
+        2
+      ]
+    ],
+    "solution": [
+      [
+        "ramp",
+        0,
+        2
+      ],
+      [
+        "spring",
+        4,
+        0
+      ]
+    ],
+    "switches": [],
+    "checkpoints": [],
+    "requiredCheckpointIds": [],
+    "hints": [
+      "Aim for the raised cup near the center. The starting arrangement sends the biscuit elsewhere.",
+      "The ramp should act before the spring. Each piece has a part in this delivery.",
+      "Move the ramp from spot 4 to spot 1, then watch its next run."
+    ],
+    "decision": "Reroute the ramp and spring delivery toward the new cup on the right; the old arrangement misses it.",
+    "authoring": {
+      "family": "foundational",
+      "sourceCampaignId": 17,
+      "sourceSolution": [
+        [
+          "ramp",
+          3,
+          0
+        ],
+        [
+          "spring",
+          2,
+          2
+        ]
+      ],
+      "originalGoal": [
+        4.0,
+        310.0,
+        56.0,
+        34.0
+      ],
+      "minimumGoalDisplacement": 65,
+      "validatedFrameRates": [
+        30,
+        60,
+        120
+      ],
+      "sourcePerturbation": 1.5
+    }
+  },
+  {
+    "id": 1007,
+    "title": "A change in the breeze",
+    "subtitle": "Reroute the fan delivery toward the new cup on the left; the old arrangement misses it.",
+    "worldIndex": 1,
+    "parTime": 3.0,
+    "source": {
+      "x": 150.0,
+      "y": 45.0
+    },
+    "sourceVelocity": {
+      "x": 0.0,
+      "y": 0.0
+    },
+    "goal": [
+      56.05098904161056,
+      380.0,
+      68.0,
+      34.0
+    ],
+    "fixedParts": [],
+    "gadgets": [
+      {
+        "id": "fan1",
+        "kind": "fan",
+        "length": 112.0,
+        "angles": [
+          -1.57,
+          -0.78,
+          0.0,
+          0.78,
+          1.57,
+          3.14
+        ],
+        "strength": 700.0
+      }
+    ],
+    "sockets": [
+      {
+        "x": 40.0,
+        "y": 190.0
+      },
+      {
+        "x": 270.0,
+        "y": 190.0
+      },
+      {
+        "x": 180.0,
+        "y": 330.0
+      }
+    ],
+    "initialPlacements": [
+      [
+        "fan1",
+        0,
+        1
+      ]
+    ],
+    "solution": [
+      [
+        "fan1",
+        1,
+        5
+      ]
+    ],
+    "switches": [],
+    "checkpoints": [],
+    "requiredCheckpointIds": [],
+    "hints": [
+      "Aim for the cup near the left side. The starting arrangement sends the biscuit elsewhere.",
+      "Make the fan meet the biscuit before it drops toward the new cup.",
+      "Move the fan from spot 1 to spot 2, then watch its next run."
+    ],
+    "decision": "Reroute the fan delivery toward the new cup on the left; the old arrangement misses it.",
+    "authoring": {
+      "family": "fan",
+      "sourceCampaignId": 25,
+      "sourceSolution": [
+        [
+          "fan1",
+          0,
+          1
+        ]
+      ],
+      "originalGoal": [
+        215.51110531596967,
+        440.0,
+        68.0,
+        34.0
+      ],
+      "minimumGoalDisplacement": 65,
+      "validatedFrameRates": [
+        30,
+        60,
+        120
+      ],
+      "sourcePerturbation": 1.5
+    }
+  },
+  {
+    "id": 1008,
+    "title": "Crosswind cup",
+    "subtitle": "Reroute the ramp and fan delivery toward the new cup on the left; the old arrangement misses it.",
+    "worldIndex": 1,
+    "parTime": 4.0,
+    "source": {
+      "x": 90.0,
+      "y": 45.0
+    },
+    "sourceVelocity": {
+      "x": 0.0,
+      "y": 0.0
+    },
+    "goal": [
+      305.1438420097383,
+      340.0,
+      68.0,
+      34.0
+    ],
+    "fixedParts": [
+      {
+        "id": "canopy",
+        "kind": "ramp",
+        "position": {
+          "x": 255.0,
+          "y": 135.0
+        },
+        "rotation": 0.0,
+        "length": 180.0,
+        "strength": 560.0
+      }
+    ],
+    "gadgets": [
+      {
+        "id": "ramp1",
+        "kind": "ramp",
+        "length": 112.0,
+        "angles": [
+          -0.65,
+          -0.3,
+          0.3,
+          0.65
+        ],
+        "strength": 70.0
+      },
+      {
+        "id": "fan2",
+        "kind": "fan",
+        "length": 112.0,
+        "angles": [
+          -1.57,
+          -0.78,
+          0.0,
+          0.78,
+          1.57,
+          3.14
+        ],
+        "strength": 700.0
+      }
+    ],
+    "sockets": [
+      {
+        "x": 90.0,
+        "y": 170.0
+      },
+      {
+        "x": 230.0,
+        "y": 300.0
+      },
+      {
+        "x": 310.0,
+        "y": 220.0
+      },
+      {
+        "x": 55.0,
+        "y": 340.0
+      }
+    ],
+    "initialPlacements": [
+      [
+        "ramp1",
+        0,
+        2
+      ],
+      [
+        "fan2",
+        1,
+        2
+      ]
+    ],
+    "solution": [
+      [
+        "ramp1",
+        0,
+        2
+      ],
+      [
+        "fan2",
+        1,
+        0
+      ]
+    ],
+    "switches": [],
+    "checkpoints": [],
+    "requiredCheckpointIds": [],
+    "hints": [
+      "Aim for the raised cup near the right side. The starting arrangement sends the biscuit elsewhere.",
+      "The ramp should act before the fan. Each piece has a part in this delivery.",
+      "Turn the fan at spot 2 to -90°, then watch its exit."
+    ],
+    "decision": "Reroute the ramp and fan delivery toward the new cup on the left; the old arrangement misses it.",
+    "authoring": {
+      "family": "fan",
+      "sourceCampaignId": 27,
+      "sourceSolution": [
+        [
+          "ramp1",
+          0,
+          2
+        ],
+        [
+          "fan2",
+          1,
+          2
+        ]
+      ],
+      "originalGoal": [
+        310.7269322598538,
+        440.0,
+        68.0,
+        34.0
+      ],
+      "minimumGoalDisplacement": 65,
+      "validatedFrameRates": [
+        30,
+        60,
+        120
+      ],
+      "sourcePerturbation": 1.5
+    }
+  },
+  {
+    "id": 1009,
+    "title": "Leafside landing",
+    "subtitle": "Reroute the spring and fan delivery toward the new cup on the right; the old arrangement misses it.",
+    "worldIndex": 1,
+    "parTime": 4.0,
+    "source": {
+      "x": 90.0,
+      "y": 82.0
+    },
+    "sourceVelocity": {
+      "x": 0.0,
+      "y": 0.0
+    },
+    "goal": [
+      295.7551505899146,
+      340.0,
+      68.0,
+      34.0
+    ],
+    "fixedParts": [
+      {
+        "id": "pot",
+        "kind": "ramp",
+        "position": {
+          "x": 210.0,
+          "y": 370.0
+        },
+        "rotation": 1.5707963267948966,
+        "length": 130.0,
+        "strength": 560.0
+      }
+    ],
+    "gadgets": [
+      {
+        "id": "spring1",
+        "kind": "spring",
+        "length": 86.0,
+        "angles": [
+          -0.3,
+          -0.12,
+          0.12,
+          0.3
+        ],
+        "strength": 70.0
+      },
+      {
+        "id": "fan2",
+        "kind": "fan",
+        "length": 112.0,
+        "angles": [
+          -1.57,
+          -0.78,
+          0.0,
+          0.78,
+          1.57,
+          3.14
+        ],
+        "strength": 700.0
+      }
+    ],
+    "sockets": [
+      {
+        "x": 90.0,
+        "y": 230.0
+      },
+      {
+        "x": 280.0,
+        "y": 200.0
+      },
+      {
+        "x": 60.0,
+        "y": 350.0
+      },
+      {
+        "x": 290.0,
+        "y": 380.0
+      }
+    ],
+    "initialPlacements": [
+      [
+        "spring1",
+        2,
+        3
+      ],
+      [
+        "fan2",
+        0,
+        3
+      ]
+    ],
+    "solution": [
+      [
+        "spring1",
+        0,
+        3
+      ],
+      [
+        "fan2",
+        1,
+        5
+      ]
+    ],
+    "switches": [],
+    "checkpoints": [],
+    "requiredCheckpointIds": [],
+    "hints": [
+      "Aim for the raised cup near the right side. The starting arrangement sends the biscuit elsewhere.",
+      "The spring should act before the fan. Each piece has a part in this delivery.",
+      "Move the spring from spot 3 to spot 1, then watch its next run."
+    ],
+    "decision": "Reroute the spring and fan delivery toward the new cup on the right; the old arrangement misses it.",
+    "authoring": {
+      "family": "fan",
+      "sourceCampaignId": 28,
+      "sourceSolution": [
+        [
+          "spring1",
+          2,
+          3
+        ],
+        [
+          "fan2",
+          0,
+          3
+        ]
+      ],
+      "originalGoal": [
+        140.79644545975108,
+        440.0,
+        68.0,
+        34.0
+      ],
+      "minimumGoalDisplacement": 65,
+      "validatedFrameRates": [
+        30,
+        60,
+        120
+      ],
+      "sourcePerturbation": 1.5
+    }
+  },
+  {
+    "id": 1010,
+    "title": "The sideways gust",
+    "subtitle": "Reroute the ramp and fan delivery toward the new cup on the left; the old arrangement misses it.",
+    "worldIndex": 1,
+    "parTime": 3.0,
+    "source": {
+      "x": 310.0,
+      "y": 40.0
+    },
+    "sourceVelocity": {
+      "x": 0.0,
+      "y": 0.0
+    },
+    "goal": [
+      34.033401685020706,
+      380.0,
+      68.0,
+      34.0
+    ],
+    "fixedParts": [],
+    "gadgets": [
+      {
+        "id": "ramp1",
+        "kind": "ramp",
+        "length": 112.0,
+        "angles": [
+          -0.65,
+          -0.3,
+          0.3,
+          0.65
+        ],
+        "strength": 70.0
+      },
+      {
+        "id": "fan2",
+        "kind": "fan",
+        "length": 112.0,
+        "angles": [
+          -1.57,
+          -0.78,
+          0.0,
+          0.78,
+          1.57,
+          3.14
+        ],
+        "strength": 700.0
+      }
+    ],
+    "sockets": [
+      {
+        "x": 305.0,
+        "y": 165.0
+      },
+      {
+        "x": 170.0,
+        "y": 295.0
+      },
+      {
+        "x": 55.0,
+        "y": 230.0
+      },
+      {
+        "x": 320.0,
+        "y": 350.0
+      }
+    ],
+    "initialPlacements": [
+      [
+        "ramp1",
+        0,
+        0
+      ],
+      [
+        "fan2",
+        1,
+        1
+      ]
+    ],
+    "solution": [
+      [
+        "ramp1",
+        0,
+        0
+      ],
+      [
+        "fan2",
+        1,
+        0
+      ]
+    ],
+    "switches": [],
+    "checkpoints": [],
+    "requiredCheckpointIds": [],
+    "hints": [
+      "Aim for the cup near the left side. The starting arrangement sends the biscuit elsewhere.",
+      "The ramp should act before the fan. Each piece has a part in this delivery.",
+      "Turn the fan at spot 2 to -90°, then watch its exit."
+    ],
+    "decision": "Reroute the ramp and fan delivery toward the new cup on the left; the old arrangement misses it.",
+    "authoring": {
+      "family": "fan",
+      "sourceCampaignId": 29,
+      "sourceSolution": [
+        [
+          "ramp1",
+          0,
+          0
+        ],
+        [
+          "fan2",
+          1,
+          1
+        ]
+      ],
+      "originalGoal": [
+        231.76602614942362,
+        440.0,
+        68.0,
+        34.0
+      ],
+      "minimumGoalDisplacement": 65,
+      "validatedFrameRates": [
+        30,
+        60,
+        120
+      ],
+      "sourcePerturbation": 1.5
+    }
+  },
+  {
+    "id": 1011,
+    "title": "A quieter current",
+    "subtitle": "Reroute the spring and fan delivery toward the new cup on the left; the old arrangement misses it.",
+    "worldIndex": 1,
+    "parTime": 4.0,
+    "source": {
+      "x": 185.0,
+      "y": 45.0
+    },
+    "sourceVelocity": {
+      "x": 0.0,
+      "y": 0.0
+    },
+    "goal": [
+      143.5212634004046,
+      460.0,
+      68.0,
+      34.0
+    ],
+    "fixedParts": [
+      {
+        "id": "shelf",
+        "kind": "ramp",
+        "position": {
+          "x": 145.0,
+          "y": 325.0
+        },
+        "rotation": 0.0,
+        "length": 175.0,
+        "strength": 560.0
+      }
+    ],
+    "gadgets": [
+      {
+        "id": "spring1",
+        "kind": "spring",
+        "length": 86.0,
+        "angles": [
+          -0.3,
+          -0.12,
+          0.12,
+          0.3
+        ],
+        "strength": 70.0
+      },
+      {
+        "id": "fan2",
+        "kind": "fan",
+        "length": 112.0,
+        "angles": [
+          -1.57,
+          -0.78,
+          0.0,
+          0.78,
+          1.57,
+          3.14
+        ],
+        "strength": 700.0
+      }
+    ],
+    "sockets": [
+      {
+        "x": 175.0,
+        "y": 175.0
+      },
+      {
+        "x": 60.0,
+        "y": 290.0
+      },
+      {
+        "x": 310.0,
+        "y": 350.0
+      },
+      {
+        "x": 290.0,
+        "y": 160.0
+      }
+    ],
+    "initialPlacements": [
+      [
+        "spring1",
+        1,
+        3
+      ],
+      [
+        "fan2",
+        3,
+        5
+      ]
+    ],
+    "solution": [
+      [
+        "spring1",
+        2,
+        0
+      ],
+      [
+        "fan2",
+        1,
+        1
+      ]
+    ],
+    "switches": [],
+    "checkpoints": [],
+    "requiredCheckpointIds": [],
+    "hints": [
+      "Aim for the cup near the center. The starting arrangement sends the biscuit elsewhere.",
+      "The fan should act before the spring. Each piece has a part in this delivery.",
+      "Move the fan from spot 4 to spot 2, then watch its next run."
+    ],
+    "decision": "Reroute the spring and fan delivery toward the new cup on the left; the old arrangement misses it.",
+    "authoring": {
+      "family": "fan",
+      "sourceCampaignId": 30,
+      "sourceSolution": [
+        [
+          "spring1",
+          1,
+          3
+        ],
+        [
+          "fan2",
+          3,
+          5
+        ]
+      ],
+      "originalGoal": [
+        314.3725534363706,
+        440.0,
+        68.0,
+        34.0
+      ],
+      "minimumGoalDisplacement": 65,
+      "validatedFrameRates": [
+        30,
+        60,
+        120
+      ],
+      "sourcePerturbation": 1.5
+    }
+  },
+  {
+    "id": 1012,
+    "title": "A different dispatch",
+    "subtitle": "Reroute the ramp and fan delivery toward the new cup on the right; the old arrangement misses it.",
+    "worldIndex": 2,
+    "parTime": 3.0,
+    "source": {
+      "x": 80.0,
+      "y": 50.0
+    },
+    "sourceVelocity": {
+      "x": 0.0,
+      "y": 0.0
+    },
+    "goal": [
+      314.28636700443263,
+      340.0,
+      68.0,
+      34.0
+    ],
+    "fixedParts": [
+      {
+        "id": "packing",
+        "kind": "ramp",
+        "position": {
+          "x": 220.0,
+          "y": 365.0
+        },
+        "rotation": 0.0,
+        "length": 150.0,
+        "strength": 560.0
+      },
+      {
+        "id": "shutter",
+        "kind": "gate",
+        "position": {
+          "x": 279.51983471159986,
+          "y": 352.985
+        },
+        "rotation": 1.5482326663398214,
+        "length": 120.0,
+        "strength": 560.0,
+        "switchId": "relay"
+      }
+    ],
+    "gadgets": [
+      {
+        "id": "ramp1",
+        "kind": "ramp",
+        "length": 112.0,
+        "angles": [
+          -0.65,
+          -0.3,
+          0.3,
+          0.65
+        ],
+        "strength": 70.0
+      },
+      {
+        "id": "fan2",
+        "kind": "fan",
+        "length": 112.0,
+        "angles": [
+          -1.57,
+          -0.78,
+          0.0,
+          0.78,
+          1.57,
+          3.14
+        ],
+        "strength": 700.0
+      }
+    ],
+    "sockets": [
+      {
+        "x": 85.0,
+        "y": 175.0
+      },
+      {
+        "x": 220.0,
+        "y": 300.0
+      },
+      {
+        "x": 320.0,
+        "y": 180.0
+      },
+      {
+        "x": 60.0,
+        "y": 355.0
+      }
+    ],
+    "initialPlacements": [
+      [
+        "ramp1",
+        0,
+        2
+      ],
+      [
+        "fan2",
+        2,
+        5
+      ]
+    ],
+    "solution": [
+      [
+        "ramp1",
+        1,
+        2
+      ],
+      [
+        "fan2",
+        0,
+        1
+      ]
+    ],
+    "switches": [
+      {
+        "id": "relay",
+        "position": {
+          "x": 192.28885318207972,
+          "y": 296.8057026078608
+        },
+        "radius": 20.0,
+        "delay": 0.0
+      }
+    ],
+    "checkpoints": [],
+    "requiredCheckpointIds": [],
+    "hints": [
+      "Aim for the raised cup near the right side. The starting arrangement sends the biscuit elsewhere.",
+      "The fan should act before the ramp. Each piece has a part in this delivery.",
+      "Move the fan from spot 3 to spot 1, then watch its next run."
+    ],
+    "decision": "Reroute the ramp and fan delivery toward the new cup on the right; the old arrangement misses it.",
+    "authoring": {
+      "family": "switch",
+      "sourceCampaignId": 51,
+      "sourceSolution": [
+        [
+          "ramp1",
+          0,
+          2
+        ],
+        [
+          "fan2",
+          2,
+          5
+        ]
+      ],
+      "originalGoal": [
+        291.79025024135933,
+        440.0,
+        68.0,
+        34.0
+      ],
+      "minimumGoalDisplacement": 65,
+      "validatedFrameRates": [
+        30,
+        60,
+        120
+      ],
+      "sourcePerturbation": 1.5
+    }
+  },
+  {
+    "id": 1013,
+    "title": "Second chute",
+    "subtitle": "Reroute the ramp and bounce pad delivery toward the new cup on the left; the old arrangement misses it.",
+    "worldIndex": 2,
+    "parTime": 5.0,
+    "source": {
+      "x": 220.0,
+      "y": 45.0
+    },
+    "sourceVelocity": {
+      "x": 0.0,
+      "y": 0.0
+    },
+    "goal": [
+      220.7292764946506,
+      380.0,
+      68.0,
+      34.0
+    ],
+    "fixedParts": [
+      {
+        "id": "packing-bar",
+        "kind": "ramp",
+        "position": {
+          "x": 145.0,
+          "y": 380.0
+        },
+        "rotation": 0.0,
+        "length": 110.0,
+        "strength": 560.0
+      },
+      {
+        "id": "shutter",
+        "kind": "gate",
+        "position": {
+          "x": 173.43876289764148,
+          "y": 268.52894490669786
+        },
+        "rotation": 1.3964730209544578,
+        "length": 120.0,
+        "strength": 560.0,
+        "switchId": "relay"
+      }
+    ],
+    "gadgets": [
+      {
+        "id": "ramp1",
+        "kind": "ramp",
+        "length": 112.0,
+        "angles": [
+          -0.65,
+          -0.3,
+          0.3,
+          0.65
+        ],
+        "strength": 70.0
+      },
+      {
+        "id": "bumper2",
+        "kind": "bumper",
+        "length": 112.0,
+        "angles": [
+          -0.65,
+          -0.3,
+          0.3,
+          0.65
+        ],
+        "strength": 70.0
+      }
+    ],
+    "sockets": [
+      {
+        "x": 220.0,
+        "y": 180.0
+      },
+      {
+        "x": 80.0,
+        "y": 300.0
+      },
+      {
+        "x": 310.0,
+        "y": 350.0
+      },
+      {
+        "x": 100.0,
+        "y": 170.0
+      }
+    ],
+    "initialPlacements": [
+      [
+        "ramp1",
+        0,
+        1
+      ],
+      [
+        "bumper2",
+        1,
+        2
+      ]
+    ],
+    "solution": [
+      [
+        "ramp1",
+        0,
+        0
+      ],
+      [
+        "bumper2",
+        1,
+        2
+      ]
+    ],
+    "switches": [
+      {
+        "id": "relay",
+        "position": {
+          "x": 151.11583745181807,
+          "y": 190.30424027851723
+        },
+        "radius": 20.0,
+        "delay": 0.0
+      }
+    ],
+    "checkpoints": [],
+    "requiredCheckpointIds": [],
+    "hints": [
+      "Aim for the cup near the center. The starting arrangement sends the biscuit elsewhere.",
+      "The ramp should act before the bounce pad. Each piece has a part in this delivery.",
+      "Turn the ramp at spot 1 to -37°, then watch its exit."
+    ],
+    "decision": "Reroute the ramp and bounce pad delivery toward the new cup on the left; the old arrangement misses it.",
+    "authoring": {
+      "family": "switch",
+      "sourceCampaignId": 55,
+      "sourceSolution": [
+        [
+          "ramp1",
+          0,
+          1
+        ],
+        [
+          "bumper2",
+          1,
+          2
+        ]
+      ],
+      "originalGoal": [
+        296.41801678764546,
+        440.0,
+        68.0,
+        34.0
+      ],
+      "minimumGoalDisplacement": 65,
+      "validatedFrameRates": [
+        30,
+        60,
+        120
+      ],
+      "sourcePerturbation": 1.5
+    }
+  },
+  {
+    "id": 1014,
+    "title": "Release and return",
+    "subtitle": "Reroute the fan and ramp delivery toward the new cup on the right; the old arrangement misses it.",
+    "worldIndex": 2,
+    "parTime": 3.0,
+    "source": {
+      "x": 190.0,
+      "y": 55.0
+    },
+    "sourceVelocity": {
+      "x": 0.0,
+      "y": 0.0
+    },
+    "goal": [
+      274.05906571379796,
+      460.0,
+      68.0,
+      34.0
+    ],
+    "fixedParts": [
+      {
+        "id": "shutter",
+        "kind": "gate",
+        "position": {
+          "x": 252.10863641011284,
+          "y": 358.24345075812556
+        },
+        "rotation": 3.5173488221234184,
+        "length": 120.0,
+        "strength": 560.0,
+        "switchId": "relay"
+      }
+    ],
+    "gadgets": [
+      {
+        "id": "fan1",
+        "kind": "fan",
+        "length": 112.0,
+        "angles": [
+          -1.57,
+          -0.78,
+          0.0,
+          0.78,
+          1.57,
+          3.14
+        ],
+        "strength": 700.0
+      },
+      {
+        "id": "ramp2",
+        "kind": "ramp",
+        "length": 112.0,
+        "angles": [
+          -0.65,
+          -0.3,
+          0.3,
+          0.65
+        ],
+        "strength": 70.0
+      }
+    ],
+    "sockets": [
+      {
+        "x": 60.0,
+        "y": 165.0
+      },
+      {
+        "x": 200.0,
+        "y": 270.0
+      },
+      {
+        "x": 315.0,
+        "y": 355.0
+      },
+      {
+        "x": 85.0,
+        "y": 385.0
+      }
+    ],
+    "initialPlacements": [
+      [
+        "fan1",
+        0,
+        2
+      ],
+      [
+        "ramp2",
+        2,
+        1
+      ]
+    ],
+    "solution": [
+      [
+        "fan1",
+        2,
+        5
+      ],
+      [
+        "ramp2",
+        1,
+        3
+      ]
+    ],
+    "switches": [
+      {
+        "id": "relay",
+        "position": {
+          "x": 192.70339904287823,
+          "y": 136.32286239619515
+        },
+        "radius": 20.0,
+        "delay": 0.0
+      }
+    ],
+    "checkpoints": [],
+    "requiredCheckpointIds": [],
+    "hints": [
+      "Aim for the cup near the right side. The starting arrangement sends the biscuit elsewhere.",
+      "The ramp should act before the fan. Each piece has a part in this delivery.",
+      "Move the ramp from spot 3 to spot 2, then watch its next run."
+    ],
+    "decision": "Reroute the fan and ramp delivery toward the new cup on the right; the old arrangement misses it.",
+    "authoring": {
+      "family": "switch",
+      "sourceCampaignId": 56,
+      "sourceSolution": [
+        [
+          "fan1",
+          0,
+          2
+        ],
+        [
+          "ramp2",
+          2,
+          1
+        ]
+      ],
+      "originalGoal": [
+        203.09504453694748,
+        440.0,
+        68.0,
+        34.0
+      ],
+      "minimumGoalDisplacement": 65,
+      "validatedFrameRates": [
+        30,
+        60,
+        120
+      ],
+      "sourcePerturbation": 1.5
+    }
+  },
+  {
+    "id": 1015,
+    "title": "Another way through",
+    "subtitle": "Reroute the spring and fan delivery toward the new cup on the left; the old arrangement misses it.",
+    "worldIndex": 2,
+    "parTime": 4.0,
+    "source": {
+      "x": 310.0,
+      "y": 50.0
+    },
+    "sourceVelocity": {
+      "x": 0.0,
+      "y": 0.0
+    },
+    "goal": [
+      70.61466450395262,
+      460.0,
+      68.0,
+      34.0
+    ],
+    "fixedParts": [
+      {
+        "id": "post",
+        "kind": "ramp",
+        "position": {
+          "x": 225.0,
+          "y": 345.0
+        },
+        "rotation": 1.5707963267948966,
+        "length": 140.0,
+        "strength": 560.0
+      },
+      {
+        "id": "shutter",
+        "kind": "gate",
+        "position": {
+          "x": 191.95023071665983,
+          "y": 149.62261729725063
+        },
+        "rotation": 3.2882812055361654,
+        "length": 120.0,
+        "strength": 560.0,
+        "switchId": "relay"
+      }
+    ],
+    "gadgets": [
+      {
+        "id": "spring1",
+        "kind": "spring",
+        "length": 86.0,
+        "angles": [
+          -0.3,
+          -0.12,
+          0.12,
+          0.3
+        ],
+        "strength": 70.0
+      },
+      {
+        "id": "fan2",
+        "kind": "fan",
+        "length": 112.0,
+        "angles": [
+          -1.57,
+          -0.78,
+          0.0,
+          0.78,
+          1.57,
+          3.14
+        ],
+        "strength": 700.0
+      }
+    ],
+    "sockets": [
+      {
+        "x": 305.0,
+        "y": 180.0
+      },
+      {
+        "x": 180.0,
+        "y": 305.0
+      },
+      {
+        "x": 70.0,
+        "y": 185.0
+      },
+      {
+        "x": 305.0,
+        "y": 375.0
+      }
+    ],
+    "initialPlacements": [
+      [
+        "spring1",
+        0,
+        1
+      ],
+      [
+        "fan2",
+        2,
+        2
+      ]
+    ],
+    "solution": [
+      [
+        "spring1",
+        0,
+        1
+      ],
+      [
+        "fan2",
+        1,
+        5
+      ]
+    ],
+    "switches": [
+      {
+        "id": "relay",
+        "position": {
+          "x": 298.91632887297965,
+          "y": 123.49930921883708
+        },
+        "radius": 20.0,
+        "delay": 0.0
+      }
+    ],
+    "checkpoints": [],
+    "requiredCheckpointIds": [],
+    "hints": [
+      "Aim for the cup near the left side. The starting arrangement sends the biscuit elsewhere.",
+      "The spring should act before the fan. Each piece has a part in this delivery.",
+      "Move the fan from spot 3 to spot 2, then watch its next run."
+    ],
+    "decision": "Reroute the spring and fan delivery toward the new cup on the left; the old arrangement misses it.",
+    "authoring": {
+      "family": "switch",
+      "sourceCampaignId": 57,
+      "sourceSolution": [
+        [
+          "spring1",
+          0,
+          1
+        ],
+        [
+          "fan2",
+          2,
+          2
+        ]
+      ],
+      "originalGoal": [
+        178.26804824252747,
+        440.0,
+        68.0,
+        34.0
+      ],
+      "minimumGoalDisplacement": 65,
+      "validatedFrameRates": [
+        30,
+        60,
+        120
+      ],
+      "sourcePerturbation": 1.5
+    }
+  },
+  {
+    "id": 1016,
+    "title": "The shifted parcel",
+    "subtitle": "Reroute the ramp and spring and fan delivery toward the new cup on the left; the old arrangement misses it.",
+    "worldIndex": 2,
+    "parTime": 4.0,
+    "source": {
+      "x": 85.0,
+      "y": 45.0
+    },
+    "sourceVelocity": {
+      "x": 0.0,
+      "y": 0.0
+    },
+    "goal": [
+      252.44130580942533,
+      340.0,
+      68.0,
+      34.0
+    ],
+    "fixedParts": [
+      {
+        "id": "shutter",
+        "kind": "gate",
+        "position": {
+          "x": 290.9594425449509,
+          "y": 166.44862306627942
+        },
+        "rotation": 2.6806526605720205,
+        "length": 120.0,
+        "strength": 560.0,
+        "switchId": "relay"
+      }
+    ],
+    "gadgets": [
+      {
+        "id": "ramp1",
+        "kind": "ramp",
+        "length": 112.0,
+        "angles": [
+          -0.65,
+          -0.3,
+          0.3,
+          0.65
+        ],
+        "strength": 70.0
+      },
+      {
+        "id": "spring2",
+        "kind": "spring",
+        "length": 86.0,
+        "angles": [
+          -0.3,
+          -0.12,
+          0.12,
+          0.3
+        ],
+        "strength": 70.0
+      },
+      {
+        "id": "fan3",
+        "kind": "fan",
+        "length": 112.0,
+        "angles": [
+          -1.57,
+          -0.78,
+          0.0,
+          0.78,
+          1.57,
+          3.14
+        ],
+        "strength": 700.0
+      }
+    ],
+    "sockets": [
+      {
+        "x": 85.0,
+        "y": 160.0
+      },
+      {
+        "x": 215.0,
+        "y": 280.0
+      },
+      {
+        "x": 315.0,
+        "y": 390.0
+      },
+      {
+        "x": 55.0,
+        "y": 335.0
+      },
+      {
+        "x": 295.0,
+        "y": 145.0
+      }
+    ],
+    "initialPlacements": [
+      [
+        "ramp1",
+        0,
+        3
+      ],
+      [
+        "spring2",
+        1,
+        1
+      ],
+      [
+        "fan3",
+        4,
+        4
+      ]
+    ],
+    "solution": [
+      [
+        "ramp1",
+        0,
+        2
+      ],
+      [
+        "spring2",
+        1,
+        1
+      ],
+      [
+        "fan3",
+        4,
+        4
+      ]
+    ],
+    "switches": [
+      {
+        "id": "relay",
+        "position": {
+          "x": 106.89124785958666,
+          "y": 158.65891190187634
+        },
+        "radius": 20.0,
+        "delay": 0.0
+      }
+    ],
+    "checkpoints": [],
+    "requiredCheckpointIds": [],
+    "hints": [
+      "Aim for the raised cup near the right side. The starting arrangement sends the biscuit elsewhere.",
+      "The ramp should act before the fan. Each piece has a part in this delivery.",
+      "Turn the ramp at spot 1 to 17°, then watch its exit."
+    ],
+    "decision": "Reroute the ramp and spring and fan delivery toward the new cup on the left; the old arrangement misses it.",
+    "authoring": {
+      "family": "switch",
+      "sourceCampaignId": 60,
+      "sourceSolution": [
+        [
+          "ramp1",
+          0,
+          3
+        ],
+        [
+          "spring2",
+          1,
+          1
+        ],
+        [
+          "fan3",
+          4,
+          4
+        ]
+      ],
+      "originalGoal": [
+        318.6441137088871,
+        440.0,
+        68.0,
+        34.0
+      ],
+      "minimumGoalDisplacement": 65,
+      "validatedFrameRates": [
+        30,
+        60,
+        120
+      ],
+      "sourcePerturbation": 1.5
+    }
+  },
+  {
+    "id": 1017,
+    "title": "The other conveyor",
+    "subtitle": "Reroute the belt delivery toward the new cup on the left; the old arrangement misses it.",
+    "worldIndex": 3,
+    "parTime": 3.0,
+    "source": {
+      "x": 140.0,
+      "y": 45.0
+    },
+    "sourceVelocity": {
+      "x": 0.0,
+      "y": 0.0
+    },
+    "goal": [
+      141.65888768514705,
+      410.0,
+      68.0,
+      34.0
+    ],
+    "fixedParts": [],
+    "gadgets": [
+      {
+        "id": "belt1",
+        "kind": "belt",
+        "length": 112.0,
+        "angles": [
+          0.0,
+          0.22,
+          -0.22,
+          3.14
+        ],
+        "strength": 125.0
+      }
+    ],
+    "sockets": [
+      {
+        "x": 140.0,
+        "y": 190.0
+      },
+      {
+        "x": 270.0,
+        "y": 300.0
+      },
+      {
+        "x": 75.0,
+        "y": 360.0
+      }
+    ],
+    "initialPlacements": [
+      [
+        "belt1",
+        0,
+        0
+      ]
+    ],
+    "solution": [
+      [
+        "belt1",
+        2,
+        0
+      ]
+    ],
+    "switches": [],
+    "checkpoints": [],
+    "requiredCheckpointIds": [],
+    "hints": [
+      "Aim for the cup near the center. The starting arrangement sends the biscuit elsewhere.",
+      "Make the belt meet the biscuit before it drops toward the new cup.",
+      "Move the belt from spot 1 to spot 3, then watch its next run."
+    ],
+    "decision": "Reroute the belt delivery toward the new cup on the left; the old arrangement misses it.",
+    "authoring": {
+      "family": "belt",
+      "sourceCampaignId": 73,
+      "sourceSolution": [
+        [
+          "belt1",
+          0,
+          0
+        ]
+      ],
+      "originalGoal": [
+        283.96272019894957,
+        440.0,
+        68.0,
+        34.0
+      ],
+      "minimumGoalDisplacement": 65,
+      "validatedFrameRates": [
+        30,
+        60,
+        120
+      ],
+      "sourcePerturbation": 1.5
+    }
+  },
+  {
+    "id": 1018,
+    "title": "Clockwork snack",
+    "subtitle": "Reroute the belt and bounce pad delivery toward the new cup on the right; the old arrangement misses it.",
+    "worldIndex": 3,
+    "parTime": 4.0,
+    "source": {
+      "x": 90.0,
+      "y": 50.0
+    },
+    "sourceVelocity": {
+      "x": 0.0,
+      "y": 0.0
+    },
+    "goal": [
+      320.38580081862915,
+      340.0,
+      68.0,
+      34.0
+    ],
+    "fixedParts": [],
+    "gadgets": [
+      {
+        "id": "belt1",
+        "kind": "belt",
+        "length": 112.0,
+        "angles": [
+          0.0,
+          0.22,
+          -0.22,
+          3.14
+        ],
+        "strength": 125.0
+      },
+      {
+        "id": "bumper2",
+        "kind": "bumper",
+        "length": 112.0,
+        "angles": [
+          -0.65,
+          -0.3,
+          0.3,
+          0.65
+        ],
+        "strength": 70.0
+      }
+    ],
+    "sockets": [
+      {
+        "x": 95.0,
+        "y": 185.0
+      },
+      {
+        "x": 235.0,
+        "y": 300.0
+      },
+      {
+        "x": 315.0,
+        "y": 385.0
+      },
+      {
+        "x": 55.0,
+        "y": 350.0
+      }
+    ],
+    "initialPlacements": [
+      [
+        "belt1",
+        0,
+        0
+      ],
+      [
+        "bumper2",
+        1,
+        1
+      ]
+    ],
+    "solution": [
+      [
+        "belt1",
+        0,
+        0
+      ],
+      [
+        "bumper2",
+        1,
+        3
+      ]
+    ],
+    "switches": [],
+    "checkpoints": [],
+    "requiredCheckpointIds": [],
+    "hints": [
+      "Aim for the raised cup near the right side. The starting arrangement sends the biscuit elsewhere.",
+      "The belt should act before the bounce pad. Each piece has a part in this delivery.",
+      "Turn the bounce pad at spot 2 to 37°, then watch its exit."
+    ],
+    "decision": "Reroute the belt and bounce pad delivery toward the new cup on the right; the old arrangement misses it.",
+    "authoring": {
+      "family": "belt",
+      "sourceCampaignId": 75,
+      "sourceSolution": [
+        [
+          "belt1",
+          0,
+          0
+        ],
+        [
+          "bumper2",
+          1,
+          1
+        ]
+      ],
+      "originalGoal": [
+        90.91773884939383,
+        440.0,
+        68.0,
+        34.0
+      ],
+      "minimumGoalDisplacement": 65,
+      "validatedFrameRates": [
+        30,
+        60,
+        120
+      ],
+      "sourcePerturbation": 1.5
+    }
+  },
+  {
+    "id": 1019,
+    "title": "New delivery point",
+    "subtitle": "Reroute the belt and fan delivery toward the new cup on the left; the old arrangement misses it.",
+    "worldIndex": 3,
+    "parTime": 5.0,
+    "source": {
+      "x": 305.0,
+      "y": 55.0
+    },
+    "sourceVelocity": {
+      "x": 0.0,
+      "y": 0.0
+    },
+    "goal": [
+      14.17763323584704,
+      340.0,
+      68.0,
+      34.0
+    ],
+    "fixedParts": [
+      {
+        "id": "brass-rail",
+        "kind": "ramp",
+        "position": {
+          "x": 160.0,
+          "y": 130.0
+        },
+        "rotation": 0.0,
+        "length": 150.0,
+        "strength": 560.0
+      }
+    ],
+    "gadgets": [
+      {
+        "id": "belt1",
+        "kind": "belt",
+        "length": 112.0,
+        "angles": [
+          0.0,
+          0.22,
+          -0.22,
+          3.14
+        ],
+        "strength": 125.0
+      },
+      {
+        "id": "fan2",
+        "kind": "fan",
+        "length": 112.0,
+        "angles": [
+          -1.57,
+          -0.78,
+          0.0,
+          0.78,
+          1.57,
+          3.14
+        ],
+        "strength": 700.0
+      }
+    ],
+    "sockets": [
+      {
+        "x": 300.0,
+        "y": 190.0
+      },
+      {
+        "x": 180.0,
+        "y": 305.0
+      },
+      {
+        "x": 70.0,
+        "y": 185.0
+      },
+      {
+        "x": 310.0,
+        "y": 390.0
+      }
+    ],
+    "initialPlacements": [
+      [
+        "belt1",
+        0,
+        3
+      ],
+      [
+        "fan2",
+        1,
+        5
+      ]
+    ],
+    "solution": [
+      [
+        "belt1",
+        0,
+        3
+      ],
+      [
+        "fan2",
+        1,
+        0
+      ]
+    ],
+    "switches": [],
+    "checkpoints": [],
+    "requiredCheckpointIds": [],
+    "hints": [
+      "Aim for the raised cup near the left side. The starting arrangement sends the biscuit elsewhere.",
+      "The belt should act before the fan. Each piece has a part in this delivery.",
+      "Turn the fan at spot 2 to -90°, then watch its exit."
+    ],
+    "decision": "Reroute the belt and fan delivery toward the new cup on the left; the old arrangement misses it.",
+    "authoring": {
+      "family": "belt",
+      "sourceCampaignId": 76,
+      "sourceSolution": [
+        [
+          "belt1",
+          0,
+          3
+        ],
+        [
+          "fan2",
+          1,
+          5
+        ]
+      ],
+      "originalGoal": [
+        21.656686097277223,
+        440.0,
+        68.0,
+        34.0
+      ],
+      "minimumGoalDisplacement": 65,
+      "validatedFrameRates": [
+        30,
+        60,
+        120
+      ],
+      "sourcePerturbation": 1.5
+    }
+  },
+  {
+    "id": 1020,
+    "title": "A longer handoff",
+    "subtitle": "Reroute the belt and spring delivery toward the new cup on the right; the old arrangement misses it.",
+    "worldIndex": 3,
+    "parTime": 5.0,
+    "source": {
+      "x": 105.0,
+      "y": 45.0
+    },
+    "sourceVelocity": {
+      "x": 0.0,
+      "y": 0.0
+    },
+    "goal": [
+      321.67003628089947,
+      380.0,
+      68.0,
+      34.0
+    ],
+    "fixedParts": [],
+    "gadgets": [
+      {
+        "id": "belt1",
+        "kind": "belt",
+        "length": 112.0,
+        "angles": [
+          0.0,
+          0.22,
+          -0.22,
+          3.14
+        ],
+        "strength": 125.0
+      },
+      {
+        "id": "spring2",
+        "kind": "spring",
+        "length": 86.0,
+        "angles": [
+          -0.3,
+          -0.12,
+          0.12,
+          0.3
+        ],
+        "strength": 70.0
+      }
+    ],
+    "sockets": [
+      {
+        "x": 105.0,
+        "y": 190.0
+      },
+      {
+        "x": 245.0,
+        "y": 310.0
+      },
+      {
+        "x": 320.0,
+        "y": 180.0
+      },
+      {
+        "x": 70.0,
+        "y": 380.0
+      }
+    ],
+    "initialPlacements": [
+      [
+        "belt1",
+        0,
+        0
+      ],
+      [
+        "spring2",
+        1,
+        1
+      ]
+    ],
+    "solution": [
+      [
+        "belt1",
+        1,
+        0
+      ],
+      [
+        "spring2",
+        0,
+        2
+      ]
+    ],
+    "switches": [],
+    "checkpoints": [],
+    "requiredCheckpointIds": [],
+    "hints": [
+      "Aim for the cup near the right side. The starting arrangement sends the biscuit elsewhere.",
+      "The spring should act before the belt. Each piece has a part in this delivery.",
+      "Move the spring from spot 2 to spot 1, then watch its next run."
+    ],
+    "decision": "Reroute the belt and spring delivery toward the new cup on the right; the old arrangement misses it.",
+    "authoring": {
+      "family": "belt",
+      "sourceCampaignId": 77,
+      "sourceSolution": [
+        [
+          "belt1",
+          0,
+          0
+        ],
+        [
+          "spring2",
+          1,
+          1
+        ]
+      ],
+      "originalGoal": [
+        110.9372825707201,
+        440.0,
+        68.0,
+        34.0
+      ],
+      "minimumGoalDisplacement": 65,
+      "validatedFrameRates": [
+        30,
+        60,
+        120
+      ],
+      "sourcePerturbation": 1.5
+    }
+  },
+  {
+    "id": 1021,
+    "title": "After the moving shelf",
+    "subtitle": "Reroute the belt and ramp delivery toward the new cup on the left; the old arrangement misses it.",
+    "worldIndex": 3,
+    "parTime": 4.0,
+    "source": {
+      "x": 280.0,
+      "y": 40.0
+    },
+    "sourceVelocity": {
+      "x": 0.0,
+      "y": 0.0
+    },
+    "goal": [
+      13.45304256905505,
+      380.0,
+      68.0,
+      34.0
+    ],
+    "fixedParts": [],
+    "gadgets": [
+      {
+        "id": "belt1",
+        "kind": "belt",
+        "length": 112.0,
+        "angles": [
+          0.0,
+          0.22,
+          -0.22,
+          3.14
+        ],
+        "strength": 125.0
+      },
+      {
+        "id": "ramp2",
+        "kind": "ramp",
+        "length": 112.0,
+        "angles": [
+          -0.65,
+          -0.3,
+          0.3,
+          0.65
+        ],
+        "strength": 70.0
+      }
+    ],
+    "sockets": [
+      {
+        "x": 280.0,
+        "y": 175.0
+      },
+      {
+        "x": 160.0,
+        "y": 300.0
+      },
+      {
+        "x": 65.0,
+        "y": 370.0
+      },
+      {
+        "x": 310.0,
+        "y": 385.0
+      }
+    ],
+    "initialPlacements": [
+      [
+        "belt1",
+        0,
+        0
+      ],
+      [
+        "ramp2",
+        1,
+        0
+      ]
+    ],
+    "solution": [
+      [
+        "belt1",
+        0,
+        3
+      ],
+      [
+        "ramp2",
+        1,
+        0
+      ]
+    ],
+    "switches": [],
+    "checkpoints": [],
+    "requiredCheckpointIds": [],
+    "hints": [
+      "Aim for the cup near the left side. The starting arrangement sends the biscuit elsewhere.",
+      "The belt should act before the ramp. Each piece has a part in this delivery.",
+      "Turn the belt at spot 1 to 180°, then watch its exit."
+    ],
+    "decision": "Reroute the belt and ramp delivery toward the new cup on the left; the old arrangement misses it.",
+    "authoring": {
+      "family": "belt",
+      "sourceCampaignId": 78,
+      "sourceSolution": [
+        [
+          "belt1",
+          0,
+          3
+        ],
+        [
+          "ramp2",
+          2,
+          1
+        ]
+      ],
+      "originalGoal": [
+        149.11503471137036,
+        440.0,
+        68.0,
+        34.0
+      ],
+      "minimumGoalDisplacement": 65,
+      "validatedFrameRates": [
+        30,
+        60,
+        120
+      ],
+      "sourcePerturbation": 1.5
+    }
+  },
+  {
+    "id": 1022,
+    "title": "Behind the ribbon",
+    "subtitle": "Reroute the ramp and spring and fan delivery toward the new cup on the left; the old arrangement misses it.",
+    "worldIndex": 5,
+    "parTime": 4.0,
+    "source": {
+      "x": 295.0,
+      "y": 45.0
+    },
+    "sourceVelocity": {
+      "x": 0.0,
+      "y": 0.0
+    },
+    "goal": [
+      37.396572631564666,
+      380.0,
+      68.0,
+      34.0
+    ],
+    "fixedParts": [
+      {
+        "id": "cause-post",
+        "kind": "ramp",
+        "position": {
+          "x": 210.0,
+          "y": 125.0
+        },
+        "rotation": 1.5707963267948966,
+        "length": 95.0,
+        "strength": 560.0
+      },
+      {
+        "id": "shutter",
+        "kind": "gate",
+        "position": {
+          "x": 239.58960765118442,
+          "y": 219.39638119313287
+        },
+        "rotation": 3.463839611132659,
+        "length": 120.0,
+        "strength": 560.0,
+        "switchId": "relay"
+      }
+    ],
+    "gadgets": [
+      {
+        "id": "ramp1",
+        "kind": "ramp",
+        "length": 112.0,
+        "angles": [
+          -0.65,
+          -0.3,
+          0.3,
+          0.65
+        ],
+        "strength": 70.0
+      },
+      {
+        "id": "spring2",
+        "kind": "spring",
+        "length": 86.0,
+        "angles": [
+          -0.3,
+          -0.12,
+          0.12,
+          0.3
+        ],
+        "strength": 70.0
+      },
+      {
+        "id": "fan3",
+        "kind": "fan",
+        "length": 112.0,
+        "angles": [
+          -1.57,
+          -0.78,
+          0.0,
+          0.78,
+          1.57,
+          3.14
+        ],
+        "strength": 700.0
+      }
+    ],
+    "sockets": [
+      {
+        "x": 290.0,
+        "y": 175.0
+      },
+      {
+        "x": 175.0,
+        "y": 290.0
+      },
+      {
+        "x": 65.0,
+        "y": 365.0
+      },
+      {
+        "x": 310.0,
+        "y": 390.0
+      },
+      {
+        "x": 90.0,
+        "y": 150.0
+      }
+    ],
+    "initialPlacements": [
+      [
+        "ramp1",
+        0,
+        0
+      ],
+      [
+        "spring2",
+        1,
+        2
+      ],
+      [
+        "fan3",
+        4,
+        3
+      ]
+    ],
+    "solution": [
+      [
+        "ramp1",
+        0,
+        1
+      ],
+      [
+        "spring2",
+        1,
+        0
+      ],
+      [
+        "fan3",
+        4,
+        3
+      ]
+    ],
+    "switches": [
+      {
+        "id": "relay",
+        "position": {
+          "x": 216.20587598476115,
+          "y": 219.63449260199857
+        },
+        "radius": 20.0,
+        "delay": 0.0
+      }
+    ],
+    "checkpoints": [],
+    "requiredCheckpointIds": [],
+    "hints": [
+      "Aim for the cup near the left side. The starting arrangement sends the biscuit elsewhere.",
+      "The ramp should act before the spring. Each piece has a part in this delivery.",
+      "Turn the ramp at spot 1 to -17°, then watch its exit."
+    ],
+    "decision": "Reroute the ramp and spring and fan delivery toward the new cup on the left; the old arrangement misses it.",
+    "authoring": {
+      "family": "mixed",
+      "sourceCampaignId": 126,
+      "sourceSolution": [
+        [
+          "ramp1",
+          0,
+          0
+        ],
+        [
+          "spring2",
+          1,
+          2
+        ],
+        [
+          "fan3",
+          4,
+          3
+        ]
+      ],
+      "originalGoal": [
+        202.3236114827592,
+        440.0,
+        68.0,
+        34.0
+      ],
+      "minimumGoalDisplacement": 65,
+      "validatedFrameRates": [
+        30,
+        60,
+        120
+      ],
+      "sourcePerturbation": 1.5
+    }
+  },
+  {
+    "id": 1023,
+    "title": "One more turn",
+    "subtitle": "Reroute the belt and bounce pad and fan delivery toward the new cup on the left; the old arrangement misses it.",
+    "worldIndex": 4,
+    "parTime": 5.0,
+    "source": {
+      "x": 90.0,
+      "y": 45.0
+    },
+    "sourceVelocity": {
+      "x": 0.0,
+      "y": 0.0
+    },
+    "goal": [
+      21.04737211690543,
+      340.0,
+      68.0,
+      34.0
+    ],
+    "fixedParts": [],
+    "gadgets": [
+      {
+        "id": "belt1",
+        "kind": "belt",
+        "length": 112.0,
+        "angles": [
+          0.0,
+          0.22,
+          -0.22,
+          3.14
+        ],
+        "strength": 125.0
+      },
+      {
+        "id": "bumper2",
+        "kind": "bumper",
+        "length": 112.0,
+        "angles": [
+          -0.65,
+          -0.3,
+          0.3,
+          0.65
+        ],
+        "strength": 70.0
+      },
+      {
+        "id": "fan3",
+        "kind": "fan",
+        "length": 112.0,
+        "angles": [
+          -1.57,
+          -0.78,
+          0.0,
+          0.78,
+          1.57,
+          3.14
+        ],
+        "strength": 700.0
+      }
+    ],
+    "sockets": [
+      {
+        "x": 95.0,
+        "y": 175.0
+      },
+      {
+        "x": 230.0,
+        "y": 290.0
+      },
+      {
+        "x": 315.0,
+        "y": 385.0
+      },
+      {
+        "x": 55.0,
+        "y": 345.0
+      },
+      {
+        "x": 295.0,
+        "y": 150.0
+      }
+    ],
+    "initialPlacements": [
+      [
+        "belt1",
+        0,
+        0
+      ],
+      [
+        "bumper2",
+        1,
+        1
+      ],
+      [
+        "fan3",
+        2,
+        0
+      ]
+    ],
+    "solution": [
+      [
+        "belt1",
+        0,
+        0
+      ],
+      [
+        "bumper2",
+        2,
+        0
+      ],
+      [
+        "fan3",
+        1,
+        2
+      ]
+    ],
+    "switches": [],
+    "checkpoints": [
+      {
+        "id": "delivery-ring",
+        "position": {
+          "x": 189.57088815201678,
+          "y": 287.18209234002205
+        },
+        "radius": 18.0
+      }
+    ],
+    "requiredCheckpointIds": [
+      "delivery-ring"
+    ],
+    "hints": [
+      "Aim for the raised cup near the left side. The starting arrangement sends the biscuit elsewhere.",
+      "The belt should act before the bounce pad. Each piece has a part in this delivery.",
+      "Move the fan from spot 3 to spot 2, then watch its next run."
+    ],
+    "decision": "Reroute the belt and bounce pad and fan delivery toward the new cup on the left; the old arrangement misses it.",
+    "authoring": {
+      "family": "mixed",
+      "sourceCampaignId": 108,
+      "sourceSolution": [
+        [
+          "belt1",
+          0,
+          0
+        ],
+        [
+          "bumper2",
+          1,
+          0
+        ],
+        [
+          "fan3",
+          3,
+          1
+        ]
+      ],
+      "originalGoal": [
+        192.32188822859416,
+        440.0,
+        68.0,
+        34.0
+      ],
+      "minimumGoalDisplacement": 65,
+      "validatedFrameRates": [
+        30,
+        60,
+        120
+      ],
+      "sourcePerturbation": 1.5
+    }
+  },
+  {
+    "id": 1024,
+    "title": "The roaming cup",
+    "subtitle": "Reroute the belt and spring and fan delivery toward the new cup on the right; the old arrangement misses it.",
+    "worldIndex": 5,
+    "parTime": 5.0,
+    "source": {
+      "x": 90.0,
+      "y": 45.0
+    },
+    "sourceVelocity": {
+      "x": 0.0,
+      "y": 0.0
+    },
+    "goal": [
+      302.89197768913306,
+      340.0,
+      68.0,
+      34.0
+    ],
+    "fixedParts": [
+      {
+        "id": "grand-post",
+        "kind": "ramp",
+        "position": {
+          "x": 210.0,
+          "y": 120.0
+        },
+        "rotation": 1.5707963267948966,
+        "length": 100.0,
+        "strength": 560.0
+      },
+      {
+        "id": "shutter",
+        "kind": "gate",
+        "position": {
+          "x": 243.02414060614817,
+          "y": 311.3163398055164
+        },
+        "rotation": 2.840605609001144,
+        "length": 120.0,
+        "strength": 560.0,
+        "switchId": "relay"
+      }
+    ],
+    "gadgets": [
+      {
+        "id": "belt1",
+        "kind": "belt",
+        "length": 112.0,
+        "angles": [
+          0.0,
+          0.22,
+          -0.22,
+          3.14
+        ],
+        "strength": 125.0
+      },
+      {
+        "id": "spring2",
+        "kind": "spring",
+        "length": 86.0,
+        "angles": [
+          -0.3,
+          -0.12,
+          0.12,
+          0.3
+        ],
+        "strength": 70.0
+      },
+      {
+        "id": "fan3",
+        "kind": "fan",
+        "length": 112.0,
+        "angles": [
+          -1.57,
+          -0.78,
+          0.0,
+          0.78,
+          1.57,
+          3.14
+        ],
+        "strength": 700.0
+      }
+    ],
+    "sockets": [
+      {
+        "x": 95.0,
+        "y": 175.0
+      },
+      {
+        "x": 235.0,
+        "y": 290.0
+      },
+      {
+        "x": 315.0,
+        "y": 385.0
+      },
+      {
+        "x": 55.0,
+        "y": 345.0
+      },
+      {
+        "x": 300.0,
+        "y": 150.0
+      }
+    ],
+    "initialPlacements": [
+      [
+        "belt1",
+        0,
+        0
+      ],
+      [
+        "spring2",
+        1,
+        0
+      ],
+      [
+        "fan3",
+        3,
+        0
+      ]
+    ],
+    "solution": [
+      [
+        "belt1",
+        0,
+        0
+      ],
+      [
+        "spring2",
+        1,
+        1
+      ],
+      [
+        "fan3",
+        4,
+        3
+      ]
+    ],
+    "switches": [
+      {
+        "id": "relay",
+        "position": {
+          "x": 91.74040700727237,
+          "y": 160.5213182763679
+        },
+        "radius": 20.0,
+        "delay": 0.8774999999999971
+      }
+    ],
+    "checkpoints": [
+      {
+        "id": "delivery-ring",
+        "position": {
+          "x": 181.3893187784638,
+          "y": 179.50033010104036
+        },
+        "radius": 18.0
+      }
+    ],
+    "requiredCheckpointIds": [
+      "delivery-ring"
+    ],
+    "hints": [
+      "Aim for the raised cup near the right side. The starting arrangement sends the biscuit elsewhere.",
+      "The belt should act before the fan. Each piece has a part in this delivery.",
+      "Turn the spring at spot 2 to -7°, then watch its exit."
+    ],
+    "decision": "Reroute the belt and spring and fan delivery toward the new cup on the right; the old arrangement misses it.",
+    "authoring": {
+      "family": "mixed",
+      "sourceCampaignId": 132,
+      "sourceSolution": [
+        [
+          "belt1",
+          0,
+          0
+        ],
+        [
+          "spring2",
+          2,
+          0
+        ],
+        [
+          "fan3",
+          3,
+          3
+        ]
+      ],
+      "originalGoal": [
+        17.557942090092006,
+        440.0,
+        68.0,
+        34.0
+      ],
+      "minimumGoalDisplacement": 65,
+      "validatedFrameRates": [
+        30,
+        60,
+        120
+      ],
+      "sourcePerturbation": 1.5
+    }
+  },
+  {
+    "id": 1025,
+    "title": "A bright detour",
+    "subtitle": "Reroute the belt and bounce pad and fan delivery toward the new cup on the right; the old arrangement misses it.",
+    "worldIndex": 5,
+    "parTime": 5.0,
+    "source": {
+      "x": 305.0,
+      "y": 50.0
+    },
+    "sourceVelocity": {
+      "x": 0.0,
+      "y": 0.0
+    },
+    "goal": [
+      235.17171733049383,
+      380.0,
+      68.0,
+      34.0
+    ],
+    "fixedParts": [
+      {
+        "id": "shutter",
+        "kind": "gate",
+        "position": {
+          "x": 56.46585685633243,
+          "y": 336.44449025451354
+        },
+        "rotation": 2.812971142726539,
+        "length": 120.0,
+        "strength": 560.0,
+        "switchId": "relay"
+      }
+    ],
+    "gadgets": [
+      {
+        "id": "belt1",
+        "kind": "belt",
+        "length": 112.0,
+        "angles": [
+          0.0,
+          0.22,
+          -0.22,
+          3.14
+        ],
+        "strength": 125.0
+      },
+      {
+        "id": "bumper2",
+        "kind": "bumper",
+        "length": 112.0,
+        "angles": [
+          -0.65,
+          -0.3,
+          0.3,
+          0.65
+        ],
+        "strength": 70.0
+      },
+      {
+        "id": "fan3",
+        "kind": "fan",
+        "length": 112.0,
+        "angles": [
+          -1.57,
+          -0.78,
+          0.0,
+          0.78,
+          1.57,
+          3.14
+        ],
+        "strength": 700.0
+      }
+    ],
+    "sockets": [
+      {
+        "x": 300.0,
+        "y": 180.0
+      },
+      {
+        "x": 180.0,
+        "y": 295.0
+      },
+      {
+        "x": 65.0,
+        "y": 370.0
+      },
+      {
+        "x": 315.0,
+        "y": 390.0
+      },
+      {
+        "x": 90.0,
+        "y": 155.0
+      }
+    ],
+    "initialPlacements": [
+      [
+        "belt1",
+        0,
+        3
+      ],
+      [
+        "bumper2",
+        1,
+        0
+      ],
+      [
+        "fan3",
+        2,
+        1
+      ]
+    ],
+    "solution": [
+      [
+        "belt1",
+        0,
+        3
+      ],
+      [
+        "bumper2",
+        2,
+        3
+      ],
+      [
+        "fan3",
+        1,
+        0
+      ]
+    ],
+    "switches": [
+      {
+        "id": "relay",
+        "position": {
+          "x": 284.9760052441769,
+          "y": 168.00891280109948
+        },
+        "radius": 20.0,
+        "delay": 1.153749999999996
+      }
+    ],
+    "checkpoints": [
+      {
+        "id": "delivery-ring",
+        "position": {
+          "x": 139.41278104021106,
+          "y": 296.25813239768394
+        },
+        "radius": 18.0
+      }
+    ],
+    "requiredCheckpointIds": [
+      "delivery-ring"
+    ],
+    "hints": [
+      "Aim for the cup near the right side. The starting arrangement sends the biscuit elsewhere.",
+      "The belt should act before the bounce pad. Each piece has a part in this delivery.",
+      "Move the fan from spot 3 to spot 2, then watch its next run."
+    ],
+    "decision": "Reroute the belt and bounce pad and fan delivery toward the new cup on the right; the old arrangement misses it.",
+    "authoring": {
+      "family": "mixed",
+      "sourceCampaignId": 137,
+      "sourceSolution": [
+        [
+          "belt1",
+          0,
+          3
+        ],
+        [
+          "bumper2",
+          1,
+          0
+        ],
+        [
+          "fan3",
+          2,
+          1
+        ]
+      ],
+      "originalGoal": [
+        178.9239854324896,
+        440.0,
+        68.0,
+        34.0
+      ],
+      "minimumGoalDisplacement": 65,
+      "validatedFrameRates": [
+        30,
+        60,
+        120
+      ],
+      "sourcePerturbation": 1.5
+    }
+  },
+  {
+    "id": 1026,
+    "title": "Carnival crossing",
+    "subtitle": "Reroute the ramp and spring and fan delivery toward the new cup on the right; the old arrangement misses it.",
+    "worldIndex": 5,
+    "parTime": 4.0,
+    "source": {
+      "x": 95.0,
+      "y": 45.0
+    },
+    "sourceVelocity": {
+      "x": 0.0,
+      "y": 0.0
+    },
+    "goal": [
+      319.13387855602673,
+      340.0,
+      68.0,
+      34.0
+    ],
+    "fixedParts": [
+      {
+        "id": "shelf-one",
+        "kind": "ramp",
+        "position": {
+          "x": 270.0,
+          "y": 120.0
+        },
+        "rotation": 0.0,
+        "length": 125.0,
+        "strength": 560.0
+      },
+      {
+        "id": "shelf-two",
+        "kind": "ramp",
+        "position": {
+          "x": 145.0,
+          "y": 385.0
+        },
+        "rotation": 0.0,
+        "length": 90.0,
+        "strength": 560.0
+      },
+      {
+        "id": "shutter",
+        "kind": "gate",
+        "position": {
+          "x": 151.89014168490806,
+          "y": 199.3546020609619
+        },
+        "rotation": 2.218370593164145,
+        "length": 120.0,
+        "strength": 560.0,
+        "switchId": "relay"
+      }
+    ],
+    "gadgets": [
+      {
+        "id": "ramp1",
+        "kind": "ramp",
+        "length": 112.0,
+        "angles": [
+          -0.65,
+          -0.3,
+          0.3,
+          0.65
+        ],
+        "strength": 70.0
+      },
+      {
+        "id": "spring2",
+        "kind": "spring",
+        "length": 86.0,
+        "angles": [
+          -0.3,
+          -0.12,
+          0.12,
+          0.3
+        ],
+        "strength": 70.0
+      },
+      {
+        "id": "fan3",
+        "kind": "fan",
+        "length": 112.0,
+        "angles": [
+          -1.57,
+          -0.78,
+          0.0,
+          0.78,
+          1.57,
+          3.14
+        ],
+        "strength": 700.0,
+        "switchId": "relay"
+      }
+    ],
+    "sockets": [
+      {
+        "x": 100.0,
+        "y": 175.0
+      },
+      {
+        "x": 240.0,
+        "y": 290.0
+      },
+      {
+        "x": 320.0,
+        "y": 385.0
+      },
+      {
+        "x": 55.0,
+        "y": 345.0
+      },
+      {
+        "x": 300.0,
+        "y": 150.0
+      }
+    ],
+    "initialPlacements": [
+      [
+        "ramp1",
+        0,
+        3
+      ],
+      [
+        "spring2",
+        1,
+        1
+      ],
+      [
+        "fan3",
+        4,
+        5
+      ]
+    ],
+    "solution": [
+      [
+        "ramp1",
+        0,
+        3
+      ],
+      [
+        "spring2",
+        1,
+        1
+      ],
+      [
+        "fan3",
+        4,
+        4
+      ]
+    ],
+    "switches": [
+      {
+        "id": "relay",
+        "position": {
+          "x": 122.6176640019798,
+          "y": 174.09020127091915
+        },
+        "radius": 20.0,
+        "delay": 0.0
+      }
+    ],
+    "checkpoints": [],
+    "requiredCheckpointIds": [],
+    "hints": [
+      "Aim for the raised cup near the right side. The starting arrangement sends the biscuit elsewhere.",
+      "The ramp should act before the fan. Each piece has a part in this delivery.",
+      "Turn the fan at spot 5 to 90°, then watch its exit."
+    ],
+    "decision": "Reroute the ramp and spring and fan delivery toward the new cup on the right; the old arrangement misses it.",
+    "authoring": {
+      "family": "mixed",
+      "sourceCampaignId": 138,
+      "sourceSolution": [
+        [
+          "ramp1",
+          0,
+          3
+        ],
+        [
+          "spring2",
+          1,
+          1
+        ],
+        [
+          "fan3",
+          4,
+          5
+        ]
+      ],
+      "originalGoal": [
+        214.71597980935306,
+        440.0,
+        68.0,
+        34.0
+      ],
+      "minimumGoalDisplacement": 65,
+      "validatedFrameRates": [
+        30,
+        60,
+        120
+      ],
+      "sourcePerturbation": 1.5
+    }
+  },
+  {
+    "id": 1027,
+    "title": "A different finale",
+    "subtitle": "Reroute the ramp and bounce pad and fan delivery toward the new cup on the left; the old arrangement misses it.",
+    "worldIndex": 4,
+    "parTime": 4.0,
+    "source": {
+      "x": 300.0,
+      "y": 45.0
+    },
+    "sourceVelocity": {
+      "x": 0.0,
+      "y": 0.0
+    },
+    "goal": [
+      163.65812333130984,
+      340.0,
+      68.0,
+      34.0
+    ],
+    "fixedParts": [],
+    "gadgets": [
+      {
+        "id": "ramp1",
+        "kind": "ramp",
+        "length": 112.0,
+        "angles": [
+          -0.65,
+          -0.3,
+          0.3,
+          0.65
+        ],
+        "strength": 70.0
+      },
+      {
+        "id": "bumper2",
+        "kind": "bumper",
+        "length": 112.0,
+        "angles": [
+          -0.65,
+          -0.3,
+          0.3,
+          0.65
+        ],
+        "strength": 70.0
+      },
+      {
+        "id": "fan3",
+        "kind": "fan",
+        "length": 112.0,
+        "angles": [
+          -1.57,
+          -0.78,
+          0.0,
+          0.78,
+          1.57,
+          3.14
+        ],
+        "strength": 700.0
+      }
+    ],
+    "sockets": [
+      {
+        "x": 295.0,
+        "y": 175.0
+      },
+      {
+        "x": 175.0,
+        "y": 290.0
+      },
+      {
+        "x": 65.0,
+        "y": 370.0
+      },
+      {
+        "x": 310.0,
+        "y": 390.0
+      },
+      {
+        "x": 90.0,
+        "y": 150.0
+      }
+    ],
+    "initialPlacements": [
+      [
+        "ramp1",
+        0,
+        0
+      ],
+      [
+        "bumper2",
+        1,
+        2
+      ],
+      [
+        "fan3",
+        4,
+        3
+      ]
+    ],
+    "solution": [
+      [
+        "ramp1",
+        0,
+        0
+      ],
+      [
+        "bumper2",
+        2,
+        3
+      ],
+      [
+        "fan3",
+        1,
+        0
+      ]
+    ],
+    "switches": [],
+    "checkpoints": [
+      {
+        "id": "delivery-ring",
+        "position": {
+          "x": 209.1784377442527,
+          "y": 228.63477970717332
+        },
+        "radius": 18.0
+      }
+    ],
+    "requiredCheckpointIds": [
+      "delivery-ring"
+    ],
+    "hints": [
+      "Aim for the raised cup near the center. The starting arrangement sends the biscuit elsewhere.",
+      "The ramp should act before the bounce pad. Each piece has a part in this delivery.",
+      "Move the fan from spot 5 to spot 2, then watch its next run."
+    ],
+    "decision": "Reroute the ramp and bounce pad and fan delivery toward the new cup on the left; the old arrangement misses it.",
+    "authoring": {
+      "family": "mixed",
+      "sourceCampaignId": 116,
+      "sourceSolution": [
+        [
+          "ramp1",
+          0,
+          0
+        ],
+        [
+          "bumper2",
+          1,
+          2
+        ],
+        [
+          "fan3",
+          4,
+          3
+        ]
+      ],
+      "originalGoal": [
+        212.21285317306578,
+        440.0,
+        68.0,
+        34.0
+      ],
+      "minimumGoalDisplacement": 65,
+      "validatedFrameRates": [
+        30,
+        60,
+        120
+      ],
+      "sourcePerturbation": 1.5
+    }
+  },
+  {
+    "id": 1028,
+    "title": "The late arrival",
+    "subtitle": "Reroute the ramp and spring and fan delivery toward the new cup on the left; the old arrangement misses it.",
+    "worldIndex": 4,
+    "parTime": 9.0,
+    "source": {
+      "x": 85.0,
+      "y": 45.0
+    },
+    "sourceVelocity": {
+      "x": 0.0,
+      "y": 0.0
+    },
+    "goal": [
+      120.70708409543622,
+      340.0,
+      68.0,
+      34.0
+    ],
+    "fixedParts": [
+      {
+        "id": "sign-support",
+        "kind": "ramp",
+        "position": {
+          "x": 210.0,
+          "y": 365.0
+        },
+        "rotation": 1.5707963267948966,
+        "length": 120.0,
+        "strength": 560.0
+      },
+      {
+        "id": "shutter",
+        "kind": "gate",
+        "position": {
+          "x": 266.8558629759409,
+          "y": 379.4415038728858
+        },
+        "rotation": -0.6369064119975736,
+        "length": 120.0,
+        "strength": 560.0,
+        "switchId": "relay"
+      }
+    ],
+    "gadgets": [
+      {
+        "id": "ramp1",
+        "kind": "ramp",
+        "length": 112.0,
+        "angles": [
+          -0.65,
+          -0.3,
+          0.3,
+          0.65
+        ],
+        "strength": 70.0
+      },
+      {
+        "id": "spring2",
+        "kind": "spring",
+        "length": 86.0,
+        "angles": [
+          -0.3,
+          -0.12,
+          0.12,
+          0.3
+        ],
+        "strength": 70.0
+      },
+      {
+        "id": "fan3",
+        "kind": "fan",
+        "length": 112.0,
+        "angles": [
+          -1.57,
+          -0.78,
+          0.0,
+          0.78,
+          1.57,
+          3.14
+        ],
+        "strength": 700.0
+      }
+    ],
+    "sockets": [
+      {
+        "x": 90.0,
+        "y": 180.0
+      },
+      {
+        "x": 230.0,
+        "y": 295.0
+      },
+      {
+        "x": 315.0,
+        "y": 385.0
+      },
+      {
+        "x": 55.0,
+        "y": 345.0
+      },
+      {
+        "x": 300.0,
+        "y": 150.0
+      }
+    ],
+    "initialPlacements": [
+      [
+        "ramp1",
+        0,
+        2
+      ],
+      [
+        "spring2",
+        2,
+        1
+      ],
+      [
+        "fan3",
+        1,
+        4
+      ]
+    ],
+    "solution": [
+      [
+        "ramp1",
+        0,
+        2
+      ],
+      [
+        "spring2",
+        2,
+        0
+      ],
+      [
+        "fan3",
+        1,
+        3
+      ]
+    ],
+    "switches": [
+      {
+        "id": "relay",
+        "position": {
+          "x": 116.4252269020601,
+          "y": 175.60668055662978
+        },
+        "radius": 20.0,
+        "delay": 0.0
+      }
+    ],
+    "checkpoints": [
+      {
+        "id": "delivery-ring",
+        "position": {
+          "x": 260.6000503443721,
+          "y": 377.92256435248515
+        },
+        "radius": 18.0
+      }
+    ],
+    "requiredCheckpointIds": [
+      "delivery-ring"
+    ],
+    "hints": [
+      "Aim for the raised cup near the center. The starting arrangement sends the biscuit elsewhere.",
+      "The ramp should act before the spring. Each piece has a part in this delivery.",
+      "Turn the fan at spot 2 to 45°, then watch its exit."
+    ],
+    "decision": "Reroute the ramp and spring and fan delivery toward the new cup on the left; the old arrangement misses it.",
+    "authoring": {
+      "family": "mixed",
+      "sourceCampaignId": 117,
+      "sourceSolution": [
+        [
+          "ramp1",
+          0,
+          2
+        ],
+        [
+          "spring2",
+          2,
+          1
+        ],
+        [
+          "fan3",
+          1,
+          4
+        ]
+      ],
+      "originalGoal": [
+        208.0970432002518,
+        440.0,
+        68.0,
+        34.0
+      ],
+      "minimumGoalDisplacement": 65,
+      "validatedFrameRates": [
+        30,
+        60,
+        120
+      ],
+      "sourcePerturbation": 1.5
+    }
+  },
+  {
+    "id": 1029,
+    "title": "Three-piece reroute",
+    "subtitle": "Reroute the belt and bounce pad and fan delivery toward the new cup on the right; the old arrangement misses it.",
+    "worldIndex": 4,
+    "parTime": 5.0,
+    "source": {
+      "x": 310.0,
+      "y": 55.0
+    },
+    "sourceVelocity": {
+      "x": 0.0,
+      "y": 0.0
+    },
+    "goal": [
+      220.1770542153258,
+      380.0,
+      68.0,
+      34.0
+    ],
+    "fixedParts": [],
+    "gadgets": [
+      {
+        "id": "belt1",
+        "kind": "belt",
+        "length": 112.0,
+        "angles": [
+          0.0,
+          0.22,
+          -0.22,
+          3.14
+        ],
+        "strength": 125.0
+      },
+      {
+        "id": "bumper2",
+        "kind": "bumper",
+        "length": 112.0,
+        "angles": [
+          -0.65,
+          -0.3,
+          0.3,
+          0.65
+        ],
+        "strength": 70.0
+      },
+      {
+        "id": "fan3",
+        "kind": "fan",
+        "length": 112.0,
+        "angles": [
+          -1.57,
+          -0.78,
+          0.0,
+          0.78,
+          1.57,
+          3.14
+        ],
+        "strength": 700.0
+      }
+    ],
+    "sockets": [
+      {
+        "x": 305.0,
+        "y": 185.0
+      },
+      {
+        "x": 180.0,
+        "y": 295.0
+      },
+      {
+        "x": 65.0,
+        "y": 370.0
+      },
+      {
+        "x": 315.0,
+        "y": 390.0
+      },
+      {
+        "x": 90.0,
+        "y": 155.0
+      }
+    ],
+    "initialPlacements": [
+      [
+        "belt1",
+        0,
+        3
+      ],
+      [
+        "bumper2",
+        2,
+        2
+      ],
+      [
+        "fan3",
+        1,
+        0
+      ]
+    ],
+    "solution": [
+      [
+        "belt1",
+        0,
+        3
+      ],
+      [
+        "bumper2",
+        2,
+        3
+      ],
+      [
+        "fan3",
+        1,
+        0
+      ]
+    ],
+    "switches": [],
+    "checkpoints": [
+      {
+        "id": "delivery-ring",
+        "position": {
+          "x": 89.53333764985798,
+          "y": 251.0592320541003
+        },
+        "radius": 18.0
+      }
+    ],
+    "requiredCheckpointIds": [
+      "delivery-ring"
+    ],
+    "hints": [
+      "Aim for the cup near the center. The starting arrangement sends the biscuit elsewhere.",
+      "The belt should act before the bounce pad. Each piece has a part in this delivery.",
+      "Turn the bounce pad at spot 3 to 37°, then watch its exit."
+    ],
+    "decision": "Reroute the belt and bounce pad and fan delivery toward the new cup on the right; the old arrangement misses it.",
+    "authoring": {
+      "family": "mixed",
+      "sourceCampaignId": 118,
+      "sourceSolution": [
+        [
+          "belt1",
+          0,
+          3
+        ],
+        [
+          "bumper2",
+          2,
+          2
+        ],
+        [
+          "fan3",
+          1,
+          0
+        ]
+      ],
+      "originalGoal": [
+        146.44647920710156,
+        440.0,
+        68.0,
+        34.0
+      ],
+      "minimumGoalDisplacement": 65,
+      "validatedFrameRates": [
+        30,
+        60,
+        120
+      ],
+      "sourcePerturbation": 1.5
+    }
+  },
+  {
+    "id": 1030,
+    "title": "Last little surprise",
+    "subtitle": "Reroute the belt and bounce pad and fan delivery toward the new cup on the right; the old arrangement misses it.",
+    "worldIndex": 5,
+    "parTime": 5.0,
+    "source": {
+      "x": 90.0,
+      "y": 50.0
+    },
+    "sourceVelocity": {
+      "x": 0.0,
+      "y": 0.0
+    },
+    "goal": [
+      300.4859935786251,
+      380.0,
+      68.0,
+      34.0
+    ],
+    "fixedParts": [
+      {
+        "id": "upper-edge",
+        "kind": "ramp",
+        "position": {
+          "x": 270.0,
+          "y": 115.0
+        },
+        "rotation": 0.0,
+        "length": 130.0,
+        "strength": 560.0
+      },
+      {
+        "id": "lower-edge",
+        "kind": "ramp",
+        "position": {
+          "x": 140.0,
+          "y": 390.0
+        },
+        "rotation": 0.0,
+        "length": 90.0,
+        "strength": 560.0
+      },
+      {
+        "id": "shutter",
+        "kind": "gate",
+        "position": {
+          "x": 292.4596120442108,
+          "y": 328.2357274193192
+        },
+        "rotation": -1.5119548121167834,
+        "length": 120.0,
+        "strength": 560.0,
+        "switchId": "relay"
+      }
+    ],
+    "gadgets": [
+      {
+        "id": "belt1",
+        "kind": "belt",
+        "length": 112.0,
+        "angles": [
+          0.0,
+          0.22,
+          -0.22,
+          3.14
+        ],
+        "strength": 125.0
+      },
+      {
+        "id": "bumper2",
+        "kind": "bumper",
+        "length": 112.0,
+        "angles": [
+          -0.65,
+          -0.3,
+          0.3,
+          0.65
+        ],
+        "strength": 70.0
+      },
+      {
+        "id": "fan3",
+        "kind": "fan",
+        "length": 112.0,
+        "angles": [
+          -1.57,
+          -0.78,
+          0.0,
+          0.78,
+          1.57,
+          3.14
+        ],
+        "strength": 700.0
+      }
+    ],
+    "sockets": [
+      {
+        "x": 95.0,
+        "y": 180.0
+      },
+      {
+        "x": 235.0,
+        "y": 295.0
+      },
+      {
+        "x": 315.0,
+        "y": 385.0
+      },
+      {
+        "x": 55.0,
+        "y": 345.0
+      },
+      {
+        "x": 300.0,
+        "y": 150.0
+      }
+    ],
+    "initialPlacements": [
+      [
+        "belt1",
+        0,
+        0
+      ],
+      [
+        "bumper2",
+        1,
+        0
+      ],
+      [
+        "fan3",
+        3,
+        0
+      ]
+    ],
+    "solution": [
+      [
+        "belt1",
+        0,
+        0
+      ],
+      [
+        "bumper2",
+        1,
+        2
+      ],
+      [
+        "fan3",
+        4,
+        4
+      ]
+    ],
+    "switches": [
+      {
+        "id": "relay",
+        "position": {
+          "x": 129.55660896021757,
+          "y": 167.985
+        },
+        "radius": 20.0,
+        "delay": 1.3324999999999954
+      }
+    ],
+    "checkpoints": [
+      {
+        "id": "delivery-ring",
+        "position": {
+          "x": 285.53069519048717,
+          "y": 266.5378862644596
+        },
+        "radius": 18.0
+      }
+    ],
+    "requiredCheckpointIds": [
+      "delivery-ring"
+    ],
+    "hints": [
+      "Aim for the cup near the right side. The starting arrangement sends the biscuit elsewhere.",
+      "The belt should act before the fan. Each piece has a part in this delivery.",
+      "Turn the bounce pad at spot 2 to 17°, then watch its exit."
+    ],
+    "decision": "Reroute the belt and bounce pad and fan delivery toward the new cup on the right; the old arrangement misses it.",
+    "authoring": {
+      "family": "mixed",
+      "sourceCampaignId": 142,
+      "sourceSolution": [
+        [
+          "belt1",
+          0,
+          0
+        ],
+        [
+          "bumper2",
+          2,
+          0
+        ],
+        [
+          "fan3",
+          1,
+          0
+        ]
+      ],
+      "originalGoal": [
+        195.413196066499,
+        440.0,
+        68.0,
+        34.0
+      ],
+      "minimumGoalDisplacement": 65,
+      "validatedFrameRates": [
+        30,
+        60,
+        120
+      ],
+      "sourcePerturbation": 1.5
+    }
+  }
+]

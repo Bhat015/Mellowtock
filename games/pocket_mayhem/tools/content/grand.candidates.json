@@ -1,0 +1,3594 @@
+[
+  {
+    "id": 121,
+    "title": "A familiar idea",
+    "subtitle": "Use the spring route to activate a fan only when the biscuit needs it.",
+    "worldIndex": 5,
+    "parTime": 4.0,
+    "source": {
+      "x": 105.0,
+      "y": 45.0
+    },
+    "sourceVelocity": {
+      "x": 0.0,
+      "y": 0.0
+    },
+    "goal": [
+      170.64865534381283,
+      440.0,
+      68.0,
+      34.0
+    ],
+    "fixedParts": [
+      {
+        "id": "shutter",
+        "kind": "gate",
+        "position": {
+          "x": 232.1859881754315,
+          "y": 142.79076340648942
+        },
+        "rotation": 2.950158541868865,
+        "length": 120.0,
+        "strength": 560.0,
+        "switchId": "relay"
+      }
+    ],
+    "gadgets": [
+      {
+        "id": "spring1",
+        "kind": "spring",
+        "length": 86.0,
+        "angles": [
+          -0.3,
+          -0.12,
+          0.12,
+          0.3
+        ],
+        "strength": 70.0
+      },
+      {
+        "id": "fan2",
+        "kind": "fan",
+        "length": 112.0,
+        "angles": [
+          -1.57,
+          -0.78,
+          0.0,
+          0.78,
+          1.57,
+          3.14
+        ],
+        "strength": 700.0,
+        "switchId": "relay"
+      }
+    ],
+    "sockets": [
+      {
+        "x": 105.0,
+        "y": 190.0
+      },
+      {
+        "x": 245.0,
+        "y": 305.0
+      },
+      {
+        "x": 315.0,
+        "y": 185.0
+      },
+      {
+        "x": 65.0,
+        "y": 375.0
+      }
+    ],
+    "initialPlacements": [
+      [
+        "spring1",
+        0,
+        0
+      ],
+      [
+        "fan2",
+        1,
+        0
+      ]
+    ],
+    "solution": [
+      [
+        "spring1",
+        0,
+        2
+      ],
+      [
+        "fan2",
+        2,
+        5
+      ]
+    ],
+    "switches": [
+      {
+        "id": "relay",
+        "position": {
+          "x": 221.8894461383833,
+          "y": 103.72833998895125
+        },
+        "radius": 20.0,
+        "delay": 0.0
+      }
+    ],
+    "checkpoints": [],
+    "requiredCheckpointIds": [],
+    "hints": [
+      "Use the spring route to activate a fan only when the biscuit needs it.",
+      "Watch how the spring sends the biscuit toward the next part of the route.",
+      "Try spring at spot 1, aimed 7°. Then follow the rest of the route."
+    ],
+    "decision": "Use the spring route to activate a fan only when the biscuit needs it."
+  },
+  {
+    "id": 122,
+    "title": "The awakened breeze",
+    "subtitle": "The ramp route touches the switch that powers the later fan.",
+    "worldIndex": 5,
+    "parTime": 3.0,
+    "source": {
+      "x": 300.0,
+      "y": 50.0
+    },
+    "sourceVelocity": {
+      "x": 0.0,
+      "y": 0.0
+    },
+    "goal": [
+      133.42832978755428,
+      440.0,
+      68.0,
+      34.0
+    ],
+    "fixedParts": [
+      {
+        "id": "workshop-roof",
+        "kind": "ramp",
+        "position": {
+          "x": 130.0,
+          "y": 135.0
+        },
+        "rotation": 0.0,
+        "length": 150.0,
+        "strength": 560.0
+      },
+      {
+        "id": "shutter",
+        "kind": "gate",
+        "position": {
+          "x": 179.14593451906876,
+          "y": 289.950362332655
+        },
+        "rotation": 3.5051111016119663,
+        "length": 120.0,
+        "strength": 560.0,
+        "switchId": "relay"
+      }
+    ],
+    "gadgets": [
+      {
+        "id": "ramp1",
+        "kind": "ramp",
+        "length": 112.0,
+        "angles": [
+          -0.65,
+          -0.3,
+          0.3,
+          0.65
+        ],
+        "strength": 70.0
+      },
+      {
+        "id": "fan2",
+        "kind": "fan",
+        "length": 112.0,
+        "angles": [
+          -1.57,
+          -0.78,
+          0.0,
+          0.78,
+          1.57,
+          3.14
+        ],
+        "strength": 700.0,
+        "switchId": "relay"
+      }
+    ],
+    "sockets": [
+      {
+        "x": 295.0,
+        "y": 185.0
+      },
+      {
+        "x": 175.0,
+        "y": 300.0
+      },
+      {
+        "x": 65.0,
+        "y": 190.0
+      },
+      {
+        "x": 310.0,
+        "y": 390.0
+      }
+    ],
+    "initialPlacements": [
+      [
+        "ramp1",
+        0,
+        1
+      ],
+      [
+        "fan2",
+        1,
+        0
+      ]
+    ],
+    "solution": [
+      [
+        "ramp1",
+        0,
+        0
+      ],
+      [
+        "fan2",
+        1,
+        2
+      ]
+    ],
+    "switches": [
+      {
+        "id": "relay",
+        "position": {
+          "x": 226.6963837021939,
+          "y": 223.30643073782107
+        },
+        "radius": 20.0,
+        "delay": 0.0
+      }
+    ],
+    "checkpoints": [],
+    "requiredCheckpointIds": [],
+    "hints": [
+      "The ramp route touches the switch that powers the later fan.",
+      "Watch how the ramp sends the biscuit toward the next part of the route.",
+      "Try ramp at spot 1, aimed -37°. Then follow the rest of the route."
+    ],
+    "decision": "The ramp route touches the switch that powers the later fan."
+  },
+  {
+    "id": 123,
+    "title": "Two little releases",
+    "subtitle": "Touch both switches to clear their separate shutters before delivery.",
+    "worldIndex": 5,
+    "parTime": 4.0,
+    "source": {
+      "x": 290.0,
+      "y": 45.0
+    },
+    "sourceVelocity": {
+      "x": 0.0,
+      "y": 0.0
+    },
+    "goal": [
+      129.83755688837007,
+      440.0,
+      68.0,
+      34.0
+    ],
+    "fixedParts": [
+      {
+        "id": "shutter",
+        "kind": "gate",
+        "position": {
+          "x": 225.0186247972708,
+          "y": 178.41926748613002
+        },
+        "rotation": 4.5781250643166445,
+        "length": 120.0,
+        "strength": 560.0,
+        "switchId": "relay"
+      },
+      {
+        "id": "shutter2",
+        "kind": "gate",
+        "position": {
+          "x": 132.5593115566295,
+          "y": 339.7525931090815
+        },
+        "rotation": 3.430192833072617,
+        "length": 110.0,
+        "strength": 560.0,
+        "switchId": "relay2"
+      }
+    ],
+    "gadgets": [
+      {
+        "id": "belt1",
+        "kind": "belt",
+        "length": 112.0,
+        "angles": [
+          0.0,
+          0.22,
+          -0.22,
+          3.14
+        ],
+        "strength": 125.0
+      },
+      {
+        "id": "ramp2",
+        "kind": "ramp",
+        "length": 112.0,
+        "angles": [
+          -0.65,
+          -0.3,
+          0.3,
+          0.65
+        ],
+        "strength": 70.0
+      }
+    ],
+    "sockets": [
+      {
+        "x": 285.0,
+        "y": 190.0
+      },
+      {
+        "x": 160.0,
+        "y": 300.0
+      },
+      {
+        "x": 65.0,
+        "y": 370.0
+      },
+      {
+        "x": 315.0,
+        "y": 390.0
+      }
+    ],
+    "initialPlacements": [
+      [
+        "belt1",
+        0,
+        0
+      ],
+      [
+        "ramp2",
+        1,
+        0
+      ]
+    ],
+    "solution": [
+      [
+        "belt1",
+        0,
+        3
+      ],
+      [
+        "ramp2",
+        2,
+        1
+      ]
+    ],
+    "switches": [
+      {
+        "id": "relay",
+        "position": {
+          "x": 289.2889999878746,
+          "y": 174.90972624768347
+        },
+        "radius": 20.0,
+        "delay": 0.48749999999999827
+      },
+      {
+        "id": "relay2",
+        "position": {
+          "x": 184.8774090277075,
+          "y": 211.81651010916173
+        },
+        "radius": 18.0,
+        "delay": 0.0
+      }
+    ],
+    "checkpoints": [],
+    "requiredCheckpointIds": [],
+    "hints": [
+      "Touch both switches to clear their separate shutters before delivery.",
+      "Watch how the belt sends the biscuit toward the next part of the route.",
+      "Try belt at spot 1, aimed 180°. Then follow the rest of the route."
+    ],
+    "decision": "Touch both switches to clear their separate shutters before delivery."
+  },
+  {
+    "id": 124,
+    "title": "The return circuit",
+    "subtitle": "A spring return activates its fan before entering the marked delivery route.",
+    "worldIndex": 5,
+    "parTime": 4.0,
+    "source": {
+      "x": 310.0,
+      "y": 55.0
+    },
+    "sourceVelocity": {
+      "x": 0.0,
+      "y": 0.0
+    },
+    "goal": [
+      140.75698966660903,
+      440.0,
+      68.0,
+      34.0
+    ],
+    "fixedParts": [
+      {
+        "id": "circuit-post",
+        "kind": "ramp",
+        "position": {
+          "x": 225.0,
+          "y": 350.0
+        },
+        "rotation": 1.5707963267948966,
+        "length": 130.0,
+        "strength": 560.0
+      },
+      {
+        "id": "shutter",
+        "kind": "gate",
+        "position": {
+          "x": 188.18396664989677,
+          "y": 160.02443995001124
+        },
+        "rotation": 3.2149211307857075,
+        "length": 120.0,
+        "strength": 560.0,
+        "switchId": "relay"
+      }
+    ],
+    "gadgets": [
+      {
+        "id": "spring1",
+        "kind": "spring",
+        "length": 86.0,
+        "angles": [
+          -0.3,
+          -0.12,
+          0.12,
+          0.3
+        ],
+        "strength": 70.0
+      },
+      {
+        "id": "fan2",
+        "kind": "fan",
+        "length": 112.0,
+        "angles": [
+          -1.57,
+          -0.78,
+          0.0,
+          0.78,
+          1.57,
+          3.14
+        ],
+        "strength": 700.0,
+        "switchId": "relay"
+      }
+    ],
+    "sockets": [
+      {
+        "x": 305.0,
+        "y": 200.0
+      },
+      {
+        "x": 175.0,
+        "y": 310.0
+      },
+      {
+        "x": 65.0,
+        "y": 185.0
+      },
+      {
+        "x": 310.0,
+        "y": 390.0
+      }
+    ],
+    "initialPlacements": [
+      [
+        "spring1",
+        0,
+        0
+      ],
+      [
+        "fan2",
+        1,
+        0
+      ]
+    ],
+    "solution": [
+      [
+        "spring1",
+        0,
+        1
+      ],
+      [
+        "fan2",
+        2,
+        1
+      ]
+    ],
+    "switches": [
+      {
+        "id": "relay",
+        "position": {
+          "x": 207.4207432358246,
+          "y": 73.28760313554943
+        },
+        "radius": 20.0,
+        "delay": 0.0
+      }
+    ],
+    "checkpoints": [
+      {
+        "id": "delivery-ring",
+        "position": {
+          "x": 221.94716394058986,
+          "y": 47.55385476892209
+        },
+        "radius": 18.0
+      }
+    ],
+    "requiredCheckpointIds": [
+      "delivery-ring"
+    ],
+    "hints": [
+      "A spring return activates its fan before entering the marked delivery route.",
+      "Watch how the spring sends the biscuit toward the next part of the route.",
+      "Try spring at spot 1, aimed -7°. Then follow the rest of the route."
+    ],
+    "decision": "A spring return activates its fan before entering the marked delivery route."
+  },
+  {
+    "id": 125,
+    "title": "Rubber and ribbon",
+    "subtitle": "A belt and rubber pad prepare the path through two latched shutters.",
+    "worldIndex": 5,
+    "parTime": 5.0,
+    "source": {
+      "x": 100.0,
+      "y": 45.0
+    },
+    "sourceVelocity": {
+      "x": 0.0,
+      "y": 0.0
+    },
+    "goal": [
+      100.2273299673306,
+      440.0,
+      68.0,
+      34.0
+    ],
+    "fixedParts": [
+      {
+        "id": "shutter",
+        "kind": "gate",
+        "position": {
+          "x": 242.62458364961978,
+          "y": 293.0149326885657
+        },
+        "rotation": -0.26797197369486847,
+        "length": 120.0,
+        "strength": 560.0,
+        "switchId": "relay"
+      },
+      {
+        "id": "shutter2",
+        "kind": "gate",
+        "position": {
+          "x": 160.11627321230895,
+          "y": 302.5398719501519
+        },
+        "rotation": 3.3875827443363464,
+        "length": 110.0,
+        "strength": 560.0,
+        "switchId": "relay2"
+      }
+    ],
+    "gadgets": [
+      {
+        "id": "belt1",
+        "kind": "belt",
+        "length": 112.0,
+        "angles": [
+          0.0,
+          0.22,
+          -0.22,
+          3.14
+        ],
+        "strength": 125.0
+      },
+      {
+        "id": "bumper2",
+        "kind": "bumper",
+        "length": 112.0,
+        "angles": [
+          -0.65,
+          -0.3,
+          0.3,
+          0.65
+        ],
+        "strength": 70.0
+      }
+    ],
+    "sockets": [
+      {
+        "x": 105.0,
+        "y": 190.0
+      },
+      {
+        "x": 245.0,
+        "y": 310.0
+      },
+      {
+        "x": 315.0,
+        "y": 185.0
+      },
+      {
+        "x": 65.0,
+        "y": 375.0
+      }
+    ],
+    "initialPlacements": [
+      [
+        "belt1",
+        0,
+        3
+      ],
+      [
+        "bumper2",
+        1,
+        0
+      ]
+    ],
+    "solution": [
+      [
+        "belt1",
+        0,
+        0
+      ],
+      [
+        "bumper2",
+        1,
+        1
+      ]
+    ],
+    "switches": [
+      {
+        "id": "relay",
+        "position": {
+          "x": 110.56752400925714,
+          "y": 177.985
+        },
+        "radius": 20.0,
+        "delay": 0.7149999999999976
+      },
+      {
+        "id": "relay2",
+        "position": {
+          "x": 206.32684905703843,
+          "y": 219.92813124416588
+        },
+        "radius": 18.0,
+        "delay": 0.0
+      }
+    ],
+    "checkpoints": [],
+    "requiredCheckpointIds": [],
+    "hints": [
+      "A belt and rubber pad prepare the path through two latched shutters.",
+      "Watch how the belt sends the biscuit toward the next part of the route.",
+      "Try belt at spot 1, aimed 0°. Then follow the rest of the route."
+    ],
+    "decision": "A belt and rubber pad prepare the path through two latched shutters."
+  },
+  {
+    "id": 126,
+    "title": "The first cause",
+    "subtitle": "Find the first useful contact in the ramp, spring and fan sequence.",
+    "worldIndex": 5,
+    "parTime": 5.0,
+    "source": {
+      "x": 295.0,
+      "y": 45.0
+    },
+    "sourceVelocity": {
+      "x": 0.0,
+      "y": 0.0
+    },
+    "goal": [
+      202.3236114827592,
+      440.0,
+      68.0,
+      34.0
+    ],
+    "fixedParts": [
+      {
+        "id": "cause-post",
+        "kind": "ramp",
+        "position": {
+          "x": 210.0,
+          "y": 125.0
+        },
+        "rotation": 1.5707963267948966,
+        "length": 95.0,
+        "strength": 560.0
+      },
+      {
+        "id": "shutter",
+        "kind": "gate",
+        "position": {
+          "x": 239.58960765118442,
+          "y": 219.39638119313287
+        },
+        "rotation": 3.463839611132659,
+        "length": 120.0,
+        "strength": 560.0,
+        "switchId": "relay"
+      }
+    ],
+    "gadgets": [
+      {
+        "id": "ramp1",
+        "kind": "ramp",
+        "length": 112.0,
+        "angles": [
+          -0.65,
+          -0.3,
+          0.3,
+          0.65
+        ],
+        "strength": 70.0
+      },
+      {
+        "id": "spring2",
+        "kind": "spring",
+        "length": 86.0,
+        "angles": [
+          -0.3,
+          -0.12,
+          0.12,
+          0.3
+        ],
+        "strength": 70.0
+      },
+      {
+        "id": "fan3",
+        "kind": "fan",
+        "length": 112.0,
+        "angles": [
+          -1.57,
+          -0.78,
+          0.0,
+          0.78,
+          1.57,
+          3.14
+        ],
+        "strength": 700.0
+      }
+    ],
+    "sockets": [
+      {
+        "x": 290.0,
+        "y": 175.0
+      },
+      {
+        "x": 175.0,
+        "y": 290.0
+      },
+      {
+        "x": 65.0,
+        "y": 365.0
+      },
+      {
+        "x": 310.0,
+        "y": 390.0
+      },
+      {
+        "x": 90.0,
+        "y": 150.0
+      }
+    ],
+    "initialPlacements": [
+      [
+        "ramp1",
+        0,
+        0
+      ],
+      [
+        "spring2",
+        1,
+        0
+      ],
+      [
+        "fan3",
+        2,
+        0
+      ]
+    ],
+    "solution": [
+      [
+        "ramp1",
+        0,
+        0
+      ],
+      [
+        "spring2",
+        1,
+        2
+      ],
+      [
+        "fan3",
+        4,
+        3
+      ]
+    ],
+    "switches": [
+      {
+        "id": "relay",
+        "position": {
+          "x": 216.20587598476115,
+          "y": 219.63449260199857
+        },
+        "radius": 20.0,
+        "delay": 0.0
+      }
+    ],
+    "checkpoints": [],
+    "requiredCheckpointIds": [],
+    "hints": [
+      "Find the first useful contact in the ramp, spring and fan sequence.",
+      "Watch how the spring sends the biscuit toward the next part of the route.",
+      "Try spring at spot 2, aimed 7°. Then follow the rest of the route."
+    ],
+    "decision": "Find the first useful contact in the ramp, spring and fan sequence."
+  },
+  {
+    "id": 127,
+    "title": "A fan worth waking",
+    "subtitle": "The spring must reach the switch before its supporting fan can push.",
+    "worldIndex": 5,
+    "parTime": 4.0,
+    "source": {
+      "x": 85.0,
+      "y": 100.0
+    },
+    "sourceVelocity": {
+      "x": 0.0,
+      "y": 0.0
+    },
+    "goal": [
+      135.20350018454965,
+      440.0,
+      68.0,
+      34.0
+    ],
+    "fixedParts": [
+      {
+        "id": "shutter",
+        "kind": "gate",
+        "position": {
+          "x": 207.3752038173305,
+          "y": 173.51597629048075
+        },
+        "rotation": 3.0320560340583134,
+        "length": 120.0,
+        "strength": 560.0,
+        "switchId": "relay"
+      }
+    ],
+    "gadgets": [
+      {
+        "id": "spring1",
+        "kind": "spring",
+        "length": 86.0,
+        "angles": [
+          -0.3,
+          -0.12,
+          0.12,
+          0.3
+        ],
+        "strength": 70.0
+      },
+      {
+        "id": "fan2",
+        "kind": "fan",
+        "length": 112.0,
+        "angles": [
+          -1.57,
+          -0.78,
+          0.0,
+          0.78,
+          1.57,
+          3.14
+        ],
+        "strength": 700.0,
+        "switchId": "relay"
+      }
+    ],
+    "sockets": [
+      {
+        "x": 85.0,
+        "y": 250.0
+      },
+      {
+        "x": 310.0,
+        "y": 200.0
+      },
+      {
+        "x": 200.0,
+        "y": 140.0
+      },
+      {
+        "x": 65.0,
+        "y": 380.0
+      }
+    ],
+    "initialPlacements": [
+      [
+        "spring1",
+        0,
+        0
+      ],
+      [
+        "fan2",
+        1,
+        0
+      ]
+    ],
+    "solution": [
+      [
+        "spring1",
+        0,
+        2
+      ],
+      [
+        "fan2",
+        1,
+        5
+      ]
+    ],
+    "switches": [
+      {
+        "id": "relay",
+        "position": {
+          "x": 193.45260108201438,
+          "y": 123.80767236948603
+        },
+        "radius": 20.0,
+        "delay": 0.0
+      }
+    ],
+    "checkpoints": [],
+    "requiredCheckpointIds": [],
+    "hints": [
+      "The spring must reach the switch before its supporting fan can push.",
+      "Watch how the spring sends the biscuit toward the next part of the route.",
+      "Try spring at spot 1, aimed 7°. Then follow the rest of the route."
+    ],
+    "decision": "The spring must reach the switch before its supporting fan can push."
+  },
+  {
+    "id": 128,
+    "title": "The upper machine",
+    "subtitle": "Reach the raised bowl through the belt and spring route, not a direct drop.",
+    "worldIndex": 5,
+    "parTime": 5.0,
+    "source": {
+      "x": 100.0,
+      "y": 60.0
+    },
+    "sourceVelocity": {
+      "x": 0.0,
+      "y": 0.0
+    },
+    "goal": [
+      318.059916531594,
+      375.0,
+      68.0,
+      34.0
+    ],
+    "fixedParts": [
+      {
+        "id": "upper-base",
+        "kind": "ramp",
+        "position": {
+          "x": 300.0,
+          "y": 435.0
+        },
+        "rotation": 0.0,
+        "length": 135.0,
+        "strength": 560.0
+      },
+      {
+        "id": "shutter",
+        "kind": "gate",
+        "position": {
+          "x": 276.42535279494024,
+          "y": 285.5152978066986
+        },
+        "rotation": 1.5791043526513457,
+        "length": 120.0,
+        "strength": 560.0,
+        "switchId": "relay"
+      }
+    ],
+    "gadgets": [
+      {
+        "id": "belt1",
+        "kind": "belt",
+        "length": 112.0,
+        "angles": [
+          0.0,
+          0.22,
+          -0.22,
+          3.14
+        ],
+        "strength": 125.0
+      },
+      {
+        "id": "spring2",
+        "kind": "spring",
+        "length": 86.0,
+        "angles": [
+          -0.3,
+          -0.12,
+          0.12,
+          0.3
+        ],
+        "strength": 70.0
+      }
+    ],
+    "sockets": [
+      {
+        "x": 105.0,
+        "y": 210.0
+      },
+      {
+        "x": 240.0,
+        "y": 305.0
+      },
+      {
+        "x": 320.0,
+        "y": 190.0
+      },
+      {
+        "x": 60.0,
+        "y": 380.0
+      }
+    ],
+    "initialPlacements": [
+      [
+        "belt1",
+        0,
+        0
+      ],
+      [
+        "spring2",
+        1,
+        0
+      ]
+    ],
+    "solution": [
+      [
+        "belt1",
+        1,
+        0
+      ],
+      [
+        "spring2",
+        0,
+        2
+      ]
+    ],
+    "switches": [
+      {
+        "id": "relay",
+        "position": {
+          "x": 266.1849860151092,
+          "y": 288.2520582231557
+        },
+        "radius": 20.0,
+        "delay": 0.35
+      }
+    ],
+    "checkpoints": [
+      {
+        "id": "delivery-ring",
+        "position": {
+          "x": 221.7093831115109,
+          "y": 120.53769933109014
+        },
+        "radius": 18.0
+      }
+    ],
+    "requiredCheckpointIds": [
+      "delivery-ring"
+    ],
+    "hints": [
+      "Reach the raised bowl through the belt and spring route, not a direct drop.",
+      "Watch how the belt sends the biscuit toward the next part of the route.",
+      "Try belt at spot 2, aimed 0°. Then follow the rest of the route."
+    ],
+    "decision": "Reach the raised bowl through the belt and spring route, not a direct drop."
+  },
+  {
+    "id": 129,
+    "title": "Cross the circuits",
+    "subtitle": "A spring and rubber pad reach both releases before the bowl.",
+    "worldIndex": 5,
+    "parTime": 6.0,
+    "source": {
+      "x": 90.0,
+      "y": 100.0
+    },
+    "sourceVelocity": {
+      "x": 0.0,
+      "y": 0.0
+    },
+    "goal": [
+      167.95303947352645,
+      440.0,
+      68.0,
+      34.0
+    ],
+    "fixedParts": [
+      {
+        "id": "shutter",
+        "kind": "gate",
+        "position": {
+          "x": 276.04953568529595,
+          "y": 159.11872315805536
+        },
+        "rotation": 2.7116061198788475,
+        "length": 120.0,
+        "strength": 560.0,
+        "switchId": "relay"
+      },
+      {
+        "id": "shutter2",
+        "kind": "gate",
+        "position": {
+          "x": 223.0372473090454,
+          "y": 246.94148550851747
+        },
+        "rotation": 3.2841301286305975,
+        "length": 110.0,
+        "strength": 560.0,
+        "switchId": "relay2"
+      }
+    ],
+    "gadgets": [
+      {
+        "id": "spring1",
+        "kind": "spring",
+        "length": 86.0,
+        "angles": [
+          -0.3,
+          -0.12,
+          0.12,
+          0.3
+        ],
+        "strength": 70.0
+      },
+      {
+        "id": "bumper2",
+        "kind": "bumper",
+        "length": 112.0,
+        "angles": [
+          -0.65,
+          -0.3,
+          0.3,
+          0.65
+        ],
+        "strength": 70.0
+      }
+    ],
+    "sockets": [
+      {
+        "x": 95.0,
+        "y": 190.0
+      },
+      {
+        "x": 235.0,
+        "y": 300.0
+      },
+      {
+        "x": 315.0,
+        "y": 185.0
+      },
+      {
+        "x": 55.0,
+        "y": 375.0
+      }
+    ],
+    "initialPlacements": [
+      [
+        "spring1",
+        0,
+        0
+      ],
+      [
+        "bumper2",
+        1,
+        0
+      ]
+    ],
+    "solution": [
+      [
+        "spring1",
+        3,
+        2
+      ],
+      [
+        "bumper2",
+        2,
+        1
+      ]
+    ],
+    "switches": [
+      {
+        "id": "relay",
+        "position": {
+          "x": 121.05038413603445,
+          "y": 251.81298505500968
+        },
+        "radius": 20.0,
+        "delay": 0.8287499999999972
+      },
+      {
+        "id": "relay2",
+        "position": {
+          "x": 260.35741559704695,
+          "y": 120.7441939430022
+        },
+        "radius": 18.0,
+        "delay": 0.0
+      }
+    ],
+    "checkpoints": [],
+    "requiredCheckpointIds": [],
+    "hints": [
+      "A spring and rubber pad reach both releases before the bowl.",
+      "Watch how the spring sends the biscuit toward the next part of the route.",
+      "Try spring at spot 4, aimed 7°. Then follow the rest of the route."
+    ],
+    "decision": "A spring and rubber pad reach both releases before the bowl."
+  },
+  {
+    "id": 130,
+    "title": "The open middle",
+    "subtitle": "The window through the workshop frame is the useful route to the switch.",
+    "worldIndex": 5,
+    "parTime": 4.0,
+    "source": {
+      "x": 90.0,
+      "y": 45.0
+    },
+    "sourceVelocity": {
+      "x": 0.0,
+      "y": 0.0
+    },
+    "goal": [
+      18.49740270685904,
+      440.0,
+      68.0,
+      34.0
+    ],
+    "fixedParts": [
+      {
+        "id": "frame-high",
+        "kind": "ramp",
+        "position": {
+          "x": 210.0,
+          "y": 110.0
+        },
+        "rotation": 1.5707963267948966,
+        "length": 125.0,
+        "strength": 560.0
+      },
+      {
+        "id": "frame-low",
+        "kind": "ramp",
+        "position": {
+          "x": 210.0,
+          "y": 395.0
+        },
+        "rotation": 1.5707963267948966,
+        "length": 115.0,
+        "strength": 560.0
+      },
+      {
+        "id": "shutter",
+        "kind": "gate",
+        "position": {
+          "x": 148.36071546884583,
+          "y": 222.77249631707423
+        },
+        "rotation": 3.6935942649293847,
+        "length": 120.0,
+        "strength": 560.0,
+        "switchId": "relay"
+      }
+    ],
+    "gadgets": [
+      {
+        "id": "bumper1",
+        "kind": "bumper",
+        "length": 112.0,
+        "angles": [
+          -0.65,
+          -0.3,
+          0.3,
+          0.65
+        ],
+        "strength": 70.0
+      },
+      {
+        "id": "fan2",
+        "kind": "fan",
+        "length": 112.0,
+        "angles": [
+          -1.57,
+          -0.78,
+          0.0,
+          0.78,
+          1.57,
+          3.14
+        ],
+        "strength": 700.0
+      }
+    ],
+    "sockets": [
+      {
+        "x": 95.0,
+        "y": 180.0
+      },
+      {
+        "x": 235.0,
+        "y": 295.0
+      },
+      {
+        "x": 315.0,
+        "y": 190.0
+      },
+      {
+        "x": 55.0,
+        "y": 375.0
+      }
+    ],
+    "initialPlacements": [
+      [
+        "bumper1",
+        0,
+        0
+      ],
+      [
+        "fan2",
+        1,
+        0
+      ]
+    ],
+    "solution": [
+      [
+        "bumper1",
+        0,
+        2
+      ],
+      [
+        "fan2",
+        2,
+        5
+      ]
+    ],
+    "switches": [
+      {
+        "id": "relay",
+        "position": {
+          "x": 101.98244817243737,
+          "y": 151.89659052492698
+        },
+        "radius": 20.0,
+        "delay": 0.0
+      }
+    ],
+    "checkpoints": [
+      {
+        "id": "delivery-ring",
+        "position": {
+          "x": 196.4366219766865,
+          "y": 130.99495200848784
+        },
+        "radius": 18.0
+      }
+    ],
+    "requiredCheckpointIds": [
+      "delivery-ring"
+    ],
+    "hints": [
+      "The window through the workshop frame is the useful route to the switch.",
+      "Watch how the bumper sends the biscuit toward the next part of the route.",
+      "Try bumper at spot 1, aimed 17°. Then follow the rest of the route."
+    ],
+    "decision": "The window through the workshop frame is the useful route to the switch."
+  },
+  {
+    "id": 131,
+    "title": "Belt-fed breeze",
+    "subtitle": "Let the belt reach the fan switch before relying on its airflow.",
+    "worldIndex": 5,
+    "parTime": 4.0,
+    "source": {
+      "x": 295.0,
+      "y": 45.0
+    },
+    "sourceVelocity": {
+      "x": 0.0,
+      "y": 0.0
+    },
+    "goal": [
+      215.82979343924663,
+      440.0,
+      68.0,
+      34.0
+    ],
+    "fixedParts": [
+      {
+        "id": "shutter",
+        "kind": "gate",
+        "position": {
+          "x": 206.79682578059982,
+          "y": 229.0264915719664
+        },
+        "rotation": 2.9413417365199814,
+        "length": 120.0,
+        "strength": 560.0,
+        "switchId": "relay"
+      }
+    ],
+    "gadgets": [
+      {
+        "id": "belt1",
+        "kind": "belt",
+        "length": 112.0,
+        "angles": [
+          0.0,
+          0.22,
+          -0.22,
+          3.14
+        ],
+        "strength": 125.0
+      },
+      {
+        "id": "fan2",
+        "kind": "fan",
+        "length": 112.0,
+        "angles": [
+          -1.57,
+          -0.78,
+          0.0,
+          0.78,
+          1.57,
+          3.14
+        ],
+        "strength": 700.0,
+        "switchId": "relay"
+      }
+    ],
+    "sockets": [
+      {
+        "x": 290.0,
+        "y": 180.0
+      },
+      {
+        "x": 170.0,
+        "y": 300.0
+      },
+      {
+        "x": 60.0,
+        "y": 190.0
+      },
+      {
+        "x": 305.0,
+        "y": 390.0
+      }
+    ],
+    "initialPlacements": [
+      [
+        "belt1",
+        0,
+        0
+      ],
+      [
+        "fan2",
+        1,
+        0
+      ]
+    ],
+    "solution": [
+      [
+        "belt1",
+        0,
+        3
+      ],
+      [
+        "fan2",
+        2,
+        2
+      ]
+    ],
+    "switches": [
+      {
+        "id": "relay",
+        "position": {
+          "x": 231.15260922052838,
+          "y": 168.27869259737108
+        },
+        "radius": 20.0,
+        "delay": 0.0
+      }
+    ],
+    "checkpoints": [],
+    "requiredCheckpointIds": [],
+    "hints": [
+      "Let the belt reach the fan switch before relying on its airflow.",
+      "Watch how the belt sends the biscuit toward the next part of the route.",
+      "Try belt at spot 1, aimed 180°. Then follow the rest of the route."
+    ],
+    "decision": "Let the belt reach the fan switch before relying on its airflow."
+  },
+  {
+    "id": 132,
+    "title": "The small grand machine",
+    "subtitle": "A belt, spring and fan complete one compact chain with a delayed release.",
+    "worldIndex": 5,
+    "parTime": 4.0,
+    "source": {
+      "x": 90.0,
+      "y": 45.0
+    },
+    "sourceVelocity": {
+      "x": 0.0,
+      "y": 0.0
+    },
+    "goal": [
+      17.557942090092006,
+      440.0,
+      68.0,
+      34.0
+    ],
+    "fixedParts": [
+      {
+        "id": "grand-post",
+        "kind": "ramp",
+        "position": {
+          "x": 210.0,
+          "y": 120.0
+        },
+        "rotation": 1.5707963267948966,
+        "length": 100.0,
+        "strength": 560.0
+      },
+      {
+        "id": "shutter",
+        "kind": "gate",
+        "position": {
+          "x": 243.02414060614817,
+          "y": 311.3163398055164
+        },
+        "rotation": 2.840605609001144,
+        "length": 120.0,
+        "strength": 560.0,
+        "switchId": "relay"
+      }
+    ],
+    "gadgets": [
+      {
+        "id": "belt1",
+        "kind": "belt",
+        "length": 112.0,
+        "angles": [
+          0.0,
+          0.22,
+          -0.22,
+          3.14
+        ],
+        "strength": 125.0
+      },
+      {
+        "id": "spring2",
+        "kind": "spring",
+        "length": 86.0,
+        "angles": [
+          -0.3,
+          -0.12,
+          0.12,
+          0.3
+        ],
+        "strength": 70.0
+      },
+      {
+        "id": "fan3",
+        "kind": "fan",
+        "length": 112.0,
+        "angles": [
+          -1.57,
+          -0.78,
+          0.0,
+          0.78,
+          1.57,
+          3.14
+        ],
+        "strength": 700.0
+      }
+    ],
+    "sockets": [
+      {
+        "x": 95.0,
+        "y": 175.0
+      },
+      {
+        "x": 235.0,
+        "y": 290.0
+      },
+      {
+        "x": 315.0,
+        "y": 385.0
+      },
+      {
+        "x": 55.0,
+        "y": 345.0
+      },
+      {
+        "x": 300.0,
+        "y": 150.0
+      }
+    ],
+    "initialPlacements": [
+      [
+        "belt1",
+        0,
+        0
+      ],
+      [
+        "spring2",
+        1,
+        0
+      ],
+      [
+        "fan3",
+        2,
+        0
+      ]
+    ],
+    "solution": [
+      [
+        "belt1",
+        0,
+        0
+      ],
+      [
+        "spring2",
+        2,
+        0
+      ],
+      [
+        "fan3",
+        3,
+        3
+      ]
+    ],
+    "switches": [
+      {
+        "id": "relay",
+        "position": {
+          "x": 91.74040700727237,
+          "y": 160.5213182763679
+        },
+        "radius": 20.0,
+        "delay": 0.8774999999999971
+      }
+    ],
+    "checkpoints": [
+      {
+        "id": "delivery-ring",
+        "position": {
+          "x": 181.3893187784638,
+          "y": 179.50033010104036
+        },
+        "radius": 18.0
+      }
+    ],
+    "requiredCheckpointIds": [
+      "delivery-ring"
+    ],
+    "hints": [
+      "A belt, spring and fan complete one compact chain with a delayed release.",
+      "Watch how the spring sends the biscuit toward the next part of the route.",
+      "Try spring at spot 3, aimed -17°. Then follow the rest of the route."
+    ],
+    "decision": "A belt, spring and fan complete one compact chain with a delayed release."
+  },
+  {
+    "id": 133,
+    "title": "The quieter route",
+    "subtitle": "Use a controlled fan after the spring instead of expecting an always-on breeze.",
+    "worldIndex": 5,
+    "parTime": 4.0,
+    "source": {
+      "x": 310.0,
+      "y": 50.0
+    },
+    "sourceVelocity": {
+      "x": 0.0,
+      "y": 0.0
+    },
+    "goal": [
+      137.36938107577816,
+      440.0,
+      68.0,
+      34.0
+    ],
+    "fixedParts": [
+      {
+        "id": "shutter",
+        "kind": "gate",
+        "position": {
+          "x": 187.7042316090896,
+          "y": 154.68635525575567
+        },
+        "rotation": 3.2287902900621868,
+        "length": 120.0,
+        "strength": 560.0,
+        "switchId": "relay"
+      }
+    ],
+    "gadgets": [
+      {
+        "id": "spring1",
+        "kind": "spring",
+        "length": 86.0,
+        "angles": [
+          -0.3,
+          -0.12,
+          0.12,
+          0.3
+        ],
+        "strength": 70.0
+      },
+      {
+        "id": "fan2",
+        "kind": "fan",
+        "length": 112.0,
+        "angles": [
+          -1.57,
+          -0.78,
+          0.0,
+          0.78,
+          1.57,
+          3.14
+        ],
+        "strength": 700.0,
+        "switchId": "relay"
+      }
+    ],
+    "sockets": [
+      {
+        "x": 305.0,
+        "y": 190.0
+      },
+      {
+        "x": 175.0,
+        "y": 305.0
+      },
+      {
+        "x": 65.0,
+        "y": 185.0
+      },
+      {
+        "x": 315.0,
+        "y": 390.0
+      }
+    ],
+    "initialPlacements": [
+      [
+        "spring1",
+        0,
+        0
+      ],
+      [
+        "fan2",
+        1,
+        0
+      ]
+    ],
+    "solution": [
+      [
+        "spring1",
+        0,
+        1
+      ],
+      [
+        "fan2",
+        2,
+        1
+      ]
+    ],
+    "switches": [
+      {
+        "id": "relay",
+        "position": {
+          "x": 206.1049002876877,
+          "y": 72.70787869613177
+        },
+        "radius": 20.0,
+        "delay": 0.0
+      }
+    ],
+    "checkpoints": [],
+    "requiredCheckpointIds": [],
+    "hints": [
+      "Use a controlled fan after the spring instead of expecting an always-on breeze.",
+      "Watch how the spring sends the biscuit toward the next part of the route.",
+      "Try spring at spot 1, aimed -7°. Then follow the rest of the route."
+    ],
+    "decision": "Use a controlled fan after the spring instead of expecting an always-on breeze."
+  },
+  {
+    "id": 134,
+    "title": "Two doors below",
+    "subtitle": "The belt-fed spring launches a return route that must prepare both doors.",
+    "worldIndex": 5,
+    "parTime": 6.0,
+    "source": {
+      "x": 130.0,
+      "y": 55.0
+    },
+    "sourceVelocity": {
+      "x": 0.0,
+      "y": 0.0
+    },
+    "goal": [
+      183.6014847063836,
+      440.0,
+      68.0,
+      34.0
+    ],
+    "fixedParts": [
+      {
+        "id": "upper-brace",
+        "kind": "ramp",
+        "position": {
+          "x": 330.0,
+          "y": 120.0
+        },
+        "rotation": 0.0,
+        "length": 95.0,
+        "strength": 560.0
+      },
+      {
+        "id": "shutter",
+        "kind": "gate",
+        "position": {
+          "x": 279.0755906888505,
+          "y": 348.26923864818787
+        },
+        "rotation": -0.3650037211204984,
+        "length": 120.0,
+        "strength": 560.0,
+        "switchId": "relay"
+      },
+      {
+        "id": "shutter2",
+        "kind": "gate",
+        "position": {
+          "x": 210.66433487855724,
+          "y": 247.81345593680265
+        },
+        "rotation": 3.089868097419236,
+        "length": 110.0,
+        "strength": 560.0,
+        "switchId": "relay2"
+      }
+    ],
+    "gadgets": [
+      {
+        "id": "belt1",
+        "kind": "belt",
+        "length": 112.0,
+        "angles": [
+          0.0,
+          0.22,
+          -0.22,
+          3.14
+        ],
+        "strength": 125.0
+      },
+      {
+        "id": "spring2",
+        "kind": "spring",
+        "length": 86.0,
+        "angles": [
+          -0.3,
+          -0.12,
+          0.12,
+          0.3
+        ],
+        "strength": 70.0
+      }
+    ],
+    "sockets": [
+      {
+        "x": 130.0,
+        "y": 210.0
+      },
+      {
+        "x": 270.0,
+        "y": 330.0
+      },
+      {
+        "x": 70.0,
+        "y": 180.0
+      },
+      {
+        "x": 310.0,
+        "y": 385.0
+      }
+    ],
+    "initialPlacements": [
+      [
+        "belt1",
+        0,
+        0
+      ],
+      [
+        "spring2",
+        1,
+        0
+      ]
+    ],
+    "solution": [
+      [
+        "belt1",
+        0,
+        2
+      ],
+      [
+        "spring2",
+        3,
+        0
+      ]
+    ],
+    "switches": [
+      {
+        "id": "relay",
+        "position": {
+          "x": 128.07275778815864,
+          "y": 198.11922434424105
+        },
+        "radius": 20.0,
+        "delay": 0.9316666666666635
+      },
+      {
+        "id": "relay2",
+        "position": {
+          "x": 198.2977477504129,
+          "y": 179.76967567512133
+        },
+        "radius": 18.0,
+        "delay": 0.0
+      }
+    ],
+    "checkpoints": [],
+    "requiredCheckpointIds": [],
+    "hints": [
+      "The belt-fed spring launches a return route that must prepare both doors.",
+      "Watch how the belt sends the biscuit toward the next part of the route.",
+      "Try belt at spot 1, aimed -13°. Then follow the rest of the route."
+    ],
+    "decision": "The belt-fed spring launches a return route that must prepare both doors."
+  },
+  {
+    "id": 135,
+    "title": "The final fan",
+    "subtitle": "A rubber pad starts the delivery and wakes the final fan through its switch.",
+    "worldIndex": 5,
+    "parTime": 3.0,
+    "source": {
+      "x": 295.0,
+      "y": 55.0
+    },
+    "sourceVelocity": {
+      "x": 0.0,
+      "y": 0.0
+    },
+    "goal": [
+      55.97796831526159,
+      440.0,
+      68.0,
+      34.0
+    ],
+    "fixedParts": [
+      {
+        "id": "shutter",
+        "kind": "gate",
+        "position": {
+          "x": 132.63686231680427,
+          "y": 274.46341318037753
+        },
+        "rotation": 3.4722807413895342,
+        "length": 120.0,
+        "strength": 560.0,
+        "switchId": "relay"
+      }
+    ],
+    "gadgets": [
+      {
+        "id": "bumper1",
+        "kind": "bumper",
+        "length": 112.0,
+        "angles": [
+          -0.65,
+          -0.3,
+          0.3,
+          0.65
+        ],
+        "strength": 70.0
+      },
+      {
+        "id": "fan2",
+        "kind": "fan",
+        "length": 112.0,
+        "angles": [
+          -1.57,
+          -0.78,
+          0.0,
+          0.78,
+          1.57,
+          3.14
+        ],
+        "strength": 700.0,
+        "switchId": "relay"
+      }
+    ],
+    "sockets": [
+      {
+        "x": 290.0,
+        "y": 195.0
+      },
+      {
+        "x": 170.0,
+        "y": 305.0
+      },
+      {
+        "x": 60.0,
+        "y": 185.0
+      },
+      {
+        "x": 310.0,
+        "y": 390.0
+      }
+    ],
+    "initialPlacements": [
+      [
+        "bumper1",
+        0,
+        1
+      ],
+      [
+        "fan2",
+        1,
+        0
+      ]
+    ],
+    "solution": [
+      [
+        "bumper1",
+        0,
+        0
+      ],
+      [
+        "fan2",
+        2,
+        2
+      ]
+    ],
+    "switches": [
+      {
+        "id": "relay",
+        "position": {
+          "x": 246.8820397627419,
+          "y": 174.55863028664794
+        },
+        "radius": 20.0,
+        "delay": 0.0
+      }
+    ],
+    "checkpoints": [],
+    "requiredCheckpointIds": [],
+    "hints": [
+      "A rubber pad starts the delivery and wakes the final fan through its switch.",
+      "Watch how the bumper sends the biscuit toward the next part of the route.",
+      "Try bumper at spot 1, aimed -37°. Then follow the rest of the route."
+    ],
+    "decision": "A rubber pad starts the delivery and wakes the final fan through its switch."
+  },
+  {
+    "id": 136,
+    "title": "The safe detour",
+    "subtitle": "A spring and breeze route passes the upright before releasing the shutter.",
+    "worldIndex": 5,
+    "parTime": 4.0,
+    "source": {
+      "x": 95.0,
+      "y": 45.0
+    },
+    "sourceVelocity": {
+      "x": 0.0,
+      "y": 0.0
+    },
+    "goal": [
+      279.71222693050294,
+      440.0,
+      68.0,
+      34.0
+    ],
+    "fixedParts": [
+      {
+        "id": "detour-post",
+        "kind": "ramp",
+        "position": {
+          "x": 220.0,
+          "y": 355.0
+        },
+        "rotation": 1.5707963267948966,
+        "length": 130.0,
+        "strength": 560.0
+      },
+      {
+        "id": "shutter",
+        "kind": "gate",
+        "position": {
+          "x": 225.07524209860912,
+          "y": 157.38228937192704
+        },
+        "rotation": 2.9155984440754388,
+        "length": 120.0,
+        "strength": 560.0,
+        "switchId": "relay"
+      }
+    ],
+    "gadgets": [
+      {
+        "id": "spring1",
+        "kind": "spring",
+        "length": 86.0,
+        "angles": [
+          -0.3,
+          -0.12,
+          0.12,
+          0.3
+        ],
+        "strength": 70.0
+      },
+      {
+        "id": "fan2",
+        "kind": "fan",
+        "length": 112.0,
+        "angles": [
+          -1.57,
+          -0.78,
+          0.0,
+          0.78,
+          1.57,
+          3.14
+        ],
+        "strength": 700.0
+      }
+    ],
+    "sockets": [
+      {
+        "x": 100.0,
+        "y": 185.0
+      },
+      {
+        "x": 240.0,
+        "y": 305.0
+      },
+      {
+        "x": 320.0,
+        "y": 190.0
+      },
+      {
+        "x": 60.0,
+        "y": 375.0
+      }
+    ],
+    "initialPlacements": [
+      [
+        "spring1",
+        0,
+        0
+      ],
+      [
+        "fan2",
+        1,
+        3
+      ]
+    ],
+    "solution": [
+      [
+        "spring1",
+        0,
+        2
+      ],
+      [
+        "fan2",
+        1,
+        1
+      ]
+    ],
+    "switches": [
+      {
+        "id": "relay",
+        "position": {
+          "x": 107.53846660790138,
+          "y": 123.86951168954909
+        },
+        "radius": 20.0,
+        "delay": 0.0
+      }
+    ],
+    "checkpoints": [
+      {
+        "id": "delivery-ring",
+        "position": {
+          "x": 182.375087631057,
+          "y": 36.20564857008907
+        },
+        "radius": 18.0
+      }
+    ],
+    "requiredCheckpointIds": [
+      "delivery-ring"
+    ],
+    "hints": [
+      "A spring and breeze route passes the upright before releasing the shutter.",
+      "Watch how the spring sends the biscuit toward the next part of the route.",
+      "Try spring at spot 1, aimed 7°. Then follow the rest of the route."
+    ],
+    "decision": "A spring and breeze route passes the upright before releasing the shutter."
+  },
+  {
+    "id": 137,
+    "title": "Three working pieces",
+    "subtitle": "Use the belt, pad and fan to connect both sides of the machine.",
+    "worldIndex": 5,
+    "parTime": 5.0,
+    "source": {
+      "x": 305.0,
+      "y": 50.0
+    },
+    "sourceVelocity": {
+      "x": 0.0,
+      "y": 0.0
+    },
+    "goal": [
+      178.9239854324896,
+      440.0,
+      68.0,
+      34.0
+    ],
+    "fixedParts": [
+      {
+        "id": "shutter",
+        "kind": "gate",
+        "position": {
+          "x": 56.46585685633243,
+          "y": 336.44449025451354
+        },
+        "rotation": 2.812971142726539,
+        "length": 120.0,
+        "strength": 560.0,
+        "switchId": "relay"
+      }
+    ],
+    "gadgets": [
+      {
+        "id": "belt1",
+        "kind": "belt",
+        "length": 112.0,
+        "angles": [
+          0.0,
+          0.22,
+          -0.22,
+          3.14
+        ],
+        "strength": 125.0
+      },
+      {
+        "id": "bumper2",
+        "kind": "bumper",
+        "length": 112.0,
+        "angles": [
+          -0.65,
+          -0.3,
+          0.3,
+          0.65
+        ],
+        "strength": 70.0
+      },
+      {
+        "id": "fan3",
+        "kind": "fan",
+        "length": 112.0,
+        "angles": [
+          -1.57,
+          -0.78,
+          0.0,
+          0.78,
+          1.57,
+          3.14
+        ],
+        "strength": 700.0
+      }
+    ],
+    "sockets": [
+      {
+        "x": 300.0,
+        "y": 180.0
+      },
+      {
+        "x": 180.0,
+        "y": 295.0
+      },
+      {
+        "x": 65.0,
+        "y": 370.0
+      },
+      {
+        "x": 315.0,
+        "y": 390.0
+      },
+      {
+        "x": 90.0,
+        "y": 155.0
+      }
+    ],
+    "initialPlacements": [
+      [
+        "belt1",
+        0,
+        0
+      ],
+      [
+        "bumper2",
+        1,
+        0
+      ],
+      [
+        "fan3",
+        2,
+        0
+      ]
+    ],
+    "solution": [
+      [
+        "belt1",
+        0,
+        3
+      ],
+      [
+        "bumper2",
+        1,
+        0
+      ],
+      [
+        "fan3",
+        2,
+        1
+      ]
+    ],
+    "switches": [
+      {
+        "id": "relay",
+        "position": {
+          "x": 284.9760052441769,
+          "y": 168.00891280109948
+        },
+        "radius": 20.0,
+        "delay": 1.153749999999996
+      }
+    ],
+    "checkpoints": [
+      {
+        "id": "delivery-ring",
+        "position": {
+          "x": 139.41278104021106,
+          "y": 296.25813239768394
+        },
+        "radius": 18.0
+      }
+    ],
+    "requiredCheckpointIds": [
+      "delivery-ring"
+    ],
+    "hints": [
+      "Use the belt, pad and fan to connect both sides of the machine.",
+      "Watch how the belt sends the biscuit toward the next part of the route.",
+      "Try belt at spot 1, aimed 180°. Then follow the rest of the route."
+    ],
+    "decision": "Use the belt, pad and fan to connect both sides of the machine."
+  },
+  {
+    "id": 138,
+    "title": "Beyond the two shelves",
+    "subtitle": "Read the spring route between the fixed shelves before switching on the fan.",
+    "worldIndex": 5,
+    "parTime": 6.0,
+    "source": {
+      "x": 95.0,
+      "y": 45.0
+    },
+    "sourceVelocity": {
+      "x": 0.0,
+      "y": 0.0
+    },
+    "goal": [
+      214.71597980935306,
+      440.0,
+      68.0,
+      34.0
+    ],
+    "fixedParts": [
+      {
+        "id": "shelf-one",
+        "kind": "ramp",
+        "position": {
+          "x": 270.0,
+          "y": 120.0
+        },
+        "rotation": 0.0,
+        "length": 125.0,
+        "strength": 560.0
+      },
+      {
+        "id": "shelf-two",
+        "kind": "ramp",
+        "position": {
+          "x": 145.0,
+          "y": 385.0
+        },
+        "rotation": 0.0,
+        "length": 90.0,
+        "strength": 560.0
+      },
+      {
+        "id": "shutter",
+        "kind": "gate",
+        "position": {
+          "x": 151.89014168490806,
+          "y": 199.3546020609619
+        },
+        "rotation": 2.218370593164145,
+        "length": 120.0,
+        "strength": 560.0,
+        "switchId": "relay"
+      }
+    ],
+    "gadgets": [
+      {
+        "id": "ramp1",
+        "kind": "ramp",
+        "length": 112.0,
+        "angles": [
+          -0.65,
+          -0.3,
+          0.3,
+          0.65
+        ],
+        "strength": 70.0
+      },
+      {
+        "id": "spring2",
+        "kind": "spring",
+        "length": 86.0,
+        "angles": [
+          -0.3,
+          -0.12,
+          0.12,
+          0.3
+        ],
+        "strength": 70.0
+      },
+      {
+        "id": "fan3",
+        "kind": "fan",
+        "length": 112.0,
+        "angles": [
+          -1.57,
+          -0.78,
+          0.0,
+          0.78,
+          1.57,
+          3.14
+        ],
+        "strength": 700.0,
+        "switchId": "relay"
+      }
+    ],
+    "sockets": [
+      {
+        "x": 100.0,
+        "y": 175.0
+      },
+      {
+        "x": 240.0,
+        "y": 290.0
+      },
+      {
+        "x": 320.0,
+        "y": 385.0
+      },
+      {
+        "x": 55.0,
+        "y": 345.0
+      },
+      {
+        "x": 300.0,
+        "y": 150.0
+      }
+    ],
+    "initialPlacements": [
+      [
+        "ramp1",
+        0,
+        0
+      ],
+      [
+        "spring2",
+        1,
+        0
+      ],
+      [
+        "fan3",
+        2,
+        0
+      ]
+    ],
+    "solution": [
+      [
+        "ramp1",
+        0,
+        3
+      ],
+      [
+        "spring2",
+        1,
+        1
+      ],
+      [
+        "fan3",
+        4,
+        5
+      ]
+    ],
+    "switches": [
+      {
+        "id": "relay",
+        "position": {
+          "x": 122.6176640019798,
+          "y": 174.09020127091915
+        },
+        "radius": 20.0,
+        "delay": 0.0
+      }
+    ],
+    "checkpoints": [],
+    "requiredCheckpointIds": [],
+    "hints": [
+      "Read the spring route between the fixed shelves before switching on the fan.",
+      "Watch how the ramp sends the biscuit toward the next part of the route.",
+      "Try ramp at spot 1, aimed 37°. Then follow the rest of the route."
+    ],
+    "decision": "Read the spring route between the fixed shelves before switching on the fan."
+  },
+  {
+    "id": 139,
+    "title": "The paired shutters",
+    "subtitle": "The two releases belong to different points of a spring-and-ramp route.",
+    "worldIndex": 5,
+    "parTime": 4.0,
+    "source": {
+      "x": 310.0,
+      "y": 50.0
+    },
+    "sourceVelocity": {
+      "x": 0.0,
+      "y": 0.0
+    },
+    "goal": [
+      17.205938810222158,
+      440.0,
+      68.0,
+      34.0
+    ],
+    "fixedParts": [
+      {
+        "id": "shutter",
+        "kind": "gate",
+        "position": {
+          "x": 181.2136574503852,
+          "y": 223.30865230493797
+        },
+        "rotation": -0.8222690455038388,
+        "length": 120.0,
+        "strength": 560.0,
+        "switchId": "relay"
+      },
+      {
+        "id": "shutter2",
+        "kind": "gate",
+        "position": {
+          "x": 69.22095986637056,
+          "y": 323.3099030027687
+        },
+        "rotation": 3.318767679009672,
+        "length": 110.0,
+        "strength": 560.0,
+        "switchId": "relay2"
+      }
+    ],
+    "gadgets": [
+      {
+        "id": "spring1",
+        "kind": "spring",
+        "length": 86.0,
+        "angles": [
+          -0.3,
+          -0.12,
+          0.12,
+          0.3
+        ],
+        "strength": 70.0
+      },
+      {
+        "id": "ramp2",
+        "kind": "ramp",
+        "length": 112.0,
+        "angles": [
+          -0.65,
+          -0.3,
+          0.3,
+          0.65
+        ],
+        "strength": 70.0
+      }
+    ],
+    "sockets": [
+      {
+        "x": 305.0,
+        "y": 185.0
+      },
+      {
+        "x": 180.0,
+        "y": 310.0
+      },
+      {
+        "x": 65.0,
+        "y": 190.0
+      },
+      {
+        "x": 315.0,
+        "y": 390.0
+      }
+    ],
+    "initialPlacements": [
+      [
+        "spring1",
+        0,
+        0
+      ],
+      [
+        "ramp2",
+        1,
+        0
+      ]
+    ],
+    "solution": [
+      [
+        "spring1",
+        3,
+        0
+      ],
+      [
+        "ramp2",
+        2,
+        0
+      ]
+    ],
+    "switches": [
+      {
+        "id": "relay",
+        "position": {
+          "x": 286.31534636112457,
+          "y": 346.47146386397594
+        },
+        "radius": 20.0,
+        "delay": 0.35
+      },
+      {
+        "id": "relay2",
+        "position": {
+          "x": 101.72018788852965,
+          "y": 190.08822727326782
+        },
+        "radius": 18.0,
+        "delay": 0.0
+      }
+    ],
+    "checkpoints": [
+      {
+        "id": "delivery-ring",
+        "position": {
+          "x": 181.2136574503852,
+          "y": 223.30865230493797
+        },
+        "radius": 18.0
+      }
+    ],
+    "requiredCheckpointIds": [
+      "delivery-ring"
+    ],
+    "hints": [
+      "The two releases belong to different points of a spring-and-ramp route.",
+      "Watch how the spring sends the biscuit toward the next part of the route.",
+      "Try spring at spot 4, aimed -17°. Then follow the rest of the route."
+    ],
+    "decision": "The two releases belong to different points of a spring-and-ramp route."
+  },
+  {
+    "id": 140,
+    "title": "Balcony finale",
+    "subtitle": "Lift the delivery onto the high balcony after the belt has set its pace.",
+    "worldIndex": 5,
+    "parTime": 5.0,
+    "source": {
+      "x": 100.0,
+      "y": 65.0
+    },
+    "sourceVelocity": {
+      "x": 0.0,
+      "y": 0.0
+    },
+    "goal": [
+      320.7821142575559,
+      385.0,
+      68.0,
+      34.0
+    ],
+    "fixedParts": [
+      {
+        "id": "balcony-floor",
+        "kind": "ramp",
+        "position": {
+          "x": 300.0,
+          "y": 430.0
+        },
+        "rotation": 0.0,
+        "length": 135.0,
+        "strength": 560.0
+      },
+      {
+        "id": "shutter",
+        "kind": "gate",
+        "position": {
+          "x": 278.861372206798,
+          "y": 286.05417516178665
+        },
+        "rotation": 1.7681842574375104,
+        "length": 120.0,
+        "strength": 560.0,
+        "switchId": "relay"
+      }
+    ],
+    "gadgets": [
+      {
+        "id": "belt1",
+        "kind": "belt",
+        "length": 112.0,
+        "angles": [
+          0.0,
+          0.22,
+          -0.22,
+          3.14
+        ],
+        "strength": 125.0
+      },
+      {
+        "id": "spring2",
+        "kind": "spring",
+        "length": 86.0,
+        "angles": [
+          -0.3,
+          -0.12,
+          0.12,
+          0.3
+        ],
+        "strength": 70.0
+      }
+    ],
+    "sockets": [
+      {
+        "x": 105.0,
+        "y": 215.0
+      },
+      {
+        "x": 240.0,
+        "y": 305.0
+      },
+      {
+        "x": 320.0,
+        "y": 190.0
+      },
+      {
+        "x": 60.0,
+        "y": 380.0
+      }
+    ],
+    "initialPlacements": [
+      [
+        "belt1",
+        0,
+        0
+      ],
+      [
+        "spring2",
+        1,
+        0
+      ]
+    ],
+    "solution": [
+      [
+        "belt1",
+        1,
+        0
+      ],
+      [
+        "spring2",
+        0,
+        2
+      ]
+    ],
+    "switches": [
+      {
+        "id": "relay",
+        "position": {
+          "x": 265.4775049162192,
+          "y": 288.3009244626025
+        },
+        "radius": 20.0,
+        "delay": 0.0
+      }
+    ],
+    "checkpoints": [
+      {
+        "id": "delivery-ring",
+        "position": {
+          "x": 223.16708374639217,
+          "y": 130.3848572293613
+        },
+        "radius": 18.0
+      }
+    ],
+    "requiredCheckpointIds": [
+      "delivery-ring"
+    ],
+    "hints": [
+      "Lift the delivery onto the high balcony after the belt has set its pace.",
+      "Watch how the belt sends the biscuit toward the next part of the route.",
+      "Try belt at spot 2, aimed 0°. Then follow the rest of the route."
+    ],
+    "decision": "Lift the delivery onto the high balcony after the belt has set its pace."
+  },
+  {
+    "id": 141,
+    "title": "A useful chain reaction",
+    "subtitle": "Start the spring, activate the fan and release the shutter in one physical route.",
+    "worldIndex": 5,
+    "parTime": 4.0,
+    "source": {
+      "x": 295.0,
+      "y": 45.0
+    },
+    "sourceVelocity": {
+      "x": 0.0,
+      "y": 0.0
+    },
+    "goal": [
+      35.79257594030271,
+      440.0,
+      68.0,
+      34.0
+    ],
+    "fixedParts": [
+      {
+        "id": "shutter",
+        "kind": "gate",
+        "position": {
+          "x": 88.87768563065546,
+          "y": 228.07584696196034
+        },
+        "rotation": 3.308601789852609,
+        "length": 120.0,
+        "strength": 560.0,
+        "switchId": "relay"
+      }
+    ],
+    "gadgets": [
+      {
+        "id": "ramp1",
+        "kind": "ramp",
+        "length": 112.0,
+        "angles": [
+          -0.65,
+          -0.3,
+          0.3,
+          0.65
+        ],
+        "strength": 70.0
+      },
+      {
+        "id": "spring2",
+        "kind": "spring",
+        "length": 86.0,
+        "angles": [
+          -0.3,
+          -0.12,
+          0.12,
+          0.3
+        ],
+        "strength": 70.0
+      },
+      {
+        "id": "fan3",
+        "kind": "fan",
+        "length": 112.0,
+        "angles": [
+          -1.57,
+          -0.78,
+          0.0,
+          0.78,
+          1.57,
+          3.14
+        ],
+        "strength": 700.0,
+        "switchId": "relay"
+      }
+    ],
+    "sockets": [
+      {
+        "x": 290.0,
+        "y": 175.0
+      },
+      {
+        "x": 170.0,
+        "y": 290.0
+      },
+      {
+        "x": 65.0,
+        "y": 365.0
+      },
+      {
+        "x": 310.0,
+        "y": 390.0
+      },
+      {
+        "x": 90.0,
+        "y": 150.0
+      }
+    ],
+    "initialPlacements": [
+      [
+        "ramp1",
+        0,
+        0
+      ],
+      [
+        "spring2",
+        1,
+        0
+      ],
+      [
+        "fan3",
+        2,
+        0
+      ]
+    ],
+    "solution": [
+      [
+        "ramp1",
+        0,
+        1
+      ],
+      [
+        "spring2",
+        1,
+        0
+      ],
+      [
+        "fan3",
+        4,
+        3
+      ]
+    ],
+    "switches": [
+      {
+        "id": "relay",
+        "position": {
+          "x": 225.4441907721225,
+          "y": 183.1170752030253
+        },
+        "radius": 20.0,
+        "delay": 0.0
+      }
+    ],
+    "checkpoints": [
+      {
+        "id": "delivery-ring",
+        "position": {
+          "x": 159.12776084758676,
+          "y": 251.22873697650098
+        },
+        "radius": 18.0
+      }
+    ],
+    "requiredCheckpointIds": [
+      "delivery-ring"
+    ],
+    "hints": [
+      "Start the spring, activate the fan and release the shutter in one physical route.",
+      "Watch how the ramp sends the biscuit toward the next part of the route.",
+      "Try ramp at spot 1, aimed -17°. Then follow the rest of the route."
+    ],
+    "decision": "Start the spring, activate the fan and release the shutter in one physical route."
+  },
+  {
+    "id": 142,
+    "title": "Everything in its place",
+    "subtitle": "The three editable pieces must connect the two fixed shelf ends.",
+    "worldIndex": 5,
+    "parTime": 6.0,
+    "source": {
+      "x": 90.0,
+      "y": 50.0
+    },
+    "sourceVelocity": {
+      "x": 0.0,
+      "y": 0.0
+    },
+    "goal": [
+      195.413196066499,
+      440.0,
+      68.0,
+      34.0
+    ],
+    "fixedParts": [
+      {
+        "id": "upper-edge",
+        "kind": "ramp",
+        "position": {
+          "x": 270.0,
+          "y": 115.0
+        },
+        "rotation": 0.0,
+        "length": 130.0,
+        "strength": 560.0
+      },
+      {
+        "id": "lower-edge",
+        "kind": "ramp",
+        "position": {
+          "x": 140.0,
+          "y": 390.0
+        },
+        "rotation": 0.0,
+        "length": 90.0,
+        "strength": 560.0
+      },
+      {
+        "id": "shutter",
+        "kind": "gate",
+        "position": {
+          "x": 292.4596120442108,
+          "y": 328.2357274193192
+        },
+        "rotation": -1.5119548121167834,
+        "length": 120.0,
+        "strength": 560.0,
+        "switchId": "relay"
+      }
+    ],
+    "gadgets": [
+      {
+        "id": "belt1",
+        "kind": "belt",
+        "length": 112.0,
+        "angles": [
+          0.0,
+          0.22,
+          -0.22,
+          3.14
+        ],
+        "strength": 125.0
+      },
+      {
+        "id": "bumper2",
+        "kind": "bumper",
+        "length": 112.0,
+        "angles": [
+          -0.65,
+          -0.3,
+          0.3,
+          0.65
+        ],
+        "strength": 70.0
+      },
+      {
+        "id": "fan3",
+        "kind": "fan",
+        "length": 112.0,
+        "angles": [
+          -1.57,
+          -0.78,
+          0.0,
+          0.78,
+          1.57,
+          3.14
+        ],
+        "strength": 700.0
+      }
+    ],
+    "sockets": [
+      {
+        "x": 95.0,
+        "y": 180.0
+      },
+      {
+        "x": 235.0,
+        "y": 295.0
+      },
+      {
+        "x": 315.0,
+        "y": 385.0
+      },
+      {
+        "x": 55.0,
+        "y": 345.0
+      },
+      {
+        "x": 300.0,
+        "y": 150.0
+      }
+    ],
+    "initialPlacements": [
+      [
+        "belt1",
+        0,
+        0
+      ],
+      [
+        "bumper2",
+        1,
+        0
+      ],
+      [
+        "fan3",
+        2,
+        0
+      ]
+    ],
+    "solution": [
+      [
+        "belt1",
+        0,
+        0
+      ],
+      [
+        "bumper2",
+        2,
+        0
+      ],
+      [
+        "fan3",
+        1,
+        0
+      ]
+    ],
+    "switches": [
+      {
+        "id": "relay",
+        "position": {
+          "x": 129.55660896021757,
+          "y": 167.985
+        },
+        "radius": 20.0,
+        "delay": 1.3324999999999954
+      }
+    ],
+    "checkpoints": [
+      {
+        "id": "delivery-ring",
+        "position": {
+          "x": 285.53069519048717,
+          "y": 266.5378862644596
+        },
+        "radius": 18.0
+      }
+    ],
+    "requiredCheckpointIds": [
+      "delivery-ring"
+    ],
+    "hints": [
+      "The three editable pieces must connect the two fixed shelf ends.",
+      "Watch how the bumper sends the biscuit toward the next part of the route.",
+      "Try bumper at spot 3, aimed -37°. Then follow the rest of the route."
+    ],
+    "decision": "The three editable pieces must connect the two fixed shelf ends."
+  },
+  {
+    "id": 143,
+    "title": "The last little idea",
+    "subtitle": "Choose the complete three-part route through the hoop and timed release.",
+    "worldIndex": 5,
+    "parTime": 4.0,
+    "source": {
+      "x": 305.0,
+      "y": 50.0
+    },
+    "sourceVelocity": {
+      "x": 0.0,
+      "y": 0.0
+    },
+    "goal": [
+      131.12533642422446,
+      440.0,
+      68.0,
+      34.0
+    ],
+    "fixedParts": [
+      {
+        "id": "shutter",
+        "kind": "gate",
+        "position": {
+          "x": 110.3558034525456,
+          "y": 153.8337086797158
+        },
+        "rotation": 2.5092689892310673,
+        "length": 120.0,
+        "strength": 560.0,
+        "switchId": "relay"
+      }
+    ],
+    "gadgets": [
+      {
+        "id": "bumper1",
+        "kind": "bumper",
+        "length": 112.0,
+        "angles": [
+          -0.65,
+          -0.3,
+          0.3,
+          0.65
+        ],
+        "strength": 70.0
+      },
+      {
+        "id": "spring2",
+        "kind": "spring",
+        "length": 86.0,
+        "angles": [
+          -0.3,
+          -0.12,
+          0.12,
+          0.3
+        ],
+        "strength": 70.0
+      },
+      {
+        "id": "fan3",
+        "kind": "fan",
+        "length": 112.0,
+        "angles": [
+          -1.57,
+          -0.78,
+          0.0,
+          0.78,
+          1.57,
+          3.14
+        ],
+        "strength": 700.0
+      }
+    ],
+    "sockets": [
+      {
+        "x": 300.0,
+        "y": 180.0
+      },
+      {
+        "x": 175.0,
+        "y": 295.0
+      },
+      {
+        "x": 65.0,
+        "y": 370.0
+      },
+      {
+        "x": 315.0,
+        "y": 390.0
+      },
+      {
+        "x": 90.0,
+        "y": 155.0
+      }
+    ],
+    "initialPlacements": [
+      [
+        "bumper1",
+        0,
+        0
+      ],
+      [
+        "spring2",
+        1,
+        0
+      ],
+      [
+        "fan3",
+        2,
+        0
+      ]
+    ],
+    "solution": [
+      [
+        "bumper1",
+        0,
+        0
+      ],
+      [
+        "spring2",
+        2,
+        3
+      ],
+      [
+        "fan3",
+        4,
+        4
+      ]
+    ],
+    "switches": [
+      {
+        "id": "relay",
+        "position": {
+          "x": 243.38324643788286,
+          "y": 162.67490559754302
+        },
+        "radius": 20.0,
+        "delay": 0.8991666666666637
+      }
+    ],
+    "checkpoints": [
+      {
+        "id": "delivery-ring",
+        "position": {
+          "x": 63.98274660054403,
+          "y": 250.67107060463252
+        },
+        "radius": 18.0
+      }
+    ],
+    "requiredCheckpointIds": [
+      "delivery-ring"
+    ],
+    "hints": [
+      "Choose the complete three-part route through the hoop and timed release.",
+      "Watch how the spring sends the biscuit toward the next part of the route.",
+      "Try spring at spot 3, aimed 17°. Then follow the rest of the route."
+    ],
+    "decision": "Choose the complete three-part route through the hoop and timed release."
+  },
+  {
+    "id": 144,
+    "title": "Pocket Mayhem",
+    "subtitle": "Set the ramp, spring and fan for the workshop final delivery through the release and ring.",
+    "worldIndex": 5,
+    "parTime": 6.0,
+    "source": {
+      "x": 90.0,
+      "y": 45.0
+    },
+    "sourceVelocity": {
+      "x": 0.0,
+      "y": 0.0
+    },
+    "goal": [
+      159.43392904271693,
+      440.0,
+      68.0,
+      34.0
+    ],
+    "fixedParts": [
+      {
+        "id": "final-post",
+        "kind": "ramp",
+        "position": {
+          "x": 210.0,
+          "y": 120.0
+        },
+        "rotation": 1.5707963267948966,
+        "length": 100.0,
+        "strength": 560.0
+      },
+      {
+        "id": "final-shelf",
+        "kind": "ramp",
+        "position": {
+          "x": 145.0,
+          "y": 390.0
+        },
+        "rotation": 0.0,
+        "length": 90.0,
+        "strength": 560.0
+      },
+      {
+        "id": "shutter",
+        "kind": "gate",
+        "position": {
+          "x": 277.85644033048027,
+          "y": 222.87397201226995
+        },
+        "rotation": -0.42838593211128173,
+        "length": 120.0,
+        "strength": 560.0,
+        "switchId": "relay"
+      }
+    ],
+    "gadgets": [
+      {
+        "id": "ramp1",
+        "kind": "ramp",
+        "length": 112.0,
+        "angles": [
+          -0.65,
+          -0.3,
+          0.3,
+          0.65
+        ],
+        "strength": 70.0
+      },
+      {
+        "id": "spring2",
+        "kind": "spring",
+        "length": 86.0,
+        "angles": [
+          -0.3,
+          -0.12,
+          0.12,
+          0.3
+        ],
+        "strength": 70.0
+      },
+      {
+        "id": "fan3",
+        "kind": "fan",
+        "length": 112.0,
+        "angles": [
+          -1.57,
+          -0.78,
+          0.0,
+          0.78,
+          1.57,
+          3.14
+        ],
+        "strength": 700.0
+      }
+    ],
+    "sockets": [
+      {
+        "x": 95.0,
+        "y": 175.0
+      },
+      {
+        "x": 235.0,
+        "y": 290.0
+      },
+      {
+        "x": 315.0,
+        "y": 385.0
+      },
+      {
+        "x": 55.0,
+        "y": 345.0
+      },
+      {
+        "x": 300.0,
+        "y": 150.0
+      }
+    ],
+    "initialPlacements": [
+      [
+        "ramp1",
+        0,
+        0
+      ],
+      [
+        "spring2",
+        1,
+        0
+      ],
+      [
+        "fan3",
+        2,
+        0
+      ]
+    ],
+    "solution": [
+      [
+        "ramp1",
+        0,
+        2
+      ],
+      [
+        "spring2",
+        2,
+        1
+      ],
+      [
+        "fan3",
+        4,
+        4
+      ]
+    ],
+    "switches": [
+      {
+        "id": "relay",
+        "position": {
+          "x": 179.6816670204233,
+          "y": 196.81316375948887
+        },
+        "radius": 20.0,
+        "delay": 0.0
+      }
+    ],
+    "checkpoints": [
+      {
+        "id": "delivery-ring",
+        "position": {
+          "x": 299.5921006915492,
+          "y": 226.42523212653364
+        },
+        "radius": 18.0
+      }
+    ],
+    "requiredCheckpointIds": [
+      "delivery-ring"
+    ],
+    "hints": [
+      "Set the ramp, spring and fan for the workshop final delivery through the release and ring.",
+      "Watch how the ramp sends the biscuit toward the next part of the route.",
+      "Try ramp at spot 1, aimed 17°. Then follow the rest of the route."
+    ],
+    "decision": "Set the ramp, spring and fan for the workshop final delivery through the release and ring."
+  }
+]

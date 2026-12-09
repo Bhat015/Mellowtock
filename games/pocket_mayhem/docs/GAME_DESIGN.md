@@ -2,10 +2,15 @@
 
 Status: product plan, not a statement of implemented functionality.
 Owner: the project team (Ganesh + coding agent).
-Last updated: 8 December 2026.
+Last reconciled: 9 December 2026.
 Companion specification: [Content plan](CONTENT_PLAN.md).
 
-Implementation note: a 24-puzzle biscuit-delivery playable now exists. Its runtime registry and prototype rewards differ from this forward-looking design. [Implementation status](IMPLEMENTATION_STATUS.md) identifies what is present, what was tested, and what remains planned. In particular, the six-world campaign, authored Craft/Remix mastery, and daily remix catalog below are not complete.
+Implementation note: 144 campaign puzzles, six worlds, 60 Craft/51 Remix goals,
+30 daily remixes and nine cosmetics are now implemented. The runtime replaces
+articulated dominoes/levers with explicit contact circuits, latched shutters and
+belts. The original editorial direction below is retained where useful; actual
+inventory and release boundaries are in [Implementation status](IMPLEMENTATION_STATUS.md)
+and the [quality ledger](../tools/content/QUALITY_LEDGER.md).
 
 ## 1. The game we are making
 
@@ -15,7 +20,7 @@ The intended experience is a complete puzzle in roughly one to three minutes, wi
 
 Our distinguishing feature is the combination of **a readable little machine, a small meaningful intervention, and a theatrical chain reaction**. The interesting action is choosing how to change the machine. The animation then makes that choice delightful to watch.
 
-The campaign target is **six themed worlds of 24 individually designed puzzles: 144 launch puzzles**. That is a production target. The current playable has 24 actual, tested puzzles. Player feedback and the next-mechanism evaluation are the gates before producing the remaining worlds.
+The campaign target is **six themed worlds of 24 individually designed puzzles: 144 launch puzzles**. That inventory is now implemented and automatically validated. First-time-player feedback remains a release gate for difficulty, readability and enjoyment.
 
 ### Product promises
 
@@ -148,7 +153,7 @@ The first build may simplify mechanisms, but it must not present placeholder ani
 
 The campaign has six worlds of 24 levels. Each world uses four six-level chapters. A chapter introduces, practices, combines, tests, and celebrates a compact set of decisions. The detailed sequence is in the content plan.
 
-Progression opens the next level on completion. After a small opening set, a chapter may offer two or three available puzzles to reduce hard blocks. World unlock thresholds should be based on ordinary completions, not perfect medals. The exact threshold is a playtest decision, not a monetization lever.
+Progression opens the next level on completion. After a small opening set, a chapter may offer two or three available puzzles to reduce hard blocks. World unlock thresholds use ordinary completions, not perfect medals. The implemented threshold is 18 of the preceding world’s 24 completions; first-time playtesting can inform later tuning.
 
 Players should always have a clear next level and a way to revisit prior levels. The map is a compact workshop shelf with readable numbers, not a long forced-scroll trail.
 
@@ -183,7 +188,7 @@ Retention comes from interesting unsolved machines, mastery goals, visible works
 - A global leaderboard is deferred because trusted scoring and cheating controls change the backend scope.
 - Device-date changes may reveal another local challenge; they must not create financial benefits or affect core progression.
 
-Daily mode is a launch candidate after the campaign pipeline works. It is not a substitute for unfinished campaign levels. See the content plan for the initial authored catalog and repetition policy.
+The implemented daily mode uses a separate 30-puzzle authored catalog and seven-day archive. The rotation repeats, and completion does not unlock campaign levels. See the content plan for the original catalog direction and the quality ledger for the actual boards.
 
 ### Return experience
 
@@ -408,4 +413,4 @@ The launch game is done when the agreed launch scope exists and passes these che
 | Purchases require more infrastructure | Keep one nonconsumable; defer cross-store accounts. | Supported purchase SDK and current store tests. |
 | Public launch cannot happen immediately | Separate build readiness from account/testing/review gates. | Actual Play Console account and release requirements. |
 
-The next concrete output is the playable core and the opening authored puzzles. The full campaign, final art, daily mode, monetization, and public deployment remain planned work until verified.
+The current software implements the campaign, return systems and commerce boundary. Remaining external release work is listed in IMPLEMENTATION_STATUS.md; no local build establishes store approval or commercial readiness.

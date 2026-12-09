@@ -36,7 +36,7 @@ configured canonical origin.
 The owner completed website verification in Search Console and Play Console on
 9 December 2026. The Google Search Console HTML verification tag remains in the
 generated HTML head. Keep it in `src/site.mjs` and future deployments to preserve
-the verification method. Play developer identity verification is still pending.
+the verification method. Play developer identity verification is complete.
 
 ## Advertising seller declaration
 
@@ -49,9 +49,10 @@ tracking to this website, or enable production ads in the game.
 AdMob discovery also requires `https://mellowtock.web.app/` in each app's public
 store-listing website field. The verified private Play account website field
 does not replace that listing field. File publication alone does not confirm
-AdMob app verification or readiness approval. The owner's AdMob screenshots on
-9 December 2026 show the Android app and interstitial created, but payment
-setup incomplete; high-engagement and consent-message settings are unconfirmed.
+AdMob app verification or readiness approval. The owner confirmed on 9 December 2026 that AdMob payments are complete,
+high-engagement ads are off and the consent message is saved as a draft. The
+Android app and interstitial IDs are recorded; app readiness and consent-message
+publication remain release tasks.
 See [Google's app-ads.txt setup instructions](https://support.google.com/admob/answer/9363762).
 
 ## Build and preview
@@ -104,9 +105,8 @@ Hosting. Keep credentials and CLI tokens outside this repository.
 
 The site reuses committed Pocket Mayhem assets. Workshop and mascot artwork
 are generated key art; screenshots and the video are actual browser-preview
-captures. They must not be presented as Android or iOS device footage. The
-video is a silent 15.60-second capture; no new gameplay is simulated by the
-website.
+captures. They must not be presented as Android or iOS device footage. The video is a short silent capture; exact timings are recorded in the game's
+`docs/media/capture.json`. No new gameplay is simulated by the website.
 
 Fredoka and DM Sans are self-hosted, with their SIL Open Font License files
 distributed alongside them. See the complete
@@ -124,6 +124,14 @@ bash apps/website/tools/prepare_assets.sh
 
 That script downloads nothing and only regenerates the named website assets.
 
+To refresh the actual website README capture, start `npm run preview`, then run
+`node tools/capture.mjs` from `apps/website`. It reuses the game's installed
+Playwright tooling and Chromium plus `cwebp`. The script checks all five public
+pages at 390px and 1440px, video playback, keyboard focus, horizontal overflow,
+external requests and added storage. Its report is in `docs/media/capture.json`;
+mobile review images stay in ignored `artifacts/`.
+
+
 ## Policy scope and release checks
 
 The current notices describe this informational website and Pocket Mayhem's
@@ -131,12 +139,12 @@ development preview. They are an initial, factual policy version to maintain
 as the product changes, not a certification of legal or store compliance.
 Mellowtock Games is the publisher's brand; no incorporated company is claimed.
 
-The preview has 24 playable puzzles. The larger campaign and iOS release are
-plans. Ads and in-app purchases are disabled in ordinary preview builds, but
+The preview has 144 campaign puzzles, six worlds and 30 separate daily puzzles.
+Android store acceptance and the later iOS release remain pending. Ads and in-app purchases are disabled in ordinary preview builds, but
 native third-party SDKs are present. Their actual data handling must be
 verified before final store disclosures or a commercial release. The game
-has no Mellowtock account or cloud-save backend. Device and browser backup
-settings can still affect local save retention.
+has no Mellowtock account or cloud-save backend. Android automatic app backup is disabled; other device and browser features
+can still affect local save retention.
 
 Although the website adds no analytics trackers, Firebase Hosting processes
 visitor IP addresses for abuse detection and usage analysis, retaining them

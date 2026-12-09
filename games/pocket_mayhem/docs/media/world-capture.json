@@ -1,0 +1,312 @@
+{
+  "capturedAt": "2026-12-09T14:29:58.688Z",
+  "previewUrl": "http://127.0.0.1:8765",
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "pngPixels": {
+    "width": 780,
+    "height": 1688
+  },
+  "browser": "158.0.8127.108",
+  "buildSha256": "06cff8f377520de6681e91b51aa7d60daf4c06a8eb879c61ad22dd3552c2fae2",
+  "source": "Real Flutter web UI and physics; synthetic campaign completion unlocks capture destinations only.",
+  "fixture": "Fresh isolated context per level: prior campaign IDs have legacy completion stars=1, no times/mastery; sound/music=false. No draft, simulation, victory, renderer or cosmetic injection.",
+  "scenes": [
+    {
+      "levelId": 49,
+      "title": "Press before passing",
+      "worldIndex": 2,
+      "fixtureCompletedIds": [
+        1,
+        48
+      ],
+      "actions": [
+        {
+          "kind": "rotate",
+          "gadget": "ramp1",
+          "direction": "right",
+          "count": 2,
+          "from": 0,
+          "to": 2
+        }
+      ],
+      "authoredSolution": [
+        [
+          "ramp1",
+          0,
+          2
+        ]
+      ],
+      "realPhysicsWinObserved": true,
+      "files": {
+        "planning": {
+          "file": "artifacts/world-captures/world-factory.png",
+          "bytes": 238783
+        },
+        "running": {
+          "file": "docs/media/world-factory-running.png",
+          "bytes": 228722
+        },
+        "delivery": {
+          "file": "artifacts/world-captures/world-factory-delivery.png",
+          "bytes": 253667
+        }
+      }
+    },
+    {
+      "levelId": 73,
+      "title": "A moving surface",
+      "worldIndex": 3,
+      "fixtureCompletedIds": [
+        1,
+        72
+      ],
+      "actions": [
+        {
+          "kind": "rotate",
+          "gadget": "belt1",
+          "direction": "right",
+          "count": 1,
+          "from": 3,
+          "to": 0
+        }
+      ],
+      "authoredSolution": [
+        [
+          "belt1",
+          0,
+          0
+        ]
+      ],
+      "realPhysicsWinObserved": true,
+      "files": {
+        "planning": {
+          "file": "docs/media/world-clockwork.png",
+          "bytes": 231221
+        },
+        "running": {
+          "file": "artifacts/world-captures/world-clockwork-running.png",
+          "bytes": 207547
+        },
+        "delivery": {
+          "file": "artifacts/world-captures/world-clockwork-delivery.png",
+          "bytes": 232556
+        }
+      }
+    },
+    {
+      "levelId": 97,
+      "title": "Through the hoop",
+      "worldIndex": 4,
+      "fixtureCompletedIds": [
+        1,
+        96
+      ],
+      "actions": [
+        {
+          "kind": "move",
+          "gadget": "fan2",
+          "from": 1,
+          "to": 2
+        },
+        {
+          "kind": "move",
+          "gadget": "fan2",
+          "from": 2,
+          "to": 3
+        },
+        {
+          "kind": "rotate",
+          "gadget": "bumper1",
+          "direction": "left",
+          "count": 1,
+          "from": 0,
+          "to": 3
+        },
+        {
+          "kind": "rotate",
+          "gadget": "fan2",
+          "direction": "left",
+          "count": 1,
+          "from": 0,
+          "to": 5
+        }
+      ],
+      "authoredSolution": [
+        [
+          "bumper1",
+          0,
+          3
+        ],
+        [
+          "fan2",
+          3,
+          5
+        ]
+      ],
+      "realPhysicsWinObserved": true,
+      "files": {
+        "planning": {
+          "file": "docs/media/world-carnival.png",
+          "bytes": 252168
+        },
+        "running": {
+          "file": "artifacts/world-captures/world-carnival-running.png",
+          "bytes": 219138
+        },
+        "delivery": {
+          "file": "artifacts/world-captures/world-carnival-delivery.png",
+          "bytes": 243200
+        }
+      }
+    },
+    {
+      "levelId": 121,
+      "title": "A familiar idea",
+      "worldIndex": 5,
+      "fixtureCompletedIds": [
+        1,
+        120
+      ],
+      "actions": [
+        {
+          "kind": "move",
+          "gadget": "fan2",
+          "from": 1,
+          "to": 2
+        },
+        {
+          "kind": "rotate",
+          "gadget": "spring1",
+          "direction": "right",
+          "count": 2,
+          "from": 0,
+          "to": 2
+        },
+        {
+          "kind": "rotate",
+          "gadget": "fan2",
+          "direction": "left",
+          "count": 1,
+          "from": 0,
+          "to": 5
+        }
+      ],
+      "authoredSolution": [
+        [
+          "spring1",
+          0,
+          2
+        ],
+        [
+          "fan2",
+          2,
+          5
+        ]
+      ],
+      "realPhysicsWinObserved": true,
+      "files": {
+        "planning": {
+          "file": "artifacts/world-captures/world-grand.png",
+          "bytes": 249141
+        },
+        "running": {
+          "file": "artifacts/world-captures/world-grand-running.png",
+          "bytes": 220188
+        },
+        "delivery": {
+          "file": "artifacts/world-captures/world-grand-delivery.png",
+          "bytes": 250738
+        }
+      }
+    },
+    {
+      "levelId": 144,
+      "title": "Pocket Mayhem",
+      "worldIndex": 5,
+      "fixtureCompletedIds": [
+        1,
+        143
+      ],
+      "actions": [
+        {
+          "kind": "move",
+          "gadget": "fan3",
+          "from": 2,
+          "to": 3
+        },
+        {
+          "kind": "move",
+          "gadget": "spring2",
+          "from": 1,
+          "to": 2
+        },
+        {
+          "kind": "move",
+          "gadget": "fan3",
+          "from": 3,
+          "to": 4
+        },
+        {
+          "kind": "rotate",
+          "gadget": "ramp1",
+          "direction": "right",
+          "count": 2,
+          "from": 0,
+          "to": 2
+        },
+        {
+          "kind": "rotate",
+          "gadget": "spring2",
+          "direction": "right",
+          "count": 1,
+          "from": 0,
+          "to": 1
+        },
+        {
+          "kind": "rotate",
+          "gadget": "fan3",
+          "direction": "left",
+          "count": 2,
+          "from": 0,
+          "to": 4
+        }
+      ],
+      "authoredSolution": [
+        [
+          "ramp1",
+          0,
+          2
+        ],
+        [
+          "spring2",
+          2,
+          1
+        ],
+        [
+          "fan3",
+          4,
+          4
+        ]
+      ],
+      "realPhysicsWinObserved": true,
+      "files": {
+        "planning": {
+          "file": "docs/media/world-finale.png",
+          "bytes": 287123
+        },
+        "running": {
+          "file": "artifacts/world-captures/world-finale-running.png",
+          "bytes": 250490
+        },
+        "delivery": {
+          "file": "artifacts/world-captures/world-finale-delivery.png",
+          "bytes": 279619
+        }
+      }
+    }
+  ],
+  "browserErrors": []
+}

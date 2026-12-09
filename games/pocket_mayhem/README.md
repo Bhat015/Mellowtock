@@ -14,7 +14,7 @@ A cozy physics puzzle game from [Mellowtock Games](../../README.md).
 
 Deliver a biscuit through a delightfully overcomplicated little machine. Move a few pieces, choose an angle, and press **Let it roll**. A missed shot is an invitation to experiment: tweak, undo, and try again immediately.
 
-**24 authored puzzles are playable today.** The full campaign is planned for **144 puzzles across six worlds**. This is an Android-first Flutter project with a browser preview; iOS has a scaffold but has not been built or tested. There is no app-store release yet.
+**144 campaign puzzles across six worlds and a separate 30-puzzle daily collection are implemented.** This is an Android-first Flutter project with a browser preview; iOS has a scaffold but has not been built or tested. There is no app-store release yet.
 
 ## See it play
 
@@ -32,16 +32,36 @@ Deliver a biscuit through a delightfully overcomplicated little machine. Move a 
 
 <p align="center"><em>Actual screenshots and gameplay captured from the browser preview.</em></p>
 
+<p align="center">
+  <img src="docs/media/world-factory-running.png" width="190" alt="Toybox Factory during a real delivery attempt">
+  <img src="docs/media/world-clockwork.png" width="190" alt="Clockwork Loft with delayed switches and shutters">
+  <img src="docs/media/world-carnival.png" width="190" alt="Rooftop Carnival puzzle planning">
+  <img src="docs/media/world-finale.png" width="190" alt="Grand Contraption campaign finale">
+</p>
+
+The later-world gallery uses a progress fixture to access boards, then the real
+controls and simulation. See [world capture provenance](docs/media/world-provenance.md).
+[Android screenshots and store artwork](docs/store/README.md) are prepared separately.
+
 ## A small machine with room to experiment
 
 - **Make a few meaningful changes.** Adjust up to three props using authored sockets and discrete angles.
-- **Learn through motion.** Ramps redirect, springs bounce, and fans push the biscuit along its route.
+- **Learn through motion.** Ramps, springs, fans, bounce pads, conveyor belts and linked switches/shutters create readable routes.
 - **Try again freely.** Undo, reset, and retry without stamina, paid attempts, or waiting timers.
 - **Pick up where you left off.** Progress, best results, settings, and unfinished arrangements save locally.
-- **Keep it comfortable.** Sound, haptics, and decorative motion have separate controls; tap-based controls complement dragging.
-- **Return for another little challenge.** Revisit completed puzzles or play the daily selection from the existing campaign.
+- **Keep it comfortable.** Music, effects, haptics, and decorative motion have separate controls; tap-based controls complement dragging.
+- **Return for another little challenge.** Explore optional Craft/Remix routes, earn nine biscuit styles, or play the separate daily collection and its seven-day archive.
 
-Daily mode currently replays authored campaign puzzles; it does not generate a unique new puzzle every day. Prototype stars reward delivery, avoiding hints, and an efficient simulation time. The planned alternate-route mastery, new worlds, dominoes, gates, levers, and separate daily remix catalog are future work. The proposed 8–12 hour campaign duration has not been established.
+The daily catalog contains 30 authored boards and repeats on a UTC date schedule;
+it does not promise a new unique puzzle forever. Missing a day loses no progress.
+New worlds open after 18 ordinary deliveries in the preceding world. Craft and
+Remix appear only on boards with validated optional goals; they are not awarded
+for a hidden timer or refusing hints. Hints are free. Actual campaign duration
+and first-time-player difficulty still need player feedback.
+
+The new bounded mechanisms deliberately replace the earlier articulated-domino
+and lever proposal. Shutters are discrete collision obstacles driven by contact
+sensors and visible delays. The shipped game does not simulate rigid-body chains.
 
 ## How to play
 
@@ -95,7 +115,24 @@ On macOS it can locate an installed JDK 17. Elsewhere, or to choose a specific i
 
 The helper creates ignored `android/local.properties` for a fresh clone. Set `ANDROID_HOME` if your Android SDK is outside its default macOS/Linux location. If `flutter` on `PATH` is a wrapper rather than the SDK executable, set `POCKET_MAYHEM_FLUTTER_ROOT` to the SDK directory. Python 3 is required by the helper.
 
-Production signing uses private configuration in `android/key.properties`. Without it, release output remains unsigned; there is no automatic debug-signing fallback. A store release requires a signed Android App Bundle and the configuration described in the [release guide](docs/MONETIZATION_AND_RELEASE.md). Development-signed APKs and local build outputs are not published downloads in this repository.
+For a signed, ad-free test build (AAB and APK):
+
+```sh
+# Once per developer setup; never overwrite an existing upload key.
+python3 tools/create_upload_key.py
+bash tools/build_release.sh preview
+```
+
+The current development machine already has its private upload key under
+`~/.mellowtock/signing/`; back it up securely. `android/key.properties` is ignored.
+Release signing never falls back to the Android development key. Build outputs
+remain local under `build/app/outputs/`, not hosted GitHub downloads. The permanent
+package is **`com.mellowtock.pocketmayhem`**, version **1.0.0+2**.
+
+The release helper synchronizes the version, uses JDK 17, builds both artifacts,
+and checks signatures, APK ZIP alignment and 64-bit native-library alignment.
+See the [Play Console handoff](docs/PLAY_CONSOLE_HANDOFF.md) for the store identity,
+listing copy, product ID, private-key backup and commercial setup sequence.
 
 ### Run the checks
 
@@ -105,40 +142,46 @@ flutter test
 python3 tools/test_release_config.py
 ```
 
-| Suite | Tests in the current baseline | What it exercises |
-| --- | ---: | --- |
-| Physics and content | 99 | Canonical solutions, failures, goal entry, collisions, and frame-rate consistency. |
-| Monetization | 17 | Ad eligibility, purchase-verification state, restoration, and default-disabled behavior. |
-| UI and persistence | 37 | Real wins, navigation, pause, framing, small screens, enlarged text, drag/swap/cancel, saves, and corruption recovery. |
-| Python release configuration | 5 | Rejection of invalid production configuration. |
+The test suites cover every shipped canonical solution, wrong starts, frame-rate
+consistency, source perturbations for the expanded routes, mechanism activation,
+mastery, save migration/recovery, daily dates, cosmetic state and monetization
+policy. UI tests run real simulation and cover small phones, enlarged text,
+dragging, pauses, final/daily exits and collection rendering. Exact final results
+and their limits are in [Implementation status](docs/IMPLEMENTATION_STATUS.md).
 
-The **153 Flutter tests** include layouts at 320 × 640 and 390 × 844 with shipped fonts and enlarged text. Browser and Android API 34 emulator smoke checks cover the opening play loop. Physical Android devices, an API 36 runtime, iOS, live payments, and real consent/ad flows still need verification.
+Physical Android devices, API 36 / 16 KiB runtime execution, iOS, live payments and
+real consent/ad flows remain release acceptance checks. An ELF alignment check
+alone does not establish behavior on a 16 KiB device.
 
 Browser capture and smoke tools live under `tools/browser/`. They use Playwright and an installed Chromium browser; set `POCKET_MAYHEM_BROWSER` to its executable path when using a different installation from the default Mac Brave path. The Android smoke runner, `tools/android_smoke.py`, is restricted to the dedicated test emulator. See the [implementation status](docs/IMPLEMENTATION_STATUS.md) for detailed evidence and limits.
 
 ## Under the hood
 
-Flutter renders the interface and a custom-painted board. A pure-Dart kernel runs at a fixed **120 Hz**, modeling one circular biscuit, segment collisions, spring impulses, and bounded fan forces. Screen dimensions change the drawing scale, not the physical layout.
+Flutter renders the interface and a custom-painted board. A pure-Dart kernel runs at a fixed **120 Hz**, modeling one circular biscuit, segment collisions, spring impulses, bounded fan forces, conveyor contact and explicit sensor circuits. Screen dimensions change the drawing scale, not the physical layout.
 
-This kernel deliberately serves the current three mechanisms. Articulated levers and domino chains require the [physics-engine evaluation](docs/ARCHITECTURE.md#engine-decision-before-dominoes-and-levers) before scaling the campaign. Local progress uses SharedPreferences; there is no account or cloud-save dependency.
+The game ships explicit authored data and solutions, not a runtime random-level
+generator. Authoring/search tools and a per-board validation ledger live under
+`tools/content/`. Local progress uses SharedPreferences;
+there is no player account or cloud-save dependency. Legacy progress/drafts are
+migrated without turning old timing stars into new mastery accomplishments.
 
 ## Monetization and release
 
 Ordinary builds have **ads and purchases disabled**. The intended release model uses occasional interstitials after successful play and a one-time **Remove Ads** purchase. Retries remain free, and the implementation includes explicit restoration and ad-frequency protections.
 
-Core gameplay needs no Firebase project or server. Production sales require a secure service that verifies store evidence; the client adapter exists, but that backend and real store configuration remain release work. See the [monetization contract](docs/MONETIZATION_AND_RELEASE.md) and [account setup guide](docs/ACCOUNT_SETUP.md).
+Core gameplay needs no Firebase project or server. Production sales require a secure service that verifies store evidence; both the client and the [verification backend](../../services/purchase_verifier/README.md) are implemented and locally tested. Backend deployment, Play product/API setup and real store acceptance remain release work. See the [monetization contract](docs/MONETIZATION_AND_RELEASE.md) and [account setup guide](docs/ACCOUNT_SETUP.md).
 
 ## Design and architecture
 
 | Guide | Contents |
 | --- | --- |
-| [Implementation status](docs/IMPLEMENTATION_STATUS.md) | Actual 24-puzzle inventory, tested behavior, and remaining work. |
+| [Implementation status](docs/IMPLEMENTATION_STATUS.md) | Shipped inventory, verification evidence, and external release work. |
 | [Architecture](docs/ARCHITECTURE.md) | Simulation, rendering, persistence, platform services, and engine limits. |
 | [Game design](docs/GAME_DESIGN.md) | The experience, controls, accessibility, progression, and acceptance gates. |
-| [Content plan](docs/CONTENT_PLAN.md) | Future 144-puzzle editorial briefs and content validation. |
+| [Content plan](docs/CONTENT_PLAN.md) | Original editorial direction and the implemented content decision. |
 | [Art direction](docs/ART_DIRECTION.md) | Workshop identity, asset provenance, and remaining visual work. |
 | [Monetization and release](docs/MONETIZATION_AND_RELEASE.md) | Commercial configuration, verification backend, and store readiness. |
 
-The `W1-01` style briefs in the content plan are editorial goals, not the current runtime level IDs. The current game registry is [`lib/game/levels.dart`](lib/game/levels.dart).
+The `W1-01` style briefs preserve original editorial intent. The runtime campaign uses stable numeric IDs 1–144 and daily IDs 1001–1030. The current game registry is [`lib/game/levels.dart`](lib/game/levels.dart).
 
 [← Back to Mellowtock Games](../../README.md)

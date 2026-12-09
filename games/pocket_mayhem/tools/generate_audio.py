@@ -33,3 +33,15 @@ write('launch', .3, [(330, 0, .12, .2), (660, .08, .17, .22)])
 write('win', .9, [(523.25, 0, .5, .26), (659.25, .12, .5, .24),
                   (783.99, .24, .6, .2), (1046.5, .4, .45, .16)])
 write('miss', .35, [(392, 0, .18, .2), (293.66, .1, .23, .17)])
+
+# Original 32-second, loopable pentatonic music-box arrangement. Each phrase
+# leaves a natural breath; all note tails finish before the loop boundary.
+melody = [60, 67, 69, 64, 67, 72, 69, 67, 62, 69, 74, 67, 64, 69, 67, 62,
+          57, 64, 67, 69, 72, 67, 64, 60, 55, 62, 67, 69, 64, 62, 60, 67]
+voices = []
+for index, note in enumerate(melody):
+    voices.append((440 * 2 ** ((note - 69) / 12), index * .94, 1.45, .16))
+for bar, chord in enumerate([(48, 55, 60), (50, 57, 62), (45, 52, 57), (43, 50, 55)] * 2):
+    for step, note in enumerate(chord):
+        voices.append((440 * 2 ** ((note - 69) / 12), bar * 3.76 + step * .12, 2.4, .07))
+write('workshop', 32, voices)

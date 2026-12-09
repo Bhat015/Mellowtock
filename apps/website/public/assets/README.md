@@ -21,9 +21,10 @@ license texts are distributed beside them as `Fredoka-LICENSE.txt` and
 
 Full artwork provenance: `games/pocket_mayhem/docs/ART_DIRECTION.md`.
 Gameplay capture provenance: `games/pocket_mayhem/docs/media/PROVENANCE.md`.
-The gameplay video is a silent 15.60-second H.264 capture at 390 × 844, showing
+The gameplay video is a short silent H.264 capture at 390 × 844, showing
 the tutorial's real delivery, puzzle 2's rotation control, and its real delivery.
-It is browser footage, not native Android or iOS device footage.
+It is browser footage, not native Android or iOS device footage. Exact duration
+and scene timing are in the source game's `docs/media/capture.json`.
 
 Rebuild these exports with installed `cwebp`:
 

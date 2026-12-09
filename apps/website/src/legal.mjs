@@ -34,7 +34,7 @@ export const privacySections = [
     paragraphs: [
       'Pocket Mayhem stores gameplay progress, puzzle arrangements and preferences locally on your device or, for a browser preview, in browser storage. There is no Mellowtock player account, cloud-save service or gameplay backend in the current preview. We do not receive your saved puzzles or progress through such a service.',
       'Native builds include third-party advertising and store-billing libraries, even though advertising and purchasing features are disabled in the ordinary preview. The presence of those libraries is not a guarantee that every SDK or operating-system component performs no data processing. The final native SDK behavior and associated disclosures still require verification before a commercial release.',
-      'Your operating system, browser, app distribution service and their backup or diagnostic features may handle information under their own settings and policies. Local storage does not mean that device backups are necessarily disabled.',
+      'The current Android build disables automatic app backup. Your operating system, browser and app distribution service may still handle information through their own diagnostic, backup or other features under their settings and policies; this statement does not control those independent services.',
     ],
   },
   {
@@ -94,7 +94,7 @@ export const termsSections = [
     id: 'development-preview',
     title: 'Pocket Mayhem is a development preview',
     paragraphs: [
-      'The current preview contains 24 playable puzzles. Descriptions of a 144-puzzle campaign, additional worlds or future features are development plans, not a statement that those features are available or a promise of a particular release date.',
+      'The current preview contains 144 campaign puzzles across six worlds and a separate rotating collection of 30 daily puzzles. Store release and commercial configuration remain in progress; no particular release date is promised.',
       'Preview software may contain bugs, change in appearance or behavior, and work differently across devices. We may revise or discontinue a preview as development progresses. Screenshots and footage show the build identified alongside them; they do not guarantee identical behavior on every device.',
     ],
   },

@@ -36,7 +36,7 @@ class RectBounds {
       p.x >= left && p.x <= right && p.y >= top && p.y <= bottom;
 }
 
-enum PartKind { ramp, spring, fan }
+enum PartKind { ramp, spring, fan, bumper, belt, gate }
 
 class Part {
   final String id;
@@ -46,6 +46,9 @@ class Part {
   final double length;
   final double strength;
   final bool movable;
+
+  /// A gate retracts after this switch; other linked mechanisms start then.
+  final String? switchId;
   const Part({
     required this.id,
     required this.kind,
@@ -54,6 +57,7 @@ class Part {
     this.length = 100,
     this.strength = 560,
     this.movable = false,
+    this.switchId,
   });
   Vec2 get direction => Vec2(math.cos(rotation), math.sin(rotation));
   Vec2 get start => position - direction * (length / 2);
@@ -66,12 +70,60 @@ class Gadget {
   final double length;
   final List<double> angles;
   final double strength;
+  final String? switchId;
   const Gadget({
     required this.id,
     required this.kind,
     this.length = 100,
     this.angles = const [-0.6, 0, 0.6],
     this.strength = 560,
+    this.switchId,
+  });
+}
+
+/// Contact sensor with a visible, bounded relay delay. It is not a rigid body.
+class SwitchZone {
+  final String id;
+  final Vec2 position;
+  final double radius;
+  final double delay;
+  const SwitchZone({
+    required this.id,
+    required this.position,
+    this.radius = 22,
+    this.delay = 0,
+  });
+}
+
+class Checkpoint {
+  final String id;
+  final Vec2 position;
+  final double radius;
+  const Checkpoint({
+    required this.id,
+    required this.position,
+    this.radius = 18,
+  });
+}
+
+/// Optional, authored accomplishment. Its saved solution is validation data,
+/// never an alternate success flag. Simulation.meets evaluates observed events.
+class MasteryGoal {
+  final String id;
+  final String title;
+  final String description;
+  final List<Placement> solution;
+  final List<String> requiredCheckpointIds;
+  final List<String> forbiddenPartIds;
+  final int? maxGadgetsUsed;
+  const MasteryGoal({
+    required this.id,
+    required this.title,
+    required this.description,
+    required this.solution,
+    this.requiredCheckpointIds = const [],
+    this.forbiddenPartIds = const [],
+    this.maxGadgetsUsed,
   });
 }
 
@@ -103,6 +155,14 @@ class GameLevel {
   final List<Vec2> sockets;
   final List<Placement> initialPlacements;
   final List<Placement> solution;
+  final List<SwitchZone> switches;
+  final List<Checkpoint> checkpoints;
+  final List<String> requiredCheckpointIds;
+  final List<String> hints;
+  final String decision;
+  final int contentVersion;
+  final MasteryGoal? craftGoal;
+  final MasteryGoal? remixGoal;
   const GameLevel({
     required this.id,
     required this.title,
@@ -117,7 +177,61 @@ class GameLevel {
     required this.sockets,
     required this.initialPlacements,
     required this.solution,
+    this.switches = const [],
+    this.checkpoints = const [],
+    this.requiredCheckpointIds = const [],
+    this.hints = const [],
+    this.decision = '',
+    this.contentVersion = 1,
+    this.craftGoal,
+    this.remixGoal,
   });
+
+  GameLevel copyWith({
+    int? id,
+    String? title,
+    String? subtitle,
+    int? worldIndex,
+    double? parTime,
+    Vec2? source,
+    Vec2? sourceVelocity,
+    RectBounds? goal,
+    List<Part>? fixedParts,
+    List<Gadget>? gadgets,
+    List<Vec2>? sockets,
+    List<Placement>? initialPlacements,
+    List<Placement>? solution,
+    List<SwitchZone>? switches,
+    List<Checkpoint>? checkpoints,
+    List<String>? requiredCheckpointIds,
+    List<String>? hints,
+    String? decision,
+    int? contentVersion,
+    MasteryGoal? craftGoal,
+    MasteryGoal? remixGoal,
+  }) => GameLevel(
+    id: id ?? this.id,
+    title: title ?? this.title,
+    subtitle: subtitle ?? this.subtitle,
+    worldIndex: worldIndex ?? this.worldIndex,
+    parTime: parTime ?? this.parTime,
+    source: source ?? this.source,
+    sourceVelocity: sourceVelocity ?? this.sourceVelocity,
+    goal: goal ?? this.goal,
+    fixedParts: fixedParts ?? this.fixedParts,
+    gadgets: gadgets ?? this.gadgets,
+    sockets: sockets ?? this.sockets,
+    initialPlacements: initialPlacements ?? this.initialPlacements,
+    solution: solution ?? this.solution,
+    switches: switches ?? this.switches,
+    checkpoints: checkpoints ?? this.checkpoints,
+    requiredCheckpointIds: requiredCheckpointIds ?? this.requiredCheckpointIds,
+    hints: hints ?? this.hints,
+    decision: decision ?? this.decision,
+    contentVersion: contentVersion ?? this.contentVersion,
+    craftGoal: craftGoal ?? this.craftGoal,
+    remixGoal: remixGoal ?? this.remixGoal,
+  );
 
   /// Invalid, duplicate, or missing placements are rejected before simulation.
   /// A socket holds one gadget; swapping is the UI's responsibility.
@@ -155,6 +269,7 @@ class GameLevel {
           length: gadget.length,
           strength: gadget.strength,
           movable: true,
+          switchId: gadget.switchId,
         ),
       );
     }

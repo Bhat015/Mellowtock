@@ -1,0 +1,2795 @@
+[
+  {
+    "id": 73,
+    "title": "A moving surface",
+    "subtitle": "A belt carries the biscuit along its arrow only while they are touching.",
+    "worldIndex": 3,
+    "parTime": 4.0,
+    "source": {
+      "x": 140.0,
+      "y": 45.0
+    },
+    "sourceVelocity": {
+      "x": 0.0,
+      "y": 0.0
+    },
+    "goal": [
+      283.96272019894957,
+      440.0,
+      68.0,
+      34.0
+    ],
+    "fixedParts": [],
+    "gadgets": [
+      {
+        "id": "belt1",
+        "kind": "belt",
+        "length": 112.0,
+        "angles": [
+          0.0,
+          0.22,
+          -0.22,
+          3.14
+        ],
+        "strength": 125.0
+      }
+    ],
+    "sockets": [
+      {
+        "x": 140.0,
+        "y": 190.0
+      },
+      {
+        "x": 270.0,
+        "y": 300.0
+      },
+      {
+        "x": 75.0,
+        "y": 360.0
+      }
+    ],
+    "initialPlacements": [
+      [
+        "belt1",
+        0,
+        3
+      ]
+    ],
+    "solution": [
+      [
+        "belt1",
+        0,
+        0
+      ]
+    ],
+    "switches": [],
+    "checkpoints": [],
+    "requiredCheckpointIds": [],
+    "hints": [
+      "A belt carries the biscuit along its arrow only while they are touching.",
+      "Watch how the belt sends the biscuit toward the next part of the route.",
+      "Try belt at spot 1, aimed 0°. Then follow the rest of the route."
+    ],
+    "decision": "A belt carries the biscuit along its arrow only while they are touching."
+  },
+  {
+    "id": 74,
+    "title": "The belt exit",
+    "subtitle": "Choose the belt angle that leaves enough room for the falling delivery.",
+    "worldIndex": 3,
+    "parTime": 4.0,
+    "source": {
+      "x": 295.0,
+      "y": 50.0
+    },
+    "sourceVelocity": {
+      "x": 0.0,
+      "y": 0.0
+    },
+    "goal": [
+      78.78015500271883,
+      440.0,
+      68.0,
+      34.0
+    ],
+    "fixedParts": [],
+    "gadgets": [
+      {
+        "id": "belt1",
+        "kind": "belt",
+        "length": 112.0,
+        "angles": [
+          0.0,
+          0.22,
+          -0.22,
+          3.14
+        ],
+        "strength": 125.0
+      }
+    ],
+    "sockets": [
+      {
+        "x": 290.0,
+        "y": 195.0
+      },
+      {
+        "x": 160.0,
+        "y": 300.0
+      },
+      {
+        "x": 65.0,
+        "y": 370.0
+      }
+    ],
+    "initialPlacements": [
+      [
+        "belt1",
+        0,
+        0
+      ]
+    ],
+    "solution": [
+      [
+        "belt1",
+        0,
+        3
+      ]
+    ],
+    "switches": [],
+    "checkpoints": [],
+    "requiredCheckpointIds": [],
+    "hints": [
+      "Choose the belt angle that leaves enough room for the falling delivery.",
+      "Watch how the belt sends the biscuit toward the next part of the route.",
+      "Try belt at spot 1, aimed 180°. Then follow the rest of the route."
+    ],
+    "decision": "Choose the belt angle that leaves enough room for the falling delivery."
+  },
+  {
+    "id": 75,
+    "title": "Belt and cushion",
+    "subtitle": "Feed the end of a belt into a rubber pad to turn the moving biscuit.",
+    "worldIndex": 3,
+    "parTime": 5.0,
+    "source": {
+      "x": 90.0,
+      "y": 50.0
+    },
+    "sourceVelocity": {
+      "x": 0.0,
+      "y": 0.0
+    },
+    "goal": [
+      90.91773884939383,
+      440.0,
+      68.0,
+      34.0
+    ],
+    "fixedParts": [],
+    "gadgets": [
+      {
+        "id": "belt1",
+        "kind": "belt",
+        "length": 112.0,
+        "angles": [
+          0.0,
+          0.22,
+          -0.22,
+          3.14
+        ],
+        "strength": 125.0
+      },
+      {
+        "id": "bumper2",
+        "kind": "bumper",
+        "length": 112.0,
+        "angles": [
+          -0.65,
+          -0.3,
+          0.3,
+          0.65
+        ],
+        "strength": 70.0
+      }
+    ],
+    "sockets": [
+      {
+        "x": 95.0,
+        "y": 185.0
+      },
+      {
+        "x": 235.0,
+        "y": 300.0
+      },
+      {
+        "x": 315.0,
+        "y": 385.0
+      },
+      {
+        "x": 55.0,
+        "y": 350.0
+      }
+    ],
+    "initialPlacements": [
+      [
+        "belt1",
+        0,
+        3
+      ],
+      [
+        "bumper2",
+        1,
+        0
+      ]
+    ],
+    "solution": [
+      [
+        "belt1",
+        0,
+        0
+      ],
+      [
+        "bumper2",
+        1,
+        1
+      ]
+    ],
+    "switches": [],
+    "checkpoints": [],
+    "requiredCheckpointIds": [],
+    "hints": [
+      "Feed the end of a belt into a rubber pad to turn the moving biscuit.",
+      "Watch how the belt sends the biscuit toward the next part of the route.",
+      "Try belt at spot 1, aimed 0°. Then follow the rest of the route."
+    ],
+    "decision": "Feed the end of a belt into a rubber pad to turn the moving biscuit."
+  },
+  {
+    "id": 76,
+    "title": "Under the brass rail",
+    "subtitle": "Drive along the belt beneath the fixed brass rail before turning toward the bowl.",
+    "worldIndex": 3,
+    "parTime": 4.0,
+    "source": {
+      "x": 305.0,
+      "y": 55.0
+    },
+    "sourceVelocity": {
+      "x": 0.0,
+      "y": 0.0
+    },
+    "goal": [
+      21.656686097277223,
+      440.0,
+      68.0,
+      34.0
+    ],
+    "fixedParts": [
+      {
+        "id": "brass-rail",
+        "kind": "ramp",
+        "position": {
+          "x": 160.0,
+          "y": 130.0
+        },
+        "rotation": 0.0,
+        "length": 150.0,
+        "strength": 560.0
+      }
+    ],
+    "gadgets": [
+      {
+        "id": "belt1",
+        "kind": "belt",
+        "length": 112.0,
+        "angles": [
+          0.0,
+          0.22,
+          -0.22,
+          3.14
+        ],
+        "strength": 125.0
+      },
+      {
+        "id": "fan2",
+        "kind": "fan",
+        "length": 112.0,
+        "angles": [
+          -1.57,
+          -0.78,
+          0.0,
+          0.78,
+          1.57,
+          3.14
+        ],
+        "strength": 700.0
+      }
+    ],
+    "sockets": [
+      {
+        "x": 300.0,
+        "y": 190.0
+      },
+      {
+        "x": 180.0,
+        "y": 305.0
+      },
+      {
+        "x": 70.0,
+        "y": 185.0
+      },
+      {
+        "x": 310.0,
+        "y": 390.0
+      }
+    ],
+    "initialPlacements": [
+      [
+        "belt1",
+        0,
+        0
+      ],
+      [
+        "fan2",
+        1,
+        1
+      ]
+    ],
+    "solution": [
+      [
+        "belt1",
+        0,
+        3
+      ],
+      [
+        "fan2",
+        1,
+        5
+      ]
+    ],
+    "switches": [],
+    "checkpoints": [],
+    "requiredCheckpointIds": [],
+    "hints": [
+      "Drive along the belt beneath the fixed brass rail before turning toward the bowl.",
+      "Watch how the belt sends the biscuit toward the next part of the route.",
+      "Try belt at spot 1, aimed 180°. Then follow the rest of the route."
+    ],
+    "decision": "Drive along the belt beneath the fixed brass rail before turning toward the bowl."
+  },
+  {
+    "id": 77,
+    "title": "A spring at the end",
+    "subtitle": "The belt must deliver onto the spring before the biscuit drops away.",
+    "worldIndex": 3,
+    "parTime": 7.0,
+    "source": {
+      "x": 105.0,
+      "y": 45.0
+    },
+    "sourceVelocity": {
+      "x": 0.0,
+      "y": 0.0
+    },
+    "goal": [
+      110.9372825707201,
+      440.0,
+      68.0,
+      34.0
+    ],
+    "fixedParts": [],
+    "gadgets": [
+      {
+        "id": "belt1",
+        "kind": "belt",
+        "length": 112.0,
+        "angles": [
+          0.0,
+          0.22,
+          -0.22,
+          3.14
+        ],
+        "strength": 125.0
+      },
+      {
+        "id": "spring2",
+        "kind": "spring",
+        "length": 86.0,
+        "angles": [
+          -0.3,
+          -0.12,
+          0.12,
+          0.3
+        ],
+        "strength": 70.0
+      }
+    ],
+    "sockets": [
+      {
+        "x": 105.0,
+        "y": 190.0
+      },
+      {
+        "x": 245.0,
+        "y": 310.0
+      },
+      {
+        "x": 320.0,
+        "y": 180.0
+      },
+      {
+        "x": 70.0,
+        "y": 380.0
+      }
+    ],
+    "initialPlacements": [
+      [
+        "belt1",
+        0,
+        2
+      ],
+      [
+        "spring2",
+        1,
+        0
+      ]
+    ],
+    "solution": [
+      [
+        "belt1",
+        0,
+        0
+      ],
+      [
+        "spring2",
+        1,
+        1
+      ]
+    ],
+    "switches": [],
+    "checkpoints": [],
+    "requiredCheckpointIds": [],
+    "hints": [
+      "The belt must deliver onto the spring before the biscuit drops away.",
+      "Watch how the belt sends the biscuit toward the next part of the route.",
+      "Try belt at spot 1, aimed 0°. Then follow the rest of the route."
+    ],
+    "decision": "The belt must deliver onto the spring before the biscuit drops away."
+  },
+  {
+    "id": 78,
+    "title": "Clockwork handoff",
+    "subtitle": "Let a ramp receive the biscuit from the belt instead of aiming straight at the bowl.",
+    "worldIndex": 3,
+    "parTime": 4.0,
+    "source": {
+      "x": 280.0,
+      "y": 40.0
+    },
+    "sourceVelocity": {
+      "x": 0.0,
+      "y": 0.0
+    },
+    "goal": [
+      149.11503471137036,
+      440.0,
+      68.0,
+      34.0
+    ],
+    "fixedParts": [],
+    "gadgets": [
+      {
+        "id": "belt1",
+        "kind": "belt",
+        "length": 112.0,
+        "angles": [
+          0.0,
+          0.22,
+          -0.22,
+          3.14
+        ],
+        "strength": 125.0
+      },
+      {
+        "id": "ramp2",
+        "kind": "ramp",
+        "length": 112.0,
+        "angles": [
+          -0.65,
+          -0.3,
+          0.3,
+          0.65
+        ],
+        "strength": 70.0
+      }
+    ],
+    "sockets": [
+      {
+        "x": 280.0,
+        "y": 175.0
+      },
+      {
+        "x": 160.0,
+        "y": 300.0
+      },
+      {
+        "x": 65.0,
+        "y": 370.0
+      },
+      {
+        "x": 310.0,
+        "y": 385.0
+      }
+    ],
+    "initialPlacements": [
+      [
+        "belt1",
+        0,
+        0
+      ],
+      [
+        "ramp2",
+        1,
+        0
+      ]
+    ],
+    "solution": [
+      [
+        "belt1",
+        0,
+        3
+      ],
+      [
+        "ramp2",
+        2,
+        1
+      ]
+    ],
+    "switches": [],
+    "checkpoints": [],
+    "requiredCheckpointIds": [],
+    "hints": [
+      "Let a ramp receive the biscuit from the belt instead of aiming straight at the bowl.",
+      "Watch how the belt sends the biscuit toward the next part of the route.",
+      "Try belt at spot 1, aimed 180°. Then follow the rest of the route."
+    ],
+    "decision": "Let a ramp receive the biscuit from the belt instead of aiming straight at the bowl."
+  },
+  {
+    "id": 79,
+    "title": "Wait for the shutter",
+    "subtitle": "The relay needs a moment to retract the gate; give it a clear route and time.",
+    "worldIndex": 3,
+    "parTime": 5.0,
+    "source": {
+      "x": 100.0,
+      "y": 62.0
+    },
+    "sourceVelocity": {
+      "x": 0.0,
+      "y": 0.0
+    },
+    "goal": [
+      102.52213507160818,
+      440.0,
+      68.0,
+      34.0
+    ],
+    "fixedParts": [
+      {
+        "id": "shutter",
+        "kind": "gate",
+        "position": {
+          "x": 286.3796041477015,
+          "y": 190.62666808178327
+        },
+        "rotation": 3.7944902594816985,
+        "length": 120.0,
+        "strength": 560.0,
+        "switchId": "relay"
+      }
+    ],
+    "gadgets": [
+      {
+        "id": "ramp1",
+        "kind": "ramp",
+        "length": 112.0,
+        "angles": [
+          -0.65,
+          -0.3,
+          0.3,
+          0.65
+        ],
+        "strength": 70.0
+      },
+      {
+        "id": "spring2",
+        "kind": "spring",
+        "length": 86.0,
+        "angles": [
+          -0.3,
+          -0.12,
+          0.12,
+          0.3
+        ],
+        "strength": 70.0
+      }
+    ],
+    "sockets": [
+      {
+        "x": 105.0,
+        "y": 190.0
+      },
+      {
+        "x": 240.0,
+        "y": 310.0
+      },
+      {
+        "x": 315.0,
+        "y": 185.0
+      },
+      {
+        "x": 65.0,
+        "y": 370.0
+      }
+    ],
+    "initialPlacements": [
+      [
+        "ramp1",
+        0,
+        0
+      ],
+      [
+        "spring2",
+        1,
+        0
+      ]
+    ],
+    "solution": [
+      [
+        "ramp1",
+        2,
+        0
+      ],
+      [
+        "spring2",
+        3,
+        2
+      ]
+    ],
+    "switches": [
+      {
+        "id": "relay",
+        "position": {
+          "x": 309.57638993555736,
+          "y": 170.29893965333616
+        },
+        "radius": 20.0,
+        "delay": 0.35
+      }
+    ],
+    "checkpoints": [],
+    "requiredCheckpointIds": [],
+    "hints": [
+      "The relay needs a moment to retract the gate; give it a clear route and time.",
+      "Watch how the ramp sends the biscuit toward the next part of the route.",
+      "Try ramp at spot 3, aimed -37°. Then follow the rest of the route."
+    ],
+    "decision": "The relay needs a moment to retract the gate; give it a clear route and time."
+  },
+  {
+    "id": 80,
+    "title": "Timed belt delivery",
+    "subtitle": "Touch the switch before the belt-fed delivery reaches the delayed shutter.",
+    "worldIndex": 3,
+    "parTime": 4.0,
+    "source": {
+      "x": 300.0,
+      "y": 45.0
+    },
+    "sourceVelocity": {
+      "x": 0.0,
+      "y": 0.0
+    },
+    "goal": [
+      13.58641691861618,
+      440.0,
+      68.0,
+      34.0
+    ],
+    "fixedParts": [
+      {
+        "id": "clock-face",
+        "kind": "ramp",
+        "position": {
+          "x": 205.0,
+          "y": 125.0
+        },
+        "rotation": 1.5707963267948966,
+        "length": 90.0,
+        "strength": 560.0
+      },
+      {
+        "id": "shutter",
+        "kind": "gate",
+        "position": {
+          "x": 180.74569725430612,
+          "y": 231.96639597549756
+        },
+        "rotation": 3.605195092237606,
+        "length": 120.0,
+        "strength": 560.0,
+        "switchId": "relay"
+      }
+    ],
+    "gadgets": [
+      {
+        "id": "belt1",
+        "kind": "belt",
+        "length": 112.0,
+        "angles": [
+          0.0,
+          0.22,
+          -0.22,
+          3.14
+        ],
+        "strength": 125.0
+      },
+      {
+        "id": "fan2",
+        "kind": "fan",
+        "length": 112.0,
+        "angles": [
+          -1.57,
+          -0.78,
+          0.0,
+          0.78,
+          1.57,
+          3.14
+        ],
+        "strength": 700.0
+      }
+    ],
+    "sockets": [
+      {
+        "x": 295.0,
+        "y": 185.0
+      },
+      {
+        "x": 175.0,
+        "y": 300.0
+      },
+      {
+        "x": 65.0,
+        "y": 370.0
+      },
+      {
+        "x": 310.0,
+        "y": 390.0
+      }
+    ],
+    "initialPlacements": [
+      [
+        "belt1",
+        0,
+        0
+      ],
+      [
+        "fan2",
+        1,
+        1
+      ]
+    ],
+    "solution": [
+      [
+        "belt1",
+        0,
+        3
+      ],
+      [
+        "fan2",
+        1,
+        5
+      ]
+    ],
+    "switches": [
+      {
+        "id": "relay",
+        "position": {
+          "x": 299.2863956224437,
+          "y": 169.9594293084023
+        },
+        "radius": 20.0,
+        "delay": 0.769166666666664
+      }
+    ],
+    "checkpoints": [],
+    "requiredCheckpointIds": [],
+    "hints": [
+      "Touch the switch before the belt-fed delivery reaches the delayed shutter.",
+      "Watch how the belt sends the biscuit toward the next part of the route.",
+      "Try belt at spot 1, aimed 180°. Then follow the rest of the route."
+    ],
+    "decision": "Touch the switch before the belt-fed delivery reaches the delayed shutter."
+  },
+  {
+    "id": 81,
+    "title": "The long hand",
+    "subtitle": "Use a belt and a spring to give the delayed release time to open.",
+    "worldIndex": 3,
+    "parTime": 7.0,
+    "source": {
+      "x": 85.0,
+      "y": 60.0
+    },
+    "sourceVelocity": {
+      "x": 0.0,
+      "y": 0.0
+    },
+    "goal": [
+      101.91685011774624,
+      440.0,
+      68.0,
+      34.0
+    ],
+    "fixedParts": [
+      {
+        "id": "shutter",
+        "kind": "gate",
+        "position": {
+          "x": 220.2174714764668,
+          "y": 130.91528132676234
+        },
+        "rotation": -0.8105900201113694,
+        "length": 120.0,
+        "strength": 560.0,
+        "switchId": "relay"
+      }
+    ],
+    "gadgets": [
+      {
+        "id": "belt1",
+        "kind": "belt",
+        "length": 112.0,
+        "angles": [
+          0.0,
+          0.22,
+          -0.22,
+          3.14
+        ],
+        "strength": 125.0
+      },
+      {
+        "id": "spring2",
+        "kind": "spring",
+        "length": 86.0,
+        "angles": [
+          -0.3,
+          -0.12,
+          0.12,
+          0.3
+        ],
+        "strength": 70.0
+      }
+    ],
+    "sockets": [
+      {
+        "x": 90.0,
+        "y": 205.0
+      },
+      {
+        "x": 230.0,
+        "y": 320.0
+      },
+      {
+        "x": 315.0,
+        "y": 185.0
+      },
+      {
+        "x": 55.0,
+        "y": 375.0
+      }
+    ],
+    "initialPlacements": [
+      [
+        "belt1",
+        0,
+        2
+      ],
+      [
+        "spring2",
+        1,
+        2
+      ]
+    ],
+    "solution": [
+      [
+        "belt1",
+        0,
+        0
+      ],
+      [
+        "spring2",
+        1,
+        1
+      ]
+    ],
+    "switches": [
+      {
+        "id": "relay",
+        "position": {
+          "x": 170.3876683693147,
+          "y": 203.62383333368493
+        },
+        "radius": 20.0,
+        "delay": 1.7658333333333416
+      }
+    ],
+    "checkpoints": [],
+    "requiredCheckpointIds": [],
+    "hints": [
+      "Use a belt and a spring to give the delayed release time to open.",
+      "Watch how the belt sends the biscuit toward the next part of the route.",
+      "Try belt at spot 1, aimed 0°. Then follow the rest of the route."
+    ],
+    "decision": "Use a belt and a spring to give the delayed release time to open."
+  },
+  {
+    "id": 82,
+    "title": "Across the felt shelf",
+    "subtitle": "A moving belt clears the felt shelf; the fan catches the fall beyond its end.",
+    "worldIndex": 3,
+    "parTime": 4.0,
+    "source": {
+      "x": 180.0,
+      "y": 45.0
+    },
+    "sourceVelocity": {
+      "x": 0.0,
+      "y": 0.0
+    },
+    "goal": [
+      290.4865101403011,
+      440.0,
+      68.0,
+      34.0
+    ],
+    "fixedParts": [
+      {
+        "id": "felt",
+        "kind": "ramp",
+        "position": {
+          "x": 145.0,
+          "y": 330.0
+        },
+        "rotation": 0.0,
+        "length": 170.0,
+        "strength": 560.0
+      }
+    ],
+    "gadgets": [
+      {
+        "id": "belt1",
+        "kind": "belt",
+        "length": 112.0,
+        "angles": [
+          0.0,
+          0.22,
+          -0.22,
+          3.14
+        ],
+        "strength": 125.0
+      },
+      {
+        "id": "fan2",
+        "kind": "fan",
+        "length": 112.0,
+        "angles": [
+          -1.57,
+          -0.78,
+          0.0,
+          0.78,
+          1.57,
+          3.14
+        ],
+        "strength": 700.0
+      }
+    ],
+    "sockets": [
+      {
+        "x": 180.0,
+        "y": 180.0
+      },
+      {
+        "x": 55.0,
+        "y": 300.0
+      },
+      {
+        "x": 310.0,
+        "y": 350.0
+      },
+      {
+        "x": 295.0,
+        "y": 160.0
+      }
+    ],
+    "initialPlacements": [
+      [
+        "belt1",
+        0,
+        3
+      ],
+      [
+        "fan2",
+        1,
+        0
+      ]
+    ],
+    "solution": [
+      [
+        "belt1",
+        0,
+        0
+      ],
+      [
+        "fan2",
+        3,
+        4
+      ]
+    ],
+    "switches": [],
+    "checkpoints": [],
+    "requiredCheckpointIds": [],
+    "hints": [
+      "A moving belt clears the felt shelf; the fan catches the fall beyond its end.",
+      "Watch how the belt sends the biscuit toward the next part of the route.",
+      "Try belt at spot 1, aimed 0°. Then follow the rest of the route."
+    ],
+    "decision": "A moving belt clears the felt shelf; the fan catches the fall beyond its end."
+  },
+  {
+    "id": 83,
+    "title": "Return to the clock",
+    "subtitle": "Use the spring return to approach the raised clock tray.",
+    "worldIndex": 3,
+    "parTime": 5.0,
+    "source": {
+      "x": 315.0,
+      "y": 65.0
+    },
+    "sourceVelocity": {
+      "x": 0.0,
+      "y": 0.0
+    },
+    "goal": [
+      18.606140076046266,
+      375.0,
+      68.0,
+      34.0
+    ],
+    "fixedParts": [],
+    "gadgets": [
+      {
+        "id": "belt1",
+        "kind": "belt",
+        "length": 112.0,
+        "angles": [
+          0.0,
+          0.22,
+          -0.22,
+          3.14
+        ],
+        "strength": 125.0
+      },
+      {
+        "id": "spring2",
+        "kind": "spring",
+        "length": 86.0,
+        "angles": [
+          -0.3,
+          -0.12,
+          0.12,
+          0.3
+        ],
+        "strength": 70.0
+      }
+    ],
+    "sockets": [
+      {
+        "x": 310.0,
+        "y": 205.0
+      },
+      {
+        "x": 175.0,
+        "y": 310.0
+      },
+      {
+        "x": 65.0,
+        "y": 185.0
+      },
+      {
+        "x": 310.0,
+        "y": 380.0
+      }
+    ],
+    "initialPlacements": [
+      [
+        "belt1",
+        0,
+        0
+      ],
+      [
+        "spring2",
+        1,
+        0
+      ]
+    ],
+    "solution": [
+      [
+        "belt1",
+        1,
+        3
+      ],
+      [
+        "spring2",
+        0,
+        1
+      ]
+    ],
+    "switches": [],
+    "checkpoints": [],
+    "requiredCheckpointIds": [],
+    "hints": [
+      "Use the spring return to approach the raised clock tray.",
+      "Watch how the belt sends the biscuit toward the next part of the route.",
+      "Try belt at spot 2, aimed 180°. Then follow the rest of the route."
+    ],
+    "decision": "Use the spring return to approach the raised clock tray."
+  },
+  {
+    "id": 84,
+    "title": "Brass bell machine",
+    "subtitle": "Connect the moving surface, spring and breeze before the delayed bell shutter.",
+    "worldIndex": 3,
+    "parTime": 5.0,
+    "source": {
+      "x": 80.0,
+      "y": 45.0
+    },
+    "sourceVelocity": {
+      "x": 0.0,
+      "y": 0.0
+    },
+    "goal": [
+      115.15421492505268,
+      440.0,
+      68.0,
+      34.0
+    ],
+    "fixedParts": [
+      {
+        "id": "bell-post",
+        "kind": "ramp",
+        "position": {
+          "x": 205.0,
+          "y": 120.0
+        },
+        "rotation": 1.5707963267948966,
+        "length": 100.0,
+        "strength": 560.0
+      },
+      {
+        "id": "shutter",
+        "kind": "gate",
+        "position": {
+          "x": 87.94629200952552,
+          "y": 182.98603991801832
+        },
+        "rotation": 2.395242456599783,
+        "length": 120.0,
+        "strength": 560.0,
+        "switchId": "relay"
+      }
+    ],
+    "gadgets": [
+      {
+        "id": "belt1",
+        "kind": "belt",
+        "length": 112.0,
+        "angles": [
+          0.0,
+          0.22,
+          -0.22,
+          3.14
+        ],
+        "strength": 125.0
+      },
+      {
+        "id": "spring2",
+        "kind": "spring",
+        "length": 86.0,
+        "angles": [
+          -0.3,
+          -0.12,
+          0.12,
+          0.3
+        ],
+        "strength": 70.0
+      },
+      {
+        "id": "fan3",
+        "kind": "fan",
+        "length": 112.0,
+        "angles": [
+          -1.57,
+          -0.78,
+          0.0,
+          0.78,
+          1.57,
+          3.14
+        ],
+        "strength": 700.0
+      }
+    ],
+    "sockets": [
+      {
+        "x": 85.0,
+        "y": 165.0
+      },
+      {
+        "x": 220.0,
+        "y": 285.0
+      },
+      {
+        "x": 315.0,
+        "y": 390.0
+      },
+      {
+        "x": 55.0,
+        "y": 340.0
+      },
+      {
+        "x": 295.0,
+        "y": 150.0
+      }
+    ],
+    "initialPlacements": [
+      [
+        "belt1",
+        0,
+        0
+      ],
+      [
+        "spring2",
+        1,
+        0
+      ],
+      [
+        "fan3",
+        2,
+        0
+      ]
+    ],
+    "solution": [
+      [
+        "belt1",
+        0,
+        2
+      ],
+      [
+        "spring2",
+        3,
+        2
+      ],
+      [
+        "fan3",
+        4,
+        5
+      ]
+    ],
+    "switches": [
+      {
+        "id": "relay",
+        "position": {
+          "x": 76.06789336681581,
+          "y": 154.68564807395853
+        },
+        "radius": 20.0,
+        "delay": 1.2295833333333293
+      }
+    ],
+    "checkpoints": [],
+    "requiredCheckpointIds": [],
+    "hints": [
+      "Connect the moving surface, spring and breeze before the delayed bell shutter.",
+      "Watch how the belt sends the biscuit toward the next part of the route.",
+      "Try belt at spot 1, aimed -13°. Then follow the rest of the route."
+    ],
+    "decision": "Connect the moving surface, spring and breeze before the delayed bell shutter."
+  },
+  {
+    "id": 85,
+    "title": "Opposite arrows",
+    "subtitle": "Two belts can exchange the biscuit if their arrows face useful exits.",
+    "worldIndex": 3,
+    "parTime": 5.0,
+    "source": {
+      "x": 100.0,
+      "y": 40.0
+    },
+    "sourceVelocity": {
+      "x": 0.0,
+      "y": 0.0
+    },
+    "goal": [
+      43.31868817262654,
+      465.0,
+      68.0,
+      34.0
+    ],
+    "fixedParts": [],
+    "gadgets": [
+      {
+        "id": "belt1",
+        "kind": "belt",
+        "length": 112.0,
+        "angles": [
+          0.0,
+          0.22,
+          -0.22,
+          3.14
+        ],
+        "strength": 125.0
+      },
+      {
+        "id": "belt2",
+        "kind": "belt",
+        "length": 112.0,
+        "angles": [
+          0.0,
+          0.22,
+          -0.22,
+          3.14
+        ],
+        "strength": 125.0
+      }
+    ],
+    "sockets": [
+      {
+        "x": 100.0,
+        "y": 180.0
+      },
+      {
+        "x": 245.0,
+        "y": 260.0
+      },
+      {
+        "x": 150.0,
+        "y": 350.0
+      },
+      {
+        "x": 300.0,
+        "y": 365.0
+      }
+    ],
+    "initialPlacements": [
+      [
+        "belt1",
+        0,
+        3
+      ],
+      [
+        "belt2",
+        1,
+        0
+      ]
+    ],
+    "solution": [
+      [
+        "belt1",
+        0,
+        0
+      ],
+      [
+        "belt2",
+        1,
+        3
+      ]
+    ],
+    "switches": [],
+    "checkpoints": [],
+    "requiredCheckpointIds": [],
+    "hints": [
+      "Two belts can exchange the biscuit if their arrows face useful exits.",
+      "Watch how the belt sends the biscuit toward the next part of the route.",
+      "Try belt at spot 1, aimed 0°. Then follow the rest of the route."
+    ],
+    "decision": "Two belts can exchange the biscuit if their arrows face useful exits."
+  },
+  {
+    "id": 86,
+    "title": "The winding corridor",
+    "subtitle": "A belt starts the trip around a fixed upright before a fan finishes it.",
+    "worldIndex": 3,
+    "parTime": 4.0,
+    "source": {
+      "x": 295.0,
+      "y": 40.0
+    },
+    "sourceVelocity": {
+      "x": 0.0,
+      "y": 0.0
+    },
+    "goal": [
+      163.39328364978317,
+      440.0,
+      68.0,
+      34.0
+    ],
+    "fixedParts": [
+      {
+        "id": "upright",
+        "kind": "ramp",
+        "position": {
+          "x": 210.0,
+          "y": 350.0
+        },
+        "rotation": 1.5707963267948966,
+        "length": 130.0,
+        "strength": 560.0
+      }
+    ],
+    "gadgets": [
+      {
+        "id": "belt1",
+        "kind": "belt",
+        "length": 112.0,
+        "angles": [
+          0.0,
+          0.22,
+          -0.22,
+          3.14
+        ],
+        "strength": 125.0
+      },
+      {
+        "id": "fan2",
+        "kind": "fan",
+        "length": 112.0,
+        "angles": [
+          -1.57,
+          -0.78,
+          0.0,
+          0.78,
+          1.57,
+          3.14
+        ],
+        "strength": 700.0
+      }
+    ],
+    "sockets": [
+      {
+        "x": 290.0,
+        "y": 175.0
+      },
+      {
+        "x": 170.0,
+        "y": 300.0
+      },
+      {
+        "x": 60.0,
+        "y": 185.0
+      },
+      {
+        "x": 305.0,
+        "y": 385.0
+      }
+    ],
+    "initialPlacements": [
+      [
+        "belt1",
+        0,
+        0
+      ],
+      [
+        "fan2",
+        1,
+        0
+      ]
+    ],
+    "solution": [
+      [
+        "belt1",
+        0,
+        3
+      ],
+      [
+        "fan2",
+        1,
+        1
+      ]
+    ],
+    "switches": [],
+    "checkpoints": [],
+    "requiredCheckpointIds": [],
+    "hints": [
+      "A belt starts the trip around a fixed upright before a fan finishes it.",
+      "Watch how the belt sends the biscuit toward the next part of the route.",
+      "Try belt at spot 1, aimed 180°. Then follow the rest of the route."
+    ],
+    "decision": "A belt starts the trip around a fixed upright before a fan finishes it."
+  },
+  {
+    "id": 87,
+    "title": "A soft reset",
+    "subtitle": "The rubber pad returns the belt delivery toward the middle of the board.",
+    "worldIndex": 3,
+    "parTime": 5.0,
+    "source": {
+      "x": 90.0,
+      "y": 55.0
+    },
+    "sourceVelocity": {
+      "x": 0.0,
+      "y": 0.0
+    },
+    "goal": [
+      90.26485437376839,
+      440.0,
+      68.0,
+      34.0
+    ],
+    "fixedParts": [],
+    "gadgets": [
+      {
+        "id": "belt1",
+        "kind": "belt",
+        "length": 112.0,
+        "angles": [
+          0.0,
+          0.22,
+          -0.22,
+          3.14
+        ],
+        "strength": 125.0
+      },
+      {
+        "id": "bumper2",
+        "kind": "bumper",
+        "length": 112.0,
+        "angles": [
+          -0.65,
+          -0.3,
+          0.3,
+          0.65
+        ],
+        "strength": 70.0
+      }
+    ],
+    "sockets": [
+      {
+        "x": 95.0,
+        "y": 195.0
+      },
+      {
+        "x": 230.0,
+        "y": 315.0
+      },
+      {
+        "x": 315.0,
+        "y": 190.0
+      },
+      {
+        "x": 60.0,
+        "y": 375.0
+      }
+    ],
+    "initialPlacements": [
+      [
+        "belt1",
+        0,
+        3
+      ],
+      [
+        "bumper2",
+        1,
+        0
+      ]
+    ],
+    "solution": [
+      [
+        "belt1",
+        0,
+        0
+      ],
+      [
+        "bumper2",
+        1,
+        1
+      ]
+    ],
+    "switches": [],
+    "checkpoints": [],
+    "requiredCheckpointIds": [],
+    "hints": [
+      "The rubber pad returns the belt delivery toward the middle of the board.",
+      "Watch how the belt sends the biscuit toward the next part of the route.",
+      "Try belt at spot 1, aimed 0°. Then follow the rest of the route."
+    ],
+    "decision": "The rubber pad returns the belt delivery toward the middle of the board."
+  },
+  {
+    "id": 88,
+    "title": "Between the clock plates",
+    "subtitle": "Choose the belt exit that passes between the two brass plates.",
+    "worldIndex": 3,
+    "parTime": 3.0,
+    "source": {
+      "x": 305.0,
+      "y": 57.0
+    },
+    "sourceVelocity": {
+      "x": 0.0,
+      "y": 0.0
+    },
+    "goal": [
+      192.52619243740605,
+      440.0,
+      68.0,
+      34.0
+    ],
+    "fixedParts": [
+      {
+        "id": "plate-high",
+        "kind": "ramp",
+        "position": {
+          "x": 210.0,
+          "y": 110.0
+        },
+        "rotation": 1.5707963267948966,
+        "length": 120.0,
+        "strength": 560.0
+      },
+      {
+        "id": "plate-low",
+        "kind": "ramp",
+        "position": {
+          "x": 210.0,
+          "y": 375.0
+        },
+        "rotation": 1.5707963267948966,
+        "length": 90.0,
+        "strength": 560.0
+      }
+    ],
+    "gadgets": [
+      {
+        "id": "belt1",
+        "kind": "belt",
+        "length": 112.0,
+        "angles": [
+          0.0,
+          0.22,
+          -0.22,
+          3.14
+        ],
+        "strength": 125.0
+      },
+      {
+        "id": "fan2",
+        "kind": "fan",
+        "length": 112.0,
+        "angles": [
+          -1.57,
+          -0.78,
+          0.0,
+          0.78,
+          1.57,
+          3.14
+        ],
+        "strength": 700.0
+      }
+    ],
+    "sockets": [
+      {
+        "x": 300.0,
+        "y": 175.0
+      },
+      {
+        "x": 175.0,
+        "y": 290.0
+      },
+      {
+        "x": 65.0,
+        "y": 365.0
+      },
+      {
+        "x": 310.0,
+        "y": 390.0
+      }
+    ],
+    "initialPlacements": [
+      [
+        "belt1",
+        0,
+        0
+      ],
+      [
+        "fan2",
+        1,
+        0
+      ]
+    ],
+    "solution": [
+      [
+        "belt1",
+        3,
+        0
+      ],
+      [
+        "fan2",
+        0,
+        5
+      ]
+    ],
+    "switches": [],
+    "checkpoints": [],
+    "requiredCheckpointIds": [],
+    "hints": [
+      "Choose the belt exit that passes between the two brass plates.",
+      "Watch how the belt sends the biscuit toward the next part of the route.",
+      "Try belt at spot 4, aimed 0°. Then follow the rest of the route."
+    ],
+    "decision": "Choose the belt exit that passes between the two brass plates."
+  },
+  {
+    "id": 89,
+    "title": "The second hand",
+    "subtitle": "Use the spring and ramp route to reach the delayed release from above.",
+    "worldIndex": 3,
+    "parTime": 5.0,
+    "source": {
+      "x": 115.0,
+      "y": 33.0
+    },
+    "sourceVelocity": {
+      "x": 0.0,
+      "y": 0.0
+    },
+    "goal": [
+      160.46991873543328,
+      440.0,
+      68.0,
+      34.0
+    ],
+    "fixedParts": [
+      {
+        "id": "shutter",
+        "kind": "gate",
+        "position": {
+          "x": 240.27450569482332,
+          "y": 199.91024122657794
+        },
+        "rotation": 3.6151083651085565,
+        "length": 120.0,
+        "strength": 560.0,
+        "switchId": "relay"
+      }
+    ],
+    "gadgets": [
+      {
+        "id": "spring1",
+        "kind": "spring",
+        "length": 86.0,
+        "angles": [
+          -0.3,
+          -0.12,
+          0.12,
+          0.3
+        ],
+        "strength": 70.0
+      },
+      {
+        "id": "ramp2",
+        "kind": "ramp",
+        "length": 112.0,
+        "angles": [
+          -0.65,
+          -0.3,
+          0.3,
+          0.65
+        ],
+        "strength": 70.0
+      }
+    ],
+    "sockets": [
+      {
+        "x": 115.0,
+        "y": 185.0
+      },
+      {
+        "x": 250.0,
+        "y": 305.0
+      },
+      {
+        "x": 315.0,
+        "y": 185.0
+      },
+      {
+        "x": 70.0,
+        "y": 375.0
+      }
+    ],
+    "initialPlacements": [
+      [
+        "spring1",
+        0,
+        0
+      ],
+      [
+        "ramp2",
+        1,
+        0
+      ]
+    ],
+    "solution": [
+      [
+        "spring1",
+        0,
+        2
+      ],
+      [
+        "ramp2",
+        2,
+        1
+      ]
+    ],
+    "switches": [
+      {
+        "id": "relay",
+        "position": {
+          "x": 143.77373238134342,
+          "y": 72.81884440372473
+        },
+        "radius": 20.0,
+        "delay": 1.0833333333333297
+      }
+    ],
+    "checkpoints": [],
+    "requiredCheckpointIds": [],
+    "hints": [
+      "Use the spring and ramp route to reach the delayed release from above.",
+      "Watch how the spring sends the biscuit toward the next part of the route.",
+      "Try spring at spot 1, aimed 7°. Then follow the rest of the route."
+    ],
+    "decision": "Use the spring and ramp route to reach the delayed release from above."
+  },
+  {
+    "id": 90,
+    "title": "Low gear",
+    "subtitle": "Keep the belt path below the low brass ceiling before entering the breeze.",
+    "worldIndex": 3,
+    "parTime": 4.0,
+    "source": {
+      "x": 285.0,
+      "y": 60.0
+    },
+    "sourceVelocity": {
+      "x": 0.0,
+      "y": 0.0
+    },
+    "goal": [
+      146.4931031523987,
+      440.0,
+      68.0,
+      34.0
+    ],
+    "fixedParts": [
+      {
+        "id": "ceiling",
+        "kind": "ramp",
+        "position": {
+          "x": 130.0,
+          "y": 145.0
+        },
+        "rotation": 0.0,
+        "length": 155.0,
+        "strength": 560.0
+      }
+    ],
+    "gadgets": [
+      {
+        "id": "belt1",
+        "kind": "belt",
+        "length": 112.0,
+        "angles": [
+          0.0,
+          0.22,
+          -0.22,
+          3.14
+        ],
+        "strength": 125.0
+      },
+      {
+        "id": "fan2",
+        "kind": "fan",
+        "length": 112.0,
+        "angles": [
+          -1.57,
+          -0.78,
+          0.0,
+          0.78,
+          1.57,
+          3.14
+        ],
+        "strength": 700.0
+      }
+    ],
+    "sockets": [
+      {
+        "x": 280.0,
+        "y": 205.0
+      },
+      {
+        "x": 160.0,
+        "y": 310.0
+      },
+      {
+        "x": 60.0,
+        "y": 380.0
+      },
+      {
+        "x": 305.0,
+        "y": 390.0
+      }
+    ],
+    "initialPlacements": [
+      [
+        "belt1",
+        0,
+        0
+      ],
+      [
+        "fan2",
+        1,
+        0
+      ]
+    ],
+    "solution": [
+      [
+        "belt1",
+        0,
+        3
+      ],
+      [
+        "fan2",
+        1,
+        2
+      ]
+    ],
+    "switches": [],
+    "checkpoints": [],
+    "requiredCheckpointIds": [],
+    "hints": [
+      "Keep the belt path below the low brass ceiling before entering the breeze.",
+      "Watch how the belt sends the biscuit toward the next part of the route.",
+      "Try belt at spot 1, aimed 180°. Then follow the rest of the route."
+    ],
+    "decision": "Keep the belt path below the low brass ceiling before entering the breeze."
+  },
+  {
+    "id": 91,
+    "title": "Lift then carry",
+    "subtitle": "A spring brings the biscuit onto a moving belt rather than straight to the bowl.",
+    "worldIndex": 3,
+    "parTime": 7.0,
+    "source": {
+      "x": 205.0,
+      "y": 50.0
+    },
+    "sourceVelocity": {
+      "x": 0.0,
+      "y": 0.0
+    },
+    "goal": [
+      246.13905118504294,
+      440.0,
+      68.0,
+      34.0
+    ],
+    "fixedParts": [],
+    "gadgets": [
+      {
+        "id": "spring1",
+        "kind": "spring",
+        "length": 86.0,
+        "angles": [
+          -0.3,
+          -0.12,
+          0.12,
+          0.3
+        ],
+        "strength": 70.0
+      },
+      {
+        "id": "belt2",
+        "kind": "belt",
+        "length": 112.0,
+        "angles": [
+          0.0,
+          0.22,
+          -0.22,
+          3.14
+        ],
+        "strength": 125.0
+      }
+    ],
+    "sockets": [
+      {
+        "x": 205.0,
+        "y": 235.0
+      },
+      {
+        "x": 80.0,
+        "y": 165.0
+      },
+      {
+        "x": 310.0,
+        "y": 300.0
+      },
+      {
+        "x": 110.0,
+        "y": 385.0
+      }
+    ],
+    "initialPlacements": [
+      [
+        "spring1",
+        0,
+        0
+      ],
+      [
+        "belt2",
+        1,
+        1
+      ]
+    ],
+    "solution": [
+      [
+        "spring1",
+        0,
+        1
+      ],
+      [
+        "belt2",
+        1,
+        0
+      ]
+    ],
+    "switches": [],
+    "checkpoints": [],
+    "requiredCheckpointIds": [],
+    "hints": [
+      "A spring brings the biscuit onto a moving belt rather than straight to the bowl.",
+      "Watch how the spring sends the biscuit toward the next part of the route.",
+      "Try spring at spot 1, aimed -7°. Then follow the rest of the route."
+    ],
+    "decision": "A spring brings the biscuit onto a moving belt rather than straight to the bowl."
+  },
+  {
+    "id": 92,
+    "title": "Clock tower window",
+    "subtitle": "Use the broad window after the belt has prepared the delivery speed.",
+    "worldIndex": 3,
+    "parTime": 5.0,
+    "source": {
+      "x": 95.0,
+      "y": 40.0
+    },
+    "sourceVelocity": {
+      "x": 0.0,
+      "y": 0.0
+    },
+    "goal": [
+      97.4579121103971,
+      440.0,
+      68.0,
+      34.0
+    ],
+    "fixedParts": [
+      {
+        "id": "tower-upper",
+        "kind": "ramp",
+        "position": {
+          "x": 210.0,
+          "y": 115.0
+        },
+        "rotation": 1.5707963267948966,
+        "length": 120.0,
+        "strength": 560.0
+      },
+      {
+        "id": "tower-lower",
+        "kind": "ramp",
+        "position": {
+          "x": 210.0,
+          "y": 395.0
+        },
+        "rotation": 1.5707963267948966,
+        "length": 105.0,
+        "strength": 560.0
+      }
+    ],
+    "gadgets": [
+      {
+        "id": "belt1",
+        "kind": "belt",
+        "length": 112.0,
+        "angles": [
+          0.0,
+          0.22,
+          -0.22,
+          3.14
+        ],
+        "strength": 125.0
+      },
+      {
+        "id": "bumper2",
+        "kind": "bumper",
+        "length": 112.0,
+        "angles": [
+          -0.65,
+          -0.3,
+          0.3,
+          0.65
+        ],
+        "strength": 70.0
+      }
+    ],
+    "sockets": [
+      {
+        "x": 100.0,
+        "y": 175.0
+      },
+      {
+        "x": 235.0,
+        "y": 290.0
+      },
+      {
+        "x": 315.0,
+        "y": 180.0
+      },
+      {
+        "x": 55.0,
+        "y": 370.0
+      }
+    ],
+    "initialPlacements": [
+      [
+        "belt1",
+        0,
+        3
+      ],
+      [
+        "bumper2",
+        1,
+        0
+      ]
+    ],
+    "solution": [
+      [
+        "belt1",
+        0,
+        0
+      ],
+      [
+        "bumper2",
+        1,
+        1
+      ]
+    ],
+    "switches": [],
+    "checkpoints": [],
+    "requiredCheckpointIds": [],
+    "hints": [
+      "Use the broad window after the belt has prepared the delivery speed.",
+      "Watch how the belt sends the biscuit toward the next part of the route.",
+      "Try belt at spot 1, aimed 0°. Then follow the rest of the route."
+    ],
+    "decision": "Use the broad window after the belt has prepared the delivery speed."
+  },
+  {
+    "id": 93,
+    "title": "The brass cascade",
+    "subtitle": "Belt, bounce and breeze make a compact route through the delayed shutter.",
+    "worldIndex": 3,
+    "parTime": 5.0,
+    "source": {
+      "x": 300.0,
+      "y": 55.0
+    },
+    "sourceVelocity": {
+      "x": 0.0,
+      "y": 0.0
+    },
+    "goal": [
+      189.93182795573603,
+      440.0,
+      68.0,
+      34.0
+    ],
+    "fixedParts": [
+      {
+        "id": "shutter",
+        "kind": "gate",
+        "position": {
+          "x": 61.465326422504695,
+          "y": 335.546487063216
+        },
+        "rotation": 2.593007815050376,
+        "length": 120.0,
+        "strength": 560.0,
+        "switchId": "relay"
+      }
+    ],
+    "gadgets": [
+      {
+        "id": "belt1",
+        "kind": "belt",
+        "length": 112.0,
+        "angles": [
+          0.0,
+          0.22,
+          -0.22,
+          3.14
+        ],
+        "strength": 125.0
+      },
+      {
+        "id": "bumper2",
+        "kind": "bumper",
+        "length": 112.0,
+        "angles": [
+          -0.65,
+          -0.3,
+          0.3,
+          0.65
+        ],
+        "strength": 70.0
+      },
+      {
+        "id": "fan3",
+        "kind": "fan",
+        "length": 112.0,
+        "angles": [
+          -1.57,
+          -0.78,
+          0.0,
+          0.78,
+          1.57,
+          3.14
+        ],
+        "strength": 700.0
+      }
+    ],
+    "sockets": [
+      {
+        "x": 295.0,
+        "y": 185.0
+      },
+      {
+        "x": 180.0,
+        "y": 295.0
+      },
+      {
+        "x": 65.0,
+        "y": 370.0
+      },
+      {
+        "x": 310.0,
+        "y": 390.0
+      },
+      {
+        "x": 90.0,
+        "y": 155.0
+      }
+    ],
+    "initialPlacements": [
+      [
+        "belt1",
+        0,
+        0
+      ],
+      [
+        "bumper2",
+        1,
+        0
+      ],
+      [
+        "fan3",
+        2,
+        0
+      ]
+    ],
+    "solution": [
+      [
+        "belt1",
+        0,
+        3
+      ],
+      [
+        "bumper2",
+        1,
+        0
+      ],
+      [
+        "fan3",
+        2,
+        1
+      ]
+    ],
+    "switches": [
+      {
+        "id": "relay",
+        "position": {
+          "x": 279.9760052441769,
+          "y": 173.00891280109948
+        },
+        "radius": 20.0,
+        "delay": 1.1645833333333293
+      }
+    ],
+    "checkpoints": [],
+    "requiredCheckpointIds": [],
+    "hints": [
+      "Belt, bounce and breeze make a compact route through the delayed shutter.",
+      "Watch how the belt sends the biscuit toward the next part of the route.",
+      "Try belt at spot 1, aimed 180°. Then follow the rest of the route."
+    ],
+    "decision": "Belt, bounce and breeze make a compact route through the delayed shutter."
+  },
+  {
+    "id": 94,
+    "title": "Up to the loft",
+    "subtitle": "Deliver onto the upper loft tray after the belt and spring have done their work.",
+    "worldIndex": 3,
+    "parTime": 5.0,
+    "source": {
+      "x": 90.0,
+      "y": 60.0
+    },
+    "sourceVelocity": {
+      "x": 0.0,
+      "y": 0.0
+    },
+    "goal": [
+      312.3864268294095,
+      385.0,
+      68.0,
+      34.0
+    ],
+    "fixedParts": [
+      {
+        "id": "loft-floor",
+        "kind": "ramp",
+        "position": {
+          "x": 300.0,
+          "y": 440.0
+        },
+        "rotation": 0.0,
+        "length": 130.0,
+        "strength": 560.0
+      }
+    ],
+    "gadgets": [
+      {
+        "id": "belt1",
+        "kind": "belt",
+        "length": 112.0,
+        "angles": [
+          0.0,
+          0.22,
+          -0.22,
+          3.14
+        ],
+        "strength": 125.0
+      },
+      {
+        "id": "spring2",
+        "kind": "spring",
+        "length": 86.0,
+        "angles": [
+          -0.3,
+          -0.12,
+          0.12,
+          0.3
+        ],
+        "strength": 70.0
+      }
+    ],
+    "sockets": [
+      {
+        "x": 95.0,
+        "y": 210.0
+      },
+      {
+        "x": 230.0,
+        "y": 300.0
+      },
+      {
+        "x": 315.0,
+        "y": 185.0
+      },
+      {
+        "x": 55.0,
+        "y": 375.0
+      }
+    ],
+    "initialPlacements": [
+      [
+        "belt1",
+        0,
+        0
+      ],
+      [
+        "spring2",
+        1,
+        0
+      ]
+    ],
+    "solution": [
+      [
+        "belt1",
+        1,
+        0
+      ],
+      [
+        "spring2",
+        0,
+        2
+      ]
+    ],
+    "switches": [],
+    "checkpoints": [],
+    "requiredCheckpointIds": [],
+    "hints": [
+      "Deliver onto the upper loft tray after the belt and spring have done their work.",
+      "Watch how the belt sends the biscuit toward the next part of the route.",
+      "Try belt at spot 2, aimed 0°. Then follow the rest of the route."
+    ],
+    "decision": "Deliver onto the upper loft tray after the belt and spring have done their work."
+  },
+  {
+    "id": 95,
+    "title": "Mind the clock rail",
+    "subtitle": "Read the belt, spring and fan sequence around the rail before releasing it.",
+    "worldIndex": 3,
+    "parTime": 5.0,
+    "source": {
+      "x": 305.0,
+      "y": 45.0
+    },
+    "sourceVelocity": {
+      "x": 0.0,
+      "y": 0.0
+    },
+    "goal": [
+      93.2338814904853,
+      440.0,
+      68.0,
+      34.0
+    ],
+    "fixedParts": [
+      {
+        "id": "clock-rail",
+        "kind": "ramp",
+        "position": {
+          "x": 205.0,
+          "y": 355.0
+        },
+        "rotation": 1.5707963267948966,
+        "length": 130.0,
+        "strength": 560.0
+      },
+      {
+        "id": "shutter",
+        "kind": "gate",
+        "position": {
+          "x": 104.33466159132874,
+          "y": 195.32446013107935
+        },
+        "rotation": 3.7781840910970055,
+        "length": 120.0,
+        "strength": 560.0,
+        "switchId": "relay"
+      }
+    ],
+    "gadgets": [
+      {
+        "id": "belt1",
+        "kind": "belt",
+        "length": 112.0,
+        "angles": [
+          0.0,
+          0.22,
+          -0.22,
+          3.14
+        ],
+        "strength": 125.0
+      },
+      {
+        "id": "spring2",
+        "kind": "spring",
+        "length": 86.0,
+        "angles": [
+          -0.3,
+          -0.12,
+          0.12,
+          0.3
+        ],
+        "strength": 70.0
+      },
+      {
+        "id": "fan3",
+        "kind": "fan",
+        "length": 112.0,
+        "angles": [
+          -1.57,
+          -0.78,
+          0.0,
+          0.78,
+          1.57,
+          3.14
+        ],
+        "strength": 700.0
+      }
+    ],
+    "sockets": [
+      {
+        "x": 300.0,
+        "y": 170.0
+      },
+      {
+        "x": 180.0,
+        "y": 285.0
+      },
+      {
+        "x": 65.0,
+        "y": 365.0
+      },
+      {
+        "x": 310.0,
+        "y": 390.0
+      },
+      {
+        "x": 90.0,
+        "y": 150.0
+      }
+    ],
+    "initialPlacements": [
+      [
+        "belt1",
+        0,
+        0
+      ],
+      [
+        "spring2",
+        1,
+        0
+      ],
+      [
+        "fan3",
+        2,
+        0
+      ]
+    ],
+    "solution": [
+      [
+        "belt1",
+        0,
+        3
+      ],
+      [
+        "spring2",
+        1,
+        0
+      ],
+      [
+        "fan3",
+        4,
+        3
+      ]
+    ],
+    "switches": [
+      {
+        "id": "relay",
+        "position": {
+          "x": 300.15584744069923,
+          "y": 157.9847365504913
+        },
+        "radius": 20.0,
+        "delay": 1.01833333333333
+      }
+    ],
+    "checkpoints": [],
+    "requiredCheckpointIds": [],
+    "hints": [
+      "Read the belt, spring and fan sequence around the rail before releasing it.",
+      "Watch how the belt sends the biscuit toward the next part of the route.",
+      "Try belt at spot 1, aimed 180°. Then follow the rest of the route."
+    ],
+    "decision": "Read the belt, spring and fan sequence around the rail before releasing it."
+  },
+  {
+    "id": 96,
+    "title": "Set the clock",
+    "subtitle": "Run the complete belt-and-bounce delivery while its timed shutter opens.",
+    "worldIndex": 3,
+    "parTime": 5.0,
+    "source": {
+      "x": 85.0,
+      "y": 45.0
+    },
+    "sourceVelocity": {
+      "x": 0.0,
+      "y": 0.0
+    },
+    "goal": [
+      135.82842402078006,
+      440.0,
+      68.0,
+      34.0
+    ],
+    "fixedParts": [
+      {
+        "id": "upper-plate",
+        "kind": "ramp",
+        "position": {
+          "x": 245.0,
+          "y": 115.0
+        },
+        "rotation": 0.0,
+        "length": 130.0,
+        "strength": 560.0
+      },
+      {
+        "id": "lower-plate",
+        "kind": "ramp",
+        "position": {
+          "x": 140.0,
+          "y": 390.0
+        },
+        "rotation": 0.0,
+        "length": 90.0,
+        "strength": 560.0
+      },
+      {
+        "id": "shutter",
+        "kind": "gate",
+        "position": {
+          "x": 324.0927599465665,
+          "y": 345.47342990295084
+        },
+        "rotation": -1.0813691205847964,
+        "length": 120.0,
+        "strength": 560.0,
+        "switchId": "relay"
+      }
+    ],
+    "gadgets": [
+      {
+        "id": "belt1",
+        "kind": "belt",
+        "length": 112.0,
+        "angles": [
+          0.0,
+          0.22,
+          -0.22,
+          3.14
+        ],
+        "strength": 125.0
+      },
+      {
+        "id": "bumper2",
+        "kind": "bumper",
+        "length": 112.0,
+        "angles": [
+          -0.65,
+          -0.3,
+          0.3,
+          0.65
+        ],
+        "strength": 70.0
+      },
+      {
+        "id": "fan3",
+        "kind": "fan",
+        "length": 112.0,
+        "angles": [
+          -1.57,
+          -0.78,
+          0.0,
+          0.78,
+          1.57,
+          3.14
+        ],
+        "strength": 700.0
+      }
+    ],
+    "sockets": [
+      {
+        "x": 90.0,
+        "y": 175.0
+      },
+      {
+        "x": 230.0,
+        "y": 285.0
+      },
+      {
+        "x": 315.0,
+        "y": 385.0
+      },
+      {
+        "x": 55.0,
+        "y": 345.0
+      },
+      {
+        "x": 295.0,
+        "y": 150.0
+      }
+    ],
+    "initialPlacements": [
+      [
+        "belt1",
+        0,
+        0
+      ],
+      [
+        "bumper2",
+        1,
+        0
+      ],
+      [
+        "fan3",
+        2,
+        0
+      ]
+    ],
+    "solution": [
+      [
+        "belt1",
+        0,
+        1
+      ],
+      [
+        "bumper2",
+        2,
+        0
+      ],
+      [
+        "fan3",
+        1,
+        0
+      ]
+    ],
+    "switches": [
+      {
+        "id": "relay",
+        "position": {
+          "x": 135.21406679346185,
+          "y": 172.79899901656376
+        },
+        "radius": 20.0,
+        "delay": 1.1754166666666628
+      }
+    ],
+    "checkpoints": [],
+    "requiredCheckpointIds": [],
+    "hints": [
+      "Run the complete belt-and-bounce delivery while its timed shutter opens.",
+      "Watch how the belt sends the biscuit toward the next part of the route.",
+      "Try belt at spot 1, aimed 13°. Then follow the rest of the route."
+    ],
+    "decision": "Run the complete belt-and-bounce delivery while its timed shutter opens."
+  }
+]

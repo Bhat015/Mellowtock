@@ -1,0 +1,19 @@
+{
+  "functions": [{
+    "source": ".",
+    "codebase": "purchase-verifier",
+    "runtime": "nodejs22",
+    "ignore": ["node_modules", ".git", ".env*", ".secret.local", "test", "*-debug.log", "README.md"],
+    "predeploy": ["npm --prefix \"$RESOURCE_DIR\" run check", "npm --prefix \"$RESOURCE_DIR\" test"]
+  }],
+  "firestore": {
+    "rules": "firestore.rules",
+    "indexes": "firestore.indexes.json"
+  },
+  "emulators": {
+    "firestore": { "port": 8089, "websocketPort": 9159 },
+    "hub": { "port": 4419 },
+    "logging": { "port": 4519 },
+    "singleProjectMode": true
+  }
+}

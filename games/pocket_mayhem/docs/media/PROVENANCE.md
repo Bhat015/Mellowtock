@@ -8,7 +8,7 @@ from an Android or iOS device.
 | --- | --- |
 | `home.png` | Fresh workshop home, before any progress has been saved. |
 | `puzzle.png` | Puzzle 2, “The other way,” after using its rotate control. |
-| `delivery.png` | Puzzle 2's actual physics win and three-star result. |
+| `delivery.png` | Puzzle 2's actual physics win and delivery result. |
 | `gameplay.gif` | The complete short capture, compressed for inline GitHub display. |
 | `gameplay.mp4` | The same sequence as silent H.264 video. |
 | `capture.json` | Capture dimensions, scene timings, errors, and output sizes. |

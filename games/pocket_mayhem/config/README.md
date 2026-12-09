@@ -1,47 +1,43 @@
-# Pending Android monetization setup
+# Android monetization configuration
 
-`android.pending.json` records the public AdMob identifiers supplied by the
-owner. Both production and test advertising flags are explicitly **false**.
-No build script loads this file automatically. Ordinary development builds keep
-their existing defaults; this is not a completed production configuration.
+`android.pending.json` records the owner's public AdMob IDs and the chosen permanent
+app identity. Both ad flags are **false** and there is no verifier URL, so this
+configuration cannot request ads or sell a product. `tools/build_release.sh preview`
+uses it to produce the signed, fully playable test build. Ordinary Flutter builds
+also default to disabled ads and purchases.
 
-| Recorded AdMob setup | Value |
+| Setup | Status on 9 December 2026 |
 | --- | --- |
-| App | Pocket Mayhem, Android |
-| Ad format | Ordinary interstitial |
-| Unit name | `pocket_mayhem_android_level_complete` |
+| Play developer account | Verified; game app creation is the next account step |
+| Android package | `com.mellowtock.pocketmayhem` |
+| Remove Ads product | `pocket_mayhem_remove_ads`; chosen, not yet created in Play |
+| AdMob app and interstitial | Exact public IDs in `android.pending.json` |
+| AdMob payments | Complete, confirmed by owner |
+| High-engagement ads | Off, confirmed by owner |
 | Console frequency cap | 4/day |
-| App and unit IDs | Exact values in `android.pending.json` |
-| Payments | Incomplete |
-| High-engagement setting | Not yet confirmed |
-| Consent/privacy messaging | Not yet confirmed |
+| Consent message | Draft saved; publication and device testing remain |
+| Authorized sellers file | Live at https://mellowtock.web.app/app-ads.txt |
+| App readiness and seller verification | Pending published store listing and AdMob review |
+| Purchase verifier | Implemented in `services/purchase_verifier`; not deployed |
 
-The console cap does not replace the application's stricter combination of
-new-player protection, active-play timing, new-completion intervals, session
-limits, and rolling 24-hour limits. No rewarded, banner, or app-open units are
-configured or required by the current implementation.
+The console cap supplements the stricter in-app policy: first ten completions
+protected; at least ten minutes of active play; four new completions and five
+active minutes between ads; two/session and four per rolling 24-hour period maximum. Final exits,
+retries, daily puzzles and replayed completions never invoke the ad hook. No banner,
+rewarded or app-open units are required.
 
-The pending file intentionally omits `ANDROID_APPLICATION_ID`,
-`REMOVE_ADS_PRODUCT_ID`, and `PURCHASE_VERIFICATION_URL`: the permanent store
-package, active Remove Ads product, and deployed verifier have not been
-confirmed. Add those values after their setup is complete. The generic
-`production.example.json` remains unchanged.
+After Play app/product creation, follow the [backend runbook](../../../services/purchase_verifier/README.md),
+deploy the verifier, configure privacy messages, and exercise test-track purchases,
+restoration, refunds and consent. Then create ignored `config/production.json`
+with the real HTTPS endpoint and enable production advertising. The localized
+price comes from Play; the app never invents a price or grants an unverified purchase.
 
-Before enabling production advertising, complete the account/payment and app
-readiness steps, confirm the ad experience and consent setup, establish the
-permanent package and store product, deploy real store-backed purchase
-verification, and pass native ad/purchase/consent tests and release checks.
-The final-level ad-hook discrepancy is also pending; see
-[Monetization and release](../docs/MONETIZATION_AND_RELEASE.md).
-
-The existing release preflight is expected to reject this pending file:
+The production gate intentionally rejects the pending file for its disabled
+production flag and missing verifier URL:
 
 ```sh
-python3 tools/check_release_config.py --config config/android.pending.json --platform android --source-only
+python3 tools/check_release_config.py --config config/android.pending.json --source-only
 ```
 
-Rejection should identify the disabled production flag and the missing package,
-product, and verifier. Valid ID formatting is not evidence of a live ad request,
-account approval, completed payment setup, or production readiness. AdMob IDs are
-public identifiers; never add account passwords, signing secrets, or service
-credentials to these files.
+Public AdMob IDs are safe to commit. Passwords, signing keys, purchase receipts,
+service-account credentials and production private configuration are not.

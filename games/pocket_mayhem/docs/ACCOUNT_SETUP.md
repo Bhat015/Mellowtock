@@ -1,10 +1,10 @@
 # Pocket Mayhem — Account Setup
 
-Official guidance checked on 9 December 2026. Play Console, AdMob and domain registration are not yet confirmed complete.
+Updated 9 December 2026: Play account verification and AdMob payments are complete, high-engagement ads are off, and a consent draft is saved. The Firebase website is live and verified. The game app/product have not been created in Play yet. Custom-domain purchase remains unconfirmed. The walkthrough below is reference material; resume at the [Play Console handoff](PLAY_CONSOLE_HANDOFF.md).
 
 ## Owner decisions
 
-The user selected **Mellowtock Games** as the umbrella publisher brand and **mellowtock.com** as the domain to register. The user confirmed they will register as an individual resident in India, without a registered company. The next gameplay milestone follows this account-setup step, as requested.
+The user selected **Mellowtock Games** as the umbrella publisher brand and **mellowtock.com** as the domain to register. The user confirmed they will register as an individual resident in India, without a registered company. The owner subsequently requested full development before further Play app setup.
 
 On 9 December, an exact-name web screen found no obvious matching game/studio, and the [Verisign .com registry lookup](https://rdap.verisign.com/com/v1/domain/mellowtock.com) returned HTTP 404 (no registration record). This is a preliminary screen, not trademark clearance or a reservation. The registrar must confirm availability and price at checkout.
 
@@ -17,12 +17,12 @@ Use one publisher account for the game portfolio. Personal accounts support mone
 | Country | India |
 | Legal/payment-profile name | Owner's full legal name, matching verification documents |
 | Legal address | Owner's real, verifiable address |
-| Public developer email | A functioning support mailbox; use a working Gmail address until domain mail is configured |
+| Public developer email | `ganeshbhat051@gmail.com`, the approved current support address |
 | Future domain email | `support@mellowtock.com`, only after it can receive and send mail |
-| Planned website | `https://mellowtock.com`, after domain registration and site deployment |
-| Planned package prefix | `com.mellowtock`, subject to confirming domain ownership before first store upload |
+| Current website | `https://mellowtock.web.app`, live and verified |
+| Permanent game package | `com.mellowtock.pocketmayhem` |
 
-The current preview still uses `com.pocketmayhem.pocket_mayhem`; no app identifier has been changed. Buying a domain does not create mailboxes or a website automatically.
+The unpublished prototype package was migrated to `com.mellowtock.pocketmayhem`. Buying a domain does not create mailboxes or a website automatically.
 
 ## Domain and Google login
 
@@ -30,7 +30,7 @@ Use a durable Google account owned by the individual; a dedicated publisher Gmai
 
 Recommended registrar: [Cloudflare Registrar](https://www.cloudflare.com/domains/). Search for `mellowtock.com`, review the first-year and renewal totals, choose the registration term, enter accurate personal contact details and complete the purchase. Organization is optional for this .com registration. Complete registrant-email verification. Cloudflare domains use Cloudflare nameservers; website hosting can be chosen separately. [Registration instructions](https://developers.cloudflare.com/registrar/get-started/register-domain/).
 
-Plan one shared studio site with individual game pages, support, privacy/terms pages and a root `app-ads.txt` for advertising setup. These destinations are planned, not live.
+Plan one shared studio site with individual game pages, support, privacy/terms pages and a root `app-ads.txt` for advertising setup. These destinations are live at `https://mellowtock.web.app`; the seller declaration is published at `/app-ads.txt`.
 
 ## Public information to understand before registration
 
@@ -52,7 +52,7 @@ New accounts must now declare trader status during creation. Personal account ty
 
 A new **personal** account currently needs **12 testers continuously opted in for 14 days** in a closed test before applying for production access. Internal testing alone does not satisfy this gate; Google then assesses the production-access application. This is an external dependency independent of coding speed. [Official testing requirements](https://support.google.com/googleplay/android-developer/answer/14151465?hl=en).
 
-Create the app entry when the account is ready. Confirm package identity, display name, support email, countries, and audience before the first upload. The development package is `com.pocketmayhem.pocket_mayhem`. The project will prepare the signed App Bundle, actual screenshots, descriptions, and technical declarations during release work.
+The Play account is verified; app creation is the next Console step. Use permanent package `com.mellowtock.pocketmayhem`, version `1.0.0+2`. Signed Android AAB/APK builds, actual gameplay captures and listing material are prepared. Confirm the display name, support email, countries and audience before upload, then complete the required declarations and testing. The old unpublished prototype used a different package and Android data sandbox.
 
 ## One-time Remove Ads
 
@@ -76,11 +76,11 @@ Use official test ads during development. Production ads stay off until accounts
 
 | Item | Needed configuration or decision |
 | --- | --- |
-| Play | Account type/status, chosen app/package identity. |
-| Remove Ads | Product ID, regional prices, availability status. |
-| AdMob | Android app ID (`~`) and interstitial unit ID (`/`). |
-| Public destinations | Support email, privacy-policy URL, developer website if used. |
-| Backend | Hosting project and deployed HTTPS verifier endpoint once implemented. |
+| Play | Verified personal account; create the app with `com.mellowtock.pocketmayhem`. |
+| Remove Ads | Create `pocket_mayhem_remove_ads`; configure regional prices and availability. |
+| AdMob | IDs are recorded in `config/android.pending.json`; publish consent and complete app readiness checks. |
+| Public destinations | Approved support email and live `https://mellowtock.web.app` pages; use them in the app listing. |
+| Backend | Implemented in `services/purchase_verifier`; deploy it and authorize server-side Play API access. |
 | Testers | Closed-test group if the account requires it. |
 
 Complete sign-in, verification, payment details, and agreements in Google's interfaces. Passwords, one-time codes, card details, signing passwords, and service-account private keys are not needed in chat or source files. Use role-based access or secure local configuration when implementation needs access.
@@ -89,6 +89,6 @@ No Firebase project or paid plan is needed to play. Verifier hosting is a later 
 
 ## Order of work
 
-Verify Play Console → app entry/testing track → one-time product → AdMob → real verifier backend → native ad/purchase tests → signed release validation → required testing and store review.
+Create the Play app/testing track → configure the one-time product and applicable merchant setup → deploy and authorize the implemented verifier → publish consent and finish AdMob readiness → run native ad/purchase tests → validate the commercial release configuration → complete required testing and store review.
 
-The user asked to complete account setup before the next gameplay milestone. This guide records decisions and verified instructions; it has not purchased a domain or created an account or product.
+The owner subsequently authorized full development before further Play app setup. That software milestone is complete and locally verified; the remaining work above is store, service and device acceptance. Play account verification and AdMob payments are confirmed complete. App/product creation, commercial deployment and custom-domain purchase are not claimed as complete.

@@ -10,8 +10,9 @@ Studio applications live at `apps/<app_slug>/`.
 ## Current game
 
 Read `games/pocket_mayhem/AGENTS.md`, its README and implementation status before
-changing Pocket Mayhem. It has 24 playable puzzles; 144 puzzles across six
-worlds remain the production target. Never report planned features as shipped.
+changing Pocket Mayhem. It has 144 campaign puzzles across six worlds, 30 separate
+daily puzzles, and 111 optional mastery goals. Never equate local implementation
+with real-store acceptance or public release.
 
 Run game commands from that game's directory:
 
@@ -41,14 +42,14 @@ commits and push, and building and deploying the studio website to the existing
 Firebase Hosting project/site `mellowtock`. Account setup does not block these
 authorized repository and website tasks.
 
-The Google Play developer account has been created. Identity verification is
-pending, and phone verification is currently gated. Store publication is not
+The Google Play developer account is verified and can create apps. The user
+requested full development now, then Play Console app creation and store testing. Store publication is not
 complete. Website ownership verification in Search Console and Play Console is
 complete. AdMob's Android Pocket Mayhem app and interstitial were created on
 9 December 2026; the owner supplied their public IDs and seller declaration.
-AdMob payment setup remains incomplete. High-engagement ads being disabled,
-consent-message publication, app-ads.txt verification and app readiness approval
-are not yet confirmed. Purchase/connection of the selected `mellowtock.com`
+AdMob payment setup is complete and high-engagement ads are off. The consent
+message is saved as a draft, not published. App-ads.txt verification and app
+readiness approval remain pending. Purchase/connection of the selected `mellowtock.com`
 domain remains unconfirmed. Treat Mellowtock Games as the selected publisher brand of an
 individual in India, not as a registered legal company. Preserve licensing for
 bundled third-party assets; publishing source does not authorize choosing an

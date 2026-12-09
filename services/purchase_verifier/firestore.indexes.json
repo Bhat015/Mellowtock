@@ -1,0 +1,8 @@
+{
+  "indexes": [],
+  "fieldOverrides": [
+    { "collectionGroup": "purchaseLedger", "fieldPath": "token", "indexes": [] },
+    { "collectionGroup": "purchaseLedger", "fieldPath": "expiresAt", "ttl": true, "indexes": [] },
+    { "collectionGroup": "verifierRateLimits", "fieldPath": "expiresAt", "ttl": true, "indexes": [] }
+  ]
+}

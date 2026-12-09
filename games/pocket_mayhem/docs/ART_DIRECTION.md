@@ -48,7 +48,7 @@ Final prompt:
 > no logos, no watermark, no lettering. This is environment key art; playable
 > objects will be separately animated.
 
-## Production pass still needed
+## Original production direction
 
 The first playable deliberately uses crisp illustrated mechanisms to validate
 touch and physical cause/effect. Match their lighting/material finish to the key
@@ -72,3 +72,29 @@ App-icon prompt (built-in imagegen, 2026-12-08):
 > apricot background with gentle light, soft shadow and subtle texture. Excellent
 > small-size silhouette, polished premium mobile game icon. No text, no letters,
 > no UI, no rounded outer corners, no border; square full bleed image.
+
+## Implemented expansion — 9 December 2026
+
+`lib/ui/world_style.dart` draws six resolution-independent environments:
+workshop sunlight and a pegboard, greenhouse glazing and leaves, toy factory
+blocks, clockwork gears, rooftop bunting/clouds and a starry grand machine.
+Low-contrast decoration stays visually separate from the collision props.
+The same environment vocabulary appears on the world-selection postcards.
+
+The board renderer now draws bounce pads, direction-marked conveyor belts,
+lettered contact sensors, linked shutters, actual relay-delay progress and
+checkpoint collection. Active state is read from the simulation, not an
+independent decorative timer. Motion reduction freezes decorative scenery,
+rotors and trails' decorative effects while retaining the biscuit's actual motion
+and the mechanisms' essential state changes.
+
+Nine earned biscuit styles change the biscuit tint and motion trail, with no
+physics changes. `tools/generate_audio.py` also produces an original 32-second
+music-box loop. Music, effects, haptics and reduced decorative motion have
+independent settings; audio stops during pause/backgrounding and ad transitions.
+Font licences are now accessible through the in-app Licences screen.
+
+The 1024×500 feature graphic and 512×512 icon in `docs/store/` are rendered by
+`tools/browser/create_store_assets.cjs` using existing key art and bundled fonts.
+They are marketing illustration; actual gameplay remains separately captured.
+Physical-device visual, auditory and performance checks remain release QA.

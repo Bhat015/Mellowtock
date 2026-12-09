@@ -1,57 +1,70 @@
 # Pocket Mayhem working context
 
-The user chose this concept and authorized design, implementation, testing and
-eventual Android deployment, with iOS later. Work in deliverable milestones,
-without arbitrary week-by-week scheduling. User wants good visuals/animations,
-substantial content and restrained interstitial ads with one-time Remove Ads.
-The Google Play developer account has been created; identity verification is
-pending and phone verification is currently gated. The studio website at
-https://mellowtock.web.app is live and verified. The AdMob account, Android app,
-and interstitial unit have been created; payments remain incomplete, and
-high-engagement settings and consent/privacy messaging are not yet confirmed.
-On 2026-12-09 the user selected Mellowtock Games / mellowtock.com as the
-publisher brand and domain to register, and confirmed individual residence in
-India without a company. Purchase/connection of the selected custom domain is
-not yet confirmed. Guide account setup first; user requested the next gameplay
-milestone after setup. Do not treat the brand as a registered legal entity.
-The game is now part of the Mellowtock monorepo at `games/pocket_mayhem/`.
-The user authorized migration, README/media updates and pushing to GitHub while
-they finish account setup; this repository work can proceed immediately.
+The owner chose Pocket Mayhem under Mellowtock Games and authorized end-to-end
+implementation, design, tests, commits/push and Firebase website deployment.
+The latest instruction is full software development now, followed by Play app
+creation, store setup and the required testing period. Do not stop coding because
+an external store task is pending. iOS is a later native-release step.
 
-Read README.md and docs/IMPLEMENTATION_STATUS.md first. Design intent lives in
-docs/GAME_DESIGN.md and docs/CONTENT_PLAN.md. Future 144-level briefs are not
-implemented levels: the actual first-playable registry has 24 validated boards.
-Never claim the full campaign, duration, additional mechanisms or store payments
-are finished without evidence. All modes must remain playable offline.
+Read README.md and docs/IMPLEMENTATION_STATUS.md first. Actual content is in
+lib/game/levels.dart and generated_content.dart, with authoring sources and the
+per-board QUALITY_LEDGER.md under tools/content/. The original design briefs are
+historical intent; they are not a second runtime registry.
 
-Core gameplay and UI have Android and web previews. Actual iOS testing, real
-store-backed purchases, production signing, complete campaign content and physical
-device profiling remain pending. Preserve existing level IDs/save compatibility.
-Do not inflate content count with mirrored copies or unsolved random boards.
+## Current software
 
-Use installed Flutter/Dart and project-local tools. Notify the user of substantial
-downloads or resource use; do not change global SDK/JDK settings unnecessarily.
-The machine's global Flutter JDK setting is incompatible with this Gradle version;
-tools/build_android.sh runs Gradle with installed JDK17 without changing it.
+- 144 campaign levels in six worlds, 30 separate daily levels, 60 Craft and 51 Remix
+ goals across 81 campaign boards. Preserve numeric IDs 1–144 and 1001–1030.
+- One-biscuit 120Hz kernel with ramps, springs, fans, bounce pads, belts and explicit
+ contact circuits/latched shutters. Do not improvise articulated/many-body physics.
+- World unlocks at 18 completions, free hints/retries, seven-day daily archive,
+ nine cosmetic biscuit/trail styles, original music/effects and local saves.
+- Existing progress.v1 and drafts migrate without inventing mastery. Disk-write
+ failures remain visible and retryable. No account/cloud-save/paid-currency system.
+- Source/solution authoring checks do not establish human enjoyment or physical
+ device performance. Do not claim an 8–12-hour duration without player evidence.
 
-Checks: flutter analyze; flutter test; python3 tools/test_release_config.py.
-The native smoke runner only allows the dedicated PocketMayhem_API34 emulator.
-tools/android_smoke.py --reset clears only that app's emulator test data.
+Run flutter analyze, flutter test and python3 tools/test_release_config.py. The
+current suite has 1,308 passing Flutter tests and 5 Python configuration tests.
+Backend tests have 19 unit/adapter cases plus 3 Firestore emulator cases. These
+counts are a baseline; update them when meaningful coverage changes.
 
-The current physics kernel intentionally supports only a circle, segments,
-springs and fan forces. Follow the architecture gate before adding articulated
-or multi-body machinery. Keep visuals consistent with actual collision behavior.
+Use installed tools. Notify the owner of substantial downloads/resource use.
+Do not change global Flutter/JDK settings. tools/build_android.sh and
+build_release.sh use local JDK 17; release packaging uses the private upload key.
+Signing material is under ~/.mellowtock/signing and ignored android/key.properties;
+never commit it or print passwords. The permanent package is
+com.mellowtock.pocketmayhem, version 1.0.0+2. The old unpublished prototype package
+has its own Android sandbox; it cannot automatically share data with the new one.
 
-Monetization is disabled by default. Test configuration uses official test IDs.
-Owner-supplied Android AdMob IDs are recorded in `config/android.pending.json`
-with both ad flags false. The permanent package, Remove Ads product, and real
-purchase-verifier endpoint remain unconfirmed; the pending file must fail the
-monetized-release checker. See `config/README.md` for readiness details. The
-final-level ad-hook discrepancy is documented as a pending release fix in
-`docs/MONETIZATION_AND_RELEASE.md`; recording IDs does not resolve it.
-Never fake purchase success, trust a local entitlement flag, log receipt tokens,
-or include private keys in Git. Production requires the documented verifier and
-store configuration. The preview APK is development-signed and is not a Play
-upload. User authorization for end-to-end work persists; request only information
-actually needed to configure external accounts/services, not repeated permission
-for already authorized development.
+The native smoke tool may clear data only on the dedicated PocketMayhem_API34
+emulator. Do not reset other emulators, devices or user apps. Signed output lives
+under ignored build/app/outputs; local artifacts are not GitHub downloads.
+
+## Account and release state
+
+The owner confirms Play account verification and AdMob payments are complete.
+High-engagement ads are off and the consent message is a draft, not published.
+Play game creation/product activation/test tracks remain next account tasks.
+The publisher is an individual in India using Mellowtock Games as a brand, not
+an incorporated company. Support email: ganeshbhat051@gmail.com.
+The verified website is https://mellowtock.web.app. Custom-domain purchase is
+unconfirmed. The public app-ads.txt is already hosted at that origin.
+
+AdMob's real public IDs and package/product choices are in
+config/android.pending.json, with both ad flags false and no verifier endpoint.
+The signed preview helper loads this file explicitly; sales/ads remain disabled.
+Remove Ads product pocket_mayhem_remove_ads must be created in Play. The backend
+at ../../services/purchase_verifier is implemented and tested locally, not deployed
+or authorized in Play. Follow its runbook and docs/PLAY_CONSOLE_HANDOFF.md before
+enabling commerce. Never fake purchase success, trust local entitlement flags,
+log purchase tokens or add private credentials to the client/repository.
+
+Daily/final-campaign exits and replay completions cannot create ad opportunities.
+Preserve the first 10-completion / 10-active-minute protection, 4-new-win/5-active-minute
+spacing, 2/session and 4 per rolling 24 hours limits, consent/foreground/readiness gates and
+suppression while ownership is unresolved. Retries remain immediate and free.
+
+Complete physical-device, API 36 / 16 KiB runtime, live billing/refunds/consent/ad and
+store review checks before calling the commercial release ready. iOS still needs
+its native validation, store setup and Apple receipt verification.

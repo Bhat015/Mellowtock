@@ -3,6 +3,7 @@ import 'dart:ui' as ui;
 import 'package:flutter/material.dart' hide Simulation;
 import '../game/game.dart';
 import 'theme.dart';
+import 'world_style.dart';
 
 Offset at(Vec2 p) => Offset(p.x, p.y);
 
@@ -17,6 +18,8 @@ class ContraptionPainter extends CustomPainter {
   final bool showSockets;
   final int? hintSocket;
   final Vec2? dragPosition;
+  final Color? biscuitColor;
+  final Color trailColor;
   ContraptionPainter({
     required this.level,
     required this.placements,
@@ -28,6 +31,8 @@ class ContraptionPainter extends CustomPainter {
     this.showSockets = true,
     this.hintSocket,
     this.dragPosition,
+    this.biscuitColor,
+    this.trailColor = MayhemColors.gold,
   }) : super(repaint: clock);
 
   double get time => reducedMotion ? 0 : clock.value;
@@ -72,16 +77,12 @@ class ContraptionPainter extends CustomPainter {
     canvas.clipRRect(
       RRect.fromRectAndRadius(bounds, const Radius.circular(24)),
     );
-    canvas.drawRect(
-      bounds,
-      Paint()
-        ..shader = const LinearGradient(
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-          colors: [Color(0xFFFFFAED), Color(0xFFF8E9D2)],
-        ).createShader(bounds),
-    );
+    WorldScenery(
+      level.worldIndex,
+      time: time,
+    ).paint(canvas, const Size(boardWidth, boardHeight));
     _room(canvas);
+    _circuits(canvas, linksOnly: true);
     if (showSockets) {
       for (var i = 0; i < level.sockets.length; i++) {
         final p = at(level.sockets[i]);
@@ -123,12 +124,14 @@ class ContraptionPainter extends CustomPainter {
                 length: part.length,
                 strength: part.strength,
                 movable: true,
+                switchId: part.switchId,
               )
             : part,
       );
     }
     _spout(canvas);
     _bowl(canvas);
+    _circuits(canvas, markersOnly: true);
     if (trail.length > 1) {
       for (var i = 1; i < trail.length; i++) {
         final opacity = .05 + .3 * i / trail.length;
@@ -136,12 +139,12 @@ class ContraptionPainter extends CustomPainter {
           canvas,
           at(trail[i - 1]),
           at(trail[i]),
-          MayhemColors.gold.withValues(alpha: opacity),
+          trailColor.withValues(alpha: opacity),
           2.5,
         );
       }
     }
-    if (simulation case final sim?) {
+    if (simulation case final sim? when !reducedMotion) {
       for (final impact in sim.impacts) {
         final age = sim.elapsed - impact.time;
         if (age > 0.45) continue;
@@ -161,8 +164,8 @@ class ContraptionPainter extends CustomPainter {
     }
     final ball = simulation?.ballPosition ?? level.source;
     final spin = (simulation?.elapsed ?? 0) * 4;
-    drawBiscuit(canvas, at(ball), biscuitRadius, spin);
-    if (simulation?.status == SimulationStatus.won) {
+    drawBiscuit(canvas, at(ball), biscuitRadius, spin, tint: biscuitColor);
+    if (!reducedMotion && simulation?.status == SimulationStatus.won) {
       final p = at(level.goal.center);
       for (var i = 0; i < 24; i++) {
         final phase = (time * .65 + i * .049) % 1;
@@ -191,77 +194,15 @@ class ContraptionPainter extends CustomPainter {
   }
 
   void _room(Canvas c) {
-    // Low-contrast scenery stays behind the mechanical silhouettes.
-    for (var x = 18.0; x < 400; x += 26) {
-      for (var y = 22.0; y < 500; y += 26) {
-        c.drawCircle(
-          Offset(x, y),
-          .65,
-          Paint()..color = MayhemColors.teal.withValues(alpha: .11),
-        );
-      }
-    }
-    final sunlight = Path()
-      ..moveTo(250, 0)
-      ..lineTo(340, 0)
-      ..lineTo(125, 520)
-      ..lineTo(20, 520)
-      ..close();
-    c.drawPath(sunlight, Paint()..color = Colors.white.withValues(alpha: .18));
-    c.drawRRect(
-      RRect.fromRectAndRadius(
-        const Rect.fromLTWH(0, 503, 400, 20),
-        const Radius.circular(3),
-      ),
-      Paint()..color = const Color(0xFFE5C5A0),
-    );
-    line(
-      c,
-      const Offset(0, 503),
-      const Offset(400, 503),
-      const Color(0xFFF2D8B6),
-      3,
-    );
-    for (var i = 0; i < 5; i++) {
-      line(
-        c,
-        Offset(22 + i * 81.0, 512),
-        Offset(58 + i * 81.0, 512),
-        const Color(0xFFD6B28E),
-        .6,
-      );
-    }
-    // Hanging pennants and the little workshop tag.
-    line(
-      c,
-      const Offset(300, 18),
-      const Offset(389, 27),
-      MayhemColors.muted.withValues(alpha: .25),
-      1,
-    );
-    for (var i = 0; i < 4; i++) {
-      final x = 312 + i * 19.0;
-      c.drawPath(
-        Path()
-          ..moveTo(x, 19 + i * 2.0)
-          ..lineTo(x + 12, 20 + i * 2.0)
-          ..lineTo(x + 6, 35 + i * 2.0)
-          ..close(),
-        Paint()
-          ..color = [
-            MayhemColors.mint,
-            MayhemColors.coral,
-            MayhemColors.gold,
-          ][i % 3].withValues(alpha: .5),
-      );
-    }
     label(
       c,
-      'THE LITTLE WORKSHOP',
+      WorldStyle.forIndex(level.worldIndex).name.toUpperCase(),
       const Offset(18, 21),
       center: false,
       size: 8,
-      color: MayhemColors.teal.withValues(alpha: .6),
+      color: WorldStyle.forIndex(
+        level.worldIndex,
+      ).accent.withValues(alpha: .65),
     );
     drawCreature(
       c,
@@ -270,6 +211,105 @@ class ContraptionPainter extends CustomPainter {
       time,
       simulation?.status == SimulationStatus.won,
     );
+  }
+
+  void _circuits(Canvas c, {bool linksOnly = false, bool markersOnly = false}) {
+    final parts = simulation?.parts ?? level.resolveParts(placements);
+    for (final sensor in level.switches) {
+      final progress = simulation?.switchProgress(sensor.id) ?? 0;
+      final triggered =
+          simulation?.triggeredSwitches.contains(sensor.id) ?? false;
+      final p = at(sensor.position);
+      if (!markersOnly) {
+        for (final part in parts.where((part) => part.switchId == sensor.id)) {
+          final end = at(part.position);
+          final path = Path()
+            ..moveTo(p.dx, p.dy)
+            ..cubicTo(p.dx, end.dy, end.dx, p.dy, end.dx, end.dy);
+          c.drawPath(
+            path,
+            Paint()
+              ..color = (triggered ? MayhemColors.teal : MayhemColors.muted)
+                  .withValues(alpha: .18)
+              ..style = PaintingStyle.stroke
+              ..strokeWidth = 1.4,
+          );
+        }
+      }
+      if (linksOnly) continue;
+      c.drawCircle(
+        p,
+        sensor.radius,
+        Paint()
+          ..color = (triggered ? MayhemColors.mint : MayhemColors.gold)
+              .withValues(alpha: .3),
+      );
+      c.drawCircle(
+        p,
+        sensor.radius,
+        Paint()
+          ..color = triggered ? MayhemColors.teal : MayhemColors.gold
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = 2,
+      );
+      c.drawArc(
+        Rect.fromCircle(center: p, radius: sensor.radius + 4),
+        -math.pi / 2,
+        math.pi * 2 * progress,
+        false,
+        Paint()
+          ..color = MayhemColors.teal
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = 2,
+      );
+      label(c, sensor.id.toUpperCase(), p, size: 9, color: MayhemColors.ink);
+      if (sensor.delay > 0) {
+        label(
+          c,
+          '${sensor.delay.toStringAsFixed(1)}s',
+          p + Offset(0, sensor.radius + 13),
+          size: 8,
+        );
+      }
+    }
+    if (linksOnly) return;
+    for (final checkpoint in level.checkpoints) {
+      final collected =
+          simulation?.collectedCheckpoints.contains(checkpoint.id) ?? false;
+      final p = at(checkpoint.position);
+      c.drawCircle(
+        p,
+        checkpoint.radius,
+        Paint()
+          ..color = (collected ? MayhemColors.teal : MayhemColors.gold)
+              .withValues(alpha: .12),
+      );
+      c.drawCircle(
+        p,
+        checkpoint.radius,
+        Paint()
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = collected ? 3 : 1.8
+          ..color = collected ? MayhemColors.teal : MayhemColors.gold,
+      );
+      label(
+        c,
+        collected ? '✓' : '✦',
+        p,
+        size: 15,
+        color: collected ? MayhemColors.teal : MayhemColors.gold,
+      );
+      if (showSockets) {
+        label(
+          c,
+          level.requiredCheckpointIds.contains(checkpoint.id)
+              ? 'DELIVERY'
+              : 'BONUS',
+          p + Offset(0, checkpoint.radius + 10),
+          size: 8,
+        );
+      }
+    }
   }
 
   void _spout(Canvas c) {
@@ -296,7 +336,7 @@ class ContraptionPainter extends CustomPainter {
       Rect.fromCenter(center: p - const Offset(0, 12), width: 20, height: 5),
       Paint()..color = MayhemColors.mint,
     );
-    if (simulation == null) {
+    if (simulation == null && p.dy >= 85) {
       label(c, 'START', p + const Offset(0, -52), size: 8);
     }
   }
@@ -391,21 +431,102 @@ class ContraptionPainter extends CustomPainter {
           ..color = MayhemColors.coral,
       );
     }
-    if (part.kind == PartKind.fan) {
-      for (var i = 0; i < 5; i++) {
-        final progress = (time * (simulation == null ? .22 : .8) + i / 5) % 1;
-        final x = 25 + progress * 125;
-        final y = (i - 2) * 15.0;
-        final path = Path()
-          ..moveTo(x, y)
-          ..quadraticBezierTo(x + 10, y - 4, x + 22, y);
-        c.drawPath(
-          path,
-          Paint()
-            ..style = PaintingStyle.stroke
-            ..strokeWidth = 1.5
-            ..color = MayhemColors.teal.withValues(alpha: (1 - progress) * .25),
+    final active =
+        simulation?.isPartActive(part) ??
+        (part.kind == PartKind.gate || part.switchId == null);
+    if (part.kind == PartKind.gate) {
+      final half = part.length / 2;
+      if (active) {
+        c.drawRRect(
+          RRect.fromRectAndRadius(
+            Rect.fromLTWH(-half, -4, part.length, 8),
+            const Radius.circular(3),
+          ),
+          Paint()..color = MayhemColors.ink,
         );
+        for (var x = -half + 6; x < half; x += 14) {
+          line(c, Offset(x, -3), Offset(x + 5, 3), MayhemColors.gold, 3);
+        }
+      } else {
+        line(
+          c,
+          Offset(-half, 0),
+          Offset(half, 0),
+          MayhemColors.teal.withValues(alpha: .13),
+          2,
+        );
+      }
+      for (final x in [-half, half]) {
+        c.drawCircle(
+          Offset(x, 0),
+          7,
+          Paint()..color = active ? MayhemColors.coral : MayhemColors.teal,
+        );
+      }
+      if (part.switchId != null) {
+        label(c, part.switchId!.toUpperCase(), const Offset(0, -17), size: 9);
+      }
+      c.restore();
+      return;
+    }
+    if (part.kind == PartKind.bumper) {
+      c.drawRRect(
+        RRect.fromRectAndRadius(
+          Rect.fromLTWH(-part.length / 2, -7, part.length, 14),
+          const Radius.circular(7),
+        ),
+        Paint()..color = MayhemColors.gold.withValues(alpha: .45),
+      );
+      for (var x = -part.length / 2 + 5; x < part.length / 2; x += 10) {
+        line(
+          c,
+          Offset(x, 4),
+          Offset(x + 4, -4),
+          MayhemColors.coral.withValues(alpha: .6),
+          2,
+        );
+      }
+    }
+    if (part.kind == PartKind.belt) {
+      c.drawRRect(
+        RRect.fromRectAndRadius(
+          Rect.fromLTWH(-part.length / 2, -6, part.length, 12),
+          const Radius.circular(6),
+        ),
+        Paint()..color = MayhemColors.ink.withValues(alpha: .3),
+      );
+      final phase = active
+          ? ((time * 20) % 15) * (part.strength < 0 ? -1 : 1)
+          : 0.0;
+      for (
+        var x = -part.length / 2 + 10 + phase;
+        x < part.length / 2 - 4;
+        x += 15
+      ) {
+        final dir = part.strength < 0 ? -1.0 : 1.0;
+        line(c, Offset(x - 3 * dir, -3), Offset(x, 0), MayhemColors.teal, 1.8);
+        line(c, Offset(x, 0), Offset(x - 3 * dir, 3), MayhemColors.teal, 1.8);
+      }
+    }
+    if (part.kind == PartKind.fan) {
+      if (active) {
+        for (var i = 0; i < 5; i++) {
+          final progress = (time * (simulation == null ? .22 : .8) + i / 5) % 1;
+          final x = 25 + progress * 125;
+          final y = (i - 2) * 15.0;
+          final path = Path()
+            ..moveTo(x, y)
+            ..quadraticBezierTo(x + 10, y - 4, x + 22, y);
+          c.drawPath(
+            path,
+            Paint()
+              ..style = PaintingStyle.stroke
+              ..strokeWidth = 1.5
+              ..color = MayhemColors.teal.withValues(
+                alpha: (1 - progress) * .25,
+              ),
+          );
+        }
       }
       c.drawCircle(
         const Offset(1, 3),
@@ -415,7 +536,7 @@ class ContraptionPainter extends CustomPainter {
       c.drawCircle(Offset.zero, 18, Paint()..color = MayhemColors.teal);
       c.drawCircle(Offset.zero, 15, Paint()..color = MayhemColors.mint);
       c.save();
-      c.rotate(time * (simulation == null ? 1.7 : 9));
+      c.rotate(active ? time * (simulation == null ? 1.7 : 9) : 0);
       for (var i = 0; i < 4; i++) {
         c.rotate(math.pi / 2);
         c.drawOval(
@@ -473,9 +594,12 @@ class ContraptionPainter extends CustomPainter {
       c.drawRRect(
         plank,
         Paint()
-          ..color = part.kind == PartKind.spring
-              ? MayhemColors.teal
-              : (part.movable ? MayhemColors.coral : const Color(0xFFCBA574)),
+          ..color = switch (part.kind) {
+            PartKind.spring => MayhemColors.teal,
+            PartKind.bumper => MayhemColors.gold,
+            PartKind.belt => MayhemColors.teal.withValues(alpha: .3),
+            _ => part.movable ? MayhemColors.coral : const Color(0xFFCBA574),
+          },
       );
       line(
         c,
@@ -491,6 +615,15 @@ class ContraptionPainter extends CustomPainter {
           Paint()..color = MayhemColors.cream.withValues(alpha: .7),
         );
       }
+    }
+    if (part.switchId != null && part.kind != PartKind.gate) {
+      label(
+        c,
+        part.switchId!.toUpperCase(),
+        Offset(0, part.kind == PartKind.fan ? 30 : 18),
+        size: 9,
+        color: active ? MayhemColors.teal : MayhemColors.muted,
+      );
     }
     c.restore();
     if (part.movable && showSockets) {
@@ -514,7 +647,13 @@ class ContraptionPainter extends CustomPainter {
   bool shouldRepaint(covariant ContraptionPainter oldDelegate) => true;
 }
 
-void drawBiscuit(Canvas c, Offset p, double radius, double rotation) {
+void drawBiscuit(
+  Canvas c,
+  Offset p,
+  double radius,
+  double rotation, {
+  Color? tint,
+}) {
   c.save();
   c.translate(p.dx, p.dy);
   c.rotate(rotation);
@@ -536,9 +675,11 @@ void drawBiscuit(Canvas c, Offset p, double radius, double rotation) {
   c.drawPath(
     path,
     Paint()
-      ..shader = ui.Gradient.radial(const Offset(-3, -3), 14, const [
-        Color(0xFFFFD88B),
-        Color(0xFFD99742),
+      ..shader = ui.Gradient.radial(const Offset(-3, -3), radius * 1.5, [
+        tint == null
+            ? const Color(0xFFFFD88B)
+            : Color.lerp(tint, Colors.white, .4)!,
+        tint ?? const Color(0xFFD99742),
       ]),
   );
   c.drawCircle(

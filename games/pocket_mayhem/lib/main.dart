@@ -1,14 +1,23 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'services/game_store.dart';
+import 'game/game.dart';
 import 'services/monetization/monetization_controller.dart';
 import 'ui/home_screen.dart';
 import 'ui/theme.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  LicenseRegistry.addLicense(() async* {
+    for (final font in ['Fredoka', 'DMSans']) {
+      yield LicenseEntryWithLineBreaks([
+        font == 'DMSans' ? 'DM Sans' : font,
+      ], await rootBundle.loadString('assets/fonts/$font-LICENSE.txt'));
+    }
+  });
   await SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp]);
   SystemChrome.setSystemUIOverlayStyle(
     const SystemUiOverlayStyle(
@@ -19,9 +28,10 @@ Future<void> main() async {
     ),
   );
   final prefs = await SharedPreferences.getInstance();
-  final store = GameStore(prefs);
+  final store = GameStore(prefs, dailyCatalog: dailyLevels);
   final monetization = MonetizationController();
   runApp(PocketMayhemApp(store: store, monetization: monetization));
+  unawaited(store.migrateLegacyProgress());
   unawaited(monetization.initialize());
 }
 

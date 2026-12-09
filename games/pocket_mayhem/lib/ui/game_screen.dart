@@ -9,18 +9,21 @@ import '../services/monetization/monetization_controller.dart';
 import '../services/sound_service.dart';
 import 'contraption_painter.dart';
 import 'theme.dart';
+import 'world_style.dart';
 
 class GameScreen extends StatefulWidget {
   final int initialIndex;
   final GameStore store;
   final MonetizationController monetization;
   final bool daily;
+  final DailyChallenge? dailyChallenge;
   const GameScreen({
     super.key,
     required this.initialIndex,
     required this.store,
     required this.monetization,
     this.daily = false,
+    this.dailyChallenge,
   });
   @override
   State<GameScreen> createState() => _GameScreenState();
@@ -44,12 +47,16 @@ class _GameScreenState extends State<GameScreen>
   bool _firstCompletion = false;
   bool _navigating = false;
   int _medals = 0;
+  int _hintStage = 0;
+  bool _craft = false;
+  bool _remix = false;
+  DailyChallenge? _dailyChallenge;
   int _lastImpact = 0;
   int? _hintSocket;
   Vec2? _dragPosition;
   double? _planningBoardWidth;
   DateTime _lastInteraction = DateTime.now();
-  GameLevel get level => levels[index];
+  GameLevel get level => _dailyChallenge?.level ?? levels[index];
   bool get running => sim?.status == SimulationStatus.running;
   bool get finished => sim?.finished ?? false;
   bool get won => sim?.status == SimulationStatus.won;
@@ -61,6 +68,9 @@ class _GameScreenState extends State<GameScreen>
     super.initState();
     WidgetsBinding.instance.addObserver(this);
     index = widget.initialIndex;
+    _dailyChallenge =
+        widget.dailyChallenge ??
+        (widget.daily ? widget.store.dailyChallenge : null);
     _load();
     _ticker = createTicker(_tick)..start();
   }
@@ -74,6 +84,9 @@ class _GameScreenState extends State<GameScreen>
     _history.clear();
     _trail.clear();
     _hintUsed = false;
+    _hintStage = 0;
+    _craft = false;
+    _remix = false;
     _hintSocket = null;
     _dragPosition = null;
     _lastImpact = 0;
@@ -137,9 +150,11 @@ class _GameScreenState extends State<GameScreen>
 
   void _touch() {
     _lastInteraction = DateTime.now();
+    _sound.music(widget.store.music);
   }
 
   void _feedback() {
+    _sound.music(widget.store.music);
     if (widget.store.haptics) HapticFeedback.selectionClick();
     _sound.enabled = widget.store.sound;
     _sound.play('click');
@@ -228,15 +243,31 @@ class _GameScreenState extends State<GameScreen>
           (!_hintUsed && sim!.elapsed <= level.parTime ? 1 : 0);
       _firstCompletion =
           !widget.daily &&
+          !widget.store.isCompleted(level.id) &&
           widget.monetization.recordLevelCompletion('${level.id}');
-      unawaited(
-        widget.store.recordWin(
-          level,
-          _medals,
-          sim!.elapsed,
-          daily: widget.daily,
-        ),
-      );
+      _craft = level.craftGoal != null && sim!.meets(level.craftGoal!);
+      _remix = level.remixGoal != null && sim!.meets(level.remixGoal!);
+      if (_dailyChallenge case final challenge?) {
+        unawaited(
+          widget.store.recordDailyWin(
+            challenge,
+            sim!.elapsed,
+            craft: _craft,
+            remix: _remix,
+          ),
+        );
+      } else {
+        unawaited(
+          widget.store.recordWin(
+            level,
+            _medals,
+            sim!.elapsed,
+            daily: widget.daily,
+            craft: _craft,
+            remix: _remix,
+          ),
+        );
+      }
       _sound.play('win');
       if (widget.store.haptics) HapticFeedback.mediumImpact();
     } else {
@@ -248,14 +279,16 @@ class _GameScreenState extends State<GameScreen>
   Future<void> _next() async {
     if (_navigating) return;
     setState(() => _navigating = true);
-    await widget.monetization.beforeNextLevel(
-      firstCompletion: _firstCompletion,
-    );
-    if (!mounted) return;
+    // Exits are never ad opportunities, including the final campaign board.
     if (widget.daily || index + 1 >= levels.length) {
       Navigator.of(context).pop();
       return;
     }
+    _sound.stop();
+    await widget.monetization.beforeNextLevel(
+      firstCompletion: _firstCompletion,
+    );
+    if (!mounted) return;
     setState(() {
       index++;
       _load();
@@ -263,6 +296,20 @@ class _GameScreenState extends State<GameScreen>
   }
 
   void _hint() {
+    _touch();
+    if (_hintStage < level.hints.length) {
+      setState(() {
+        _hintUsed = true;
+        _hintStage++;
+      });
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          duration: const Duration(seconds: 7),
+          content: Text(level.hints[_hintStage - 1]),
+        ),
+      );
+      return;
+    }
     final hint = nextHint(level, placements);
     if (hint == null) {
       ScaffoldMessenger.of(context).showSnackBar(
@@ -293,15 +340,120 @@ class _GameScreenState extends State<GameScreen>
     );
   }
 
+  Future<void> _goals() async {
+    final wasPaused = _paused;
+    _paused = true;
+    _sound.stop();
+    await showModalBottomSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      builder: (context) => SafeArea(
+        child: ConstrainedBox(
+          constraints: BoxConstraints(
+            maxHeight: MediaQuery.sizeOf(context).height * .8,
+          ),
+          child: SingleChildScrollView(
+            padding: const EdgeInsets.fromLTRB(22, 0, 22, 28),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  level.title,
+                  style: Theme.of(context).textTheme.headlineMedium,
+                ),
+                const SizedBox(height: 6),
+                Text(
+                  WorldStyle.forIndex(level.worldIndex).name,
+                  style: Theme.of(context).textTheme.bodySmall,
+                ),
+                const SizedBox(height: 18),
+                const Text(
+                  'DELIVER',
+                  style: TextStyle(
+                    fontWeight: FontWeight.w800,
+                    color: MayhemColors.teal,
+                  ),
+                ),
+                Text(
+                  level.requiredCheckpointIds.isEmpty
+                      ? 'Guide the biscuit into the bowl from above.'
+                      : 'Pass through the marked delivery rings, then enter the bowl from above.',
+                ),
+                if (level.craftGoal case final goal?) ...[
+                  const SizedBox(height: 16),
+                  Text(
+                    'CRAFT · ${goal.title}',
+                    style: const TextStyle(
+                      fontWeight: FontWeight.w800,
+                      color: MayhemColors.teal,
+                    ),
+                  ),
+                  Text(goal.description),
+                ],
+                if (level.remixGoal case final goal?) ...[
+                  const SizedBox(height: 16),
+                  Text(
+                    'REMIX · ${goal.title}',
+                    style: const TextStyle(
+                      fontWeight: FontWeight.w800,
+                      color: MayhemColors.coralDark,
+                    ),
+                  ),
+                  Text(goal.description),
+                ],
+                const Divider(height: 32),
+                const Text(
+                  'Move a piece to a numbered spot, then rotate it. Dragging and the Spot button do the same thing. Undo any edit, and retry as often as you like.',
+                ),
+                if (level.switches.isNotEmpty) ...[
+                  const SizedBox(height: 12),
+                  const Text(
+                    'Touch a lettered sensor to activate its matching machinery. A timer ring fills during any delay; shutters then open and linked fans or belts start.',
+                  ),
+                ],
+                const SizedBox(height: 12),
+                const Text(
+                  'The lightbulb offers small clues first, then an exact placement. Hints are free and never take away a delivery or mastery badge.',
+                ),
+                const SizedBox(height: 18),
+                SizedBox(
+                  width: double.infinity,
+                  child: FilledButton(
+                    onPressed: () => Navigator.pop(context),
+                    child: const Text('Got it'),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+    if (mounted) {
+      setState(
+        () => _paused =
+            wasPaused ||
+            WidgetsBinding.instance.lifecycleState != AppLifecycleState.resumed,
+      );
+      if (!_paused) _touch();
+    }
+  }
+
   String _kind(PartKind kind) => switch (kind) {
     PartKind.ramp => 'ramp',
     PartKind.spring => 'spring',
     PartKind.fan => 'fan',
+    PartKind.bumper => 'bounce pad',
+    PartKind.belt => 'belt',
+    PartKind.gate => 'shutter',
   };
   IconData _icon(PartKind kind) => switch (kind) {
     PartKind.ramp => Icons.trending_down_rounded,
     PartKind.spring => Icons.vertical_align_top_rounded,
     PartKind.fan => Icons.air_rounded,
+    PartKind.bumper => Icons.unfold_more_rounded,
+    PartKind.belt => Icons.double_arrow_rounded,
+    PartKind.gate => Icons.door_sliding_outlined,
   };
 
   Vec2 _point(Offset local, Size size) => Vec2(
@@ -402,6 +554,10 @@ class _GameScreenState extends State<GameScreen>
             showSockets: sim == null,
             hintSocket: _hintSocket,
             dragPosition: _dragPosition,
+            biscuitColor: widget.store.selectedCosmetic.id == 'classic'
+                ? null
+                : Color(widget.store.selectedCosmetic.biscuitColor),
+            trailColor: Color(widget.store.selectedCosmetic.trailColor),
           ),
         ),
       ),
@@ -435,7 +591,7 @@ class _GameScreenState extends State<GameScreen>
                               children: [
                                 Text(
                                   widget.daily
-                                      ? 'DAILY REPLAY'
+                                      ? 'DAILY · ${_dailyChallenge?.dateKey ?? ''}'
                                       : 'LITTLE CONTRAPTION ${index + 1} / ${levels.length}',
                                   style: theme.bodySmall?.copyWith(
                                     fontSize: 10,
@@ -448,8 +604,16 @@ class _GameScreenState extends State<GameScreen>
                             ),
                           ),
                           IconButton(
+                            tooltip: 'Puzzle goals & how to play',
+                            onPressed: _goals,
+                            icon: const Icon(Icons.info_outline_rounded),
+                          ),
+                          IconButton(
                             tooltip: 'Pause',
-                            onPressed: () => setState(() => _paused = true),
+                            onPressed: () {
+                              _sound.stop();
+                              setState(() => _paused = true);
+                            },
                             icon: const Icon(Icons.pause_rounded),
                           ),
                         ],
@@ -720,37 +884,46 @@ class _GameScreenState extends State<GameScreen>
         ],
       ),
       const SizedBox(height: 6),
-      if (won)
-        Row(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: List.generate(
-            3,
-            (i) => Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 3),
-              child: Icon(
-                i < _medals ? Icons.star_rounded : Icons.star_outline_rounded,
-                size: 30,
-                color: i < _medals ? MayhemColors.gold : MayhemColors.line,
-              ),
-            ),
-          ),
-        )
-      else
+      if (!won)
         Text(
           sim?.failReason ?? 'Try a different angle.',
           textAlign: TextAlign.center,
           style: theme.bodySmall,
         ),
-      if (won)
+      if (won) ...[
+        Wrap(
+          alignment: WrapAlignment.center,
+          spacing: 12,
+          runSpacing: 4,
+          children: [
+            const Text(
+              '✓ Delivered',
+              style: TextStyle(color: MayhemColors.teal),
+            ),
+            if (level.craftGoal != null)
+              Text(
+                '${_craft ? '✓' : '○'} Craft',
+                style: TextStyle(
+                  color: _craft ? MayhemColors.teal : MayhemColors.muted,
+                ),
+              ),
+            if (level.remixGoal != null)
+              Text(
+                '${_remix ? '✓' : '○'} Remix',
+                style: TextStyle(
+                  color: _remix ? MayhemColors.teal : MayhemColors.muted,
+                ),
+              ),
+          ],
+        ),
         Text(
-          _medals == 3
-              ? 'Delivered · unassisted · efficient route'
-              : _hintUsed
-              ? 'Delivered. Try again without a hint for mastery.'
-              : 'Delivered. A shorter route earns the final star.',
+          level.craftGoal != null || level.remixGoal != null
+              ? 'Another route? Open goals to explore your mastery challenges.'
+              : 'A small idea, beautifully delivered.',
           textAlign: TextAlign.center,
           style: theme.bodySmall,
         ),
+      ],
       const SizedBox(height: 12),
       Row(
         children: [

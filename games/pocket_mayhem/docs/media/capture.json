@@ -9,8 +9,8 @@
     "width": 780,
     "height": 1688
   },
-  "durationSeconds": 15.59,
-  "capturedFrames": 371,
+  "durationSeconds": 17.54,
+  "capturedFrames": 308,
   "scenes": [
     {
       "name": "Fresh workshop home",
@@ -18,39 +18,39 @@
     },
     {
       "name": "Puzzle 1: authored tutorial setup",
-      "seconds": 2.41
+      "seconds": 3.27
     },
     {
       "name": "Puzzle 1: live physics simulation",
-      "seconds": 3.8
+      "seconds": 4.97
     },
     {
       "name": "Puzzle 1: actual delivery",
-      "seconds": 5.88
+      "seconds": 7.19
     },
     {
       "name": "Puzzle 2: initial ramp faces away from the bowl",
-      "seconds": 7.4
+      "seconds": 8.92
     },
     {
       "name": "Puzzle 2: ramp rotated with the actual control",
-      "seconds": 9.88
+      "seconds": 11.55
     },
     {
       "name": "Puzzle 2: live physics simulation",
-      "seconds": 10.95
+      "seconds": 12.73
     },
     {
       "name": "Puzzle 2: actual delivery",
-      "seconds": 12.82
+      "seconds": 14.61
     }
   ],
   "browserErrors": [],
   "files": {
-    "home.png": 629095,
-    "puzzle.png": 209370,
-    "delivery.png": 208327,
-    "gameplay.gif": 845069,
-    "gameplay.mp4": 230216
+    "home.png": 544899,
+    "puzzle.png": 216539,
+    "delivery.png": 218065,
+    "gameplay.gif": 762306,
+    "gameplay.mp4": 223948
   }
 }

@@ -55,6 +55,7 @@ void main() {
     );
     SharedPreferences.setMockInitialValues({
       'sound': false,
+      'music': false,
       'haptics': false,
       'reducedMotion': true,
     });

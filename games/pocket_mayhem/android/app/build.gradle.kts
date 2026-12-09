@@ -19,7 +19,7 @@ val releaseKeysFile = rootProject.file("key.properties")
 if (releaseKeysFile.exists()) releaseKeysFile.inputStream().use { releaseKeys.load(it) }
 
 android {
-    namespace = "com.pocketmayhem.pocket_mayhem"
+    namespace = "com.mellowtock.pocketmayhem"
     compileSdk = 36
     ndkVersion = flutter.ndkVersion
 
@@ -34,7 +34,7 @@ android {
 
     defaultConfig {
         // TODO: Specify your own unique Application ID (https://developer.android.com/studio/build/application-id.html).
-        applicationId = "com.pocketmayhem.pocket_mayhem"
+        applicationId = "com.mellowtock.pocketmayhem"
         // You can update the following values to match your application needs.
         // For more information, see: https://flutter.dev/to/review-gradle-config.
         minSdk = 24

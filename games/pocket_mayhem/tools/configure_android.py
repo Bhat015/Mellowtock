@@ -3,6 +3,7 @@
 import os
 from pathlib import Path
 import shutil
+import re
 
 
 def main():
@@ -29,11 +30,15 @@ def main():
 
     target = root / "android/local.properties"
     existing = target.read_text().splitlines() if target.exists() else []
-    lines = [line for line in existing if line.split("=", 1)[0].strip() not in {"sdk.dir", "flutter.sdk"}]
+    lines = [line for line in existing if line.split("=", 1)[0].strip() not in {"sdk.dir", "flutter.sdk", "flutter.versionName", "flutter.versionCode"}]
     # Java Properties uses backslashes for escapes, including on Windows.
     def escaped(path):
         return str(path).replace("\\", "\\\\").replace(":", "\\:")
-    lines.extend([f"sdk.dir={escaped(android)}", f"flutter.sdk={escaped(flutter)}"])
+    version = re.search(r"^version:\s*([^\s+]+)\+(\d+)\s*$", (root / "pubspec.yaml").read_text(), re.MULTILINE)
+    if version is None:
+        raise SystemExit("pubspec.yaml needs a version name and numeric +build number.")
+    lines.extend([f"sdk.dir={escaped(android)}", f"flutter.sdk={escaped(flutter)}",
+                  f"flutter.versionName={version[1]}", f"flutter.versionCode={version[2]}"])
     target.write_text("\n".join(lines) + "\n")
     print("Configured ignored android/local.properties for this checkout.")
 

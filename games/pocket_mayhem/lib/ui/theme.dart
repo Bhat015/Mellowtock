@@ -4,9 +4,9 @@ abstract final class MayhemColors {
   static const cream = Color(0xFFFFF8EC);
   static const paper = Color(0xFFFFFCF6);
   static const ink = Color(0xFF263F39);
-  static const muted = Color(0xFF6F7B70);
+  static const muted = Color(0xFF647267);
   static const coral = Color(0xFFE97C61);
-  static const coralDark = Color(0xFFC35842);
+  static const coralDark = Color(0xFFB64E3A);
   static const mint = Color(0xFFB7DACA);
   static const teal = Color(0xFF477B6D);
   static const gold = Color(0xFFE6B65B);

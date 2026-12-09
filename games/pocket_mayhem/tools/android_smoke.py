@@ -14,7 +14,7 @@ args = parser.parse_args()
 root = Path(__file__).resolve().parents[1]
 out = root / 'artifacts' / 'screenshots'
 out.mkdir(parents=True, exist_ok=True)
-package = 'com.pocketmayhem.pocket_mayhem'
+package = 'com.mellowtock.pocketmayhem'
 
 def adb(*parts, binary=False):
     return subprocess.check_output(['adb', '-s', args.serial, *parts], text=not binary)

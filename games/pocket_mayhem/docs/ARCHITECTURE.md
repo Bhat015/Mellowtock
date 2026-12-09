@@ -1,10 +1,10 @@
 # Pocket Mayhem — Architecture
 
-Snapshot: 8 December 2026. The current game has 24 authored puzzles. Six worlds and 144 puzzles remain a production goal.
+Snapshot: 9 December 2026. The game contains 144 campaign puzzles, 30 separate daily remixes and validated optional mastery. See IMPLEMENTATION_STATUS.md for evidence and external release gates.
 
 ## Current implementation
 
-Pocket Mayhem uses Flutter widgets, a custom-painted board, and a small pure-Dart physics kernel. It supports **ramps, springs, and fans**. It does not currently use Flame or Forge2D.
+Pocket Mayhem uses Flutter widgets, a custom-painted board, and a small pure-Dart physics kernel. It supports **ramps, springs, fans, bounce pads, conveyor belts and explicit contact circuits**. It does not currently use Flame or Forge2D.
 
 Flutter handles navigation, settings, controls, animation scheduling, and platform integration. Painting reads the same level and simulation data as the physics kernel. Local storage holds results and drafts. Commercial adapters stay disabled in ordinary builds.
 
@@ -16,18 +16,19 @@ The kernel is deliberately narrow: one moving circular biscuit interacting with 
 | --- | --- |
 | `lib/main.dart` | Preferences/services, app startup, asynchronous monetization initialization. |
 | `lib/game/model.dart` | Coordinates, props, placements, levels, validation. |
-| `lib/game/levels.dart` | Current 24 boards, initial layouts, canonical solutions. |
+| `lib/game/levels.dart` | Registry for 144 campaign and 30 daily boards, combining preserved workshop records and explicit compiled content. |
 | `lib/game/simulation.dart` | Fixed-step motion, collisions, forces, goals, failures. |
 | `lib/game/game.dart` | Exports and solution-based hints. |
 | `lib/ui/home_screen.dart` | Continue, grid, daily entry, settings, purchase/restore controls. |
 | `lib/ui/game_screen.dart` | Input, planning, ticker, pause/retry/results, save integration. |
 | `lib/ui/contraption_painter.dart` | Scene, mechanisms, biscuit, bowl, mascot, effects. |
 | `lib/ui/theme.dart` | Shared colors, fonts, panels, widget styling. |
-| `lib/services/game_store.dart` | Progress, best results, settings, drafts, daily records. |
-| `lib/services/sound_service.dart` | Platform audio feedback. |
+| `lib/services/game_store.dart`, `game_progress.dart` | Versioned progress/mastery, world unlocks, drafts, daily archive/history, cosmetics, settings and failed-save recovery. |
+| `lib/services/sound_service.dart` | Independent effects/music playback and lifecycle control. |
 | `lib/services/monetization/` | Ad policy, SDK lifecycle, store events, verifier client, configuration. |
 | `tools/check_release_config.py` | Production configuration/native-artifact validation. |
-| `tools/build_android.sh` | Debug Gradle build using local JDK 17. |
+| `tools/build_android.sh`, `build_release.sh` | Debug and privately signed release builds using local JDK 17. |
+| `../../services/purchase_verifier/` | Locally implemented Firebase Functions/Firestore service for Android purchase verification, acknowledgement and refunds. |
 | `test/game/`, `test/monetization/`, `test/ui/`, `test/services/` | Separate behavioral verification. |
 
 ## Runtime flow
@@ -45,7 +46,7 @@ flowchart TD
     Money --> Policy[AdPolicy]
     Money --> Native[Ads / consent / store]
     Money --> Client[HTTPS verifier client]
-    Client -. service still required .-> Backend[Store-backed verification]
+    Client -. deployment pending .-> Backend[Implemented Android verification service]
 ```
 
 Planning owns placements. Edits update an authored socket/orientation arrangement and save it. Launch constructs a simulation; the ticker advances it and painting reads its state. Progress is recorded before an eligible next-level transition can involve advertising.
@@ -65,14 +66,27 @@ The painter does not award success. Monetization does not solve or unlock levels
 | Ramp | Static segment collision with low restitution. |
 | Spring | Segment collision, greater restitution, bounded outward impulse, retrigger guard. |
 | Fan | Directional acceleration inside a bounded forward region with distance falloff. |
+| Bounce pad | Segment collision with bounded restitution. |
+| Conveyor belt | Bounded tangential contact velocity along a marked direction. |
+| Contact circuit / shutter | Swept sensor contact latches a trigger; its explicit delay controls a shutter collider or linked fan. |
 
-The bowl has physical side/base segments. Success requires a downward crossing of its open top with clearance from the sides. Side entry, upward travel, and bounding-box overlap alone do not win. The planned settling interval is not implemented; resolve that design difference before final content production.
+The bowl has physical side/base segments. Success requires a downward crossing of its open top with clearance from the sides. Side entry, upward travel, and bounding-box overlap alone do not win. The implemented design captures on this valid top entry; the earlier settling-interval proposal was deliberately dropped.
 
 Leaving the board, becoming stuck, or reaching the simulation limit ends an attempt. There is one moving biscuit. Springs are not articulated assemblies; fan blades are visual.
 
 Tests compare authored solutions across 30, 60, and 120 Hz rendering inputs. This does not promise bit-identical network replay across every architecture or future engine version. Changes to gravity, collisions, impulses, goals, or geometry require revalidating affected boards and canonical solutions.
 
-## Engine decision before dominoes and levers
+## Implemented scope decision
+
+The expansion retains the one-biscuit kernel. Bounce pads use bounded restitution;
+belts apply bounded tangential contact velocity; contact sensors latch and expose
+real delay progress. A linked shutter is a discrete enabled/disabled collider,
+while linked fans start after the same explicit delay. No joint, articulated
+lever, domino chain or many-body dynamics is represented by decorative animation.
+This replaces those parts of the original proposal and avoids a second physics
+engine. Canonical and optional routes use the same kernel as the app.
+
+## Future engine gate for articulated machinery
 
 **Do not extend this circle/segment kernel into an improvised many-body engine.** Domino chains, pivoting levers, joints, moving gates, and contact constraints exceed its intended scope.
 
@@ -92,9 +106,11 @@ Six pointer-gesture regressions in [`test/ui/drag_flow_test.dart`](../test/ui/dr
 
 The board retains its planning width while running and stays top-aligned. Shorter controls and result panels therefore do not enlarge or recenter it. A regression checks its exact rectangle before launch, while running, and after victory.
 
-Reduced motion bypasses animated control resizing and suppresses decorative effects. Physical movement remains visible. Sound and haptics are separate. Layout tests load real fonts; physical touch accuracy and assistive-technology use remain separate checks.
+Reduced motion bypasses animated control resizing and suppresses decorative effects. Physical movement remains visible. Music, effects and haptics have independent settings. Layout tests load real fonts; physical touch accuracy and assistive-technology use remain separate checks.
 
-`GameStore` uses SharedPreferences. `progress.v1` stores stars and best simulation times by numeric runtime ID. Drafts store gadget ID, socket, and orientation. Replays preserve better results; campaign wins clear their drafts. Daily replay neither unlocks campaign levels nor erases campaign drafts. Corrupt individual progress entries do not block later valid records; invalid drafts fall back to the authored layout.
+`GameStore` uses SharedPreferences. `progress.v2` stores completion, independent Craft/Remix achievements, legacy stars and best simulation times by stable numeric ID. It merges valid `progress.v1` records and retains a compatible v1 copy; old timing stars do not become authored mastery. Drafts keep the existing gadget/socket/orientation format. Replays preserve earned objectives and better results; campaign wins clear their own drafts. Corrupt records are isolated and invalid drafts fall back to the authored layout.
+
+Daily completion is stored separately by UTC date and puzzle ID, preserving the selected day across midnight and retaining history when the catalog changes. It neither unlocks campaign levels nor erases campaign drafts. Cosmetics, their selected tint/trail, and independent audio/accessibility settings also persist locally. Writes are serialized; storage failures remain visible and queued for retry rather than producing an unhandled asynchronous error. Closing the app before a failed save recovers can still lose the unsaved changes.
 
 There is no cloud save or account identity. Runtime IDs differ from the `W1-01` editorial briefs in [Content plan](CONTENT_PLAN.md). Add explicit content/physics versions and progress migrations before repurposing shipped IDs or changing solvers.
 
@@ -102,20 +118,20 @@ There is no cloud save or account identity. Runtime IDs differ from the `W1-01` 
 
 Core play needs **no Firebase project or backend**. Ordinary builds disable advertising and purchases. SDK adapters activate only when platform/configuration gates allow them.
 
-Production sales need a secure service that verifies actual store evidence and handles acknowledgement/revocation. The app contains an HTTPS client, not that deployed service. Uncertain ownership suppresses forced ads while preserving play. Remove Ads is a nonconsumable; Android-to-iOS ownership transfer is not promised.
+The app contains the HTTPS client, and the Android verification service is implemented and locally tested in [`services/purchase_verifier`](../../../services/purchase_verifier/README.md). It uses Firebase Functions and a server-only Firestore ledger to verify Play evidence, acknowledge purchases, recover interrupted work and process refunds. Cloud deployment and Play authorization remain pending. Uncertain ownership suppresses forced ads while preserving play. Remove Ads is a nonconsumable; Android-to-iOS ownership transfer is not promised.
 
-See [Monetization and release](MONETIZATION_AND_RELEASE.md) for policy, restoration, verifier contracts, and real-store tests. Firebase/Cloud Run is a possible service-hosting choice, not a core gameplay requirement.
+See [Monetization and release](MONETIZATION_AND_RELEASE.md) for policy, restoration, verifier contracts and real-store tests. Firebase hosts the separate verification service when deployed; it is not a core gameplay dependency.
 
 ## Builds and evidence
 
-- Android targets API 36, minSdk 24. The dedicated API 34 emulator passed launch, tutorial win, next, failure, retry, and saved progress using the development-signed optimized ARM64 preview.
-- The approximately 25 MB preview was separately signed for installation. Production reads the owner's `android/key.properties`; absence leaves release unsigned, without debug-key fallback.
+- Android targets API 36, minSdk 24. The dedicated API 34 emulator passed launch, tutorial win, next, failure, retry, and saved progress using the signed release preview; commercial configuration remains disabled.
+- Signed AAB/APK builds use permanent package `com.mellowtock.pocketmayhem`, version `1.0.0+2`, and the private upload key. `tools/build_release.sh` requires local signing configuration; there is no debug-key fallback. Commerce stays disabled in the current signed preview.
 - The debug helper selects local JDK 17 without changing globally configured Java 25.
 - Optimized browser smoke passed with zero JavaScript errors. Native and browser screenshots were inspected.
 - Physical Android devices, an API 36 runtime, real billing/consent, and iOS remain untested. The iOS scaffold exists, but no successful iOS build is claimed.
 - Configuration validation checks values/artifact consistency, not backend security or store approval.
 
-Final source baseline: **153 Flutter tests (99 physics/content, 17 monetization, 37 UI/persistence) and 5 Python tests passed** on 8 December 2026. The UI/persistence total includes the six pointer-gesture tests. `flutter analyze` reports no issues.
+Frozen source baseline on 9 December 2026: **1,308 Flutter tests passed (1,221 physics/content, 47 persistence/progression, 23 UI/gestures and 17 monetization)**, plus **5 Python configuration tests**. The backend has **19 unit/adapter and 3 Firestore emulator tests**. `flutter analyze` reports no issues. These checks do not substitute for the physical-device and real-store acceptance listed in [Implementation status](IMPLEMENTATION_STATUS.md).
 
 | Change | Required evidence |
 | --- | --- |
@@ -127,4 +143,4 @@ Final source baseline: **153 Flutter tests (99 physics/content, 17 monetization,
 | Release configuration | Python gate, exact artifact inspection, signing, device QA. |
 | Articulated mechanisms | Stable-engine evaluation before mass authoring. |
 
-Passing these checks does not complete the 144-puzzle product, backend, or public store deployment.
+The full content and verification backend are now implemented. Passing local checks does not complete physical-device acceptance, cloud deployment, real store commerce or public release.

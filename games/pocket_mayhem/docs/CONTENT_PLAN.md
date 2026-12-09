@@ -1,20 +1,21 @@
 # Pocket Mayhem — Campaign and Content Plan
 
-Status: planned content architecture. A row in this document is a design brief, not a finished level.
-Last updated: 8 December 2026.
+Status: original editorial direction, reconciled to the implemented runtime on 9 December 2026. A brief is not itself a level; the quality ledger records actual boards.
 Companion specification: [Game design](GAME_DESIGN.md).
 
-Implementation note: the current game has 24 biscuit-delivery puzzles with numeric runtime IDs in `lib/game/levels.dart`. They are a separate validated prototype sequence. The `W1-01`–`W6-24` briefs below are **future editorial goals**, not a mapping to those runtime IDs or an inventory of completed content. See [Implementation status](IMPLEMENTATION_STATUS.md) for the actual playable registry and verification scope.
+Implementation note: the runtime contains 144 campaign puzzles and 30 separate daily remixes. Numeric IDs 1–144 and 1001–1030 are authoritative. The original `W1-01`–`W6-24` briefs below preserve editorial intent rather than a one-to-one mapping. Contact circuits, shutters and belts replace articulated dominoes/levers. See [Implementation status](IMPLEMENTATION_STATUS.md) and the [actual quality ledger](../tools/content/QUALITY_LEDGER.md).
 
 ## 1. Scope and production rule
 
 Planned launch campaign: **144 individually designed puzzles, arranged as six worlds of 24 levels**. Every level needs authored geometry, a deliberate player decision, at least one reliable solution, hints, and a completed validation record.
 
-The initial production gate is **12 real puzzles**, followed by a **24-level first-world milestone** after the core physics and controls are convincing. A 24-puzzle prototype now exists, as recorded in the implementation status; it is not a completed realization of the 24 editorial briefs below. The remaining full-campaign work is planned, not implemented by creating menu entries, randomly moving a few props, or duplicating existing levels.
+Production began with a **12-puzzle gate** and a **24-level first-world milestone**. The runtime has since expanded to the full **144-puzzle campaign and 30 separate daily remixes**, with explicit validated routes. The historical milestones and editorial briefs below do not map one-to-one to the implemented boards; use the quality ledger for the actual sequence and retained mechanisms.
 
 The campaign is designed for short visits. A puzzle can take a minute to understand and complete; a harder one can take several attempts. Long-term value should come from a broad set of interesting machines and optional alternate objectives, not slow animations or withheld retries.
 
-### Scope accounting
+### Original scope accounting
+
+The table records the original targets. Current optional coverage is 60 Craft and 51 Remix goals, alongside nine earned biscuit/trail styles; see the implementation status for the completed inventory.
 
 | Content type | Planned quantity | Counts toward 144? | Completion requirement |
 | --- | --- | --- | --- |
@@ -81,7 +82,9 @@ Every six-level chapter should vary the shape of the question. A useful pattern 
 - A sudden puzzle intended primarily to sell a hint, time extension, or skip.
 - A random outcome that cannot be explained or reproduced through the same arrangement.
 
-## 4. World progression
+## 4. Original world progression briefs
+
+This table preserves the initial themes and mechanism proposals. The implemented Toy Factory and Clockwork Loft use contact circuits, latched shutters and belts; articulated dominoes and levers are not part of the current campaign.
 
 | World | Visual identity | Main new vocabulary | Player lesson | Finale idea |
 | --- | --- | --- | --- | --- |
@@ -348,7 +351,9 @@ A level counts as finished only if all of the following are true:
 
 World completion also requires a sensible local difficulty curve, visible variety, a working finale, and a clear transition to the next world.
 
-## 13. Production checklist without calendar assumptions
+## 13. Original production checklist without calendar assumptions
+
+This is the historical implementation sequence, not a list of outstanding coding tasks. The implemented content and mechanism substitutions are recorded above; current acceptance and store tasks are listed in [Implementation status](IMPLEMENTATION_STATUS.md).
 
 1. Implement the smallest physical toy and confirm the coordinate/input model.
 2. Author W1-01 to W1-03; validate snapping, orientation, goal capture, and reset.
@@ -383,7 +388,7 @@ Maintain an inventory generated from actual level files, not this outline. Usefu
 | Device and physics version tested | Track regression obligations. |
 | Open issue and severity | Prevent known blockers being forgotten. |
 
-Until implementation produces that inventory, the correct count is **144 planned**, with the actual playable count reported separately by the development team.
+Implementation now contains **144 campaign puzzles plus 30 daily remixes**. The actual per-board record is in [the quality ledger](../tools/content/QUALITY_LEDGER.md); no duration or human-playtest claim follows from the count.
 
 ## 15. Release-content decisions to revisit with evidence
 
