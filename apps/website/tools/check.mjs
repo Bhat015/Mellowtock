@@ -6,7 +6,7 @@ import { site } from '../src/site.mjs';
 import { createPreviewServer, resolveFile } from './serve.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../dist');
-const requiredPages = ['index.html', 'games/pocket-mayhem.html', 'support.html', 'privacy.html', 'terms.html', '404.html'];
+const requiredPages = ['index.html', 'games/pocket-mayhem.html', 'games/tidy-tuck.html', 'support.html', 'privacy.html', 'terms.html', '404.html'];
 const failures = [];
 const check = (condition, message) => { if (!condition) failures.push(message); };
 const decode = text => text.replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>');
@@ -132,6 +132,10 @@ if (failures.length) {
     const invalidRange = await request('/assets/gameplay.mp4', { headers: { Range: 'bytes=999999999-' } });
     assert.equal(invalidRange.status, 416);
     await invalidRange.arrayBuffer();
+    const tidyHead = await request('/assets/tidy-tuck-gameplay.mp4', { method: 'HEAD' });
+    assert.equal(tidyHead.status, 200);
+    assert.equal(tidyHead.headers.get('content-type'), 'video/mp4');
+    await tidyHead.arrayBuffer();
     const font = await request('/assets/fonts/Fredoka.ttf', { method: 'HEAD' });
     assert.equal(font.headers.get('content-type'), 'font/ttf');
     console.log(`Checked ${html.size} pages, ${internalReferences} internal references, verification/contact metadata, sitemap, and real HTTP clean routes/404/HEAD/video ranges.`);

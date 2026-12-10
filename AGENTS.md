@@ -8,6 +8,7 @@ evidence, resource identities, code map and continuation paths. Read
 nearest component instructions and README before editing:
 
 - [Pocket Mayhem](games/pocket_mayhem/AGENTS.md)
+- [Tidy Tuck](games/tidy_tuck/AGENTS.md)
 - [Studio website](apps/website/AGENTS.md)
 - [Purchase verification service](services/purchase_verifier/AGENTS.md)
 
@@ -39,6 +40,13 @@ purchase/connection is unconfirmed.
 
 Leave the owner's two older apps and newer-account draft unchanged. The owner
 explicitly declined work on them. There is no automatic review-monitoring task.
+
+**Tidy Tuck** (second game, added 10 December 2026) is a cosy packing puzzle
+for **all ages, including children**. Package `com.mellowtock.games.tidytuck`,
+its own upload key under `~/.mellowtock/signing/`, ad-free 1.0.0+1 candidate
+built and emulator-tested, not yet created in Play Console. Every player gets
+child-directed ad treatment in any future ads build (no age screen). Its
+monetisation plan is in `games/tidy_tuck/docs/MONETIZATION_PLAN.md`.
 
 ## Repository and implementation rules
 

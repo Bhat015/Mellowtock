@@ -7,8 +7,8 @@ export const privacySections = [
     id: 'scope',
     title: 'Who we are and what this covers',
     paragraphs: [
-      'MellowtockGames is the publishing name of an individual based in India. This policy covers our studio website and the ad-free Pocket Mayhem app, including the version 1.0.0 (build 5) launch candidate prepared for the first public release.',
-      `For privacy questions or requests, contact ${contact}. Pocket Mayhem is not yet available in app stores. This launch candidate and the planned first public release have no advertising or in-app purchases. The game practices described below apply to this ad-free version; any later update with online or commercial features will need updated disclosures.`,
+      'MellowtockGames is the publishing name of an individual based in India. This policy covers our studio website and our ad-free apps: Pocket Mayhem, including the version 1.0.0 (build 5) launch candidate prepared for its first public release, and Tidy Tuck, including the version 1.0.0 (build 1) candidate prepared for its first public release.',
+      `For privacy questions or requests, contact ${contact}. Neither game is yet available in app stores. These candidates and the planned first public releases have no advertising or in-app purchases. The game practices described below apply to these ad-free versions; any later update with online or commercial features will need updated disclosures.`,
     ],
   },
   {
@@ -30,12 +30,12 @@ export const privacySections = [
   },
   {
     id: 'game-preview',
-    title: 'Information in the ad-free game',
+    title: 'Information in the ad-free games',
     paragraphs: [
-      'The ad-free game does not collect or share personal data off your device through the app. Gameplay progress, puzzle arrangements, earned cosmetics and preferences stay in local storage. Game artwork, fonts and audio are bundled with the app. There is no MellowtockGames player account, cloud-save service, active gameplay backend, analytics or crash-reporting service. We do not receive your progress or gameplay activity.',
-      'The native app includes advertising and store-billing libraries, but their advertising, consent and purchasing features are inactive in this ad-free version. It does not initialize advertising or consent services, connect to billing or a purchase-verification service, or send personal data to those services. Including these libraries does not mean that their online features are enabled.',
-      'If you choose a support or website link, the game opens your external email app or browser without attaching player data. Information you then send by email, or connection data processed when you visit the website, is covered by the separate website and support sections above. A separately provided browser preview keeps its game saves in browser storage; loading it also involves its hosting provider.',
-      'The current Android build disables automatic app backup. Your operating system, browser and app distribution service may still handle information through their own diagnostic, backup or other features under their settings and policies; this statement does not control those independent services.',
+      'The ad-free games do not collect or share personal data off your device through the app. Gameplay progress, puzzle and box arrangements, earned cosmetics and stars, hints and preferences stay in local storage. Tidy Tuck’s daily box is generated on your device. Game artwork, fonts and audio are bundled with each app. There is no MellowtockGames player account, cloud-save service, active gameplay backend, analytics or crash-reporting service. We do not receive your progress or gameplay activity.',
+      'Each native app includes advertising and store-billing libraries, but their advertising, consent and purchasing features are inactive in these ad-free versions. They do not initialize advertising or consent services, connect to billing or a purchase-verification service, or send personal data to those services. Including these libraries does not mean that their online features are enabled.',
+      'If you choose a support or website link, a game opens your external email app or browser without attaching player data. Information you then send by email, or connection data processed when you visit the website, is covered by the separate website and support sections above. A separately provided browser preview keeps its game saves in browser storage; loading it also involves its hosting provider.',
+      'The current Android builds disable automatic app backup. Your operating system, browser and app distribution service may still handle information through their own diagnostic, backup or other features under their settings and policies; this statement does not control those independent services.',
     ],
   },
   {
@@ -43,7 +43,7 @@ export const privacySections = [
     title: 'Providers and other disclosures',
     paragraphs: [
       'We use Google services for website hosting and support email. These providers process information to deliver and protect their services. Their infrastructure may process information outside India. See the <a href="https://policies.google.com/privacy">Google Privacy Policy</a> as well as the Firebase information linked above.',
-      'We do not sell personal information or use it for targeted advertising in the website or ad-free game. We may disclose information we hold, such as support correspondence, where needed to comply with a legal obligation, respond to a lawful request or protect people and services from abuse, using only information relevant to that purpose.',
+      'We do not sell personal information or use it for targeted advertising in the website or ad-free games. We may disclose information we hold, such as support correspondence, where needed to comply with a legal obligation, respond to a lawful request or protect people and services from abuse, using only information relevant to that purpose.',
       'External links, including links to source code, app stores or other services, take you to services with their own privacy practices. This policy does not replace those notices.',
     ],
   },
@@ -61,7 +61,7 @@ export const privacySections = [
     paragraphs: [
       'You can clear local game data through your device or browser settings. Clearing app data or removing the app may remove progress from that installation; device backups, restored copies or another browser profile may retain a separate copy. Check your device and backup settings if you also want those copies removed.',
       `Email ${contact} to ask about information we hold, request access, correction or deletion, or raise a privacy concern. Depending on the law that applies to you, you may have additional rights to restrict or object to processing, receive a copy of information, or complain to a relevant authority. We will handle requests as applicable law requires and may need limited information to verify the request.`,
-      'There is no website or player account to delete in the ad-free game. We cannot remotely recover or erase local-only game progress. If we cannot fulfill part of a request, we will explain the reason, including any applicable legal retention requirement.',
+      'There is no website or player account to delete in the ad-free games. We cannot remotely recover or erase local-only game progress. If we cannot fulfill part of a request, we will explain the reason, including any applicable legal retention requirement.',
     ],
   },
   {
@@ -70,8 +70,9 @@ export const privacySections = [
     paragraphs: [
       'The website does not ask for an age, child profile or other account information. Parents and guardians should supervise support messages and avoid including unnecessary information about a child. If you believe a child has sent us personal information that should be removed, contact us so we can review and address it.',
       'Pocket Mayhem is being prepared for players ages 6 and up, including children and families. The ad-free launch candidate and planned first public release do not ask players for an age or birthday and do not collect or share children’s personal data off the device through the game.',
-      'Separate advertising-test builds are not the ad-free first release. Those builds offer a neutral, local-only age-range choice, suppress advertising requests for missing or skipped choices, and apply child-directed advertising treatment and a G maximum ad content rating to every chosen range. Android builds remove advertising-ID and AdServices permissions. These safeguards do not describe all processing by an active advertising provider. Any later public update with advertising will need accurate provider disclosures and the required privacy choices before it is made available.',
-      'Parents and guardians should handle support contact for children. A local grown-up check guards support and certain other external actions in the game; it does not establish a person’s identity or replace legally required parental consent. The privacy notice remains accessible without that check. There is no purchase to make in the ordinary preview or planned first public release. Store review is still pending.',
+      'Tidy Tuck is being prepared for players of all ages, including children and families. Its ad-free candidate and planned first public release do not ask players for an age or birthday and do not collect or share children’s personal data off the device through the game. If a later Tidy Tuck update adds advertising, it is designed to treat every player as a child: child-directed advertising treatment, no personalised advertising and a G maximum ad content rating, with no age screen. That update will include accurate provider disclosures first.',
+      'Separate Pocket Mayhem advertising-test builds are not the ad-free first release. Those builds offer a neutral, local-only age-range choice, suppress advertising requests for missing or skipped choices, and apply child-directed advertising treatment and a G maximum ad content rating to every chosen range. Android builds remove advertising-ID and AdServices permissions. These safeguards do not describe all processing by an active advertising provider. Any later public update with advertising will need accurate provider disclosures and the required privacy choices before it is made available.',
+      'Parents and guardians should handle support contact for children. A local grown-up check guards support and certain other external actions in each game; it does not establish a person’s identity or replace legally required parental consent. The privacy notice remains accessible without that check. There is no purchase to make in the ordinary preview or planned first public release. Store review is still pending.',
     ],
   },
   {
@@ -89,7 +90,7 @@ export const termsSections = [
     id: 'about-terms',
     title: 'About these terms',
     paragraphs: [
-      'These terms apply to the MellowtockGames website and ad-free Pocket Mayhem app, including development previews and the planned first public release. MellowtockGames is the publishing name of an individual based in India. References to “we” and “us” mean that publisher, not an incorporated company.',
+      'These terms apply to the MellowtockGames website and the ad-free Pocket Mayhem and Tidy Tuck apps, including development previews and the planned first public releases. MellowtockGames is the publishing name of an individual based in India. References to “we” and “us” mean that publisher, not an incorporated company.',
       `Please use the website and game in accordance with these terms and applicable law. For questions, contact ${contact}. Our <a href="/privacy">Privacy Policy</a> explains information handling. App-store terms or a separately supplied product license may also apply and will be identified when applicable.`,
     ],
   },
@@ -98,6 +99,7 @@ export const termsSections = [
     title: 'Pocket Mayhem is a development preview',
     paragraphs: [
       'The current preview contains 144 campaign puzzles across six worlds and a separate rotating collection of 30 daily puzzles. The first public release is planned to be ad-free with no in-app purchases. The game is not yet available in app stores, and no particular release date is promised.',
+      'The current Tidy Tuck preview contains 160 boxes across eight rooms and a daily box generated on the device. Its first public release is also planned to be ad-free with no in-app purchases. It is not yet available in app stores, and no particular release date is promised.',
       'Preview software may contain bugs, change in appearance or behavior, and work differently across devices. We may revise or discontinue a preview as development progresses. Screenshots and footage show the build identified alongside them; they do not guarantee identical behavior on every device.',
     ],
   },
@@ -105,7 +107,7 @@ export const termsSections = [
     id: 'content-permission',
     title: 'Using the site and our content',
     paragraphs: [
-      'You may view the website and use the game and previews made available by us for their intended personal use, subject to any license supplied with the relevant build. The MellowtockGames and Pocket Mayhem names, game artwork, site content and software remain the property of their respective owners.',
+      'You may view the website and use the game and previews made available by us for their intended personal use, subject to any license supplied with the relevant build. The MellowtockGames, Pocket Mayhem and Tidy Tuck names, game artwork, site content and software remain the property of their respective owners.',
       'These terms do not grant a general right to redistribute, sell or commercially reuse our code, artwork or branding. Public access to a source repository is not itself an open-source license. Any express license in a file or package, including licenses for third-party fonts and dependencies, continues to apply. Nothing here limits uses that applicable law permits without permission.',
     ],
   },
@@ -129,8 +131,8 @@ export const termsSections = [
     id: 'payments-advertising',
     title: 'Purchases and advertising',
     paragraphs: [
-      'The website does not accept payments. Advertising and in-app purchases are disabled in the ordinary current game preview, and the first public release is planned to keep both disabled. Do not send payment information or money to the support email to unlock content.',
-      'A later update may add occasional advertising and an optional one-time remove-ads purchase. Neither is part of the planned first public release or an offer to buy a currently available product. If added, we will explain the change, product, localized price, applicable store terms, restoration process and privacy choices before it becomes available. Mandatory cancellation, refund and consumer rights will continue to apply.',
+      'The website does not accept payments. Advertising and in-app purchases are disabled in the ordinary current game previews, and the first public releases are planned to keep both disabled. Do not send payment information or money to the support email to unlock content.',
+      'A later update may add occasional advertising and an optional one-time remove-ads purchase. Neither is part of the planned first public releases or an offer to buy a currently available product. If added, we will explain the change, product, localized price, applicable store terms, restoration process and privacy choices before it becomes available. Mandatory cancellation, refund and consumer rights will continue to apply.',
     ],
   },
   {

@@ -243,3 +243,9 @@ details p{font-size:16px;margin-top:14px;color:var(--muted);max-width:760px;padd
 }
 @media(max-width:370px){.container{width:calc(100% - 32px)}.brand{gap:8px;font-size:18px}.brand-mark{width:32px;height:32px}.menu-toggle{font-size:14px;padding-inline:12px}.hero h1{font-size:55px}.hero-copy .eyebrow{font-size:14px}.little-star{font-size:21px}.hero-caption{padding:12px;gap:10px}.hero-caption img{width:46px}.hero-caption strong{font-size:24px}.hero-caption .eyebrow{font-size:14px}.caption-spark{font-size:24px}.game-feature{padding-inline:22px}.feature-copy h3{font-size:61px}.game-identity{gap:12px}.game-identity img{width:50px}.game-identity .status-tag{padding-inline:10px}.phone-frame{width:220px}.tag-list{gap:6px}.tag-list li{font-size:14px}.feature-preview:before{width:240px;height:240px}.feature-preview .video-caption{font-size:14px}.footer-top{grid-template-columns:1fr}.footer-note{grid-column:auto}.game-title-row>img{width:64px}.game-title-row h1{font-size:42px}.game-title-row .eyebrow{font-size:14px}.game-facts{gap:12px}.game-facts strong{font-size:25px}.game-facts span{font-size:14px}.screenshot-gallery{gap:10px}.screenshot-gallery figcaption{font-size:15px}.email-link{font-size:17px}.contact-card{padding:24px}.legal-hero h1{font-size:42px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}.button:hover{transform:none}}
+.game-feature+.game-feature{margin-top:40px}
+.game-feature-warm{background:#4a3a33}
+.game-feature-warm .feature-copy>p:not(.feature-lead){color:#eadfd3}
+.game-feature-warm .feature-preview:before{background:#6b5246}
+.game-feature-warm .phone-frame{background:#2f241f;border-color:#2f241f}
+.phone-frame video.tall-video{aspect-ratio:390/780}

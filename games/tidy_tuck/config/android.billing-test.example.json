@@ -1,0 +1,10 @@
+{
+  "AD_AUDIENCE": "children_and_families",
+  "ENABLE_PRODUCTION_ADS": false,
+  "ENABLE_TEST_ADS": false,
+  "ENABLE_REWARDED_HINTS": false,
+  "ANDROID_APPLICATION_ID": "com.mellowtock.games.tidytuck",
+  "ADMOB_ANDROID_APP_ID": "ca-app-pub-3940256099942544~3347511713",
+  "REMOVE_ADS_PRODUCT_ID": "tidy_tuck_remove_ads",
+  "PURCHASE_VERIFICATION_URL": "https://example.invalid/verify"
+}

@@ -37,13 +37,27 @@ an evergreen policy guarantee.
 
 | Area | Completed work | Remaining or intentionally deferred |
 | --- | --- | --- |
-| Studio and repository | Selected publisher identity; organized one Git monorepo; committed game/website media and development guides; pushed to GitHub. | No second game yet. No repository-wide open-source license selected. |
+| Studio and repository | Selected publisher identity; organized one Git monorepo; committed game/website media and development guides; pushed to GitHub. | No repository-wide open-source license selected. |
+| Tidy Tuck (second game) | Complete game: engine, 160 solver-checked boxes, Daily Tuck, 87 drawn objects, Tuck mascot, audio, UI, accessibility, family-safe ads/purchase code (off), signed ad-free 1.0.0+1 AAB/APK, emulator acceptance, store listing assets, website page source. See [Tidy Tuck status](../games/tidy_tuck/docs/IMPLEMENTATION_STATUS.md). | Play Console app creation and upload; physical-phone test; live website deployment of the new page; AdMob app, product and verifier for the monetised 1.1. |
 | Pocket Mayhem | Authored campaign, rotating daily catalog, optional mastery, cosmetics, local saves, audio, accessibility controls, Android build tools and tests. | Physical-phone acceptance, player feedback and measured long-session performance are not established by automated tests. |
 | Website | Live Firebase Hosting studio/game/support/privacy/terms pages, actual gameplay media, Search Console tag and app-ads.txt. | Public Play download link after availability is verified; custom domain purchase/connection unconfirmed. |
 | Accounts | New personal Play account created earlier; older account subsequently recovered and verified. Owner reported AdMob payment setup complete. | Older apps and newer-account draft deliberately untouched. Do not infer all account fields from release submission. |
 | First release | Fresh package accepted; signed ad-free AAB/APK checked; native emulator acceptance recorded; production release 5 submitted for 178 countries/regions. | Google review outcome, exact public listing and Play-installed behavior. |
 | Future commerce | Conservative interstitial policy, consent/age handling, purchase client and Android verification service implemented and locally tested. | Live AdMob readiness/consent, cloud deployment/permissions, product activation and real purchase/refund/restore acceptance. |
 | iOS | Flutter/iOS scaffold retained for later expansion. | Native build, device validation, Apple account/store work and iOS purchase verification. |
+
+## Tidy Tuck at a glance
+
+| Item | Value |
+| --- | --- |
+| Folder | [games/tidy_tuck](../games/tidy_tuck/README.md) |
+| Package | `com.mellowtock.games.tidytuck` |
+| Candidate | `1.0.0+1`, signed ad-free; hashes in [RELEASE_ACCEPTANCE.md](../games/tidy_tuck/docs/RELEASE_ACCEPTANCE.md) |
+| Upload key | `~/.mellowtock/signing/tidy-tuck-upload.jks` (private, back it up) |
+| Audience | All ages including children (Families program) |
+| Next step | [PLAY_CONSOLE_HANDOFF.md](../games/tidy_tuck/docs/PLAY_CONSOLE_HANDOFF.md) |
+| Monetisation | [MONETIZATION_PLAN.md](../games/tidy_tuck/docs/MONETIZATION_PLAN.md): ad-free 1.0, interstitials + Remove Ads in 1.1 |
+| Website | `/games/tidy-tuck` page and policy updates are in `apps/website` source; live deployment awaits the owner's go-ahead |
 
 ## Identity and resources
 

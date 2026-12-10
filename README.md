@@ -6,7 +6,7 @@
 
 Games for a few spare minutes, a clever idea, and one more try.
 
-[Explore Pocket Mayhem](games/pocket_mayhem/README.md) · [Studio website](apps/website/README.md) · [Run locally](#run-locally) · [Inside the project](#inside-the-project)
+[Explore Pocket Mayhem](games/pocket_mayhem/README.md) · [Explore Tidy Tuck](games/tidy_tuck/README.md) · [Studio website](apps/website/README.md) · [Run locally](#run-locally) · [Inside the project](#inside-the-project)
 
 </div>
 
@@ -18,6 +18,10 @@ explains the choices and links the development milestones.
 **10 December 2026:** Pocket Mayhem **1.0.0, build 5 is in Production review** on
 Google Play, configured for 178 countries/regions. The first release is ad-free
 with no in-app purchases. Approval and public availability are not yet confirmed.
+
+**Also 10 December 2026:** our second game, **Tidy Tuck**, is built, tested and
+packaged as a signed ad-free Android candidate (1.0.0+1). It is not yet created
+in Play Console. [Meet Tidy Tuck →](games/tidy_tuck/README.md)
 
 ## Meet Pocket Mayhem
 
@@ -90,6 +94,25 @@ Open **http://127.0.0.1:8765** after the server starts. This address is local to
 
 For Android builds, device setup, and verification commands, see the [game README](games/pocket_mayhem/README.md#development).
 
+## Meet Tidy Tuck
+
+A spoon here. A cookie there. One very satisfying click.
+
+**Tidy Tuck** is a cosy packing puzzle for all ages. Drag everyday things into
+little boxes, tap to turn them, and find the arrangement where everything fits.
+When the last thing slides in, the lid closes and Tuck the dormouse stamps it
+**Tucked!**
+
+**160 boxes in 8 rooms · a new Daily Tuck every day** · **Android first** · **Flutter + Dart** · **Offline**
+
+<p align="center">
+  <img src="games/tidy_tuck/docs/media/gameplay.gif" width="250" alt="Actual Tidy Tuck gameplay: packing a toy chest">
+</p>
+
+<p align="center"><em>Actual browser-preview gameplay.</em></p>
+
+[Game overview →](games/tidy_tuck/README.md) · [Monetisation plan →](games/tidy_tuck/docs/MONETIZATION_PLAN.md) · [Play Console steps →](games/tidy_tuck/docs/PLAY_CONSOLE_HANDOFF.md)
+
 ## Inside the project
 
 ```text
@@ -105,6 +128,7 @@ Mellowtock/
 ├── services/
 │   └── purchase_verifier/ # Google Play verification, refunds and recovery
 └── games/
+    ├── tidy_tuck/      # Cosy packing puzzle (same layout as below)
     └── pocket_mayhem/
         ├── lib/        # Gameplay, interface, and platform services
         ├── assets/     # Art, fonts, and sound
@@ -118,7 +142,7 @@ Mellowtock/
 
 Each game lives in its own directory with its own dependencies, documentation,
 and build commands. Studio applications live under `apps/`. Pocket Mayhem is
-the first game in this monorepo.
+the first game in this monorepo and Tidy Tuck the second.
 
 | Explore | What you will find |
 | --- | --- |

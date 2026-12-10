@@ -44,6 +44,18 @@ candidate evidence. A proposal below is not proof it was deployed or accepted.
 | Purchase service stays deferred | Client/service and recovery/refund handling are implemented and locally tested. Blaze status, resource provisioning, Play permissions, deployment and real-store acceptance remain unconfirmed. Do not incur cloud costs just to unblock an ad-free game. |
 | Do not confuse In review with launch | The latest owner screenshot establishes production submission of 1.0.0+5 to 178 countries/regions. Approval, public listing and Play installation remain to be observed. Preserve the candidate; a needed next upload uses code 6+. |
 
+## Tidy Tuck (second game)
+
+| Decision | Reason and consequence |
+| --- | --- |
+| Build Tidy Tuck as the second game | Researched on 10 December 2026 and chosen by the owner: a real packing puzzle (exact-fit, solver-checked) dressed as everyday objects, between abstract block puzzles and shallow "tidy" ASMR apps. |
+| All ages including children | Owner decision. Every player gets child-directed ad treatment in any ads build; there is no age screen; `AD_ID` and Privacy Sandbox permissions are removed; purchases and external links sit behind a grown-up check. |
+| Generated, solver-verified content | 160 boxes made by `tools/generate_campaign.dart` with a fixed seed, rated by an exact-cover solver and stored in `campaign.json`. Box ids are a save contract; never regenerate shipped boxes. Daily Tuck is generated on the device. |
+| Own package and upload key | `com.mellowtock.games.tidytuck`; key `tidy-tuck-upload.jks`, separate from Pocket Mayhem's. |
+| Ad-free 1.0, monetised 1.1 | Same route as Pocket Mayhem: AdMob app review needs a live listing, and the verifier is not deployed. Interstitials only after a new campaign box when tapping Next box, with the shared conservative pacing. |
+| Rewarded hints off | Built and tested with sample ads, but Families policy requires opt-in/rewarded ads to be closeable after five seconds. Enable only after confirming a compliant AdMob format. |
+| Purchase verification | Reuse `services/purchase_verifier` by making package/product configurable and deploying a second instance (see the Tidy Tuck monetisation plan §6.1). Not done yet. |
+
 ## Milestones with repository evidence
 
 Commit links identify source milestones, not independent proof of every external
@@ -62,6 +74,7 @@ account action described in their accompanying documentation.
 | 10 Dec 2026 | Prepared ad-free 1.0.0+5, fresh package for restored publisher account, current brand and matching policies. | [3065c6e](https://github.com/Bhat015/Mellowtock/commit/3065c6e) |
 | 10 Dec 2026 | Owner submitted build 5 to Production; Console showed In review, 178 countries/regions, 0 installs and a temporary unreviewed name. | Owner-provided Console screenshot after the source milestone; private screenshot is not committed. |
 | 10 Dec 2026 | Consolidated root and component handoffs and reconciled stale upload/setup instructions. | This documentation change; see [PROJECT_HANDOFF.md](PROJECT_HANDOFF.md). |
+| 10 Dec 2026 | Built Tidy Tuck: engine, 160 boxes, art, audio, UI, family-safe monetisation code, signed ad-free 1.0.0+1, store assets, website page source and documentation. | Tidy Tuck commit; [release record](../games/tidy_tuck/docs/RELEASE_ACCEPTANCE.md). |
 
 ## How to add a decision
 

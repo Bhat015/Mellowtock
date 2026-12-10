@@ -34,14 +34,14 @@ release work belong in `games/pocket_mayhem`, under that game's instructions.
 ## Architecture and source ownership
 
 The site uses Node.js 20+, built-in Node modules and no runtime npm dependencies.
-It renders six static HTML files: five public pages plus a not-found page. There
+It renders seven static HTML files: six public pages plus a not-found page. There
 is no embedded playable game, account system, web form, analytics, tracker or
 added browser storage. Recorded gameplay is media, not an interactive web build.
 
 Edit `src/` and `public/`, then rebuild. Never treat generated `dist/` as source.
 
 - `src/layout.html`: shared head, navigation, header and footer.
-- `src/home.html`, `game.html`, `support.html`, `not-found.html`: page bodies.
+- `src/home.html`, `game.html` (Pocket Mayhem), `tidy-tuck.html`, `support.html`, `not-found.html`: page bodies.
 - `src/site.mjs`: identity, origin, email and Search Console value.
 - `src/legal.mjs`: effective date and privacy/terms section arrays. Paragraphs
   permit trusted local HTML; do not insert untrusted supplied HTML blindly.
@@ -55,7 +55,7 @@ Edit `src/` and `public/`, then rebuild. Never treat generated `dist/` as source
 
 Changing `site.name` alone does not update every literal brand string. Search the
 layout, bodies, legal text and build metadata together. Public URLs are `/`,
-`/games/pocket-mayhem`, `/support`, `/privacy` and `/terms`; preserve clean routes,
+`/games/pocket-mayhem`, `/games/tidy-tuck`, `/support`, `/privacy` and `/terms`; preserve clean routes,
 canonical URLs, policy access and the expected 404 behavior.
 
 ## Data and asset accuracy
@@ -103,7 +103,7 @@ does not replace browser inspection or verify the live Hosting deployment.
 The optional browser script is `node tools/capture.mjs`. It reuses the locked
 Playwright tooling in `games/pocket_mayhem/tools/browser`, installed Brave by
 default, and `cwebp`; it downloads no browser. Read the README for dependency and
-environment overrides. It checks five routes at 390px/1440px, playback, focus,
+environment overrides. It checks the original five routes at 390px/1440px, playback, focus,
 overflow, external requests and storage, and **rewrites committed README media**
 in `docs/media/`. Do not run it for a documentation-only task unless requested.
 
@@ -135,7 +135,7 @@ Do not broaden the deployment to Functions, Firestore, purchase services or a
 different Firebase project. Keep all credentials and tokens outside the repo.
 Preserve security headers and same-origin media restrictions in `firebase.json`.
 
-After deployment, check real HTTPS responses and rendered content for all five
+After deployment, check real HTTPS responses and rendered content for all six
 public routes, policy/support links, `mailto:`, verification metadata, video and
 `/app-ads.txt`. Match important live HTML to the built version if needed. Report
 deployment as complete only after these public checks, not merely a local build

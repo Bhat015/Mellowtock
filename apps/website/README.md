@@ -46,6 +46,7 @@ checked over HTTPS after deployment:
 | --- | --- |
 | Studio | <https://mellowtock.web.app/> |
 | Pocket Mayhem | <https://mellowtock.web.app/games/pocket-mayhem> |
+| Tidy Tuck (added 10 December 2026) | <https://mellowtock.web.app/games/tidy-tuck> |
 | Support | <https://mellowtock.web.app/support> |
 | Privacy Policy | <https://mellowtock.web.app/privacy> |
 | Terms | <https://mellowtock.web.app/terms> |
@@ -135,7 +136,7 @@ Source lives in `src/`; static resources live in `public/`. The build writes
 The shared origin, public email and site metadata are in `src/site.mjs`; policy
 content is in `src/legal.mjs`.
 
-`npm run check` requires an existing build. It checks the six generated HTML
+`npm run check` requires an existing build. It checks the seven generated HTML
 pages, internal assets/anchors, unique IDs, canonical URLs, verification and
 contact metadata, sitemap and robots references. It also starts an ephemeral
 local server to check clean routes, 404 handling, HEAD responses, font MIME type
@@ -166,7 +167,7 @@ firebase deploy --only hosting --project mellowtock
 clean URLs, security headers and caching. Deployment is explicitly limited to
 Hosting. Keep credentials and CLI tokens outside this repository.
 
-After a successful deploy, fetch the five public routes over HTTPS and inspect
+After a successful deploy, fetch the six public routes over HTTPS and inspect
 the rendered pages. Confirm the current copy, policy links, support `mailto:`,
 verification tag, canonical URLs and security headers, then check video playback
 and `/app-ads.txt`. Compare critical live HTML with `dist/` if there is any doubt
@@ -207,7 +208,7 @@ defaults to the installed macOS Brave executable. Set `POCKET_MAYHEM_BROWSER` to
 another installed browser executable and `MELLOWTOCK_PREVIEW_URL` when using a
 different preview address. It does not download a browser.
 
-The script checks all five public
+The script checks the original five public
 pages at 390px and 1440px, video playback, keyboard focus, horizontal overflow,
 external requests and added storage. Its report is in `docs/media/capture.json`;
 it also rewrites the README image `docs/media/studio.webp`. Mobile review images
@@ -250,7 +251,7 @@ Before publishing changes:
 
 - Run `npm run build` and `npm run check`; inspect narrow and wide layouts,
   keyboard navigation, focus states, video controls and reduced-motion behavior.
-- Check that local links, contact email, artwork labels and the five public
+- Check that local links, contact email, artwork labels and the six public
   routes work, and that unknown routes return the intended not-found page.
 - Inspect browser requests and storage. Keep fonts and media self-hosted and
   update disclosures before adding third-party embeds, analytics or forms.
