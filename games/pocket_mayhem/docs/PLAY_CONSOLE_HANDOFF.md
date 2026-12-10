@@ -1,16 +1,18 @@
 # Pocket Mayhem — Play Console handoff
 
-Prepared 9 December 2026. This is the setup to perform **after development**, as
-requested by the owner. Creating the listing, running a closed test and passing
-Google review are separate from building the software.
+Handoff for source version **1.0.0+3**. A Play draft exists on the newly created
+account. The owner's older 2020/2021 account is awaiting identity review after
+its profile/apps were removed for verification. Its restoration and publishing
+access are not yet confirmed. Store acceptance and Google review remain
+separate from building the software.
 
-## Permanent identity
+## Current build identity and account decision
 
 | Field | Value |
 | --- | --- |
 | Developer display name | Mellowtock Games |
 | App title | Pocket Mayhem |
-| Package/application ID | `com.mellowtock.pocketmayhem` |
+| Current package/application ID | `com.mellowtock.pocketmayhem` |
 | Default language | English (United States) |
 | App or game | Game |
 | Category | Puzzle |
@@ -25,6 +27,14 @@ The old development package `com.pocketmayhem.pocket_mayhem` was never published
 Its separate Android app sandbox does not automatically migrate to the final
 package. Within the final package, save-format migration preserves the first 24
 puzzle IDs, completed progress and draft arrangements.
+
+The proposed alternative is to create a fresh app with a new package on the
+older account **after it is restored**, rather than transfer the existing draft.
+No replacement package has been selected or applied. First confirm the account
+is permitted to publish, then update the app build, backend package allowlist,
+Play product setup and AdMob store linkage together. A new package is a separate
+app and does not inherit the draft's purchases or local app storage. Keep signing
+material private; changing a package does not require regenerating the upload key.
 
 ## Listing copy
 
@@ -67,37 +77,62 @@ Do not promise an 8–12-hour duration until player sessions establish it.
 
 ## Start with the testing build
 
-Use the current signed 1.0.0+2 AAB for the internal installation check. The
+The signed **1.0.0+3 preview** artifact is built and passes native checks. Rebuild
+it using `bash tools/build_release.sh preview` when necessary. Its separate output is
+`build/releases/preview/pocket-mayhem-preview.aab`; keep the adjacent manifest
+with its package, version and hashes. The matching APK passes gameplay smoke
+testing on an API 36 emulator with verified 16,384-byte pages: launch,
+pause/resume, actual delivery, failure/retry and saved progress after relaunch.
+Signature, ZIP and packaged 64-bit native-library alignment checks also pass.
+See [implementation evidence](IMPLEMENTATION_STATUS.md#verification-evidence)
+for the exact accepted hashes. Physical-device and real Play billing acceptance
+remain separate. The
 [testing submission pack](store/README.md#testing-submission-pack) contains copy,
 release notes, an invitation template and an empty feedback log. Its listing
 correctly says ads and sales are disabled. The commercial listing above is for
 the later enabled build.
 
-Before closed-track submission, confirm the actual target audience and complete
-SDK/data-disclosure review. The packaged release still includes the native ads
-SDK, its initialization provider and advertising permissions despite the Dart
-feature flags being off. Do not equate these flags with proof of zero SDK data
+Before closed-track submission, complete the children's/families audience and
+SDK/data-disclosure review. The native ads SDK and initialization provider remain
+present despite the Dart feature flags being off; app measurement is delayed.
+The source manifest removes advertising-ID and Android Ad Services permissions,
+and the release checker requires their absence in the merged manifest. Do not
+equate disabled requests or permission removal with proof of zero SDK data
 transmission. Closed testing requires Data safety; an app exclusively on internal
 testing is exempt. [Official Data safety scope](https://support.google.com/googleplay/android-developer/answer/10787469?hl=en).
 
-The first closed test should use one track with approximately 15–20 recruited
-testers as an operational buffer. Google's actual minimum is 12 people opted
-in continuously for the preceding 14 days when applying for production access.
-Recruitment is not enrollment: each tester must use the opt-in link with their
-eligible Google account. Keep actual feedback and fixes; the numeric threshold
-is not automatic public-release approval. [Official testing requirements](https://support.google.com/googleplay/android-developer/answer/14151465?hl=en).
+For a personal account created after 13 November 2023, Google requires at least
+12 testers opted into a closed test continuously for the preceding 14 days
+before applying for production access. Recruit roughly 15–20 as a buffer; each
+must use the opt-in link with the eligible account. Keep actual feedback and
+fixes. That specific new-account requirement does not apply merely because a
+new app is created on a restored pre-cutoff account, but restoration, all other
+policy requirements and app review still apply. Confirm the selected account's
+actual Console requirements; neither route guarantees immediate publication.
+[Official testing requirements](https://support.google.com/googleplay/android-developer/answer/14151465?hl=en).
 
-For later purchase testing, prepare a dedicated billing-enabled signed test
-artifact with the real verifier endpoint and ad requests disabled or official
-test ads only. The present preview cannot test purchases. The release helper
-currently offers only preview and production modes; it needs a separate test
-configuration/build path before this step. License-test tokens also require
-the backend's explicit test acceptance setting.
+The release helper now separates four modes:
+
+| Mode | Purpose |
+| --- | --- |
+| `preview` | Core game testing; ads and purchases off |
+| `ad-test` | Official test ad IDs, child treatment and consent/lifecycle checks; purchases off |
+| `billing-test` | Actual store product and deployed verifier; ad requests off |
+| `production` | Validated real configuration after commercial acceptance |
+
+Each mode writes its own directory under `build/releases/`. The preview cannot
+test purchases. Billing tests need the real HTTPS endpoint in an ignored local
+configuration and the backend's explicit test-purchase setting. Follow the
+[purchase acceptance runbook](../../../services/purchase_verifier/ACCEPTANCE.md)
+for setup, test payments, refund/restore cases and acknowledgement timing.
 
 ## Upload and commercial setup
 
-1. Create the game using the identity above. Upload the signed AAB to the chosen
-   test track, with Play App Signing enabled and the private local upload key.
+1. Finalize the publishing account and package first. Continue the existing draft,
+   or create the separately identified app after the older account is restored.
+   Upload the matching signed AAB to the chosen test track with Play App Signing
+   enabled and the private local upload key. Do not upload the current package
+   to a replacement-package listing.
 2. Create the non-consumable one-time product **`pocket_mayhem_remove_ads`**.
    Working price proposal: ₹149 in India / US$2.99, with regional prices configured
    in Play. The actual price button reads the localized store product.
@@ -116,9 +151,10 @@ the backend's explicit test acceptance setting.
 6. Build with `bash tools/build_release.sh production config/production.json`
    and perform the [commercial acceptance matrix](MONETIZATION_AND_RELEASE.md).
    Production enablement remains off until those real-service tests pass.
-7. Complete the account's required closed-testing period and apply for production
-   access. The user has accepted that this takes days; do not bypass the process
-   or claim a locally tested build has passed store review.
+7. Complete whatever testing/access steps the selected account requires, then
+   submit for review. If using the new personal account, complete the closed-test
+   requirement before applying for production access. A locally tested build or
+   restored older account does not itself mean the app passed store review.
 
 ## Private signing backup
 
@@ -131,10 +167,17 @@ for every build. The build number must increase on future Play uploads.
 ## Declarations and remaining verification
 
 Answer the actual Play forms from the final build and SDK configuration. The
-commercial build contains ads; the preview does not request them. The intended
-positioning is a general casual puzzle game, not a directed-to-children product;
-confirm the actual target-age choices and creatives before submission. Do not
-select an age category merely to avoid a requirement.
+commercial build contains ads; the preview does not request them. The owner has
+confirmed that **children and families are included**. Select the actual intended
+age groups and complete the relevant Families declarations and SDK review. Do
+not select an age category merely to avoid a requirement.
+
+There are no banners. The optional age-band choice stays on the device and asks
+for no birthday; it never relaxes universal child-directed ad treatment or the
+G content-rating setting. Unknown age does not enable ad requests. Purchase
+entry includes a grown-up check, and ads remain confined to eligible campaign
+transitions. The local age selection and arithmetic gate are not identity checks
+or verifiable parental consent, and do not replace any Play/AdMob obligations.
 
 No account, user-generated content, social chat, location permission, contact
 access or notification permission is part of the game. Local progress and drafts

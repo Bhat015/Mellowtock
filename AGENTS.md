@@ -42,9 +42,18 @@ commits and push, and building and deploying the studio website to the existing
 Firebase Hosting project/site `mellowtock`. Account setup does not block these
 authorized repository and website tasks.
 
-The Google Play developer account is verified and can create apps. The user
-requested full development now, then Play Console app creation and store testing. Store publication is not
-complete. Website ownership verification in Search Console and Play Console is
+As of 10 December 2026 the newer Play account is verified and holds a Pocket
+Mayhem draft. The owner is recovering a 2020/2021 personal account; new identity
+documents are under review. After restoration, use a fresh app/package there,
+proposed com.mellowtock.games.pocketmayhem, subject to availability. Do not rename
+the source package or remove the existing draft until restoration is confirmed.
+The user authorized gameplay, ads/consent, purchase and release-preparation work
+while waiting. Store publication is not complete.
+
+The intended audience includes children and families. All ad age bands receive
+child-directed/G-rated treatment, UMP has its separate under-age flag, and a
+neutral age-band choice stays on the device. Unknown age disables ad requests.
+Preserve the no-banner decision and conservative interstitial limits. Website ownership verification in Search Console and Play Console is
 complete. AdMob's Android Pocket Mayhem app and interstitial were created on
 9 December 2026; the owner supplied their public IDs and seller declaration.
 AdMob payment setup is complete and high-engagement ads are off. The consent

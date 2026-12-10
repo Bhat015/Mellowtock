@@ -13,6 +13,7 @@ class _Store implements PurchaseStore {
   final restores = Queue<Future<void> Function()>();
   int restoreCount = 0;
   int completionCount = 0;
+  bool failCompletion = false;
 
   @override
   Stream<List<PurchaseDetails>> get purchases => events.stream;
@@ -46,7 +47,11 @@ class _Store implements PurchaseStore {
   @override
   Future<bool> buy(ProductDetails product) async => true;
   @override
-  Future<void> complete(PurchaseDetails purchase) async => completionCount++;
+  Future<void> complete(PurchaseDetails purchase) async {
+    completionCount++;
+    if (failCompletion) throw const PurchaseCompletionException();
+    purchase.pendingCompletePurchase = false;
+  }
 }
 
 class _Verifier implements PurchaseVerifier {
@@ -62,17 +67,18 @@ class _Verifier implements PurchaseVerifier {
   }
 }
 
-PurchaseDetails _restoredPurchase() => PurchaseDetails(
-  purchaseID: 'test-transaction',
-  productID: 'remove_ads',
-  verificationData: PurchaseVerificationData(
-    localVerificationData: '',
-    serverVerificationData: 'test-store-evidence',
-    source: 'google_play',
-  ),
-  transactionDate: null,
-  status: PurchaseStatus.restored,
-)..pendingCompletePurchase = true;
+PurchaseDetails _restoredPurchase({String token = 'test-store-evidence'}) =>
+    PurchaseDetails(
+      purchaseID: 'test-transaction',
+      productID: 'remove_ads',
+      verificationData: PurchaseVerificationData(
+        localVerificationData: '',
+        serverVerificationData: token,
+        source: 'google_play',
+      ),
+      transactionDate: null,
+      status: PurchaseStatus.restored,
+    )..pendingCompletePurchase = true;
 
 MonetizationController _controller(
   _Store store,
@@ -123,6 +129,7 @@ void main() {
       await controller.platformServicesReady;
       expect(controller.ownershipUnresolved, isTrue);
       expect(controller.adsRemoved, isFalse);
+      expect(controller.purchaseAvailable, isFalse);
       expect(controller.statusMessage, contains('Could not check'));
       controller.dispose();
       await store.events.close();
@@ -214,4 +221,90 @@ void main() {
     controller.dispose();
     await store.events.close();
   });
+
+  test(
+    'native confirmation failure retains verified ownership and retries on restore',
+    () async {
+      final purchase = _restoredPurchase();
+      final store = _Store()..failCompletion = true;
+      store.restores.add(() async => store.events.add([purchase]));
+      final controller = _controller(store, _Verifier());
+      await controller.initialize();
+      await controller.platformServicesReady;
+      expect(controller.adsRemoved, isTrue);
+      expect(controller.ownershipUnresolved, isTrue);
+      expect(controller.purchaseAvailable, isFalse);
+      expect(purchase.pendingCompletePurchase, isTrue);
+      expect(store.completionCount, 1);
+      expect(
+        controller.statusMessage,
+        contains('Store confirmation will retry'),
+      );
+      store.failCompletion = false;
+      store.restores.add(() async => store.events.add([purchase]));
+      await controller.restorePurchases();
+      expect(controller.adsRemoved, isTrue);
+      expect(controller.ownershipUnresolved, isFalse);
+      expect(purchase.pendingCompletePurchase, isFalse);
+      expect(store.completionCount, 2);
+      controller.dispose();
+      await store.events.close();
+    },
+  );
+
+  test(
+    'late revocation of an old token preserves the replacement purchase',
+    () async {
+      final store = _Store();
+      store.restores.add(
+        () async => store.events.add([_restoredPurchase(token: 'old-token')]),
+      );
+      final verifier = _Verifier()
+        ..statuses.addAll([
+          VerificationStatus.valid,
+          VerificationStatus.valid,
+          VerificationStatus.revoked,
+        ]);
+      final controller = _controller(store, verifier);
+      await controller.initialize();
+      await controller.platformServicesReady;
+      store.events.add([_restoredPurchase(token: 'replacement-token')]);
+      await Future<void>.delayed(Duration.zero);
+      expect(controller.adsRemoved, isTrue);
+      store.events.add([_restoredPurchase(token: 'old-token')]);
+      await Future<void>.delayed(Duration.zero);
+      expect(controller.adsRemoved, isTrue);
+      expect(controller.ownershipUnresolved, isFalse);
+      await controller.restorePurchases();
+      expect(verifier.evidence.last, 'replacement-token');
+      expect(controller.adsRemoved, isTrue);
+      controller.dispose();
+      await store.events.close();
+    },
+  );
+
+  test(
+    'one valid token does not resolve another outstanding verification',
+    () async {
+      final store = _Store();
+      final verifier = _Verifier()
+        ..statuses.addAll([
+          VerificationStatus.unavailable,
+          VerificationStatus.valid,
+        ]);
+      final controller = _controller(store, verifier);
+      await controller.initialize();
+      await controller.platformServicesReady;
+      store.events.add([_restoredPurchase(token: 'unresolved-token')]);
+      await Future<void>.delayed(Duration.zero);
+      expect(controller.ownershipUnresolved, isTrue);
+      expect(controller.purchaseAvailable, isFalse);
+      store.events.add([_restoredPurchase(token: 'verified-token')]);
+      await Future<void>.delayed(Duration.zero);
+      expect(controller.adsRemoved, isTrue);
+      expect(controller.ownershipUnresolved, isTrue);
+      controller.dispose();
+      await store.events.close();
+    },
+  );
 }

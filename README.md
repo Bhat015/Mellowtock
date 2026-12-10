@@ -120,15 +120,35 @@ the first game in this monorepo.
 
 ## Project status
 
-Pocket Mayhem passes **1,308 Flutter tests and 5 Python configuration tests**, with browser and Android API 34 emulator smoke checks. The purchase service also passes 19 unit/adapter tests and 3 Firestore emulator tests. The full campaign is implemented. Physical-device profiling, API 36 / 16 KiB runtime checks, iOS validation and real-store acceptance remain release work.
+Pocket Mayhem's current source is **1.0.0+3** and passes **1,364 Flutter tests and
+15 Python configuration tests**. The purchase service passes **26 unit/adapter/probe
+tests and 4 Firestore emulator tests**. The signed +3 preview passes signature,
+ZIP alignment and 16 KiB native-library alignment checks. Browser, API 34 and
+API 36 gameplay smoke checks passed; the latter ran with verified 16,384-byte
+pages and covered real delivery, failure/retry, pause/resume and saved progress.
+Physical-device profiling, iOS validation and real-store acceptance remain
+release work.
 
-Core gameplay needs no account or backend. Ads and purchases are disabled by default. The intended commercial model is occasional interstitials plus a one-time Remove Ads purchase; real sales require store setup and a secure purchase-verification service.
+Core gameplay needs no account or backend. Children and families are included
+in the intended audience. A coarse age choice stays on the device, all ad
+requests use child treatment, and purchase entry has a grown-up check. These
+controls do not certify age or establish verifiable parental consent. There
+are no banner ads. Ads and purchases remain disabled in the preview; the
+intended model is occasional interstitials plus a one-time Remove Ads purchase.
+
+A Play draft exists on the newly created account. The owner's older account
+is awaiting identity review; publishing there with a fresh package is a
+conditional next step after restoration and a final account/package decision.
+No production access, new package or public release is assumed.
 
 ## Purchase verification
 
 The [Android purchase service](services/purchase_verifier/README.md) implements
 Google Play verification, durable acknowledgements, refund notifications and
 recovery. Its local tests pass; deployment, Play permissions and real store
-acceptance tests remain part of commercial setup. Gameplay needs no backend.
+acceptance tests remain part of commercial setup. The
+[purchase acceptance runbook](services/purchase_verifier/ACCEPTANCE.md) covers
+the separate billing-test build and actual purchase/refund/restore evidence.
+Gameplay needs no backend.
 
 [Play Console handoff →](games/pocket_mayhem/docs/PLAY_CONSOLE_HANDOFF.md)

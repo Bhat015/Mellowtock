@@ -4,8 +4,10 @@ import 'package:url_launcher/url_launcher.dart';
 import '../game/game.dart';
 import '../services/game_store.dart';
 import '../services/monetization/monetization_controller.dart';
+import '../services/monetization/audience.dart';
 import 'contraption_painter.dart';
 import 'game_screen.dart';
+import 'grown_up_gate.dart';
 import 'theme.dart';
 import 'world_style.dart';
 
@@ -24,10 +26,16 @@ class HomeScreen extends StatefulWidget {
 class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
   int? _selectedWorld;
   Timer? _dayRefresh;
+  ModalRoute<dynamic>? _settingsRoute;
+  bool _adultActionBusy = false;
+  bool _agePromptDismissed = false;
+  bool get _interactionBusy =>
+      _adultActionBusy || widget.monetization.consentUiBusy;
   @override
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
+    _restoreConsentSurface();
     _dayRefresh = Timer.periodic(const Duration(minutes: 1), (_) {
       if (mounted) setState(() {});
     });
@@ -35,6 +43,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
 
   @override
   void dispose() {
+    widget.monetization.setConsentSurface(ConsentSurface.hidden);
     _dayRefresh?.cancel();
     WidgetsBinding.instance.removeObserver(this);
     super.dispose();
@@ -42,11 +51,35 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
 
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
-    if (state == AppLifecycleState.resumed && mounted) setState(() {});
+    if (state == AppLifecycleState.resumed && mounted) {
+      setState(() {});
+      _restoreConsentSurface();
+    } else {
+      widget.monetization.setConsentSurface(ConsentSurface.hidden);
+    }
   }
 
-  void openLevel(int index) {
-    Navigator.of(context).push(
+  void _restoreConsentSurface() {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted || _adultActionBusy) return;
+      if (WidgetsBinding.instance.lifecycleState != null &&
+          WidgetsBinding.instance.lifecycleState != AppLifecycleState.resumed) {
+        widget.monetization.setConsentSurface(ConsentSurface.hidden);
+        return;
+      }
+      final surface = _settingsRoute?.isCurrent == true
+          ? ConsentSurface.settings
+          : ModalRoute.of(context)?.isCurrent == true
+          ? ConsentSurface.home
+          : ConsentSurface.hidden;
+      widget.monetization.setConsentSurface(surface);
+    });
+  }
+
+  Future<void> openLevel(int index) async {
+    if (_interactionBusy) return;
+    widget.monetization.setConsentSurface(ConsentSurface.hidden);
+    await Navigator.of(context).push(
       MaterialPageRoute<void>(
         builder: (_) => GameScreen(
           initialIndex: index,
@@ -55,10 +88,13 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
         ),
       ),
     );
+    _restoreConsentSurface();
   }
 
-  void openDaily(DailyChallenge challenge) {
-    Navigator.of(context).push(
+  Future<void> openDaily(DailyChallenge challenge) async {
+    if (_interactionBusy) return;
+    widget.monetization.setConsentSurface(ConsentSurface.hidden);
+    await Navigator.of(context).push(
       MaterialPageRoute<void>(
         builder: (_) => GameScreen(
           initialIndex: 0,
@@ -69,11 +105,12 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
         ),
       ),
     );
+    _restoreConsentSurface();
   }
 
   @override
   Widget build(BuildContext context) => ListenableBuilder(
-    listenable: widget.store,
+    listenable: Listenable.merge([widget.store, widget.monetization]),
     builder: (context, _) {
       final store = widget.store;
       final theme = Theme.of(context).textTheme;
@@ -130,12 +167,14 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                           ),
                           IconButton(
                             tooltip: 'Biscuit collection',
-                            onPressed: _collection,
+                            onPressed: _interactionBusy ? null : _collection,
                             icon: const Icon(Icons.cookie_outlined),
                           ),
                           IconButton(
                             tooltip: 'Settings',
-                            onPressed: () => _settings(context),
+                            onPressed: _interactionBusy
+                                ? null
+                                : () => _settings(context),
                             icon: const Icon(Icons.tune_rounded),
                           ),
                         ],
@@ -174,7 +213,9 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                           SizedBox(
                             width: double.infinity,
                             child: FilledButton.icon(
-                              onPressed: () => openLevel(store.nextIndex),
+                              onPressed: _interactionBusy
+                                  ? null
+                                  : () => openLevel(store.nextIndex),
                               icon: const Icon(Icons.play_arrow_rounded),
                               label: Text(
                                 store.completed == 0
@@ -197,6 +238,46 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                       ),
                     ),
                   ),
+                  if (widget.monetization.needsAgeChoice &&
+                      !_agePromptDismissed)
+                    SliverToBoxAdapter(
+                      child: Padding(
+                        padding: const EdgeInsets.fromLTRB(22, 20, 22, 0),
+                        child: SoftPanel(
+                          padding: const EdgeInsets.all(16),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text('Who is playing?', style: theme.titleLarge),
+                              const SizedBox(height: 8),
+                              const Text(
+                                'You can choose an age group or keep playing without choosing. This is saved only on this device.',
+                              ),
+                              const SizedBox(height: 8),
+                              Wrap(
+                                spacing: 8,
+                                children: [
+                                  TextButton(
+                                    onPressed: _interactionBusy
+                                        ? null
+                                        : _chooseAgeGroup,
+                                    child: const Text('Choose age group'),
+                                  ),
+                                  TextButton(
+                                    onPressed: _interactionBusy
+                                        ? null
+                                        : () => setState(
+                                            () => _agePromptDismissed = true,
+                                          ),
+                                    child: const Text('Not now'),
+                                  ),
+                                ],
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                    ),
                   if (challenge != null)
                     SliverToBoxAdapter(
                       child: Padding(
@@ -240,7 +321,9 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                                 runSpacing: 4,
                                 children: [
                                   FilledButton.tonalIcon(
-                                    onPressed: () => openDaily(challenge),
+                                    onPressed: _interactionBusy
+                                        ? null
+                                        : () => openDaily(challenge),
                                     icon: Icon(
                                       store.dailyComplete
                                           ? Icons.replay_rounded
@@ -253,7 +336,9 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                                     ),
                                   ),
                                   TextButton(
-                                    onPressed: _dailyArchive,
+                                    onPressed: _interactionBusy
+                                        ? null
+                                        : _dailyArchive,
                                     child: const Text('Recent challenges'),
                                   ),
                                 ],
@@ -358,7 +443,9 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                               borderRadius: BorderRadius.circular(18),
                               child: InkWell(
                                 borderRadius: BorderRadius.circular(18),
-                                onTap: unlocked ? () => openLevel(index) : null,
+                                onTap: unlocked && !_interactionBusy
+                                    ? () => openLevel(index)
+                                    : null,
                                 child: Container(
                                   padding: const EdgeInsets.all(8),
                                   decoration: BoxDecoration(
@@ -461,8 +548,9 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                             style: theme.bodySmall,
                           ),
                           TextButton(
-                            onPressed: () =>
-                                _openUrl('https://mellowtock.web.app'),
+                            onPressed: _interactionBusy
+                                ? null
+                                : () => _openUrl('https://mellowtock.web.app'),
                             child: const Text('Made by Mellowtock Games'),
                           ),
                         ],
@@ -490,7 +578,9 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
         borderRadius: BorderRadius.circular(20),
         child: InkWell(
           borderRadius: BorderRadius.circular(20),
-          onTap: () => setState(() => _selectedWorld = i),
+          onTap: _interactionBusy
+              ? null
+              : () => setState(() => _selectedWorld = i),
           child: Container(
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(20),
@@ -562,8 +652,10 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
     );
   }
 
-  void _sheet(Widget Function(BuildContext) builder) {
-    showModalBottomSheet<void>(
+  Future<void> _sheet(Widget Function(BuildContext) builder) async {
+    if (_interactionBusy) return;
+    widget.monetization.setConsentSurface(ConsentSurface.hidden);
+    await showModalBottomSheet<void>(
       context: context,
       isScrollControlled: true,
       builder: (context) => SafeArea(
@@ -578,6 +670,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
         ),
       ),
     );
+    _restoreConsentSurface();
   }
 
   void _dailyArchive() => _sheet(
@@ -654,7 +747,73 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
     ),
   );
 
-  Future<void> _openUrl(String url) async {
+  Future<void> _adultAction(Future<void> Function() action) async {
+    if (_interactionBusy) return;
+    setState(() => _adultActionBusy = true);
+    widget.monetization.setConsentSurface(ConsentSurface.hidden);
+    try {
+      if (await confirmGrownUp(context) && mounted) await action();
+    } finally {
+      if (mounted) {
+        setState(() => _adultActionBusy = false);
+        _restoreConsentSurface();
+      }
+    }
+  }
+
+  Future<void> _chooseAgeGroup() async {
+    if (_interactionBusy) return;
+    widget.monetization.setConsentSurface(ConsentSurface.hidden);
+    final choice = await showDialog<_AgeSelection>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: const Text('Who is playing?'),
+        content: SingleChildScrollView(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              const Text(
+                'Choose an age group. You can change this in Settings. No birthday is needed.',
+              ),
+              const SizedBox(height: 12),
+              for (final band in AudienceAgeBand.values)
+                TextButton(
+                  onPressed: () => Navigator.pop(context, _AgeSelection(band)),
+                  child: Text(band.label),
+                ),
+            ],
+          ),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context, const _AgeSelection(null)),
+            child: const Text('Not now'),
+          ),
+        ],
+      ),
+    );
+    if (choice != null && mounted) {
+      await widget.monetization.setAgeBand(choice.band);
+      if (mounted) setState(() => _agePromptDismissed = choice.band == null);
+    }
+    _restoreConsentSurface();
+  }
+
+  Future<void> _openUrl(String url) =>
+      _adultAction(() => _launchExternalUrl(url));
+
+  Future<void> _openPolicy(String url) async {
+    if (_interactionBusy) return;
+    widget.monetization.setConsentSurface(ConsentSurface.hidden);
+    try {
+      await _launchExternalUrl(url);
+    } finally {
+      _restoreConsentSurface();
+    }
+  }
+
+  Future<void> _launchExternalUrl(String url) async {
     try {
       if (await launchUrl(
         Uri.parse(url),
@@ -674,148 +833,197 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
     }
   }
 
-  void _settings(BuildContext context) {
-    showModalBottomSheet<void>(
+  Future<void> _settings(BuildContext context) async {
+    if (_interactionBusy) return;
+    widget.monetization.setConsentSurface(ConsentSurface.hidden);
+    await showModalBottomSheet<void>(
       context: context,
       isScrollControlled: true,
-      builder: (context) => SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.fromLTRB(20, 0, 20, 28),
-          child: ListenableBuilder(
-            listenable: Listenable.merge([widget.store, widget.monetization]),
-            builder: (context, _) {
-              final m = widget.monetization;
-              return SingleChildScrollView(
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      'Make yourself comfortable',
-                      style: Theme.of(context).textTheme.headlineMedium,
-                    ),
-                    const SizedBox(height: 12),
-                    SwitchListTile.adaptive(
-                      contentPadding: EdgeInsets.zero,
-                      title: const Text('Little sounds'),
-                      subtitle: const Text(
-                        'Clicks, pops, and happy deliveries',
-                      ),
-                      value: widget.store.sound,
-                      onChanged: (v) => widget.store.setOption('sound', v),
-                    ),
-                    SwitchListTile.adaptive(
-                      contentPadding: EdgeInsets.zero,
-                      title: const Text('Workshop music'),
-                      subtitle: const Text(
-                        'A soft soundtrack while you tinker',
-                      ),
-                      value: widget.store.music,
-                      onChanged: (v) => widget.store.setOption('music', v),
-                    ),
-                    SwitchListTile.adaptive(
-                      contentPadding: EdgeInsets.zero,
-                      title: const Text('Haptics'),
-                      value: widget.store.haptics,
-                      onChanged: (v) => widget.store.setOption('haptics', v),
-                    ),
-                    SwitchListTile.adaptive(
-                      contentPadding: EdgeInsets.zero,
-                      title: const Text('Gentle motion'),
-                      subtitle: const Text('Reduce decorative movement'),
-                      value: widget.store.reducedMotion,
-                      onChanged: (v) =>
-                          widget.store.setOption('reducedMotion', v),
-                    ),
-                    const Divider(height: 28),
-                    if (m.adsRemoved)
-                      const ListTile(
-                        contentPadding: EdgeInsets.zero,
-                        leading: Icon(
-                          Icons.favorite_rounded,
-                          color: MayhemColors.coral,
-                        ),
-                        title: Text('Your workshop is ad-free'),
-                        subtitle: Text(
-                          'Thank you for supporting Pocket Mayhem.',
-                        ),
-                      ),
-                    if (!m.adsRemoved && m.purchaseAvailable) ...[
+      builder: (context) {
+        _settingsRoute = ModalRoute.of(context);
+        _restoreConsentSurface();
+        return SafeArea(
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(20, 0, 20, 28),
+            child: ListenableBuilder(
+              listenable: Listenable.merge([widget.store, widget.monetization]),
+              builder: (context, _) {
+                final m = widget.monetization;
+                return SingleChildScrollView(
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
                       Text(
-                        'An uninterrupted little escape',
-                        style: Theme.of(context).textTheme.titleLarge,
-                      ),
-                      const SizedBox(height: 8),
-                      const Text(
-                        'One purchase removes all automatic ads. Every puzzle stays yours to play.',
+                        'Make yourself comfortable',
+                        style: Theme.of(context).textTheme.headlineMedium,
                       ),
                       const SizedBox(height: 12),
-                      FilledButton.icon(
-                        onPressed: m.buyRemoveAds,
-                        icon: const Icon(Icons.favorite_outline),
-                        label: Text('Remove ads · ${m.priceLabel ?? ''}'),
+                      SwitchListTile.adaptive(
+                        contentPadding: EdgeInsets.zero,
+                        title: const Text('Little sounds'),
+                        subtitle: const Text(
+                          'Clicks, pops, and happy deliveries',
+                        ),
+                        value: widget.store.sound,
+                        onChanged: (v) => widget.store.setOption('sound', v),
                       ),
-                    ],
-                    TextButton(
-                      onPressed: m.restorePurchases,
-                      child: const Text('Restore purchases'),
-                    ),
-                    if (m.privacyOptionsRequired)
-                      TextButton(
-                        onPressed: m.showPrivacyOptions,
-                        child: const Text('Privacy choices'),
+                      SwitchListTile.adaptive(
+                        contentPadding: EdgeInsets.zero,
+                        title: const Text('Workshop music'),
+                        subtitle: const Text(
+                          'A soft soundtrack while you tinker',
+                        ),
+                        value: widget.store.music,
+                        onChanged: (v) => widget.store.setOption('music', v),
                       ),
-                    if (m.statusMessage case final message?)
-                      Padding(
-                        padding: const EdgeInsets.only(top: 8),
-                        child: Text(
-                          message,
-                          style: Theme.of(context).textTheme.bodySmall,
-                        ),
+                      SwitchListTile.adaptive(
+                        contentPadding: EdgeInsets.zero,
+                        title: const Text('Haptics'),
+                        value: widget.store.haptics,
+                        onChanged: (v) => widget.store.setOption('haptics', v),
                       ),
-                    const Divider(height: 24),
-                    Wrap(
-                      spacing: 6,
-                      children: [
-                        TextButton(
-                          onPressed: () =>
-                              _openUrl('https://mellowtock.web.app/privacy'),
-                          child: const Text('Privacy policy'),
-                        ),
-                        TextButton(
-                          onPressed: () =>
-                              _openUrl('https://mellowtock.web.app/terms'),
-                          child: const Text('Terms'),
-                        ),
-                        TextButton(
-                          onPressed: () =>
-                              _openUrl('https://mellowtock.web.app/support'),
-                          child: const Text('Support'),
-                        ),
-                        TextButton(
-                          onPressed: () => showLicensePage(
-                            context: context,
-                            applicationName: 'Pocket Mayhem',
-                            applicationVersion: '1.0.0',
+                      SwitchListTile.adaptive(
+                        contentPadding: EdgeInsets.zero,
+                        title: const Text('Gentle motion'),
+                        subtitle: const Text('Reduce decorative movement'),
+                        value: widget.store.reducedMotion,
+                        onChanged: (v) =>
+                            widget.store.setOption('reducedMotion', v),
+                      ),
+                      const Divider(height: 28),
+                      ListTile(
+                        contentPadding: EdgeInsets.zero,
+                        title: const Text('Age group'),
+                        subtitle: Text(m.ageBand?.label ?? 'Not chosen'),
+                        trailing: const Icon(Icons.chevron_right_rounded),
+                        onTap: _interactionBusy ? null : _chooseAgeGroup,
+                      ),
+                      if (m.adsRemoved)
+                        const ListTile(
+                          contentPadding: EdgeInsets.zero,
+                          leading: Icon(
+                            Icons.favorite_rounded,
+                            color: MayhemColors.coral,
                           ),
-                          child: const Text('Licences'),
+                          title: Text('Your workshop is ad-free'),
+                          subtitle: Text(
+                            'Thank you for supporting Pocket Mayhem.',
+                          ),
+                        ),
+                      if (!m.adsRemoved && m.purchaseAvailable) ...[
+                        Text(
+                          'An uninterrupted little escape',
+                          style: Theme.of(context).textTheme.titleLarge,
+                        ),
+                        const SizedBox(height: 8),
+                        const Text(
+                          'One purchase removes all automatic ads. Every puzzle stays yours to play.',
+                        ),
+                        const SizedBox(height: 12),
+                        FilledButton.icon(
+                          onPressed: _interactionBusy
+                              ? null
+                              : () => _adultAction(m.buyRemoveAds),
+                          icon: const Icon(Icons.favorite_outline),
+                          label: Text('Remove ads · ${m.priceLabel ?? ''}'),
                         ),
                       ],
-                    ),
-                    const SizedBox(height: 12),
-                    const Text(
-                      'Progress is saved on this device. No account needed.',
-                      style: TextStyle(fontSize: 12, color: MayhemColors.muted),
-                    ),
-                  ],
-                ),
-              );
-            },
+                      TextButton(
+                        onPressed: _interactionBusy
+                            ? null
+                            : () => _adultAction(m.restorePurchases),
+                        child: const Text('Restore purchases'),
+                      ),
+                      if (m.privacyOptionsRequired)
+                        TextButton(
+                          onPressed: _interactionBusy
+                              ? null
+                              : m.showPrivacyOptions,
+                          child: const Text('Privacy choices'),
+                        ),
+                      if (m.statusMessage case final message?)
+                        Padding(
+                          padding: const EdgeInsets.only(top: 8),
+                          child: Text(
+                            message,
+                            style: Theme.of(context).textTheme.bodySmall,
+                          ),
+                        ),
+                      const Divider(height: 24),
+                      Wrap(
+                        spacing: 6,
+                        children: [
+                          TextButton(
+                            onPressed: _interactionBusy
+                                ? null
+                                : () => _openPolicy(
+                                    'https://mellowtock.web.app/privacy',
+                                  ),
+                            child: const Text('Privacy policy'),
+                          ),
+                          TextButton(
+                            onPressed: _interactionBusy
+                                ? null
+                                : () => _openPolicy(
+                                    'https://mellowtock.web.app/terms',
+                                  ),
+                            child: const Text('Terms'),
+                          ),
+                          TextButton(
+                            onPressed: _interactionBusy
+                                ? null
+                                : () => _openUrl(
+                                    'https://mellowtock.web.app/support',
+                                  ),
+                            child: const Text('Support'),
+                          ),
+                          TextButton(
+                            onPressed: _interactionBusy
+                                ? null
+                                : () async {
+                                    widget.monetization.setConsentSurface(
+                                      ConsentSurface.hidden,
+                                    );
+                                    await Navigator.of(context).push(
+                                      MaterialPageRoute<void>(
+                                        builder: (_) => const LicensePage(
+                                          applicationName: 'Pocket Mayhem',
+                                          applicationVersion: '1.0.0',
+                                        ),
+                                      ),
+                                    );
+                                    _restoreConsentSurface();
+                                  },
+                            child: const Text('Licences'),
+                          ),
+                        ],
+                      ),
+                      const SizedBox(height: 12),
+                      const Text(
+                        'Progress is saved on this device. No account needed.',
+                        style: TextStyle(
+                          fontSize: 12,
+                          color: MayhemColors.muted,
+                        ),
+                      ),
+                    ],
+                  ),
+                );
+              },
+            ),
           ),
-        ),
-      ),
+        );
+      },
     );
+    _settingsRoute = null;
+    _restoreConsentSurface();
   }
+}
+
+class _AgeSelection {
+  final AudienceAgeBand? band;
+  const _AgeSelection(this.band);
 }
 
 class _BiscuitSwatch extends CustomPainter {

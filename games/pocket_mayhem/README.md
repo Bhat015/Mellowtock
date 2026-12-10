@@ -125,9 +125,14 @@ bash tools/build_release.sh preview
 
 The current development machine already has its private upload key under
 `~/.mellowtock/signing/`; back it up securely. `android/key.properties` is ignored.
-Release signing never falls back to the Android development key. Build outputs
-remain local under `build/app/outputs/`, not hosted GitHub downloads. The permanent
-package is **`com.mellowtock.pocketmayhem`**, version **1.0.0+2**.
+Release signing never falls back to the Android development key. Use the named
+copies and hash records under `build/releases/preview/` or `build/releases/ad-test/`;
+generic `build/app/outputs/` files are overwritten by the next build mode.
+These are local files, not hosted GitHub downloads. The current
+package is **`com.mellowtock.pocketmayhem`**, version **1.0.0+3**. A fresh package
+for the older developer account will be finalized after its restoration.
+[Release acceptance](docs/RELEASE_ACCEPTANCE.md) records that decision and the
+separate preview, official-test-ad, billing-test and production build modes.
 
 The release helper synchronizes the version, uses JDK 17, builds both artifacts,
 and checks signatures, APK ZIP alignment and 64-bit native-library alignment.
@@ -149,9 +154,11 @@ policy. UI tests run real simulation and cover small phones, enlarged text,
 dragging, pauses, final/daily exits and collection rendering. Exact final results
 and their limits are in [Implementation status](docs/IMPLEMENTATION_STATUS.md).
 
-Physical Android devices, API 36 / 16 KiB runtime execution, iOS, live payments and
-real consent/ad flows remain release acceptance checks. An ELF alignment check
-alone does not establish behavior on a 16 KiB device.
+The signed 1.0.0+3 preview passes gameplay and saved-progress checks on an API 36
+emulator running with 16 KiB pages. A separate native diagnostic passes official
+sample-ad loading, display and dismissal with child/G treatment. Physical Android
+devices, iOS, live payments and the publisher's production ad/consent setup still
+need acceptance checks; sample SDK results do not establish commercial readiness.
 
 Browser capture and smoke tools live under `tools/browser/`. They use Playwright and an installed Chromium browser; set `POCKET_MAYHEM_BROWSER` to its executable path when using a different installation from the default Mac Brave path. The Android smoke runner, `tools/android_smoke.py`, is restricted to the dedicated test emulator. See the [implementation status](docs/IMPLEMENTATION_STATUS.md) for detailed evidence and limits.
 
@@ -167,7 +174,10 @@ migrated without turning old timing stars into new mastery accomplishments.
 
 ## Monetization and release
 
-Ordinary builds have **ads and purchases disabled**. The intended release model uses occasional interstitials after successful play and a one-time **Remove Ads** purchase. Retries remain free, and the implementation includes explicit restoration and ad-frequency protections.
+Ordinary builds have **ads and purchases disabled**. The intended audience
+includes children and families: a local-only age-range choice precedes advertising,
+and every range uses child-directed treatment and G-rated ads. No birthdays are
+collected and no persistent banner is planned. The intended release model uses occasional interstitials after successful play and a one-time **Remove Ads** purchase. Retries remain free, and the implementation includes explicit restoration and ad-frequency protections.
 
 Core gameplay needs no Firebase project or server. Production sales require a secure service that verifies store evidence; both the client and the [verification backend](../../services/purchase_verifier/README.md) are implemented and locally tested. Backend deployment, Play product/API setup and real store acceptance remain release work. See the [monetization contract](docs/MONETIZATION_AND_RELEASE.md) and [account setup guide](docs/ACCOUNT_SETUP.md).
 

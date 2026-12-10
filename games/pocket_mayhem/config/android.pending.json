@@ -1,4 +1,5 @@
 {
+  "AD_AUDIENCE": "children_and_families",
   "ENABLE_PRODUCTION_ADS": false,
   "ENABLE_TEST_ADS": false,
   "ADMOB_ANDROID_APP_ID": "ca-app-pub-6377179369797212~4095431635",

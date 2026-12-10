@@ -1,6 +1,6 @@
 # Pocket Mayhem — implementation status
 
-Verified development snapshot: **9 December 2026**. The complete game content and
+Development snapshot for **1.0.0+3**. The complete game content and
 Android software are implemented. Store configuration, physical-device acceptance,
 closed testing and public release remain separate steps.
 
@@ -20,7 +20,7 @@ closed testing and public release remain separate steps.
 | Presentation | Six painted environments, matching world postcards, mascot, effects, state-driven machinery, bundled fonts, original effects/music |
 | Accessibility | Independent music/effects/haptics, reduced motion, system animation preference, tap alternatives, enlarged text and local font licences |
 | Support | In-app privacy, terms, support and licence links |
-| Monetization | Conservative interstitial controller, consent adapter, store purchase/restore client and verified-ownership gating |
+| Monetization | Conservative interstitials, consent/ad adapters, local age choice, universal child ad treatment, grown-up purchase check, store purchase/restore client and verified-ownership gating; no banners |
 | Server | Android Play verification, durable acknowledgement/recovery, refund handling, rate limits and server-only Firestore storage; implemented locally, not deployed |
 
 The daily catalog repeats after 30 entries. No endless generation, global leaderboard,
@@ -29,28 +29,58 @@ No campaign-duration claim has been established by player sessions.
 
 ## Verification evidence
 
-The complete Flutter suite passes **1,308 tests**, with a clean `flutter analyze`:
+The complete Flutter suite passes **1,364 tests**. Focused purchase transport
+checks also pass after the final URL guard update, with no additional Flutter
+test-count change. Coverage includes:
 
-| Suite | Tests | Evidence |
-| --- | ---: | --- |
-| Physics/content | 1,221 | All 174 canonical routes, failing starts except tutorial 1, helper/circuit necessity, frame rates, new-route source perturbations, mastery conditions and legacy compatibility |
-| Persistence/progression | 47 | Migration, corrupt data, worlds, daily dates/catalog changes, selected cosmetics and queued write recovery |
-| UI/gestures | 23 | Real wins and failures, drag/swap/cancel, small phones and large text, all 144 campaign control layouts, final/daily ad exclusion, cosmetic rendering, midnight and lifecycle behavior |
-| Monetization | 17 | Ad eligibility/history and purchase/restore/verification failures |
-| Python configuration | 5 additional | Production configuration rejection and native configuration validation |
-| Purchase backend | 19 unit + 3 emulator | Store response validation, refund ordering, duplicate/stale work, acknowledgement recovery, real Firestore contention/rules and request limits |
+| Suite | Evidence |
+| --- | --- |
+| Physics/content | All 174 canonical routes, failing starts except tutorial 1, helper/circuit necessity, frame rates, new-route source perturbations, mastery conditions and legacy compatibility |
+| Persistence/progression | Migration, corrupt data, worlds, daily dates/catalog changes, selected cosmetics and queued write recovery |
+| UI/gestures | Real wins and failures, drag/swap/cancel, small phones and large text, all 144 campaign control layouts, final/daily ad exclusion, cosmetic rendering, midnight, lifecycle, age choice and grown-up purchase entry |
+| Monetization | Ad eligibility/history, delayed consent surfaces, stale ad callbacks, unresolved/replacement ownership, restore failures, native billing result codes, malformed evidence and unsafe verifier URLs |
+| Python configuration | 15 passing tests for preview/ad-test/billing-test/production modes, audience/permission requirements and native configuration validation |
+| Purchase backend | 26 unit/adapter/probe + 4 emulator tests: refund ordering, duplicate/stale work, acknowledgement recovery through lookup outages/incomplete responses/process restarts, Firestore contention/rules and request limits |
 
-The signed Android AAB/APK build succeeds with JDK 17, package
-`com.mellowtock.pocketmayhem`, version 1.0.0+2, minSdk 24 and targetSdk 36. The upload
-key is private and outside Git. Signature checks, APK ZIP alignment, and 64-bit ELF
-LOAD alignment on all packaged native libraries pass. This is a signed test build
-with ads and sales disabled, not an approved commercial release.
+The signed Android preview AAB/APK builds with JDK 17, package
+`com.mellowtock.pocketmayhem`, version 1.0.0+3, minSdk 24 and targetSdk 36. The upload
+key is private and outside Git. Signature checks, APK ZIP alignment, and 16 KiB
+ELF LOAD alignment for all 12 packaged 64-bit native libraries pass for +3.
+The preview has ads and sales disabled and is not an approved commercial release.
+Its `build/releases/preview/manifest.json` records these exact artifacts:
+
+| Artifact | SHA-256 |
+| --- | --- |
+| `pocket-mayhem-preview.aab` | `79b7841888b849265e7c035f5fdc32911087f3fd82e393e3198feaa734c12a4a` |
+| `pocket-mayhem-preview.apk` | `1b202c787a78130761916ca66156115463e2d2141531e56024f6cd9b776b4af8` |
 
 The dedicated API 34 emulator passes launch, actual tutorial delivery, next puzzle,
 wrong-arrangement failure, retry and saved progress. Browser captures use the actual
 Flutter UI and physics; capture metadata and provenance live in `docs/media/`.
 Later-world capture fixtures unlock campaign progress only; they do not inject a
 winning simulation or rendered board. Store graphics are in `docs/store/`.
+
+The dedicated API 36 emulator reports `16384` from `getconf PAGESIZE`. The
+installed +3 APK matches the hash above and passes launch, planning pause on
+backgrounding with explicit resume, an actual tutorial delivery, the next
+puzzle's wrong-layout failure, retry, and progress restoration after killing
+and relaunching the app. No app crash-buffer record was observed during this
+smoke run. This is emulator evidence, not physical-device performance profiling.
+
+A separate SDK probe on API 36 also passes UMP initialization and an official
+test interstitial's load/show/dismiss flow using child treatment and G content
+rating. It uses Google's sample configuration; it does not establish the
+publisher's production consent configuration or live ad readiness. The normal
+game's separate ad-test build acceptance is not claimed by that probe.
+
+The audience includes children and families. The age band is optional, coarse
+and local; no birthday is requested or uploaded. Ad requests retain child
+treatment for every age choice, with G-rated ad content and under-age UMP
+treatment. Advertising-ID and Android Ad Services permissions are removed in
+the source manifest and must remain absent in the merged artifact. A local
+grown-up arithmetic check precedes purchases; it is not identity verification
+or verifiable parental consent. Ordinary preview builds request neither ads
+nor purchases. Native SDK presence still requires an actual disclosure review.
 
 ## Content and architecture decisions
 
@@ -82,9 +112,8 @@ of every commerce service.
 - Physical Android playtesting: touch feel, readable cause/effect, difficulty,
   campaign duration, audio/haptics and sustained performance. Automated solution
   search is not human enjoyment or retention evidence.
-- API 36 and 16 KiB runtime execution. Binary alignment passes; device behavior is a
-  separate check.
-- Create the Play app/product/test track, deploy and authorize the purchase
+- Finalize the publishing account/package, complete the existing/new Play draft's
+  product/test-track setup, deploy and authorize the purchase
   service, publish consent messages, link the store listing in AdMob, and verify
   real licensed purchases, restoration, refunds and ad/consent behavior.
 - Complete Data safety, content rating, the account's required testing and store
@@ -93,6 +122,15 @@ of every commerce service.
 - iOS native build/device checks, Apple store setup and Apple purchase verification.
   The shared Dart game is cross-platform; the current backend is Android-only.
 
-The owner confirms Play account verification and AdMob payments are complete,
-high-engagement ads are off, and the consent message is saved as a draft. No Play
-app, commercial product, deployed verifier or public game release is claimed.
+A Play draft exists on the newly created account. The owner has also submitted
+identity documents for an older 2020/2021 account whose profile/apps were removed
+for verification; that review is pending. A fresh package on that account is an
+option only after restoration and the final publishing decision. Current source
+still uses the package above. Do not infer restored publishing access from the
+presence of a Create app button or promise review approval.
+
+AdMob payments were reported complete, high-engagement ads off, and the consent
+message saved as a draft. No active commercial product, deployed verifier, live
+billing acceptance or public game release is claimed. The
+[purchase acceptance runbook](../../../services/purchase_verifier/ACCEPTANCE.md)
+records the required real store tests and acknowledgement deadlines.

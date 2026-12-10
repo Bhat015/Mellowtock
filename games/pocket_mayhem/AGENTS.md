@@ -2,8 +2,8 @@
 
 The owner chose Pocket Mayhem under Mellowtock Games and authorized end-to-end
 implementation, design, tests, commits/push and Firebase website deployment.
-The latest instruction is full software development now, followed by Play app
-creation, store setup and the required testing period. Do not stop coding because
+The latest instruction is gameplay QA, family ads/consent, purchase integration
+and release preparation while the older publisher account is being restored. Do not stop coding because
 an external store task is pending. iOS is a later native-release step.
 
 Read README.md and docs/IMPLEMENTATION_STATUS.md first. Actual content is in
@@ -25,27 +25,38 @@ historical intent; they are not a second runtime registry.
  device performance. Do not claim an 8–12-hour duration without player evidence.
 
 Run flutter analyze, flutter test and python3 tools/test_release_config.py. The
-current suite has 1,308 passing Flutter tests and 5 Python configuration tests.
-Backend tests have 19 unit/adapter cases plus 3 Firestore emulator cases. These
+current suite has 1,364 passing Flutter tests and 15 Python configuration tests.
+Backend tests have 26 unit/adapter/probe cases plus 4 Firestore emulator cases. These
 counts are a baseline; update them when meaningful coverage changes.
 
 Use installed tools. Notify the owner of substantial downloads/resource use.
 Do not change global Flutter/JDK settings. tools/build_android.sh and
 build_release.sh use local JDK 17; release packaging uses the private upload key.
 Signing material is under ~/.mellowtock/signing and ignored android/key.properties;
-never commit it or print passwords. The permanent package is
-com.mellowtock.pocketmayhem, version 1.0.0+2. The old unpublished prototype package
+never commit it or print passwords. The current package remains
+com.mellowtock.pocketmayhem, version 1.0.0+3. A future fresh-package build on the
+restored old account is proposed; consult docs/RELEASE_ACCEPTANCE.md before changing it. The old unpublished prototype package
 has its own Android sandbox; it cannot automatically share data with the new one.
 
 The native smoke tool may clear data only on the dedicated PocketMayhem_API34
-emulator. Do not reset other emulators, devices or user apps. Signed output lives
+or PocketMayhem_API36_16K emulator. Do not reset other emulators, devices or user apps. Signed output lives
 under ignored build/app/outputs; local artifacts are not GitHub downloads.
 
 ## Account and release state
 
-The owner confirms Play account verification and AdMob payments are complete.
-High-engagement ads are off and the consent message is a draft, not published.
-Play game creation/product activation/test tracks remain next account tasks.
+The newer Play account is verified and holds the current app draft. The owner’s
+2020/2021 account is restricted for identity verification; uploaded replacement
+documents are being reviewed. After restoration the chosen route is a fresh app
+with a new package, not transfer. Leave current source identity intact for now.
+AdMob payments are complete, high-engagement ads are off and the consent message
+is a draft. Product activation, final publisher configuration and real store
+testing remain external tasks.
+
+Audience includes children and families. Every selected age band receives child
+ad treatment, G content and UMP under-age treatment. Unknown age suppresses ads;
+no birthdays or age bands go to servers. Preserve Android AD_ID/AdServices
+permission removal, grown-up action checks, freely accessible privacy notice and
+no persistent banner. These controls are not a claim of legal certification.
 The publisher is an individual in India using Mellowtock Games as a brand, not
 an incorporated company. Support email: ganeshbhat051@gmail.com.
 The verified website is https://mellowtock.web.app. Custom-domain purchase is
@@ -65,6 +76,8 @@ Preserve the first 10-completion / 10-active-minute protection, 4-new-win/5-acti
 spacing, 2/session and 4 per rolling 24 hours limits, consent/foreground/readiness gates and
 suppression while ownership is unresolved. Retries remain immediate and free.
 
-Complete physical-device, API 36 / 16 KiB runtime, live billing/refunds/consent/ad and
-store review checks before calling the commercial release ready. iOS still needs
+The signed +3 preview passes gameplay/persistence on API 36 with 16 KiB pages;
+a separate official-sample SDK probe passes UMP, ad load/show/dismiss there.
+Complete physical-device, live billing/refunds/consent/ad and store review checks
+before calling the commercial release ready. iOS still needs
 its native validation, store setup and Apple receipt verification.

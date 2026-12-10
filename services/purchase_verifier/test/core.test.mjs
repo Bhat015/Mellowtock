@@ -1,7 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { PACKAGE, PRODUCT, DAY_MS, LEASE_MS, MAX_BODY_BYTES, classifyPurchase,
-  PurchaseService, ledgerId, notificationToken, isFullVoid, parseRequest, createHttpHandler } from '../src/core.mjs';
+  PurchaseService, ledgerId, notificationToken, isFullVoid, parseRequest, createHttpHandler,
+  createNotificationHandler } from '../src/core.mjs';
 import { PlayError } from '../src/google-play.mjs';
 import { TOKEN, purchase, MemoryStore, fakePlay, request, response, validBody } from './helpers.mjs';
 
@@ -27,6 +28,7 @@ test('classification requires purchased single permanent unconsumed item and exp
   assert.equal(classifyPurchase(purchase()), 'purchased');
   const mutate = (change) => { const value = purchase(); change(value); return value; };
   for (const value of [
+    purchase({ productLineItem: [null] }),
     mutate((p) => { p.productLineItem[0].productId = 'wrong'; }),
     mutate((p) => { p.productLineItem[0].productOfferDetails.quantity = 2; }),
     mutate((p) => { p.productLineItem[0].productOfferDetails.rentOfferDetails = {}; }),
@@ -122,6 +124,83 @@ test('failed ack stays durable and scheduled reconciliation eventually completes
   x.advance(61_000);
   assert.deepEqual(await x.service.reconcile(), { count: 1, unavailable: 0 });
   assert.equal(x.store.records.get(ledgerId(TOKEN)).state, 'valid');
+});
+
+test('acknowledgement work survives repeated lookup outages without six-hour backoff', async () => {
+  const x = setup();
+  const get = x.play.get.bind(x.play);
+  const ack = x.play.acknowledge.bind(x.play);
+  x.play.acknowledge = async () => { throw new Error('synthetic outage'); };
+  assert.equal((await x.service.verify(TOKEN)).status, 'unavailable');
+  x.play.get = async () => { throw new PlayError('unavailable'); };
+  for (let attempt = 0; attempt < 4; attempt++) {
+    const response = await x.service.verify(TOKEN);
+    assert.equal(response.status, 'unavailable');
+    assert.equal(response.retryAfterSeconds, 60);
+    assert.equal(x.store.records.get(ledgerId(TOKEN)).ackPending, true);
+  }
+  x.play.get = get; x.play.acknowledge = ack;
+  x.advance(60_000);
+  assert.deepEqual(await x.service.reconcile(), { count: 1, unavailable: 0 });
+  assert.equal(x.store.records.get(ledgerId(TOKEN)).state, 'valid');
+  assert.equal(x.store.records.get(ledgerId(TOKEN)).ackPending, false);
+});
+
+test('disabled RTDN processing retries a recognized refund instead of discarding it', async () => {
+  const x = setup();
+  const data = { version: '1.0', packageName: PACKAGE,
+    voidedPurchaseNotification: { purchaseToken: TOKEN, productType: 2, refundType: 1 } };
+  const message = { data: Buffer.from(JSON.stringify(data)).toString('base64'), json: data };
+  let enabled = false;
+  const handle = createNotificationHandler({ service: x.service, enabled: () => enabled });
+  await assert.rejects(handle(message), { message: 'purchase_processing_disabled' });
+  assert.equal(x.store.records.size, 0);
+  enabled = true;
+  await handle(message);
+  assert.equal(x.store.records.get(ledgerId(TOKEN)).state, 'revoked');
+  assert.equal(x.play.acks, 0);
+});
+
+test('incomplete Play response after ack failure retains the newly persisted acknowledgement work', async () => {
+  const x = setup();
+  const ack = x.play.acknowledge.bind(x.play);
+  x.play.acknowledge = async () => {
+    x.play.value.acknowledgementState = 'ACKNOWLEDGEMENT_STATE_UNSPECIFIED';
+    throw new Error('synthetic acknowledgement outage');
+  };
+  const response = await x.service.verify(TOKEN);
+  assert.equal(response.status, 'unavailable');
+  assert.equal(response.retryAfterSeconds, 60);
+  assert.equal(x.store.records.get(ledgerId(TOKEN)).ackPending, true);
+  assert.ok(x.store.records.get(ledgerId(TOKEN)).grantedAt);
+  x.play.value.acknowledgementState = 'ACKNOWLEDGEMENT_STATE_PENDING';
+  x.play.acknowledge = ack;
+  x.advance(60_000);
+  assert.deepEqual(await x.service.reconcile(), { count: 1, unavailable: 0 });
+  assert.equal(x.store.records.get(ledgerId(TOKEN)).ackPending, false);
+});
+
+test('RTDN retries transient failures with sanitized errors and ignores unrelated messages', async () => {
+  const data = { version: '1.0', packageName: PACKAGE,
+    oneTimeProductNotification: { notificationType: 1, sku: PRODUCT, purchaseToken: TOKEN } };
+  const message = { data: Buffer.from(JSON.stringify(data)).toString('base64'), json: data };
+  for (const status of ['pending', 'unavailable']) {
+    const handle = createNotificationHandler({ enabled: () => true,
+      service: { verify: async () => ({ status }) } });
+    await assert.rejects(handle(message), { message: 'purchase_recheck_required' });
+  }
+  const handle = createNotificationHandler({ enabled: () => true,
+    service: { verify: async () => { throw new Error(TOKEN); } } });
+  await assert.rejects(handle(message), (error) => {
+    assert.equal(error.message, 'purchase_recheck_required');
+    assert.ok(!error.stack.includes(TOKEN)); return true;
+  });
+  const logs = [];
+  const disabled = createNotificationHandler({ enabled: () => false, service: {}, log: (event) => logs.push(event) });
+  await disabled({ data: 'e30=', json: { ...data, packageName: 'other.app' } });
+  await disabled({ data: 'e30=', json: { version: '1.0', packageName: PACKAGE, testNotification: {} } });
+  await disabled({ data: 'e30=', get json() { throw new Error(TOKEN); } });
+  assert.deepEqual(logs, ['notification_malformed']);
 });
 
 test('store lookup failures never revoke a previously granted purchase', async () => {

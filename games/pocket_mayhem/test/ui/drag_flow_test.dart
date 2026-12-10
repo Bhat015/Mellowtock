@@ -118,6 +118,23 @@ void main() {
     await tester.pump();
   }
 
+  testWidgets('a fast drag selects the piece where the finger first touched', (
+    tester,
+  ) async {
+    await launch(tester, const Size(320, 640));
+    final before = layout(painter(tester).placements);
+    final gesture = await tester.startGesture(socket(tester, 0));
+    await gesture.moveTo(socket(tester, 3));
+    await tester.pump(const Duration(milliseconds: 16));
+    await gesture.up();
+    await tester.pump();
+    expect(layout(painter(tester).placements), {
+      ...before,
+      'ramp': (3, before['ramp']!.$2),
+    });
+    await close(tester);
+  });
+
   for (final viewport in [const Size(390, 844), const Size(320, 640)]) {
     final name = '${viewport.width.toInt()}px';
 

@@ -1,4 +1,4 @@
-export const effectiveDate = '9 December 2026';
+export const effectiveDate = '10 December 2026';
 
 const contact = '<a href="mailto:ganeshbhat051@gmail.com">ganeshbhat051@gmail.com</a>';
 
@@ -68,7 +68,9 @@ export const privacySections = [
     title: 'Children and family use',
     paragraphs: [
       'The website does not ask for an age, child profile or other account information. Parents and guardians should supervise support messages and avoid including unnecessary information about a child. If you believe a child has sent us personal information that should be removed, contact us so we can review and address it.',
-      'An audience classification and any additional notices or safeguards needed for a store release will be established before that release. The current preview should not be interpreted as a claim that those release checks are complete.',
+      'Pocket Mayhem is being prepared for an audience that includes children and families. In builds with advertising enabled for testing, a neutral age-range choice is kept only on the device. We do not ask for a birthday or send the selected age range to our servers. Missing or skipped choices keep advertising requests disabled. The choice can be changed in the game settings or removed by clearing app data.',
+      'Every selected age range uses the same child-directed advertising treatment and a G maximum ad content rating. Selecting an older range does not enable personalized advertising. Android builds remove advertising-ID and AdServices permissions. These safeguards do not mean that an advertising provider processes no other information; live advertising remains disabled pending release checks and complete provider disclosures.',
+      'Purchases and support contact are intended for a parent or guardian. A local grown-up check adds friction before those actions; it does not establish a person’s identity or replace store payment authentication or legally required parental consent. The privacy notice remains accessible without that check. Exact store age-group declarations and commercial acceptance are still pending.',
     ],
   },
   {

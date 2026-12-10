@@ -9,6 +9,9 @@ class MonetizationConfig {
   static const enableProductionAds = bool.fromEnvironment(
     'ENABLE_PRODUCTION_ADS',
   );
+  static const adAudience = String.fromEnvironment('AD_AUDIENCE');
+  static bool supportsAudience(String value) =>
+      value == 'children_and_families';
   static const removeAdsProductId = String.fromEnvironment(
     'REMOVE_ADS_PRODUCT_ID',
   );
@@ -29,13 +32,17 @@ class MonetizationConfig {
       (defaultTargetPlatform == TargetPlatform.android ||
           defaultTargetPlatform == TargetPlatform.iOS);
 
-  static Uri? get verifierUri {
-    final uri = Uri.tryParse(verificationUrl);
+  static Uri? get verifierUri => parseVerifierUri(verificationUrl);
+
+  static Uri? parseVerifierUri(String value) {
+    final uri = Uri.tryParse(value);
     if (uri == null ||
+        RegExp(r'^https://[^/?#]*@', caseSensitive: false).hasMatch(value) ||
         uri.scheme != 'https' ||
         uri.host.isEmpty ||
-        uri.userInfo.isNotEmpty ||
+        uri.authority.contains('@') ||
         uri.hasFragment ||
+        uri.hasQuery ||
         {'localhost', '127.0.0.1', '::1'}.contains(uri.host) ||
         uri.host.endsWith('.invalid') ||
         uri.host.endsWith('.test') ||
@@ -43,6 +50,11 @@ class MonetizationConfig {
         {'example.com', 'example.net', 'example.org'}.any(
           (reserved) => uri.host == reserved || uri.host.endsWith('.$reserved'),
         )) {
+      return null;
+    }
+    try {
+      if (uri.port < 1 || uri.port > 65535) return null;
+    } on FormatException {
       return null;
     }
     return uri;
@@ -65,6 +77,7 @@ class MonetizationConfig {
     return supportedPlatform &&
         kReleaseMode &&
         enableProductionAds &&
+        supportsAudience(adAudience) &&
         !enableTestAds &&
         billingConfigured &&
         realId(unit, '/') &&

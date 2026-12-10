@@ -6,8 +6,8 @@ import { onRequest } from 'firebase-functions/v2/https';
 import { onMessagePublished } from 'firebase-functions/v2/pubsub';
 import { onSchedule } from 'firebase-functions/v2/scheduler';
 import { defineBoolean, defineSecret, defineString } from 'firebase-functions/params';
-import { info, warn } from 'firebase-functions/logger';
-import { createHttpHandler, isFullVoid, MAX_BODY_BYTES, notificationToken, PurchaseService } from './core.mjs';
+import { info } from 'firebase-functions/logger';
+import { createHttpHandler, createNotificationHandler, PurchaseService } from './core.mjs';
 import { GooglePlay } from './google-play.mjs';
 import { FirestoreStore } from './firestore-store.mjs';
 
@@ -47,22 +47,7 @@ export const verifyPurchase = onRequest({ invoker: 'public', secrets: [rateSalt]
 export const playPurchaseNotification = onMessagePublished({
   topic: 'pocket-mayhem-play-purchases', retry: true,
 }, async (event) => {
-  if (!enabled.value()) return;
-  let data;
-  if (Buffer.byteLength(event.data.message.data || '', 'base64') > MAX_BODY_BYTES) {
-    warn('notification_oversized'); return;
-  }
-  try { data = event.data.message.json; } catch { warn('notification_malformed'); return; }
-  const token = notificationToken(data);
-  if (!token) return;
-  let response;
-  try {
-    response = await service().verify(token, { trustedFullVoid: isFullVoid(data) });
-  } catch { throw new Error('purchase_recheck_required'); }
-  if (['unavailable', 'pending'].includes(response.status)) {
-    // A sanitized exception requests managed retry; never attach the event.
-    throw new Error('purchase_recheck_required');
-  }
+  await createNotificationHandler({ service: service(), enabled: () => enabled.value(), log })(event.data.message);
 });
 
 export const reconcilePurchases = onSchedule({

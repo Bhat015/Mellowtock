@@ -2,15 +2,18 @@ import 'dart:async';
 import 'dart:convert';
 
 import 'package:flutter/widgets.dart';
-import 'package:google_mobile_ads/google_mobile_ads.dart';
 import 'package:in_app_purchase/in_app_purchase.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'ad_policy.dart';
+import 'ad_privacy.dart';
+import 'audience.dart';
 import 'monetization_config.dart';
 import 'purchase_verifier.dart';
 import 'purchase_evidence.dart';
 import 'purchase_store.dart';
+
+enum ConsentSurface { hidden, home, settings }
 
 /// Monetization never gates game access. Local builds have no ads or sales.
 class MonetizationController extends ChangeNotifier
@@ -20,16 +23,92 @@ class MonetizationController extends ChangeNotifier
     @visibleForTesting PurchaseVerifier? verifier,
     @visibleForTesting String? productId,
     @visibleForTesting bool? billingEnabled,
+    @visibleForTesting ConsentGateway? consent,
+    @visibleForTesting AdsGateway? ads,
+    @visibleForTesting bool? adsEnabled,
+    @visibleForTesting SharedPreferences? preferences,
+    @visibleForTesting Duration serviceTimeout = const Duration(seconds: 30),
     @visibleForTesting Duration restoreTimeout = const Duration(seconds: 20),
   }) : _store = store ?? PlatformPurchaseStore(),
        _verifier = verifier,
        _productIdOverride = productId,
        _billingEnabledOverride = billingEnabled,
-       _restoreTimeout = restoreTimeout;
+       _restoreTimeout = restoreTimeout,
+       _consent = consent ?? GoogleConsentGateway(),
+       _ads = ads ?? GoogleAdsGateway(),
+       _adsEnabledOverride = adsEnabled,
+       _providedPreferences = preferences,
+       _serviceTimeout = serviceTimeout;
 
   static const _policyKey = 'pocket_mayhem.monetization.policy.v1';
+  static const _ageBandKey = 'pocket_mayhem.audience.age_band.v1';
   static const _evidenceKey = 'pocket_mayhem.monetization.evidence.v1';
   final PurchaseStore _store;
+  final ConsentGateway _consent;
+  final AdsGateway _ads;
+  final bool? _adsEnabledOverride;
+  final Duration _serviceTimeout;
+  final SharedPreferences? _providedPreferences;
+  final Completer<void> _closed = Completer<void>();
+  AudienceAgeBand? _ageBand;
+  bool _ageChoiceReady = false;
+  ConsentSurface _consentSurface = ConsentSurface.hidden;
+  PrivacyDialog? _pendingConsentForm;
+  PrivacyDialog? _shownConsentForm;
+  bool _consentUiBusy = false;
+  bool _consentRefreshRequested = false;
+  int _consentGeneration = 0;
+  int _adGeneration = 0;
+  Future<void>? _adsInitialization;
+  void Function()? _finishAd;
+  bool get _adsConfigured =>
+      _adsEnabledOverride ?? MonetizationConfig.adsConfigured;
+
+  AudienceAgeBand? get ageBand => _ageBand;
+  bool get ageChoiceReady => _ageChoiceReady;
+  bool get needsAgeChoice => _ageChoiceReady && _ageBand == null;
+  bool get consentUiBusy => _consentUiBusy;
+
+  /// Set by the visible route, never inferred from elapsed frames/game time.
+  void setConsentSurface(ConsentSurface surface) {
+    if (_disposed) return;
+    _consentSurface = surface;
+    _presentPendingConsent();
+  }
+
+  /// No birthday or band is sent to an SDK/backend. All bands use child treatment.
+  Future<void> setAgeBand(AudienceAgeBand? band) async {
+    if (_disposed || _consentUiBusy) return;
+    _ageBand = band;
+    _ageChoiceReady = true;
+    _invalidateConsent();
+    final preferences = _preferences;
+    _saveQueue = _saveQueue
+        .then((_) async {
+          final prefs =
+              preferences ??
+              _providedPreferences ??
+              await SharedPreferences.getInstance();
+          final saved = band == null
+              ? await prefs.remove(_ageBandKey)
+              : await prefs.setString(_ageBandKey, band.storageValue);
+          if (!saved) throw StateError('Age choice was not saved.');
+          if (_statusMessage ==
+              'Your choice could not be saved. You can keep playing.') {
+            _statusMessage = null;
+            _notify();
+          }
+        })
+        .catchError((Object _) {
+          _statusMessage =
+              'Your choice could not be saved. You can keep playing.';
+          _notify();
+        });
+    _notify();
+    _requestConsentRefresh();
+    await _saveQueue;
+  }
+
   final String? _productIdOverride;
   final bool? _billingEnabledOverride;
   final Duration _restoreTimeout;
@@ -56,7 +135,7 @@ class MonetizationController extends ChangeNotifier
   final Map<String, PurchaseDetails> _unverifiedPurchases = {};
   ProductDetails? _removeAdsProduct;
   PurchaseVerifier? _verifier;
-  InterstitialAd? _interstitial;
+  FullscreenAd? _interstitial;
   DateTime? _adLoadedAt;
   DateTime? _lastAdLoadAttempt;
   Completer<void>? _adDismissed;
@@ -85,6 +164,8 @@ class MonetizationController extends ChangeNotifier
       _removeAdsProduct != null &&
       !_purchasePending &&
       !_checkingOwnership &&
+      !_ownershipUncertain &&
+      !_consentUiBusy &&
       !_adsRemoved;
   String? get priceLabel => _removeAdsProduct?.price;
   String? get statusMessage => _statusMessage;
@@ -97,7 +178,11 @@ class MonetizationController extends ChangeNotifier
       !_purchasePending &&
       !_checkingOwnership &&
       !_ownershipUncertain &&
-      MonetizationConfig.adsConfigured &&
+      _adsConfigured &&
+      _ageBand != null &&
+      !_consentInProgress &&
+      !_consentUiBusy &&
+      _pendingConsentForm == null &&
       _consentAllowsAds &&
       _adsInitialized;
 
@@ -105,8 +190,11 @@ class MonetizationController extends ChangeNotifier
     if (_initialized || _disposed) return;
     _initialized = true;
     WidgetsBinding.instance.addObserver(this);
+    final lifecycle = WidgetsBinding.instance.lifecycleState;
+    _foreground = lifecycle == null || lifecycle == AppLifecycleState.resumed;
     try {
-      _preferences = await SharedPreferences.getInstance();
+      _preferences =
+          _providedPreferences ?? await SharedPreferences.getInstance();
       final raw = _preferences?.getString(_policyKey);
       if (raw != null) {
         final json = jsonDecode(raw);
@@ -132,6 +220,11 @@ class MonetizationController extends ChangeNotifier
       _lastEvidence = null;
     }
     if (_disposed) return;
+    if (!_ageChoiceReady) {
+      _ageBand = AudienceAgeBand.fromStorage(_preferences?.get(_ageBandKey));
+      _ageChoiceReady = true;
+    }
+    _notify();
     _policy.observeActivity(DateTime.now());
     _ownershipUncertain = _billingConfigured;
     _persistPolicy();
@@ -157,9 +250,8 @@ class MonetizationController extends ChangeNotifier
       );
       await _connectStore();
     }
-    if (!_disposed && MonetizationConfig.adsConfigured && !_adsRemoved) {
-      await _refreshConsent();
-    }
+    _consentRefreshRequested = true;
+    await _refreshConsent();
   }
 
   Future<void> _connectStore() async {
@@ -199,6 +291,7 @@ class MonetizationController extends ChangeNotifier
         _disposed ||
         !_foreground ||
         _showingAd ||
+        _consentUiBusy ||
         duration.isNegative) {
       return;
     }
@@ -241,7 +334,7 @@ class MonetizationController extends ChangeNotifier
       if (ad == null ||
           loadedAt == null ||
           now.difference(loadedAt) >= const Duration(minutes: 50)) {
-        _disposeLoadedAd();
+        if (ad != null) _disposeLoadedAd();
         _preloadAd();
         return;
       }
@@ -251,26 +344,35 @@ class MonetizationController extends ChangeNotifier
       final dismissed = Completer<void>();
       _adDismissed = dismissed;
       var recorded = false;
+      var finishedOnce = false;
       void finished() {
+        if (finishedOnce) return;
+        finishedOnce = true;
         ad.dispose();
         _showingAd = false;
         _adDismissed = null;
+        _finishAd = null;
         if (!dismissed.isCompleted) dismissed.complete();
       }
 
-      ad.fullScreenContentCallback = FullScreenContentCallback<InterstitialAd>(
-        onAdShowedFullScreenContent: (_) {
-          if (!recorded) {
-            recorded = true;
-            _policy.recordAdShown(DateTime.now());
-            _persistPolicy();
-          }
-        },
-        onAdFailedToShowFullScreenContent: (_, _) => finished(),
-        onAdDismissedFullScreenContent: (_) => finished(),
-      );
+      _finishAd = finished;
       try {
-        await ad.show();
+        // A stuck platform method must not prevent dispose from releasing Next.
+        unawaited(
+          ad
+              .show(
+                onShown: () {
+                  if (!recorded && !finishedOnce && !_disposed) {
+                    recorded = true;
+                    _policy.recordAdShown(DateTime.now());
+                    _persistPolicy();
+                  }
+                },
+                onFailed: finished,
+                onDismissed: finished,
+              )
+              .catchError((Object _) => finished()),
+        );
         await dismissed.future;
       } on Object {
         finished();
@@ -284,6 +386,11 @@ class MonetizationController extends ChangeNotifier
     if (!_adsMayRun || _adLoading || _interstitial != null || _showingAd) {
       return;
     }
+    // Do not request ads during the protected opening experience either.
+    if (_policy.lifetimeActivePlayMs <
+        AdPolicy.firstExperience.inMilliseconds) {
+      return;
+    }
     final now = DateTime.now().toUtc();
     if (_lastAdLoadAttempt != null &&
         now.difference(_lastAdLoadAttempt!) < const Duration(minutes: 1)) {
@@ -291,96 +398,207 @@ class MonetizationController extends ChangeNotifier
     }
     _lastAdLoadAttempt = now;
     _adLoading = true;
-    unawaited(
-      InterstitialAd.load(
-        adUnitId: MonetizationConfig.interstitialId,
-        request: const AdRequest(),
-        adLoadCallback: InterstitialAdLoadCallback(
-          onAdLoaded: (ad) {
-            _adLoading = false;
-            if (!_adsMayRun) {
-              ad.dispose();
-              return;
-            }
-            _interstitial = ad;
-            _adLoadedAt = DateTime.now().toUtc();
-          },
-          onAdFailedToLoad: (_) => _adLoading = false,
-        ),
-      ).catchError((Object _) {
-        _adLoading = false;
-      }),
-    );
+    final generation = _adGeneration;
+    var expired = false;
+    unawaited(() async {
+      try {
+        final loading = _ads.load(MonetizationConfig.interstitialId);
+        // Timeout does not cancel the native load; dispose any late result.
+        final ad = await loading
+            .then((ad) {
+              if (expired || generation != _adGeneration || _disposed) {
+                ad.dispose();
+              }
+              return ad;
+            })
+            .timeout(_serviceTimeout);
+        if (generation != _adGeneration || _disposed) return;
+        if (!_adsMayRun) {
+          ad.dispose();
+          return;
+        }
+        _interstitial = ad;
+        _adLoadedAt = DateTime.now().toUtc();
+      } on Object {
+        // Loading is opportunistic. No wait/error screen is added to gameplay.
+      } finally {
+        expired = true;
+        if (generation == _adGeneration) _adLoading = false;
+      }
+    }());
+  }
+
+  void _invalidateConsent() {
+    _consentGeneration++;
+    _consentAllowsAds = false;
+    _pendingConsentForm?.dispose();
+    _pendingConsentForm = null;
+    _disposeLoadedAd();
+  }
+
+  void _requestConsentRefresh() {
+    _consentRefreshRequested = true;
+    unawaited(_refreshConsent());
   }
 
   Future<void> _refreshConsent() async {
     if (_disposed ||
+        !_initialized ||
+        !_foreground ||
         _consentInProgress ||
-        !MonetizationConfig.adsConfigured ||
+        _consentUiBusy ||
+        !_adsConfigured ||
+        _adsRemoved ||
+        _ageBand == null ||
+        !_consentRefreshRequested) {
+      return;
+    }
+    _consentRefreshRequested = false;
+    _consentInProgress = true;
+    _invalidateConsent();
+    final generation = _consentGeneration;
+    bool current() => !_disposed && generation == _consentGeneration;
+    var loadExpired = false;
+    try {
+      await _consent.update().timeout(_serviceTimeout);
+      if (!current()) return;
+      final snapshot = await _consent.snapshot().timeout(_serviceTimeout);
+      if (!current()) return;
+      _privacyOptionsRequired = snapshot.privacyOptionsRequired;
+      if (snapshot.requiresForm) {
+        final form = await _consent
+            .loadForm()
+            .then((form) {
+              if (loadExpired || !current()) form.dispose();
+              return form;
+            })
+            .timeout(_serviceTimeout);
+        if (!current()) return;
+        _pendingConsentForm = form;
+      } else {
+        _consentAllowsAds = snapshot.canRequestAds;
+      }
+    } on Object {
+      if (current()) _consentAllowsAds = false;
+    } finally {
+      loadExpired = true;
+      _consentInProgress = false;
+      _notify();
+      if (!_disposed) {
+        if (_consentRefreshRequested) {
+          unawaited(_refreshConsent());
+        } else {
+          _presentPendingConsent();
+          unawaited(_ensureAdsReady());
+        }
+      }
+    }
+  }
+
+  bool get _canPresentPrivacy =>
+      !_disposed &&
+      _foreground &&
+      !_showingAd &&
+      !_nextInProgress &&
+      !_purchasePending &&
+      !_checkingOwnership &&
+      !_consentUiBusy;
+
+  void _presentPendingConsent() {
+    if (!_canPresentPrivacy ||
+        _consentInProgress ||
+        _consentSurface != ConsentSurface.home) {
+      return;
+    }
+    final form = _pendingConsentForm;
+    if (form == null) return;
+    _pendingConsentForm = null;
+    _shownConsentForm = form;
+    _consentUiBusy = true;
+    _notify();
+    final generation = _consentGeneration;
+    unawaited(() async {
+      try {
+        // No timeout on someone reading a visible form. Disposal cancels waiting.
+        await Future.any([form.show(), _closed.future]);
+        if (_disposed || generation != _consentGeneration) return;
+        await _readConsentAfterForm(generation);
+      } on Object {
+        if (generation == _consentGeneration) _consentAllowsAds = false;
+      } finally {
+        form.dispose();
+        if (identical(_shownConsentForm, form)) _shownConsentForm = null;
+        _consentUiBusy = false;
+        _notify();
+        unawaited(_ensureAdsReady());
+      }
+    }());
+  }
+
+  Future<void> _readConsentAfterForm(int generation) async {
+    final snapshot = await _consent.snapshot().timeout(_serviceTimeout);
+    if (_disposed || generation != _consentGeneration) return;
+    _privacyOptionsRequired = snapshot.privacyOptionsRequired;
+    _consentAllowsAds = !snapshot.requiresForm && snapshot.canRequestAds;
+  }
+
+  Future<void> _ensureAdsReady() async {
+    if (_disposed ||
+        !_foreground ||
+        !_adsConfigured ||
+        _ageBand == null ||
+        !_consentAllowsAds ||
+        _consentInProgress ||
+        _consentUiBusy ||
+        _pendingConsentForm != null ||
         _adsRemoved) {
       return;
     }
-    _consentInProgress = true;
-    final completed = Completer<void>();
-    void finish() {
-      if (!completed.isCompleted) completed.complete();
-    }
-
     try {
-      ConsentInformation.instance.requestConsentInfoUpdate(
-        ConsentRequestParameters(),
-        () async {
-          if (_disposed || completed.isCompleted) {
-            finish();
-            return;
-          }
-          try {
-            await ConsentForm.loadAndShowConsentFormIfRequired((_) => finish());
-          } on Object {
-            finish();
-          }
-        },
-        (_) => finish(),
-      );
-      await completed.future.timeout(const Duration(seconds: 30));
-      if (_disposed) return;
-      _privacyOptionsRequired =
-          await ConsentInformation.instance
-              .getPrivacyOptionsRequirementStatus() ==
-          PrivacyOptionsRequirementStatus.required;
-      _consentAllowsAds = await ConsentInformation.instance.canRequestAds();
-      if (_consentAllowsAds && !_adsInitialized) {
-        await MobileAds.instance.initialize();
-        _adsInitialized = true;
+      if (!_adsInitialized) {
+        _adsInitialization ??= _ads
+            .initialize()
+            .timeout(_serviceTimeout)
+            .then((_) {
+              if (!_disposed) _adsInitialized = true;
+            })
+            .whenComplete(() => _adsInitialization = null);
+        await _adsInitialization;
       }
       _preloadAd();
     } on Object {
-      // Consent/service failure leaves gameplay accessible and ads suppressed.
       _consentAllowsAds = false;
-      finish();
-    } finally {
-      _consentInProgress = false;
-      _notify();
     }
   }
 
   Future<void> showPrivacyOptions() async {
-    if (!_privacyOptionsRequired || _disposed) return;
-    _disposeLoadedAd();
-    _consentAllowsAds = false;
-    final completed = Completer<void>();
-    try {
-      await ConsentForm.showPrivacyOptionsForm((_) {
-        if (!completed.isCompleted) completed.complete();
-      });
-      await completed.future;
-      if (_disposed) return;
-      _consentAllowsAds = await ConsentInformation.instance.canRequestAds();
-      _preloadAd();
-    } on Object {
-      _consentAllowsAds = false;
+    if (!_privacyOptionsRequired ||
+        !_canPresentPrivacy ||
+        _consentInProgress ||
+        _consentSurface == ConsentSurface.hidden ||
+        !_adsConfigured ||
+        _ageBand == null) {
+      return;
     }
+    _invalidateConsent();
+    final generation = _consentGeneration;
+    _consentUiBusy = true;
     _notify();
+    try {
+      await Future.any([_consent.showPrivacyOptions(), _closed.future]);
+      if (_disposed || generation != _consentGeneration) return;
+      await _readConsentAfterForm(generation);
+    } on Object {
+      if (generation == _consentGeneration) {
+        _consentAllowsAds = false;
+        _statusMessage =
+            'Privacy choices are unavailable. You can keep playing.';
+      }
+    } finally {
+      _consentUiBusy = false;
+      _notify();
+      unawaited(_ensureAdsReady());
+    }
   }
 
   Future<void> buyRemoveAds() async {
@@ -461,6 +679,7 @@ class MonetizationController extends ChangeNotifier
       _checkingOwnership = false;
       _notify();
     }
+    _presentPendingConsent();
     _preloadAd();
   }
 
@@ -544,7 +763,7 @@ class MonetizationController extends ChangeNotifier
         _lastEvidence = PurchaseEvidence.fromPurchase(purchase);
         _persistEvidence();
         _unverifiedPurchases.remove(evidenceKey);
-        _ownershipUncertain = false;
+        _ownershipUncertain = _unverifiedPurchases.isNotEmpty;
         _statusMessage = 'Ads removed. Thank you for supporting Pocket Mayhem.';
         if (purchase.pendingCompletePurchase) {
           try {
@@ -553,16 +772,22 @@ class MonetizationController extends ChangeNotifier
             // Store redelivery/manual restore retries acknowledgement.
             // The production verifier also acknowledges on the backend.
             _unverifiedPurchases[evidenceKey] = purchase;
+            _ownershipUncertain = true;
             _statusMessage = 'Ads removed. Store confirmation will retry.';
           }
         }
       case VerificationStatus.revoked:
-        _adsRemoved = false;
-        _lastEvidence = null;
-        _persistEvidence();
+        // Old refunded evidence must not remove a valid replacement purchase.
+        if (_lastEvidence == null || _lastEvidence?.serverData == evidenceKey) {
+          _adsRemoved = false;
+          _lastEvidence = null;
+          _persistEvidence();
+        }
         _unverifiedPurchases.remove(evidenceKey);
-        _ownershipUncertain = false;
-        _statusMessage = 'This purchase is no longer active.';
+        _ownershipUncertain = _unverifiedPurchases.isNotEmpty;
+        _statusMessage = _adsRemoved
+            ? 'Your ad-free purchase is active.'
+            : 'This purchase is no longer active.';
       case VerificationStatus.rejected:
         if (_lastEvidence?.serverData == evidenceKey) {
           _lastEvidence = null;
@@ -570,7 +795,7 @@ class MonetizationController extends ChangeNotifier
           _persistEvidence();
         }
         _unverifiedPurchases.remove(evidenceKey);
-        _ownershipUncertain = false;
+        _ownershipUncertain = _unverifiedPurchases.isNotEmpty;
         _statusMessage = 'The store could not verify this purchase.';
       case VerificationStatus.unavailable:
         _ownershipUncertain = true;
@@ -582,6 +807,7 @@ class MonetizationController extends ChangeNotifier
 
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (_disposed) return;
     _foreground = state == AppLifecycleState.resumed;
     if (_foreground) {
       _policy.observeActivity(DateTime.now());
@@ -590,7 +816,16 @@ class MonetizationController extends ChangeNotifier
           _storeAvailable ? _restore(showFeedback: false) : _connectStore(),
         );
       }
+      if (_consentRefreshRequested ||
+          (!_consentAllowsAds &&
+              _pendingConsentForm == null &&
+              !_consentUiBusy)) {
+        _requestConsentRefresh();
+      }
+      _presentPendingConsent();
+      unawaited(_ensureAdsReady());
     } else {
+      _disposeLoadedAd();
       _persistPolicy();
     }
   }
@@ -627,6 +862,9 @@ class MonetizationController extends ChangeNotifier
   }
 
   void _disposeLoadedAd() {
+    _adGeneration++;
+    _adLoading = false;
+    _lastAdLoadAttempt = null;
     _interstitial?.dispose();
     _interstitial = null;
     _adLoadedAt = null;
@@ -640,6 +878,11 @@ class MonetizationController extends ChangeNotifier
   void dispose() {
     _persistPolicy();
     _disposed = true;
+    _invalidateConsent();
+    _shownConsentForm?.dispose();
+    _shownConsentForm = null;
+    _finishAd?.call();
+    if (!_closed.isCompleted) _closed.complete();
     WidgetsBinding.instance.removeObserver(this);
     _purchaseSubscription?.cancel();
     _disposeLoadedAd();

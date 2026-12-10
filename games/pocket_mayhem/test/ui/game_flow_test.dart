@@ -127,6 +127,11 @@ void main() {
       size: const Size(320, 640),
       scale: 1.5,
     ),
+    (
+      name: 'small phone with 200 percent text',
+      size: const Size(320, 640),
+      scale: 2.0,
+    ),
   ]) {
     testWidgets('${config.name}: home, tutorial win, next, and back fit', (
       tester,
@@ -149,6 +154,8 @@ void main() {
         ),
         findsOneWidget,
       );
+      await tester.ensureVisible(find.text('Let it roll'));
+      await tester.pump();
       await tester.tap(find.text('Let it roll'));
       await tester.pump();
       await runUntilResult(tester);
@@ -169,6 +176,8 @@ void main() {
         findsOneWidget,
       );
       expect(find.text('Let it roll'), findsOneWidget);
+      await tester.ensureVisible(find.byTooltip('Back to workshop'));
+      await tester.pump();
       await tester.tap(find.byTooltip('Back to workshop'));
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 800));
@@ -263,26 +272,34 @@ void main() {
   testWidgets('pause stops simulation and resume completes the same attempt', (
     tester,
   ) async {
-    final (store, _) = await launchHome(tester);
-    await openContinue(tester);
-    await tester.tap(find.text('Let it roll'));
-    await tester.pump(_frame);
-    await tester.tap(find.byTooltip('Pause'));
-    await tester.pump();
-    for (var frame = 0; frame < 200; frame++) {
+    final semantics = tester.ensureSemantics();
+    try {
+      final (store, _) = await launchHome(tester);
+      await openContinue(tester);
+      await tester.tap(find.text('Let it roll'));
       await tester.pump(_frame);
+      expect(find.semantics.byLabel('Back to tinkering'), findsOneWidget);
+      await tester.tap(find.byTooltip('Pause'));
+      await tester.pump();
+      for (var frame = 0; frame < 200; frame++) {
+        await tester.pump(_frame);
+      }
+      expect(find.text('A little breather'), findsOneWidget);
+      expect(find.semantics.byLabel('Keep tinkering'), findsOneWidget);
+      expect(find.semantics.byLabel('Back to tinkering'), findsNothing);
+      expect(store.completed, 0);
+      expect(find.text('Delightfully delivered!'), findsNothing);
+      await tester.tap(find.text('Keep tinkering'));
+      await tester.pump();
+      await runUntilResult(tester);
+      expect(find.text('Delightfully delivered!'), findsOneWidget);
+      expect(store.completed, 1);
+      expect(tester.takeException(), isNull);
+      await tester.pumpWidget(const SizedBox.shrink());
+      await tester.pump();
+    } finally {
+      semantics.dispose();
     }
-    expect(find.text('A little breather'), findsOneWidget);
-    expect(store.completed, 0);
-    expect(find.text('Delightfully delivered!'), findsNothing);
-    await tester.tap(find.text('Keep tinkering'));
-    await tester.pump();
-    await runUntilResult(tester);
-    expect(find.text('Delightfully delivered!'), findsOneWidget);
-    expect(store.completed, 1);
-    expect(tester.takeException(), isNull);
-    await tester.pumpWidget(const SizedBox.shrink());
-    await tester.pump();
   });
 
   testWidgets('board keeps its size and position through launch and result', (

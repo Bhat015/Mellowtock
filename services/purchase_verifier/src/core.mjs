@@ -40,7 +40,7 @@ export function ledgerId(token) {
 export function classifyPurchase(purchase, { allowTest = false } = {}) {
   if (!purchase || typeof purchase !== 'object') return 'unavailable';
   const items = purchase.productLineItem;
-  if (!Array.isArray(items) || items.length !== 1 || items[0].productId !== PRODUCT) {
+  if (!Array.isArray(items) || items.length !== 1 || items[0]?.productId !== PRODUCT) {
     return 'rejected';
   }
   if (purchase.testPurchaseContext && !allowTest) return 'rejected';
@@ -113,7 +113,10 @@ export class PurchaseService {
             purchase = await this.play.get(token);
             status = classifyPurchase(purchase, { allowTest: this.allowTest });
             if (status !== 'purchased') {
-              return await this.finish(id, leaseId, { ...previous, grantedAt }, status, now);
+              // This attempt already persisted ackPending. An incomplete
+              // recheck must preserve that work just like a lookup outage.
+              return await this.finish(id, leaseId,
+                { ...previous, grantedAt, ackPending: true }, status, now);
             }
             if (purchase.acknowledgementState !== 'ACKNOWLEDGEMENT_STATE_ACKNOWLEDGED') {
               return await this.finish(id, leaseId, { ...previous, grantedAt }, 'unavailable', now, true);
@@ -132,14 +135,19 @@ export class PurchaseService {
     }
   }
 
-  async finish(id, leaseId, previous, status, now, ackPending = false) {
+  async finish(id, leaseId, previous, status, now, ackPending) {
+    // A failed lookup cannot prove an earlier acknowledgement succeeded.
+    // Preserve this work across outages and expired process leases.
+    const outstandingAck = status === 'unavailable' &&
+      (ackPending ?? previous.ackPending === true);
     const failures = status === 'unavailable' ? (previous.failures || 0) + 1 : 0;
     const delay = status === 'unavailable'
-      ? Math.min(6 * 60 * 60_000, 60_000 * 2 ** Math.min(failures - 1, 9))
+      ? outstandingAck ? 60_000
+        : Math.min(6 * 60 * 60_000, 60_000 * 2 ** Math.min(failures - 1, 9))
       : status === 'pending' ? 5 * 60_000
       : status === 'valid' ? DAY_MS : null;
     const updated = await this.store.updateOwned(id, leaseId, {
-      state: status, ackPending, failures, checkedAt: now, updatedAt: now,
+      state: status, ackPending: outstandingAck, failures, checkedAt: now, updatedAt: now,
       grantedAt: previous.grantedAt || null,
       revokedAt: status === 'revoked' ? (previous.revokedAt || now) : (previous.revokedAt || null),
       nextCheckAt: delay === null ? null : now + delay,
@@ -187,6 +195,31 @@ export function isFullVoid(data) {
   return notificationToken(data) !== null &&
     data.voidedPurchaseNotification?.productType === 2 &&
     data.voidedPurchaseNotification?.refundType === 1;
+}
+
+/** Only used by the IAM-authenticated Pub/Sub trigger, never a public route. */
+export function createNotificationHandler({ service, enabled, log = () => {} }) {
+  return async (message) => {
+    const raw = message?.data;
+    if (typeof raw !== 'string') { log('notification_malformed'); return; }
+    if (Buffer.byteLength(raw, 'base64') > MAX_BODY_BYTES) {
+      log('notification_oversized'); return;
+    }
+    let data;
+    try { data = message.json; } catch { log('notification_malformed'); return; }
+    const token = notificationToken(data);
+    if (!token) return;
+    // Returning success while disabled would permanently discard a refund.
+    // Retain recognized events through managed retries, subject to Pub/Sub's
+    // finite retention window; unrelated/test notifications need no retry.
+    if (!enabled()) throw new Error('purchase_processing_disabled');
+    let response;
+    try { response = await service.verify(token, { trustedFullVoid: isFullVoid(data) }); }
+    catch { throw new Error('purchase_recheck_required'); }
+    if (['unavailable', 'pending'].includes(response.status)) {
+      throw new Error('purchase_recheck_required');
+    }
+  };
 }
 
 export function createHttpHandler({ service, limiter, enabled, requireAppCheck = () => false,

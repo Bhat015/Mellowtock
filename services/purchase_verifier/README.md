@@ -81,7 +81,10 @@ contents, transaction IDs, Google error bodies or token hashes to the client.
    `reconcilePurchases` runs every 15 minutes, processes at most 100 due tokens
    and stops starting work after four minutes. Active purchases are due for
    another check daily; transient failures use exponential backoff up to six
-   hours. An expired process lease is recoverable after a crash.
+   hours. Outstanding acknowledgement work stays due after 60 seconds even
+   through later lookup failures; the sweep cadence still applies unless a
+   client/notification retry arrives sooner. An expired process lease is
+   recoverable after a crash.
 7. `playPurchaseNotification` receives one-time/voided notifications through a
    managed authenticated Pub/Sub trigger and rechecks Google. Notifications
    themselves never grant ownership. An authenticated full-void event creates
@@ -89,6 +92,8 @@ contents, transaction IDs, Google error bodies or token hashes to the client.
    check or Google's lookup has expired/is stale. Duplicate delivery is idempotent, though
    sequential duplicates can cause another API call. Store-confirmed
    cancellation or fully refunded quantity revokes the token permanently.
+   Recognized events fail for managed retry while processing is disabled;
+   they are not silently acknowledged and discarded. Retry delivery is finite.
 
 An API outage, permission error, missing token or expired lookup for a
 previously granted purchase is **not** proof of a refund. It returns unavailable
@@ -152,8 +157,9 @@ firebase emulators:exec --only firestore --project demo-purchase-verifier 'npm r
 The integration suite refuses to connect unless `FIRESTORE_EMULATOR_HOST`
 points at localhost. It uses a `demo-` project, synthetic test tokens, and
 dedicated ports 8089/9159/4419/4519. It verifies real Firestore transaction
-contention, lease ownership, shared rate caps and denial of unauthenticated
-ledger reads/writes. Firebase CLI and a compatible Java runtime are needed for
+contention, lease ownership, shared rate caps, acknowledgement recovery after
+a fresh service instance/lookup outage, and denial of unauthenticated ledger
+reads/writes. Firebase CLI and a compatible Java runtime are needed for
 the emulator; the current development machine already has the emulator JAR.
 No store credentials or real purchase tokens are needed for these tests.
 
@@ -231,14 +237,20 @@ review that scope before running it. Runtime configuration uses supported
 
 ## Store acceptance and operations
 
+Follow [ACCEPTANCE.md](ACCEPTANCE.md) for the exact billing-test build,
+token-free deployment probe, live test matrix and evidence checklist.
+The probe verifies HTTP wiring only; it cannot prove a purchase works.
+
 Enable the service and test-purchase flag only for a controlled store test.
 Verify successful purchase, pending payment, cancellation, wrong token,
 duplicate delivery, concurrent restore, reinstall, acknowledgment loss,
 revocation/chargeback, API outage and a forced process restart. Check the actual
 Play acknowledgement state and RTDN delivery; do not use a successful synthetic
 unit test as evidence that payments work. Google license-test acknowledgement
-windows can be shorter than production, so force client retries during those
-failure tests instead of waiting for the 15-minute scheduled sweep.
+window is three minutes, while ordinary purchases have three days. Force
+client recovery during fault tests and inspect Play's acknowledgement state;
+the 15-minute scheduled sweep alone cannot satisfy the license-test window.
+[Official test timing](https://developer.android.com/google/play/billing/test)
 
 Before live sales, set `PURCHASE_ALLOW_TEST=false`, update policy/Data safety
 answers, confirm required consent/account settings, and point the native
@@ -254,7 +266,10 @@ during outages or a backlog; do not promise instant refund propagation.
 
 For a service incident, disable sales in the app distribution/configuration
 process and set `PURCHASE_SERVICE_ENABLED=false` only if verification must stop.
-This also pauses RTDN processing and reconciliation; existing unacknowledged
-purchases still need intervention before Play's deadline. Restore the service
-and verify the backlog promptly. Do not remove verified ownership merely
-because the service was temporarily unavailable.
+This pauses reconciliation and causes recognized RTDN events to fail for
+managed retry, subject to the deployed trigger's finite retry window. Existing
+unacknowledged purchases still need intervention before Play's deadline.
+Restore the service and verify the backlog promptly. Outages exceeding event
+retention require an operational Play orders/voided-purchases review; no
+automatic historical Voided Purchases API backfill is implemented. Do not
+remove verified ownership merely because the service was temporarily unavailable.

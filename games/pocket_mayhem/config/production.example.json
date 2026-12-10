@@ -1,4 +1,5 @@
 {
+  "AD_AUDIENCE": "children_and_families",
   "ENABLE_PRODUCTION_ADS": true,
   "ENABLE_TEST_ADS": false,
   "ANDROID_APPLICATION_ID": "REPLACE_WITH_STORE_PACKAGE_ID",

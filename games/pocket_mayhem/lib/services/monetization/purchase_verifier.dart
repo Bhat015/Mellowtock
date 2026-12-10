@@ -43,8 +43,23 @@ class HttpPurchaseVerifier implements PurchaseVerifier {
 
   @override
   Future<PurchaseVerification> verify(PurchaseDetails purchase) async {
-    if (endpoint.scheme != 'https' || purchase.productID != productId) {
+    if (purchase.productID != productId) {
       return const PurchaseVerification(VerificationStatus.rejected);
+    }
+    if (endpoint.scheme != 'https' ||
+        endpoint.host.isEmpty ||
+        endpoint.userInfo.isNotEmpty ||
+        endpoint.hasQuery ||
+        endpoint.hasFragment) {
+      // A broken deployment URL says nothing about the owner's purchase.
+      return const PurchaseVerification(VerificationStatus.unavailable);
+    }
+    try {
+      if (endpoint.port < 1 || endpoint.port > 65535) {
+        return const PurchaseVerification(VerificationStatus.unavailable);
+      }
+    } on FormatException {
+      return const PurchaseVerification(VerificationStatus.unavailable);
     }
     final client = HttpClient()..connectionTimeout = const Duration(seconds: 8);
     try {

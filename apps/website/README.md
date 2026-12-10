@@ -2,7 +2,7 @@
 
 [![Mellowtock Games studio homepage](docs/media/studio.webp)](https://mellowtock.web.app/)
 
-Actual desktop website capture, 9 December 2026. The hero uses Pocket Mayhem's
+Actual desktop website capture, 10 December 2026. The hero uses Pocket Mayhem's
 workshop artwork; the game page contains the actual gameplay footage.
 
 A small, static studio website for Mellowtock Games and the current Pocket
@@ -36,7 +36,8 @@ configured canonical origin.
 The owner completed website verification in Search Console and Play Console on
 9 December 2026. The Google Search Console HTML verification tag remains in the
 generated HTML head. Keep it in `src/site.mjs` and future deployments to preserve
-the verification method. Play developer identity verification is complete.
+the verification method. The newer Play developer account is verified. Restoration of the owner’s older
+account is pending identity review; website verification is separate.
 
 ## Advertising seller declaration
 
@@ -172,3 +173,7 @@ app. Review SDK data collection, consent, audience classification and purchase
 handling before enabling commercial features. Google requires an accessible
 privacy policy even for apps that collect no personal or sensitive data:
 [Google Play User Data policy](https://support.google.com/googleplay/android-developer/answer/10144311).
+
+The 10 December policy update records the family audience, local-only age-range
+choice, universal child-directed ad treatment and current preview limitations.
+It does not claim that live advertising, purchases or store certification are complete.

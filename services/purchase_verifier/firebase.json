@@ -3,7 +3,7 @@
     "source": ".",
     "codebase": "purchase-verifier",
     "runtime": "nodejs22",
-    "ignore": ["node_modules", ".git", ".env*", ".secret.local", "test", "*-debug.log", "README.md"],
+    "ignore": ["node_modules", ".git", ".env*", ".secret.local", "test", "tools", "*-debug.log", "*.md"],
     "predeploy": ["npm --prefix \"$RESOURCE_DIR\" run check", "npm --prefix \"$RESOURCE_DIR\" test"]
   }],
   "firestore": {

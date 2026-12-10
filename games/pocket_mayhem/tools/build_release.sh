@@ -4,25 +4,18 @@ set -euo pipefail
 PROJECT_DIR="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$PROJECT_DIR"
 MODE="${1:-preview}"
-CONFIG="${2:-config/android.pending.json}"
-if [[ "$MODE" != preview && "$MODE" != production ]]; then
-  echo 'Usage: bash tools/build_release.sh [preview|production] [defines.json]' >&2
-  exit 2
-fi
+case "$MODE" in
+  preview) DEFAULT_CONFIG=config/android.pending.json ;;
+  ad-test) DEFAULT_CONFIG=config/android.ad-test.json ;;
+  billing-test) DEFAULT_CONFIG=config/android.billing-test.json ;;
+  production) DEFAULT_CONFIG=config/production.json ;;
+  *) echo 'Usage: bash tools/build_release.sh [preview|ad-test|billing-test|production] [defines.json]' >&2; exit 2 ;;
+esac
+CONFIG="${2:-$DEFAULT_CONFIG}"
+python3 tools/check_release_config.py --config "$CONFIG" --mode "$MODE" --source-only
 if [[ ! -f android/key.properties ]]; then
   echo 'Missing local upload key. Run python3 tools/create_upload_key.py first.' >&2
   exit 1
-fi
-if [[ "$MODE" == production ]]; then
-  python3 tools/check_release_config.py --config "$CONFIG" --source-only
-else
-  python3 - "$CONFIG" <<'PY'
-import json, sys
-config = json.load(open(sys.argv[1]))
-assert config.get('ENABLE_PRODUCTION_ADS') is False, 'Preview must disable production ads.'
-assert config.get('ENABLE_TEST_ADS') is False, 'This preview does not request ads.'
-assert not config.get('PURCHASE_VERIFICATION_URL'), 'Preview must disable sales.'
-PY
 fi
 flutter pub get
 python3 tools/configure_android.py
@@ -43,10 +36,31 @@ print(','.join(base64.b64encode(f'{k}={str(v).lower() if isinstance(v,bool) else
 PY
 )"
 cd android
-./gradlew bundleRelease assembleRelease -Ptarget-platform=android-arm,android-arm64,android-x64 -Pdart-defines="$DEFINES" --console=plain
+./gradlew bundleRelease assembleRelease -Ptarget="$PROJECT_DIR/lib/main.dart" -Ptarget-platform=android-arm,android-arm64,android-x64 -Pdart-defines="$DEFINES" --console=plain
 cd "$PROJECT_DIR"
-if [[ "$MODE" == production ]]; then
-  python3 tools/check_release_config.py --config "$CONFIG" --native-artifact build/app/intermediates/merged_manifests/release/processReleaseManifest/AndroidManifest.xml
-fi
+python3 tools/check_release_config.py --config "$CONFIG" --mode "$MODE" --native-artifact build/app/intermediates/merged_manifests/release/processReleaseManifest/AndroidManifest.xml
 python3 tools/check_android_bundle.py build/app/outputs/bundle/release/app-release.aab --apk build/app/outputs/apk/release/app-release.apk
-printf '\nRelease outputs:\n%s\n%s\n' "$PROJECT_DIR/build/app/outputs/bundle/release/app-release.aab" "$PROJECT_DIR/build/app/outputs/apk/release/app-release.apk"
+# Keep each build mode separate so a later test-ad build cannot silently replace
+# the preview someone intends to upload. Hashes identify the exact tested files.
+python3 - "$MODE" "$CONFIG" <<'PY'
+import hashlib, json, shutil, sys, xml.etree.ElementTree as ET
+from datetime import datetime, timezone
+from pathlib import Path
+mode, config_path = sys.argv[1:]
+destination = Path('build/releases') / mode
+destination.mkdir(parents=True, exist_ok=True)
+manifest = ET.parse('build/app/intermediates/merged_manifests/release/processReleaseManifest/AndroidManifest.xml').getroot()
+android = '{http://schemas.android.com/apk/res/android}'
+metadata = {'mode': mode, 'builtAtUtc': datetime.now(timezone.utc).isoformat(),
+            'package': manifest.get('package'), 'versionCode': manifest.get(android + 'versionCode'),
+            'versionName': manifest.get(android + 'versionName'),
+            'configSha256': hashlib.sha256(Path(config_path).read_bytes()).hexdigest(), 'artifacts': []}
+for source in [Path('build/app/outputs/bundle/release/app-release.aab'), Path('build/app/outputs/apk/release/app-release.apk')]:
+    target = destination / f'pocket-mayhem-{mode}{source.suffix}'
+    shutil.copy2(source, target)
+    metadata['artifacts'].append({'file': target.name, 'bytes': target.stat().st_size,
+        'sha256': hashlib.sha256(target.read_bytes()).hexdigest()})
+    print(target.resolve())
+(destination / 'manifest.json').write_text(json.dumps(metadata, indent=2) + '\n')
+print('Build-mode record:', (destination / 'manifest.json').resolve())
+PY

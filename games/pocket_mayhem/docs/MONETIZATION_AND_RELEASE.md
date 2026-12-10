@@ -1,6 +1,6 @@
 # Pocket Mayhem: monetization and release
 
-Decision record and implementation contract. Researched December 8, 2026; implementation status reconciled December 9, 2026.
+Decision record and implementation contract. Researched December 8, 2026; implementation status reconciled December 10, 2026.
 
 ## Product promise
 
@@ -70,7 +70,7 @@ Restoration waits for both successful native method completion and an explicit r
 An ordinary build has **advertising and purchases disabled**. It has no fake price, fake buy success, or development entitlement toggle. The game is fully playable in that mode.
 
 Owner-supplied Android AdMob IDs are recorded, with both ad flags disabled, in
-[`config/android.pending.json`](../config/android.pending.json). Play account verification and AdMob payments are complete; app/product creation, consent publication and commercial service configuration remain pending. See the [pending setup record](../config/README.md).
+[`config/android.pending.json`](../config/android.pending.json). The newer Play account is verified and holds a draft; the older publisher account is pending identity review. AdMob payments are complete. Final app/product setup, privacy-message configuration and commercial service configuration remain pending. See the [pending setup record](../config/README.md).
 The signed preview helper reads this file explicitly; ordinary builds keep ads disabled.
 
 To exercise the real advertising adapter in a development build, set `--dart-define=ENABLE_TEST_ADS=true`. The controller then uses Google's platform-specific interstitial test units:
@@ -105,15 +105,15 @@ Add Android metadata `com.google.android.gms.ads.DELAY_APP_MEASUREMENT_INIT=true
 
 Before enabling production ads, create the relevant privacy messages in AdMob and test them. Request updated UMP consent information on each app launch. Display required forms, then check `canRequestAds()` before requesting ads. Do not invent a consent boolean or infer consent from the user's location. Preserve the Privacy choices entry point when UMP requires it. A consent failure leaves the game usable and ads suppressed. [Official UMP workflow](https://developers.google.com/admob/flutter/privacy).
 
-The current adapter follows UMP's standard startup workflow. During visual QA, verify that its asynchronous form never conflicts with game input or an ongoing simulation. If a required form arrives after the player has begun an attempt, move presentation to the next safe result/menu boundary before commercial release.
+The adapter separates consent loading from presentation. Forms wait for a visible home surface; route transitions, background state and disposal prevent stale presentation. Privacy changes discard preloaded ads and invalidate in-flight loads. Native UMP settings and actual publisher configuration still require device acceptance.
 
-Choose and accurately declare the real target audience before launch. Do not label the app as adult-only to bypass obligations for a child-directed design. If children are part of the intended audience, this configuration needs the appropriate age treatment and Families-compliant advertising decisions before ads are enabled. UMP's under-age flag and ad-request age treatment are separate controls. [AdMob age/consent guidance](https://developers.google.com/admob/flutter/privacy/gdpr).
+The owner selected children and families on 10 December. A neutral local-only age-band choice precedes ad requests; missing or invalid choice blocks them. All bands use AgeRestrictedTreatment.child and MaxAdContentRating.g before SDK initialization, while UMP separately receives tagForUnderAgeOfConsent=true. No exact birthday is collected and no age band is sent to our backend. The Android manifest removes AD_ID and AdServices permissions; this is not a zero-data-collection claim. A local grown-up check precedes purchase/support actions and does not replace store authentication or legally required parental consent. Declare the actual intended store age groups and verify Families SDK/creative requirements before release. [AdMob age/consent guidance](https://developers.google.com/admob/flutter/privacy/gdpr).
 
 Provide a public privacy-policy page and an in-app link, a support contact, accurate Google Play Data safety/Ads declarations, and disclosure of the advertising SDK's actual behavior. The offline core does not make the ad-supported release a no-data-collection app. No analytics or Firebase SDK is assumed in this plan.
 
 ## Secure verification service: release gate for sales
 
-The HTTP client and Android verification backend are implemented. The service in [`services/purchase_verifier`](../../../services/purchase_verifier/README.md) passes 19 unit/adapter tests and 3 Firestore emulator tests, including acknowledgement recovery and refund ordering. **It is not deployed or authorized in Play yet.** Leave sales disabled until deployment, store configuration and live acceptance tests are complete.
+The HTTP client and Android verification backend are implemented. The service in [`services/purchase_verifier`](../../../services/purchase_verifier/README.md) passes 26 unit/adapter/probe tests and 4 Firestore emulator tests, including acknowledgement recovery through lookup outages/process restarts, refund ordering, and disabled-service notification retries. **It is not deployed or authorized in Play yet.** Leave sales disabled until deployment, store configuration and live acceptance tests are complete.
 
 The implemented service uses Firebase Functions and a server-only Firestore purchase ledger. Its runbook covers the concrete deployment, service identity, permissions, notifications and cost controls. Core gameplay remains independent of this service. Deploying paid infrastructure and configuring access are separate from the completed local implementation.
 
@@ -176,7 +176,7 @@ Billing 7's new-app/update extension ended November 1, 2026. Billing 8 remains s
 - Use application minSdk 24 to satisfy the current advertising plugin. Target Android 16/API 36; it is the requirement for new phone/tablet submissions from August 31, 2026. [Target API policy](https://support.google.com/googleplay/android-developer/answer/11926878?hl=en).
 - Produce a signed Android App Bundle with the intended permanent package ID and version. Back up the upload key securely; keep passwords and keys outside source control. Use Play App Signing. [Flutter release guide](https://docs.flutter.dev/deployment/android).
 - Inspect the release bundle's actual dependency graph and merged manifest, including Billing version, advertising IDs, permissions and SDK initialization metadata. Source configuration alone is insufficient evidence of the packaged result.
-- Verify 16 KiB native-library alignment and run on a 16 KiB Android environment. Flutter and third-party SDKs contain native code, so do not assume this is automatically handled by a Dart-only game. Current Android guidance requires 16 KiB compatibility for apps targeting API 35 or higher and gives February 1, 2027 as the update-release enforcement date. Validate the new release now. [16 KiB guidance](https://developer.android.com/guide/practices/page-sizes).
+- Verify 16 KiB native-library alignment and run on a 16 KiB Android environment. Flutter and third-party SDKs contain native code, so do not assume this is automatically handled by a Dart-only game. Validate both binary alignment and actual execution for every release before upload. [16 KiB guidance](https://developer.android.com/guide/practices/page-sizes).
 - Run the game on a real Android phone; check slow/low-memory devices, background/resume, interrupted simulations, audio, haptics, offline launch, save recovery and readable touch targets. Use Play's pre-launch report on the candidate AAB.
 - Complete actual audience/content-rating, Ads, Data safety, privacy policy, support contact, screenshots, icon, feature graphic and store-description entries. Declare only implemented and tested features.
 - If using a personal Play account created after November 13, 2023, recruit at least 12 testers continuously opted in for 14 days, then apply for production access. The owner selected a personal account and has completed verification. Confirm the required testing track and production-access gate in that account’s Console; public launch remains distinct from generating or uploading a working build. [Testing requirements](https://support.google.com/googleplay/android-developer/answer/14151465?hl=en).
@@ -204,7 +204,7 @@ The repository tests cover policy thresholds/persistence, response validation, h
 
 ## Owner-provided release inputs
 
-Already confirmed: the verified Play account, permanent package `com.mellowtock.pocketmayhem`, version `1.0.0+2`, AdMob app/unit IDs and completed payments, disabled high-engagement ads, a saved consent draft, and live support/privacy pages at `https://mellowtock.web.app`. Remaining inputs/actions are the Play app entry, activation/pricing for `pocket_mayhem_remove_ads`, applicable merchant setup, consent publication, verifier deployment and server-side Play API access, and the required test group.
+Already confirmed: a verified newer Play account with the current draft, package `com.mellowtock.pocketmayhem`, AdMob IDs/payments, disabled high-engagement ads, a saved consent draft, family audience and live support/privacy pages. The older 2020/2021 publisher account is under identity review. The proposed fresh package on that account has not yet been applied. Remaining inputs are restored publishing access/final package, product/merchant configuration, privacy-message configuration, verifier deployment/Play API permissions and real store testers. The current preparation build is `1.0.0+3`.
 
 No credentials should be pasted into source files. App and ad-unit IDs are safe configuration; service-account private keys and signing secrets are not. Account creation, identity checks, payment-profile setup and store review are external steps. Keep a working ad-free development build available while those steps proceed.
 
@@ -227,3 +227,19 @@ python3 tools/check_release_config.py --config config/production.json --platform
 For an iOS archive, include `IOS_BUNDLE_ID`, `ADMOB_IOS_APP_ID`, and `ADMOB_IOS_INTERSTITIAL_ID` in the configuration and pass the archived app's final `Info.plist` with `--platform ios`. The validator rejects Google test IDs, unresolved configuration placeholders, development verifier URLs, mismatched native application IDs, missing delayed-measurement metadata, debug signing selected in Gradle, and incorrect Android SDK levels in the merged artifact. It performs no uploads or network requests.
 
 This gate verifies configuration, not the honesty or availability of an arbitrary server. An HTTPS endpoint still needs real store-backed verification. Signing-certificate inspection, backend tests, SDK device tests and native 16 KiB validation remain separate release checks.
+
+## Acceptance build modes and current evidence
+
+[Release acceptance](RELEASE_ACCEPTANCE.md) records the account/package decision,
+family policy implementation, physical-device checks and test matrix. The release
+helper now supports `preview`, `ad-test`, `billing-test` and `production`.
+Billing testing no longer requires enabling production ads. All build modes get
+source and merged-manifest checks, including package and prohibited permissions.
+Mode-labelled AAB/APK copies and hashes live in ignored `build/releases/<mode>/`.
+A real configured endpoint and a licensed Play tester are still required for
+billing-test; the build flag alone does not make purchases free.
+
+The separate tools-only native ad probe uses official Google sample IDs and no
+purchase flows. Native sample-ad/UMP callbacks do not prove the publisher's
+message or production inventory is configured correctly. Store acknowledgement
+acceptance and family creative/dismissal checks remain external release gates.

@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:math' as math;
 import 'package:flutter/material.dart' hide Simulation;
+import 'package:flutter/gestures.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter/services.dart';
 import '../game/game.dart';
@@ -36,6 +37,7 @@ class _GameScreenState extends State<GameScreen>
   late String selected;
   late final Ticker _ticker;
   final ValueNotifier<double> _clock = ValueNotifier(0);
+  final ScrollController _sceneScroll = ScrollController();
   final List<List<Placement>> _history = [];
   final List<Vec2> _trail = [];
   final SoundService _sound = SoundService();
@@ -43,6 +45,7 @@ class _GameScreenState extends State<GameScreen>
   Duration _previous = Duration.zero;
   double _activeSeconds = 0;
   bool _paused = false;
+  int _backgroundEpoch = 0;
   bool _hintUsed = false;
   bool _firstCompletion = false;
   bool _navigating = false;
@@ -67,6 +70,7 @@ class _GameScreenState extends State<GameScreen>
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
+    widget.monetization.setConsentSurface(ConsentSurface.hidden);
     index = widget.initialIndex;
     _dailyChallenge =
         widget.dailyChallenge ??
@@ -127,6 +131,7 @@ class _GameScreenState extends State<GameScreen>
 
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state != AppLifecycleState.resumed) _backgroundEpoch++;
     if (state != AppLifecycleState.resumed && !_navigating) {
       _paused = true;
       _sound.stop();
@@ -139,6 +144,7 @@ class _GameScreenState extends State<GameScreen>
     WidgetsBinding.instance.removeObserver(this);
     _ticker.dispose();
     _clock.dispose();
+    _sceneScroll.dispose();
     _sound.dispose();
     if (_activeSeconds > 0) {
       widget.monetization.trackActivePlay(
@@ -233,6 +239,7 @@ class _GameScreenState extends State<GameScreen>
       _lastImpact = 0;
       _hintSocket = null;
     });
+    _scrollSceneToEnd(false);
   }
 
   void _finish() {
@@ -274,6 +281,7 @@ class _GameScreenState extends State<GameScreen>
       _sound.play('miss');
     }
     setState(() {});
+    _scrollSceneToEnd(true);
   }
 
   Future<void> _next() async {
@@ -292,7 +300,11 @@ class _GameScreenState extends State<GameScreen>
     setState(() {
       index++;
       _load();
+      _paused =
+          WidgetsBinding.instance.lifecycleState != null &&
+          WidgetsBinding.instance.lifecycleState != AppLifecycleState.resumed;
     });
+    _scrollSceneToEnd(false);
   }
 
   void _hint() {
@@ -342,6 +354,7 @@ class _GameScreenState extends State<GameScreen>
 
   Future<void> _goals() async {
     final wasPaused = _paused;
+    final backgroundEpoch = _backgroundEpoch;
     _paused = true;
     _sound.stop();
     await showModalBottomSheet<void>(
@@ -433,7 +446,10 @@ class _GameScreenState extends State<GameScreen>
       setState(
         () => _paused =
             wasPaused ||
-            WidgetsBinding.instance.lifecycleState != AppLifecycleState.resumed,
+            _backgroundEpoch != backgroundEpoch ||
+            (WidgetsBinding.instance.lifecycleState != null &&
+                WidgetsBinding.instance.lifecycleState !=
+                    AppLifecycleState.resumed),
       );
       if (!_paused) _touch();
     }
@@ -492,6 +508,7 @@ class _GameScreenState extends State<GameScreen>
       if (_dragPosition != null) setState(() => _dragPosition = null);
     },
     child: GestureDetector(
+      dragStartBehavior: DragStartBehavior.down,
       onTapUp: sim != null
           ? null
           : (details) {
@@ -539,7 +556,7 @@ class _GameScreenState extends State<GameScreen>
       onPanCancel: () => setState(() => _dragPosition = null),
       child: Semantics(
         label:
-            'Biscuit contraption. Select a gadget below, use Move to choose a numbered spot, and the rotate buttons to aim it.',
+            'Biscuit contraption. Select a gadget below, use Spot to choose a numbered spot, and the rotate buttons to aim it.',
         image: true,
         child: CustomPaint(
           size: size,
@@ -564,6 +581,41 @@ class _GameScreenState extends State<GameScreen>
     ),
   );
 
+  void _scrollSceneToEnd(bool end) {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted || !_sceneScroll.hasClients) return;
+      _sceneScroll.jumpTo(end ? _sceneScroll.position.maxScrollExtent : 0);
+    });
+  }
+
+  Widget _scene(List<Widget> children) => LayoutBuilder(
+    builder: (context, constraints) {
+      // Large type and short displays need a readable board plus scrollable
+      // controls, rather than compressing the contraption into a tiny gap.
+      final scroll =
+          MediaQuery.textScalerOf(context).scale(1) > 1.5 ||
+          constraints.maxHeight < 580;
+      if (!scroll) return Column(children: children);
+      return SingleChildScrollView(
+        controller: _sceneScroll,
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            for (final child in children)
+              if (child is Expanded)
+                SizedBox(
+                  height:
+                      (constraints.maxWidth - 28) * boardHeight / boardWidth,
+                  child: child.child,
+                )
+              else
+                child,
+          ],
+        ),
+      );
+    },
+  );
+
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context).textTheme;
@@ -574,8 +626,9 @@ class _GameScreenState extends State<GameScreen>
             constraints: const BoxConstraints(maxWidth: 620),
             child: Stack(
               children: [
-                Column(
-                  children: [
+                ExcludeSemantics(
+                  excluding: _paused,
+                  child: _scene([
                     Padding(
                       padding: const EdgeInsets.fromLTRB(10, 4, 10, 0),
                       child: Row(
@@ -666,7 +719,7 @@ class _GameScreenState extends State<GameScreen>
                                   : _controls(theme),
                             ),
                     ),
-                  ],
+                  ]),
                 ),
                 if (_paused)
                   Positioned.fill(
@@ -928,9 +981,12 @@ class _GameScreenState extends State<GameScreen>
       Row(
         children: [
           if (won) ...[
-            OutlinedButton(
-              onPressed: _reset,
-              child: const Icon(Icons.replay_rounded),
+            Tooltip(
+              message: 'Try another route',
+              child: OutlinedButton(
+                onPressed: _reset,
+                child: const Icon(Icons.replay_rounded),
+              ),
             ),
             const SizedBox(width: 10),
             Expanded(

@@ -37,7 +37,11 @@ class PurchaseEvidence {
         data.length > 262144 ||
         source is! String ||
         !{'google_play', 'app_store'}.contains(source) ||
-        (purchaseId != null && purchaseId is! String)) {
+        (purchaseId != null &&
+            (purchaseId is! String || purchaseId.length > 256)) ||
+        (source == 'google_play' &&
+            (data.length > 4096 ||
+                RegExp(r'[\s\x00-\x1f\x7f]').hasMatch(data)))) {
       return null;
     }
     return PurchaseEvidence(

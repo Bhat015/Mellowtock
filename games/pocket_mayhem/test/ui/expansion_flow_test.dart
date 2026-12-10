@@ -192,6 +192,29 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
+  testWidgets(
+    'final contraption remains readable and playable at 200 percent text',
+    (tester) async {
+      final (store, spy) = await setup(tester);
+      tester.view.physicalSize = const Size(320, 640);
+      tester.platformDispatcher.textScaleFactorTestValue = 2;
+      addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+      final last = levels.last;
+      await store.saveDraft(last, last.solution);
+      await _openBoard(tester, store, spy, index: levels.length - 1);
+      expect(tester.getSize(_board).width, greaterThanOrEqualTo(280));
+      await tester.ensureVisible(find.text('Let it roll'));
+      await tester.pump();
+      await _runToWin(tester);
+      expect(find.text('Workshop').hitTestable(), findsOneWidget);
+      expect(store.isCompleted(last.id), isTrue);
+      await tester.tap(find.text('Workshop'));
+      await _transition(tester);
+      expect(spy.nextCalls, 0);
+      expect(tester.takeException(), isNull);
+    },
+  );
+
   testWidgets('daily uses its own board and keeps its date through midnight', (
     tester,
   ) async {
@@ -417,4 +440,32 @@ void main() {
     expect(simulation.elapsed, greaterThan(pausedAt));
     expect(tester.takeException(), isNull);
   });
+
+  testWidgets(
+    'returning from background before dismissing goals stays paused',
+    (tester) async {
+      final (store, spy) = await setup(tester);
+      await store.saveDraft(levels.first, levels.first.solution);
+      await _openBoard(tester, store, spy, index: 0);
+      await tester.tap(find.text('Let it roll'));
+      await tester.pump(_frame);
+      final simulation = _painter(tester).simulation!;
+      await tester.tap(find.byTooltip('Puzzle goals & how to play'));
+      await _transition(tester);
+      final pausedAt = simulation.elapsed;
+      binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
+      binding.handleAppLifecycleStateChanged(AppLifecycleState.paused);
+      binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+      await tester.pump();
+      await tester.ensureVisible(find.text('Got it'));
+      await tester.tap(find.text('Got it'));
+      await _transition(tester);
+      for (var frame = 0; frame < 30; frame++) {
+        await tester.pump(_frame);
+      }
+      expect(find.text('A little breather'), findsOneWidget);
+      expect(simulation.elapsed, pausedAt);
+      expect(tester.takeException(), isNull);
+    },
+  );
 }
