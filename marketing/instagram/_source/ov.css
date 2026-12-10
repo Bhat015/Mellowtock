@@ -1,0 +1,25 @@
+@font-face{font-family:Fredoka;src:url('Fredoka.ttf') format('truetype');font-weight:300 700}
+@font-face{font-family:'DM Sans';src:url('DMSans.ttf') format('truetype');font-weight:100 1000}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{background:transparent}
+body{font-family:'DM Sans',sans-serif;color:#23483d;-webkit-font-smoothing:antialiased}
+#o{display:inline-block;padding:24px}
+.hook{font-family:Fredoka;font-weight:600;font-size:82px;line-height:1.04;letter-spacing:-.02em;text-align:center;width:1000px;color:#23483d}
+.hook.sm{font-size:64px}
+.c{color:#dc8766}
+.g{color:#5e8a5a}
+.chip{display:inline-flex;align-items:center;gap:14px;border-radius:99px;padding:16px 34px;font-weight:800;font-size:44px;box-shadow:0 10px 24px rgba(35,72,61,.22);white-space:nowrap}
+.chip.dark{background:#23483d;color:#f7f7ef}
+.chip.coral{background:#dc8766;color:#fff}
+.chip.sage{background:#5e8a5a;color:#fff}
+.chip.cream{background:#fffef8;color:#23483d;border:3px solid #cdd8c9}
+.chip.big{font-size:56px;padding:20px 44px;font-family:Fredoka;font-weight:600}
+.dot{width:180px;height:180px;border-radius:50%;background:#dc8766;color:#fff;font-family:Fredoka;font-weight:600;font-size:120px;display:flex;align-items:center;justify-content:center;box-shadow:0 12px 30px rgba(35,72,61,.25);border:8px solid #fffef8}
+.lab{width:130px;height:130px;border-radius:50%;color:#fff;font-family:Fredoka;font-weight:600;font-size:84px;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 24px rgba(35,72,61,.25);border:7px solid #fffef8}
+.lab.a{background:#dc8766}.lab.b{background:#5e8a5a}
+.world{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center}
+.world .n{font-size:26px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#5b6d61}
+.world .t{font-family:Fredoka;font-weight:600;font-size:76px;line-height:1.02;letter-spacing:-.02em}
+.brand{display:flex;align-items:center;gap:16px;font-family:Fredoka;font-weight:500;font-size:38px}
+.brand img{width:64px;height:64px;border-radius:18px}
+.sub{font-size:38px;font-weight:600;color:#5b6d61;text-align:center;width:960px;line-height:1.3}
