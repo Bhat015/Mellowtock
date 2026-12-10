@@ -14,14 +14,12 @@ requests, billing calls and purchase verification are disabled. Saved gameplay
 and preferences stay on the device. There is no app analytics, remote crash
 reporting, player account, cloud save or gameplay server.
 
-The completed signed **ad-free +5** artifacts are recorded in
+The completed signed **ad-free +5** artifacts are identified by the canonical
+[release-acceptance hash record](RELEASE_ACCEPTANCE.md), corresponding to local
 `build/releases/ad-free/manifest.json`. Their SHA-256 hashes were independently
-recomputed and matched that record:
-
-| Artifact | SHA-256 |
-| --- | --- |
-| `pocket-mayhem-ad-free.aab` | `377f567411ffe0c69bed5d8b07e5d7cd8be1d995d716b9ebb1ee94361fad55e4` |
-| `pocket-mayhem-ad-free.apk` | `697b86713237cf4447476a935c36d67a98ccc25e68775c58682b6c98ddd45a4d` |
+recomputed and matched that record. The later production-review screenshot does
+not expand this technical audit's scope or establish Google's approval of its
+Data safety conclusions.
 
 The configuration file matches the recorded SHA-256
 `9f70a732802bfb87dfa7c5e7a6c1fd750490fabfef71954a472dd9427a821e88`.

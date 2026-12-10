@@ -5,8 +5,8 @@
 Actual desktop website capture, 10 December 2026. The hero uses Pocket Mayhem's
 workshop artwork; the game page contains the actual gameplay footage.
 
-A small, static studio website for MellowtockGames and the current Pocket
-Mayhem preview. It contains the studio profile, a game page, support details,
+A small, static studio website for MellowtockGames and Pocket Mayhem. It
+contains the studio profile, a game page, support details,
 privacy policy and terms. The game page shows recorded gameplay; it does not
 embed a playable browser build or offer an app-store download.
 
@@ -19,6 +19,22 @@ The exact public publisher name is **MellowtockGames**. Pocket Mayhem is being
 prepared for players ages **6 and up**. Its first public Android release will be
 ad-free with no in-app purchases; it is not yet available in app stores. Ads and
 an optional remove-ads purchase are deferred to a possible later update.
+
+## Current publication state
+
+The **website is live**. The owner's Play Console screenshot on 10 December 2026
+shows Pocket Mayhem **1.0.0, build 5, Production: In review**, with distribution
+configured for **178 countries/regions**, under the restored older personal
+developer account. The package is `com.mellowtock.games.pocketmayhem`.
+This confirms submission, not approval or public availability. No public Play
+listing URL has been verified. Keep the game's unreleased wording and do not add
+a download button until the actual public listing and release status are checked.
+
+For successor agents, start with [AGENTS.md](AGENTS.md), the repository
+[project handoff](../../docs/PROJECT_HANDOFF.md) and
+[decision record](../../docs/DECISIONS.md). Game implementation and release evidence
+belong under [Pocket Mayhem](../../games/pocket_mayhem/README.md); this site does not
+build, sign or publish the Android app.
 
 ## Public locations
 
@@ -38,12 +54,15 @@ The approved public support address is **ganeshbhat051@gmail.com**. A custom
 domain purchase or connection is not yet confirmed; `mellowtock.web.app` is the
 configured canonical origin.
 
-The owner completed website verification in Search Console and Play Console on
-9 December 2026. The Google Search Console HTML verification tag remains in the
-generated HTML head. Keep it in `src/site.mjs` and future deployments to preserve
-the verification method. The older Play developer account is now restored and
-selected for publication. Website ownership must also be associated with that
-account through Search Console; the existing verified website is reusable.
+The owner completed website verification in Search Console and the then-used
+Play Console account on 9 December 2026. The Google Search Console HTML
+verification tag remains in the generated HTML head. Keep the exact value in
+`src/site.mjs` and future deployments to preserve that verification method.
+Association with the restored older Play account has not been separately
+confirmed in this website handoff. Do not describe that association as completed
+or automatically as a publishing blocker. If Console requests it, the existing
+Search Console owner can approve a request from the restored Play account;
+the website and Firebase project do not need to move between Google accounts.
 
 ## Advertising seller declaration
 
@@ -65,6 +84,34 @@ the planned ad-free release. Keep the seller file available without implying tha
 advertising is enabled or approved.
 See [Google's app-ads.txt setup instructions](https://support.google.com/admob/answer/9363762).
 
+## Architecture and edit locations
+
+This is a static multi-page site, not a Flutter web build, SPA or backend service.
+The builder combines a shared HTML layout, page bodies and trusted, locally
+authored policy sections, then copies public assets into `dist/`.
+
+| Source | Responsibility |
+| --- | --- |
+| `src/site.mjs` | Canonical origin, exact publisher name, approved email and Search Console verification value. |
+| `src/layout.html` | Shared head, header, navigation and footer. |
+| `src/home.html`, `game.html`, `support.html`, `not-found.html` | Individual page bodies. |
+| `src/legal.mjs` | Policy effective date and privacy/terms section arrays; paragraph strings may contain trusted HTML. |
+| `tools/build.mjs` | Route catalog, page titles/descriptions, policy rendering, sitemap and robots generation. |
+| `public/styles.css`, `public/site.js` | Responsive styling and browser interactions. |
+| `public/assets/` | Self-hosted fonts, artwork, screenshots, video and provenance. |
+| `public/app-ads.txt` | Owner-supplied advertising seller declaration; keep separate from website tracking. |
+| `tools/serve.mjs`, `tools/check.mjs`, `tools/capture.mjs` | Local HTTP preview, static/HTTP checks and browser inspection/captures. |
+| `firebase.json`, `.firebaserc` | Hosting site/project, public directory, clean URLs, headers and caching. |
+
+`site.mjs` is not a universal text replacement: names and contact copy also appear
+in the layout, page bodies, legal text and builder metadata. For a brand or release
+change, search those sources together. Preserve the exact spelling
+**MellowtockGames** in visible copy, accessibility labels, titles and social metadata.
+
+`dist/`, `.firebase/` and `artifacts/` are generated or local outputs. Do not edit
+`dist/` as source or publish ignored local artifacts as repository downloads.
+Repository screenshots in `docs/media/` are intentional committed assets.
+
 ## Build and preview
 
 From the repository root:
@@ -80,11 +127,19 @@ npm run preview
 Open the local URL printed by the preview server. `npm run dev` builds the site
 and starts that server in one command. After changing source files, rebuild to
 refresh the generated pages. There is no dependency-install step for the site.
+The default preview address is `http://127.0.0.1:4173`; `PORT` can choose a different
+port. The server binds to loopback. Neither preview command watches source files.
 
 Source lives in `src/`; static resources live in `public/`. The build writes
 `dist/`. Edit source files and rebuild rather than editing generated output.
 The shared origin, public email and site metadata are in `src/site.mjs`; policy
 content is in `src/legal.mjs`.
+
+`npm run check` requires an existing build. It checks the six generated HTML
+pages, internal assets/anchors, unique IDs, canonical URLs, verification and
+contact metadata, sitemap and robots references. It also starts an ephemeral
+local server to check clean routes, 404 handling, HEAD responses, font MIME type
+and video byte ranges. Passing it is not browser inspection or proof of deployment.
 
 ## Deploy to Firebase Hosting
 
@@ -111,6 +166,14 @@ firebase deploy --only hosting --project mellowtock
 clean URLs, security headers and caching. Deployment is explicitly limited to
 Hosting. Keep credentials and CLI tokens outside this repository.
 
+After a successful deploy, fetch the five public routes over HTTPS and inspect
+the rendered pages. Confirm the current copy, policy links, support `mailto:`,
+verification tag, canonical URLs and security headers, then check video playback
+and `/app-ads.txt`. Compare critical live HTML with `dist/` if there is any doubt
+about stale content. A CLI success message alone does not establish the intended
+content is live. Do not broaden this command to Functions, Firestore or other
+Firebase services.
+
 ## Assets and provenance
 
 The site reuses committed Pocket Mayhem assets. Workshop and mascot artwork
@@ -135,11 +198,22 @@ bash apps/website/tools/prepare_assets.sh
 That script downloads nothing and only regenerates the named website assets.
 
 To refresh the actual website README capture, start `npm run preview`, then run
-`node tools/capture.mjs` from `apps/website`. It reuses the game's installed
-Playwright tooling and Chromium plus `cwebp`. The script checks all five public
+`node tools/capture.mjs` from `apps/website`. This is a separate verification
+dependency: it reuses Playwright from `games/pocket_mayhem/tools/browser`, an
+installed Chromium-family browser and `cwebp`. On a fresh checkout, install the
+locked browser tooling with `npm ci --prefix ../../games/pocket_mayhem/tools/browser`
+from this directory if needed; normal site builds do not require it. The script
+defaults to the installed macOS Brave executable. Set `POCKET_MAYHEM_BROWSER` to
+another installed browser executable and `MELLOWTOCK_PREVIEW_URL` when using a
+different preview address. It does not download a browser.
+
+The script checks all five public
 pages at 390px and 1440px, video playback, keyboard focus, horizontal overflow,
 external requests and added storage. Its report is in `docs/media/capture.json`;
-mobile review images stay in ignored `artifacts/`.
+it also rewrites the README image `docs/media/studio.webp`. Mobile review images
+stay in ignored `artifacts/`. Inspect captures yourself, including lazy-loaded
+images. For header or layout changes, also check 320px, large text, menu focus and
+reduced-motion behavior; the standard capture is not a full accessibility audit.
 
 
 ## Policy scope and release checks
@@ -151,7 +225,7 @@ certification of legal or store compliance.
 MellowtockGames is the publisher's brand; no incorporated company is claimed.
 
 The preview has 144 campaign puzzles, six worlds and 30 separate daily puzzles.
-Android store acceptance and the later iOS release remain pending. The intended
+Android Production review and the later iOS release remain pending. The intended
 audience is ages 6 and up, including children and families. The first public
 release will have no ads or in-app purchases, and its ordinary interface will
 not show age-selection, advertising-privacy or purchase controls. Native
@@ -187,8 +261,8 @@ Before publishing changes:
   playback and policy access without sign-in or geographic restrictions.
 
 Before using this policy for an app-store release, match it to the actual
-native build and store Data safety answers, and add a working link inside the
-app. Review SDK data collection, consent, audience classification and purchase
+native build and store Data safety answers, and preserve the working link inside
+the app. Review SDK data collection, consent, audience classification and purchase
 handling before enabling commercial features. Google requires an accessible
 privacy policy even for apps that collect no personal or sensitive data:
 [Google Play User Data policy](https://support.google.com/googleplay/android-developer/answer/10144311).

@@ -1,21 +1,32 @@
 # Remove Ads store acceptance
 
-Status: intentionally deferred for the ad-free first store release, which has
-purchases disabled. Cloud deployment and the following commerce acceptance
-steps belong to a later monetized update; they are not prerequisites for the
+Status: intentionally deferred. The ad-free first release, **1.0.0+5**, has
+purchases disabled and its production submission is **In review**, according to
+the owner's Play Console screenshot dated 10 December 2026. Review is not an
+approval or public-availability claim. Cloud deployment and the following
+commerce acceptance steps belong to a later monetized update; they are not prerequisites for the
 initial game release.
 
 Local implementation and simulated tests only. No deployed verifier,
 real Play purchase, refund, acknowledgement or restore is certified by this file.
 Keep purchases disabled until the evidence below is collected.
 
+The implementation/package-migration checks previously passed **26 unit/adapter/probe
+tests and 4 Firestore emulator tests**. No new tests or cloud operations
+were performed for this handoff. Blaze completion, database location, APIs,
+runtime identity/topic and backend deployment metadata remain unverified; see
+the [cloud readiness record](README.md#cloud-readiness-at-handoff). A Firebase
+project listing succeeded, while a different gcloud identity was denied billing
+and API metadata reads. No cloud resources were changed.
+
 ## Prepare the actual account and service
 
-1. Use the owner's restored older Play account and the authorized fresh package
-   `com.mellowtock.games.pocketmayhem`, starting at client version `1.0.0+5`.
-   Confirm the package through the first accepted Play upload; local code cannot
-   prove its availability. The previous draft remains a separate app. Account
-   restoration or a local signed APK does not create this new app's products.
+1. Use the existing fresh Pocket Mayhem app in the owner's restored older Play
+   account, package `com.mellowtock.games.pocketmayhem`. Its ad-free `1.0.0+5`
+   upload has reached production review; plan a higher version code for the
+   later billing-test build. The previous `com.mellowtock.pocketmayhem` draft
+   remains a separate app. Neither the current submission nor account restoration
+   proves that this app's payments profile, product or verifier is configured.
 2. Create the one-time permanent `pocket_mayhem_remove_ads` product for that app.
    Create one Buy purchase option (suggested ID `buy`), keep its default
    backwards-compatible setting, and activate its intended regions and price. Do not
@@ -116,6 +127,12 @@ and recovery through a new service instance. These are reproducible regression
 checks, not substitutes for the live cases above.
 
 ## Release and incident decisions
+
+Acceptance remains incomplete until the deployed service and a Play-installed
+build pass the live matrix with recorded evidence, including acknowledgement,
+reinstall/restore and refund/revocation. Passing local tests or an HTTP probe
+does not authorize enabling sales. Keep this first ad-free release independent
+of the deferred commerce work; do not deploy resources to complete its review.
 
 Before live sales, set `PURCHASE_ALLOW_TEST=false`, use the production build
 mode/config, and repeat a deliberately authorized real payment/refund check.

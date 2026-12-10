@@ -1,101 +1,115 @@
-# MellowtockGames monorepo
+# MellowtockGames monorepo — agent instructions
 
-This repository contains independent games and studio applications published
-under MellowtockGames.
-Each game lives at `games/<game_slug>/` with its own dependencies, build tools,
-tests, README and detailed instructions. Keep one Git repository at this root;
-do not create nested repositories or submodules for games or studio apps.
-Studio applications live at `apps/<app_slug>/`.
+## Start here
 
-## Current game
+Read [docs/PROJECT_HANDOFF.md](docs/PROJECT_HANDOFF.md) for the current state,
+evidence, resource identities, code map and continuation paths. Read
+[docs/DECISIONS.md](docs/DECISIONS.md) for durable scope choices. Then read the
+nearest component instructions and README before editing:
 
-Read `games/pocket_mayhem/AGENTS.md`, its README and implementation status before
-changing Pocket Mayhem. It has 144 campaign puzzles across six worlds, 30 separate
-daily puzzles, and 111 optional mastery goals. Never equate local implementation
-with real-store acceptance or public release.
+- [Pocket Mayhem](games/pocket_mayhem/AGENTS.md)
+- [Studio website](apps/website/AGENTS.md)
+- [Purchase verification service](services/purchase_verifier/AGENTS.md)
 
-Run game commands from that game's directory:
+Latest user instructions and evidence supersede old plans. Current implementation
+and release records supersede original design proposals. Never equate a passing
+test, implemented adapter, uploaded bundle or account verification with a public
+release or completed store-purchase acceptance.
 
-```sh
-cd games/pocket_mayhem
-flutter pub get
-flutter analyze
-flutter test
-python3 tools/test_release_config.py
-```
+## Current direction
 
-Pocket Mayhem targets Android first, with iOS validation still pending. Use its
-JDK 17 Android helper on the current development Mac instead of changing global
-SDK configuration. Keep per-game lockfiles. Introduce shared packages only when
-there is an actual shared implementation, not speculative abstractions.
+As of 10 December 2026, the owner's screenshot confirms **Pocket Mayhem 1.0.0+5
+in Production review**, package `com.mellowtock.games.pocketmayhem`, configured
+for 178 countries/regions on the restored older personal Play account. First
+upload and submission are complete; approval/public availability remain unconfirmed.
+Preserve this candidate. A necessary later upload needs version code 6 or higher,
+the same package and established signing identity. Do not recreate the app.
 
-## Documentation and publication
+The first release is **ad-free, without in-app purchases**, for **ages 6 and up,
+including children and families**. Ads/consent/purchase controls are hidden in
+that build. Backend, AdMob and merchant setup do not block this initial release.
+Future monetization retains no banners, conservative interstitial limits,
+family-audience safeguards and server-verified Remove Ads ownership.
 
-Keep the root game catalog and each game's README consistent. Use repository-
-relative links, committed media under each game's `docs/media/`, and actual
-gameplay captures for screenshots or clips. Label generated key art separately.
-Do not link ignored local APKs/build directories as if GitHub hosts them.
+The exact publisher brand is **MellowtockGames**, without a space. The repository
+and folder remain **Mellowtock**. It is an individual's publisher brand in India,
+not a registered company. The canonical site is `https://mellowtock.web.app` and
+the approved public support address is `ganeshbhat051@gmail.com`. Custom-domain
+purchase/connection is unconfirmed.
 
-The public GitHub destination is `https://github.com/Bhat015/Mellowtock`.
-The user explicitly authorized the monorepo migration, README/media updates,
-commits and push, and building and deploying the studio website to the existing
-Firebase Hosting project/site `mellowtock`. Account setup does not block these
-authorized repository and website tasks.
+Leave the owner's two older apps and newer-account draft unchanged. The owner
+explicitly declined work on them. There is no automatic review-monitoring task.
 
-On 10 December 2026 the owner's 2020/2021 personal Play account was restored.
-The identity email confirms verification and account Policy status reports no
-issues. Publish a fresh app there using com.mellowtock.games.pocketmayhem; first
-Play upload confirms package availability. The newer account's existing draft
-remains untouched. The owner explicitly declined work on the two older apps.
-The user authorized gameplay, ads/consent, purchase and release-preparation work
-while waiting. Store publication is not complete.
+## Repository and implementation rules
 
-The owner chose an ad-free first public release, with ads and Remove Ads deferred
-to a later update. No purchase backend, merchant setup or AdMob approval blocks
-this initial release. The confirmed target audience is ages 6 and up, including
-children and families. All ad age bands in future advertising builds receive
-child-directed/G-rated treatment, UMP has its separate under-age flag, and a
-neutral age-band choice stays on the device. Unknown age disables ad requests.
-Preserve the no-banner decision and conservative interstitial limits. Website ownership verification in Search Console and Play Console is
-complete. AdMob's Android Pocket Mayhem app and interstitial were created on
-9 December 2026; the owner supplied their public IDs and seller declaration.
-AdMob payment setup is complete and high-engagement ads are off. The consent
-message is saved as a draft, not published. App-ads.txt verification and app
-readiness approval remain pending. Purchase/connection of the selected `mellowtock.com`
-domain remains unconfirmed. Treat MellowtockGames as the selected publisher brand of an
-individual in India, not as a registered legal company. Preserve licensing for
-bundled third-party assets; publishing source does not authorize choosing an
-open-source license on the owner's behalf.
+Keep one Git repository at this root. Games live in `games/<slug>/`, studio apps
+in `apps/<slug>/`, services in `services/<slug>/`. Each owns its dependencies,
+lockfiles, commands, tests and documentation. Do not create nested repositories,
+submodules or speculative shared packages. Inspect `git status` and preserve
+existing work before editing.
 
-## Studio website
+Pocket Mayhem uses Flutter widgets/custom painting and a bounded pure-Dart
+one-biscuit physics kernel, not Flame/Forge2D. Preserve stable level IDs and save
+migrations. Read its architecture before changing physics or adding mechanisms.
+Android is the validated native target so far; an iOS scaffold is not iOS readiness.
+Use the game helpers and local JDK 17 instead of changing global SDK/Java settings.
 
-Read `apps/website/README.md` before changing the site. It uses Node.js 20 or
-newer, built-in Node modules and no npm dependencies. Run its commands from
-`apps/website`; edit `src/` and `public/`, then regenerate `dist/`. Do not edit
-generated pages as the source of truth.
+Run commands from the relevant component. Choose checks appropriate to the change
+and follow the component's required validation. For documentation-only work,
+check links, consistency and the diff; do not rerun expensive builds or capture
+scripts without a reason. Historical test counts must be identified as historical.
+CI configuration is in `.github/workflows/verify.yml`; inspect a run before
+claiming it passed. CI does not sign, deploy or perform real-store acceptance.
 
-The canonical origin is `https://mellowtock.web.app`. Public routes are `/`,
-`/games/pocket-mayhem`, `/support`, `/privacy` and `/terms`. The approved public
-support address is `ganeshbhat051@gmail.com`. The site presents recorded
-gameplay, not an embedded playable game or an app-store release.
+Use only the documented dedicated AVDs for destructive native tests, and verify
+both serial and AVD identity immediately before resets. Do not clear another app,
+touch unrelated emulators or assume a previous device inventory is current.
+Flag substantial downloads/resource use to the owner before starting them.
 
-Keep fonts, artwork and video self-hosted; preserve the asset provenance and
-font licenses. Label generated key art separately from actual gameplay
-captures. Do not introduce analytics, advertising, accounts, forms or added
-browser storage without accounting for their behavior in the policy and scope.
+## Website and cloud boundaries
 
-Policy content describes the current website and development preview. Do not
-claim zero data collection: Firebase Hosting processes request IP addresses,
-support messages contain sender-provided information, and native SDK behavior
-still requires review before commercial app disclosures. Ads and purchases are
-disabled in ordinary preview builds. Do not claim completed store/privacy
-certification, an incorporated company, or an unconfirmed custom domain.
+The website is live on Firebase Hosting project/site `mellowtock`. It uses built-in
+Node modules and static templates, not a Flutter web deployment. Edit its `src/`
+and `public/`, rebuild, check and inspect relevant browser behavior. Preserve the
+Search Console tag, same-origin assets, font licenses, policies and public routes.
 
-Run `npm run build` and `npm run check`, then inspect the pages in a browser.
-Deployment uses `npm run deploy`, explicitly limited to Firebase Hosting in
-project `mellowtock`. Verify public routes and policy links after deployment;
-do not report deployment success from configuration or local build output.
+The owner authorized repository work, commits/push and deployment of the existing
+studio website. Continue within the active task without repeating permission
+requests. Website deployment is **Hosting only**; verify the public result. Do
+not deploy because a task asks only for documentation or read-only review.
 
-Never commit signing keys, passwords, purchase receipts, account-verification
-documents or service-account credentials. Production ads/purchases remain gated
-on the documented real-store and server verification requirements.
+The purchase backend remains locally implemented, undeployed and unaccepted by
+the real store. Blaze and cloud resource state are unconfirmed. Follow the service
+runbook for later work; do not invent an endpoint, grant broad account permissions,
+overwrite unrelated Firestore configuration or enable paid resources simply to
+unblock an ad-free release.
+
+## Documentation, data and publication
+
+Keep the root catalog, handoff, component READMEs and release records consistent
+when behavior/status changes. Use repository-relative links. Keep exact candidate
+hashes and test evidence in `games/pocket_mayhem/docs/RELEASE_ACCEPTANCE.md`.
+Preserve historical records with dates; do not leave obsolete pending steps as
+current instructions after evidence establishes completion.
+
+Use actual gameplay captures for game screenshots/clips and label generated key
+art separately. Browser and Android captures retain their own provenance. Do not
+present ignored local APKs/build directories as hosted GitHub downloads or add a
+Play download button before the real public listing is checked.
+
+The build-5 ad-free data review is specific to its inactive SDK paths. It is not
+a certification, packet trace or proof about a later monetized build. Website
+Hosting and support email process information separately. Update policy/store
+answers when SDK behavior changes; never invent completed compliance or consent.
+
+Never commit signing keys, passwords, tokens, purchase receipts, service-account
+credentials, private identity documents or account screenshots. Do not print
+credential contents. Restore existing signing configuration securely on a fresh
+checkout; do not regenerate the published app's key. Public package/AdMob/project
+identifiers are not credentials. Preserve third-party licenses; a public repo
+does not authorize selecting a repository-wide open-source license for the owner.
+
+GitHub destination: `https://github.com/Bhat015/Mellowtock`, branch `main`.
+Commit/push authorization persists, but inspect staged files and report what was
+actually verified. Do not alter unrelated apps or publish a store release merely
+because a documentation task mentions the release workflow.

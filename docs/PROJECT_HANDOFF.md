@@ -1,0 +1,302 @@
+# MellowtockGames — project and agent handoff
+
+Last reconciled: **10 December 2026 (Asia/Kolkata)**. This document combines the
+repository implementation, recorded verification and the owner's latest Console
+screenshots. It is a dated handoff, not a live connection to Google Play.
+
+**Current position:** the studio website is live. Pocket Mayhem's **ad-free
+Android release 1.0.0, version code 5, is in Production review** on the owner's
+restored older Play account. Upload and submission are complete. Google approval,
+public availability and a public-store installation are not confirmed.
+Ads and purchases are intentionally deferred to a later update.
+
+## Read first
+
+1. Read the root [AGENTS.md](../AGENTS.md) and this handoff.
+2. Read the nearest component instructions and README before editing:
+   [game](../games/pocket_mayhem/AGENTS.md),
+   [website](../apps/website/AGENTS.md),
+   [purchase service](../services/purchase_verifier/AGENTS.md).
+3. Use the [decision record](DECISIONS.md) for scope choices and their reasons.
+   For exact release-candidate evidence, read the
+   [release record](../games/pocket_mayhem/docs/RELEASE_ACCEPTANCE.md) and
+   [ad-free data audit](../games/pocket_mayhem/docs/AD_FREE_DATA_REVIEW.md).
+
+The latest owner instruction and evidence take precedence over older proposals.
+Current implementation/release records take precedence over the original game
+design and signup instructions. An implemented feature, passing local test,
+uploaded bundle, approved release and public installation are different states;
+record which one was actually observed.
+
+Store policies, console navigation and SDK requirements can change. The existing
+runbooks retain their dated official references; recheck those sources for a
+future submission or monetization change instead of treating this snapshot as
+an evergreen policy guarantee.
+
+## What has been completed
+
+| Area | Completed work | Remaining or intentionally deferred |
+| --- | --- | --- |
+| Studio and repository | Selected publisher identity; organized one Git monorepo; committed game/website media and development guides; pushed to GitHub. | No second game yet. No repository-wide open-source license selected. |
+| Pocket Mayhem | Authored campaign, rotating daily catalog, optional mastery, cosmetics, local saves, audio, accessibility controls, Android build tools and tests. | Physical-phone acceptance, player feedback and measured long-session performance are not established by automated tests. |
+| Website | Live Firebase Hosting studio/game/support/privacy/terms pages, actual gameplay media, Search Console tag and app-ads.txt. | Public Play download link after availability is verified; custom domain purchase/connection unconfirmed. |
+| Accounts | New personal Play account created earlier; older account subsequently recovered and verified. Owner reported AdMob payment setup complete. | Older apps and newer-account draft deliberately untouched. Do not infer all account fields from release submission. |
+| First release | Fresh package accepted; signed ad-free AAB/APK checked; native emulator acceptance recorded; production release 5 submitted for 178 countries/regions. | Google review outcome, exact public listing and Play-installed behavior. |
+| Future commerce | Conservative interstitial policy, consent/age handling, purchase client and Android verification service implemented and locally tested. | Live AdMob readiness/consent, cloud deployment/permissions, product activation and real purchase/refund/restore acceptance. |
+| iOS | Flutter/iOS scaffold retained for later expansion. | Native build, device validation, Apple account/store work and iOS purchase verification. |
+
+## Identity and resources
+
+| Item | Value / source of truth |
+| --- | --- |
+| Exact publisher display name | **MellowtockGames** — no space; the earlier spaced name was unavailable. |
+| Repository and local folder | [Bhat015/Mellowtock](https://github.com/Bhat015/Mellowtock), folder `Mellowtock`, branch `main`. Do not rename the repo to match the display-name spelling. |
+| Owner context | Individual resident in India; the brand is not an incorporated company. |
+| Approved public support | `ganeshbhat051@gmail.com` |
+| Canonical public site | <https://mellowtock.web.app/> |
+| Firebase project / Hosting site | `mellowtock` / `mellowtock` |
+| Game / permanent Android package | Pocket Mayhem / `com.mellowtock.games.pocketmayhem` |
+| Submitted release | `1.0.0+5`, ad-free, no in-app purchases; intended audience ages 6 and up, including children and families. |
+| Website identity and verification | [site.mjs](../apps/website/src/site.mjs); preserve its exact Search Console verification tag. |
+| Future public Android monetization configuration | [android.pending.json](../games/pocket_mayhem/config/android.pending.json); ads and purchases disabled, no verifier endpoint. |
+
+The selected `mellowtock.com` domain is not confirmed purchased or connected.
+Search Console and website verification were completed for the earlier account
+setup. Association specifically with the restored older Play account is not
+separately evidenced. Do not demand re-verification unless Console requests it.
+
+Account numbers, private identity screenshots, residential details, banking
+information and credential contents do not belong in this public handoff. The
+owner's authenticated Console is the authority for those details. Public package,
+AdMob and Firebase project identifiers are configuration identifiers, not secrets.
+
+## What Pocket Mayhem actually does
+
+The player arranges a small contraption to deliver one biscuit into a bowl.
+Play is a short, repeatable puzzle session with free retries and hints, not a
+timed energy system. The implemented catalog contains:
+
+- **144 campaign boards across six worlds**, 24 boards each, stable IDs 1–144.
+- **30 authored daily boards**, IDs 1001–1030, rotating by UTC date with a
+  seven-day archive. This is a repeating catalog, not unlimited generated content.
+- **111 optional mastery goals**: 60 Craft and 51 Remix goals across 81 boards.
+- Nine earned cosmetic biscuit/trail styles; world progression uses ordinary
+  deliveries, with the next world opening after 18 wins in the preceding world.
+- Local progress/drafts, undo/retry/hints, music/effects/haptics controls, reduced
+  motion and tap alternatives to dragging.
+
+Flutter widgets and a custom painter sit above a small pure-Dart simulation:
+one moving biscuit, static segments, bounded forces and explicit contact circuits,
+stepped at 120 Hz. Ramps, springs, fans, bounce pads, conveyor belts, switches,
+shutters and linked fans are implemented. Flame and Forge2D are **not installed**.
+The original many-body/lever/domino ideas were replaced by this bounded scope.
+Do not add decorative motion and describe it as physically simulated machinery.
+
+The bowl requires a valid descending entry through its open top. The painter
+does not grant wins. Changes to solver constants, geometry or goals must revalidate
+canonical and optional routes. Preserve shipped level IDs, `progress.v2` and its
+v1 migration; existing saves are a compatibility contract. The known Workshop
+level 16 helper-removal exception is documented in the content records and does
+not justify silently replacing a shipped board.
+
+The core game is offline and has no login, cloud saves, chat, leaderboard,
+analytics or push notifications. Passing puzzle solutions does not prove human
+difficulty, enjoyment or a specific number of hours of entertainment.
+
+## Current release and evidence boundaries
+
+The owner's latest screenshot on 10 December shows:
+
+- Production **release 5 (1.0.0), In review** for
+  `com.mellowtock.games.pocketmayhem`.
+- **178 countries/regions** configured and **0 installs** at that moment.
+- A temporary package-based unreviewed app name. This is not evidence that the
+  final store title must be renamed in source.
+
+This supersedes earlier statements that package availability or the first upload
+was pending. It does not prove public availability, physical-device testing,
+internal test completion, each selected country, or every form answer. A combined
+track label mentioning desktop or XR is not proof those platforms were tested.
+
+The release source milestone is commit **`3065c6e`**. The current signed files are
+local ignored artifacts under `games/pocket_mayhem/build/releases/ad-free/`:
+
+- `pocket-mayhem-ad-free.aab` — Play upload artifact.
+- `pocket-mayhem-ad-free.apk` — native acceptance/install artifact.
+- `manifest.json` — exact version, configuration digest, sizes and hashes.
+
+Use the [release record](../games/pocket_mayhem/docs/RELEASE_ACCEPTANCE.md) for the
+authoritative recorded hashes. The screenshot confirms package/version, not the
+uploaded bytes' digest. A rebuild need not produce identical bytes. Keep the
+accepted candidate and record; do not rebuild or re-upload version code 5 merely
+because another agent starts work. A necessary subsequent upload needs **version
+code 6 or higher**, the same package and the established signing route.
+
+Recorded checks from the release work, **not rerun by this documentation task**:
+
+| Evidence | Recorded result / limitation |
+| --- | --- |
+| Flutter source and behavior | Clean analyzer; 1,367 Flutter tests passed. |
+| Android configuration | 17 Python configuration tests passed. |
+| Signed artifacts | Signature, merged manifest, ZIP alignment and 16 KiB alignment of 12 native 64-bit libraries checked; target API 36, minimum API 24. |
+| Exact ad-free APK | Dedicated API 36 / 16 KiB-page emulator acceptance: launch, background/resume, real win, next puzzle, wrong-layout failure, retry and retained progress after restart; empty crash buffer. |
+| Store media | Fresh unedited 1080 × 1920 Android home/puzzle/delivery screenshots for build 5; older browser/gameplay media retains its own provenance. |
+| Purchase backend | 26 unit/adapter/probe tests plus 4 Firestore emulator tests passed locally; no live merchant acceptance implied. |
+| Data review | Source, configuration, merged native manifest and native initialization inspection support the ad-free data declaration. This was not a reliable runtime packet capture or independent certification. |
+
+Historical v3/v4 preview and sample-ad evidence remains dated in the game docs.
+It is not evidence that publisher ads or billing work in build 5. Physical-phone
+acceptance and production installation remain separate from emulator tests.
+
+## First-release data and deferred monetization
+
+The owner explicitly chose **ad-free first release**, then advertising later.
+Build 5 hides age-for-ads, advertising, purchase and restore controls. It retains
+ordinary privacy/terms/support access. SDK libraries are packaged but their
+advertising, consent, billing and verifier paths are inactive. Bundled media and
+local saves remain on the device. See the exact scope and limits of the
+[ad-free data review](../games/pocket_mayhem/docs/AD_FREE_DATA_REVIEW.md).
+
+Do not confuse that app audit with the website: Firebase Hosting handles request
+information such as IP addresses, and voluntary support emails contain the
+sender's information. Future monetization requires a new audit, policy and store
+declarations; do not reuse build 5's no-collection/no-sharing answers unchanged.
+
+The later-update implementation has no banner ads. Interstitials are eligible
+only at an explicit Next boundary after a new campaign completion: initial
+protection of ten distinct wins and ten active minutes, then at least four new
+wins and five active minutes between ads, at most two per session and four in a
+rolling day. Failure, retry, replay and daily play do not trigger forced ads.
+Do not relax these limits as a routine configuration change.
+
+Advertising builds include a local neutral age choice; unknown age suppresses
+ads. All implemented age bands use child-directed/G-rated requests, with the
+separate UMP under-age flag. The grown-up entry check is not identity verification
+or a claim of legally verified parental consent. Audience handling must remain
+consistent with the confirmed ages 6+ family audience.
+
+The planned nonconsumable is `pocket_mayhem_remove_ads`. A proposed price in design
+documents is not a configured store price. Ownership must come from valid server
+verification, not a local boolean or fabricated success response.
+
+Owner-reported AdMob setup: Android app/interstitial created, payment setup fixed,
+high-engagement ads off, consent message saved **as a draft**. Public IDs and the
+seller line are recorded in the component docs/configuration. Store linkage,
+app-ads.txt verification, readiness approval and actual published consent behavior
+remain unconfirmed. Keep the existing AdMob record; changing Play accounts did
+not by itself require another advertising account.
+
+The purchase backend is implemented but **not deployed or Play-authorized**.
+Blaze activation was proposed by the owner but not confirmed. A prior Firebase
+read saw project `mellowtock`; a different gcloud identity lacked metadata access.
+Neither establishes billing, APIs, Firestore, IAM or a deployed endpoint. None is
+needed for the initial ad-free release. Follow the
+[service handoff](../services/purchase_verifier/README.md) and
+[acceptance runbook](../services/purchase_verifier/ACCEPTANCE.md) when working
+on the later monetized update; cloud work can incur costs.
+
+## Where to work
+
+| Need | Entry point |
+| --- | --- |
+| Game behavior, UI, local saves, limitations | [Game README](../games/pocket_mayhem/README.md), [implementation status](../games/pocket_mayhem/docs/IMPLEMENTATION_STATUS.md), [architecture](../games/pocket_mayhem/docs/ARCHITECTURE.md). |
+| Puzzle/physics/content authoring | `games/pocket_mayhem/lib/game/`, [content tool instructions](../games/pocket_mayhem/tools/content/README.md), [quality ledger](../games/pocket_mayhem/tools/content/QUALITY_LEDGER.md). |
+| Game controls and rendering | `games/pocket_mayhem/lib/ui/`; read the actual-font, gesture and framing regressions before changing layouts. |
+| Save and device services | `games/pocket_mayhem/lib/services/`; `game_store.dart` and `game_progress.dart` own migration, persistence and recovery. |
+| Ads/consent/purchases | `games/pocket_mayhem/lib/services/monetization/`, [monetization runbook](../games/pocket_mayhem/docs/MONETIZATION_AND_RELEASE.md). |
+| Play review, submission or a later update | [Console handoff](../games/pocket_mayhem/docs/PLAY_CONSOLE_HANDOFF.md), [release evidence](../games/pocket_mayhem/docs/RELEASE_ACCEPTANCE.md), [store assets/copy](../games/pocket_mayhem/docs/store/README.md). |
+| Studio copy, policies, download link or Hosting | [Website README](../apps/website/README.md); edit `src/` and `public/`, not generated `dist/`. |
+| Real Android purchase verification | [Service README](../services/purchase_verifier/README.md); `src/core.mjs`, `google-play.mjs`, `firestore-store.mjs`, `index.mjs`. |
+| Historical design and visual provenance | [Decision record](DECISIONS.md), [game design](../games/pocket_mayhem/docs/GAME_DESIGN.md), [art direction](../games/pocket_mayhem/docs/ART_DIRECTION.md), [capture provenance](../games/pocket_mayhem/docs/media/PROVENANCE.md). |
+
+## Development and validation
+
+Start with `git status --short` and preserve existing work. Components own their
+dependencies and lockfiles; there is no root npm application. The current game
+toolchain is Flutter **3.41.4**, Dart **3.11.1** and Android JDK **17**. The website
+needs Node 20+ and no npm packages; the service targets Node 22.
+
+For game changes, from `games/pocket_mayhem`:
+
+```sh
+flutter pub get
+flutter analyze
+flutter test
+python3 tools/test_release_config.py
+# Optional local browser preview:
+flutter run -d web-server --web-hostname 127.0.0.1 --web-port 8765
+```
+
+Android helpers are `bash tools/build_android.sh` for debug and
+`bash tools/build_release.sh ad-free` for a deliberately needed signed ad-free
+candidate. **Do not use mode `production` for the ad-free launch**: that mode is
+the future monetized configuration. Preview, ad-free, ad-test, billing-test and
+production outputs are isolated under their own `build/releases/<mode>/` folders.
+Read the game instructions before building; a build overwrites that mode's local
+artifact paths. The helper selects JDK 17 without changing global Flutter/Java
+configuration. `POCKET_MAYHEM_JAVA_HOME` can supply its location.
+
+The existing upload key is privately held at
+`~/.mellowtock/signing/pocket-mayhem-upload.jks`, with ignored
+`android/key.properties`. Never commit, print or replace it. On another machine,
+restore the owner's established signing configuration securely; the helper's
+initial key-generation hint is not permission to create a replacement signing
+identity for this app.
+
+For website implementation changes, from `apps/website`:
+
+```sh
+npm run build
+npm run check
+npm run preview
+```
+
+Inspect the browser result and follow the website README for visual captures.
+`npm run deploy` builds/checks and deploys **Hosting only** to `mellowtock` when
+website publication is in scope. It does not deploy the purchase service. Verify
+public routes after deployment. Do not deploy merely to update handoff markdown.
+
+For backend changes, follow its README for Node checks and Firestore emulator
+tests. Do not substitute the real project for its `demo-purchase-verifier` test
+project. Read existing cloud state and resolve missing cost/setup decisions
+before provisioning the deferred service; do not overwrite unrelated Firestore
+rules or use broad Play account administration just to verify one product.
+
+The [GitHub Actions workflow](../.github/workflows/verify.yml) is configured for
+pushes to `main` and pull requests. It runs game analysis/tests/config checks/web
+build, website build/check and service syntax/unit checks. It does **not** sign
+Android artifacts, run native or Firestore-emulator acceptance, verify purchases,
+deploy Firebase or publish to Play. Inspect a run before calling CI green.
+
+Use only the dedicated `PocketMayhem_API34` or `PocketMayhem_API36_16K` AVDs for
+destructive game smoke tests. Recheck actual serial and AVD name before data
+clears/install/reset commands; prior device inventories are not current facts.
+Do not touch unrelated running emulators, apps or user data. Report substantial
+SDK/browser downloads or resource demands before starting them.
+
+## Next steps by situation
+
+| Situation | Continue with |
+| --- | --- |
+| Review still pending | Preserve build 5 and current declarations. Check owner-provided status or authenticated Publishing overview when asked; there is no scheduled monitor. Address a specific Google request if one arrives. |
+| Approved and publicly available | Verify the actual Play listing/title/publisher/package and install from Play on a physical phone. Check core flow, persistence, no ads/purchase controls and accessible policies. Then add the verified Play link to the website, deploy Hosting, and update status/docs. |
+| Review requests a correction | Record Google's exact issue and affected artifact. Determine whether it needs a Console/copy fix or code change. If rebuilding, use code 6+, retain the package/signing/save compatibility, and update exact release evidence. |
+| Gameplay bug or feedback | Reproduce with puzzle ID, steps, device/build and expected/observed result. Add meaningful regression coverage, fix, run affected checks, and preserve the submitted candidate separately. |
+| Monetized update requested | Complete AdMob/consent/family-policy setup and native tests; verify actual Blaze/cloud/Play product setup; deploy and validate the verifier; complete real purchase/refund/restore cases; update policies and store answers before enabling flags. |
+| A second game is requested | Create `games/<slug>/` with its own instructions, dependencies, assets and release identity. Add it to the root catalog and studio site when appropriate; do not duplicate Pocket Mayhem's package, product or ad unit blindly. |
+| iOS requested | Treat it as its own native/store validation project. Existing Flutter source does not establish iOS readiness or cross-store ownership transfer. |
+
+The older two apps and the newer account's Pocket Mayhem draft are outside current
+work. Keep them unchanged unless the owner gives a new instruction. If a future
+account-level notice appears, report it with evidence instead of assuming an old
+per-app warning blocks this release.
+
+## Keeping this handoff useful
+
+When state changes, update this dated snapshot and the relevant detailed record,
+then align root/game/website README claims. Keep exact hashes in the release
+record, implementation detail in component docs and durable rationale in
+[DECISIONS.md](DECISIONS.md). Record test commands, results and build scope without
+presenting old checks as newly run. Retain historical evidence with clear dates.
+Commit and push authorized work; never include keys, tokens, receipts or private
+Console screenshots. Public source does not grant permission to invent a license.

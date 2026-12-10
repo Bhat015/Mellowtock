@@ -221,11 +221,16 @@ The repository tests cover policy thresholds/persistence, response validation, h
 
 Already confirmed: the older 2020/2021 Play account is restored and account
 Policy status is clear. The new source package is `com.mellowtock.games.pocketmayhem`,
-version `1.0.0+5`; first Play upload must confirm package availability. The newer
+version `1.0.0+5`. The owner's 10 December 2026 screenshot shows Production
+5 (1.0.0) **In review**, confirming accepted upload of this package. The newer
 account's draft and older apps stay untouched. AdMob IDs/payments, disabled
 high-engagement ads, a saved consent draft, family audience and live policy pages
-are confirmed. First-release inputs are the fresh app listing, declarations,
-Play upload and physical-phone acceptance. Merchant/product configuration,
+are confirmed. Public approval, physical-phone/Play-installed acceptance and
+internal-track execution are not yet evidenced; exact countries and submitted
+declaration answers are not exposed by the screenshot. Follow the existing review
+in [the current handoff](PLAY_CONSOLE_HANDOFF.md); do not repeat app creation or
+upload code 5 again without need. A changed upload must use code 6 or higher.
+Merchant/product configuration,
 privacy messaging, Blaze/backend deployment, Play API permissions and actual
 commerce acceptance are deferred to the monetized update.
 
@@ -255,7 +260,9 @@ This gate verifies configuration, not the honesty or availability of an arbitrar
 
 [Release acceptance](RELEASE_ACCEPTANCE.md) records the account/package decision,
 family policy implementation, physical-device checks and test matrix. The release
-helper now supports `preview`, `ad-test`, `billing-test` and `production`.
+helper supports `ad-free`, `preview`, `ad-test`, `billing-test` and `production`.
+The submitted ad-free release disables ads and purchases; the helper's mode named
+`production` is the future monetized configuration, not the Play production track.
 Billing testing no longer requires enabling production ads. All build modes get
 source and merged-manifest checks, including package and prohibited permissions.
 Mode-labelled AAB/APK copies and hashes live in ignored `build/releases/<mode>/`.

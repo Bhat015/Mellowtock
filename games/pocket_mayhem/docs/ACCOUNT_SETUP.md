@@ -1,8 +1,10 @@
 # Pocket Mayhem — Account Setup
 
 Updated 10 December 2026: the owner's older personal Play account is restored,
-identity verified and account Policy status clear. Use that account for a fresh
-Pocket Mayhem app, package `com.mellowtock.games.pocketmayhem`, launch version `1.0.0+5`.
+identity verified and account Policy status clear. The owner's later screenshot
+shows the fresh Pocket Mayhem app, package `com.mellowtock.games.pocketmayhem`,
+Production **5 (1.0.0) — In review**. Upload acceptance is confirmed; public
+approval/availability and physical-device testing are not.
 The newer account's existing draft and the older apps remain untouched. AdMob
 payments are complete, high-engagement ads are off and a consent draft is saved.
 The Firebase website is live. The owner chose an ad-free first release for ages
@@ -64,9 +66,14 @@ New accounts must now declare trader status during creation. Personal account ty
 
 A **personal** account created after 13 November 2023 currently needs **12 testers continuously opted in for 14 days** in a closed test before applying for production access. Internal testing alone does not satisfy this gate; Google then assesses the production-access application. This specific gate does not apply to the restored 2020/2021 account selected here. [Official testing requirements](https://support.google.com/googleplay/android-developer/answer/14151465?hl=en).
 
-The Play account is verified; app creation is the next Console step. Use permanent package `com.mellowtock.games.pocketmayhem`, launch version `1.0.0+5`. Signed Android AAB/APK builds, actual gameplay captures and listing material are prepared. Confirm the display name, support email, countries and audience before upload, then complete the required declarations and testing. The old unpublished prototype used a different package and Android data sandbox.
+The Play account and app creation are complete, and Production release 5 is in
+review. Continue with [the current handoff](PLAY_CONSOLE_HANDOFF.md), not another
+registration or app creation. The screenshot shows 178 countries/regions, but
+does not expose their list or individual declaration answers. Preserve the +5
+artifacts; any changed later upload must use code 6 or higher. The old unpublished
+prototype used a different package and Android data sandbox.
 
-## One-time Remove Ads
+## Later update: one-time Remove Ads
 
 For this India-based individual, merchant payments are a separate setup step from developer registration. Google provides an Individual BillDesk route for people without a registered business. New India merchants must complete BillDesk KYC before selling paid apps or in-app purchases outside India. Begin from the verification banner in Play Console's payments area. Resolve applicable tax details during merchant setup; personal account status does not establish a tax exemption. [India merchant guidance](https://support.google.com/paymentscenter/answer/7421525?hl=en).
 
@@ -74,7 +81,11 @@ After app/payment setup, open **Monetize with Play → Products → One-time pro
 
 The verifier must check this exact product and package against Google. Product creation alone does not make billing ready. See [Monetization and release](MONETIZATION_AND_RELEASE.md) for the server contract and tests.
 
-## AdMob
+## Later update: AdMob
+
+The account, Android app and interstitial already exist; their public IDs are in
+the pending configuration. These steps are a setup reference, not instructions
+to create duplicates or enable ads in the first release.
 
 1. Open [AdMob](https://admob.google.com/) using the intended publisher account. Follow Google's existing-account instructions if the owner already uses AdSense or another publisher product.
 2. Complete country, identity/contact, and payment-profile setup. Choose the country accurately; Google says it cannot later be changed. [Official signup](https://support.google.com/admob/answer/7356219?hl=en).
@@ -88,7 +99,7 @@ Use official test ads during development. Production ads stay off until accounts
 
 | Item | Needed configuration or decision |
 | --- | --- |
-| Play | Verified personal account; create the app with `com.mellowtock.games.pocketmayhem`. |
+| Play | Restored personal account; `com.mellowtock.games.pocketmayhem` Production 5 is In review. |
 | Remove Ads | Create `pocket_mayhem_remove_ads`; configure regional prices and availability. |
 | AdMob | IDs are recorded in `config/android.pending.json`; publish consent and complete app readiness checks. |
 | Public destinations | Approved support email and live `https://mellowtock.web.app` pages; use them in the app listing. |
@@ -99,8 +110,19 @@ Complete sign-in, verification, payment details, and agreements in Google's inte
 
 No Firebase project or paid plan is needed to play. Verifier hosting is a later concrete setup step. iOS enrollment can follow Android evidence and the decision to launch there.
 
-## Order of work
+## Current and deferred work
 
-Create the Play app/testing track → configure the one-time product and applicable merchant setup → deploy and authorize the implemented verifier → publish consent and finish AdMob readiness → run native ad/purchase tests → validate the commercial release configuration → complete required testing and store review.
+Now: monitor the existing production review, address concrete Console findings,
+and retain real-phone/Play-installed quality checks. No public approval or
+physical-phone acceptance is claimed. The screenshot does not prove an internal
+track was exercised. No monetization setup is needed for this release.
 
-The owner subsequently authorized full development before further Play app setup. That software milestone is complete and locally verified; the remaining work above is store, service and device acceptance. Play account verification and AdMob payments are confirmed complete. App/product creation, commercial deployment and custom-domain purchase are not claimed as complete.
+Later monetized update: configure the one-time product and merchant setup → deploy
+and authorize the verifier → publish applicable messaging and finish AdMob
+readiness → run native ad/licensed-purchase tests → update disclosures and validate
+a higher-code commercial build before submitting it.
+
+Software development and local verification are complete for the current scope.
+Play account verification, app creation/upload and AdMob payments are confirmed.
+Product creation, commercial backend deployment and custom-domain purchase are
+not claimed as complete.

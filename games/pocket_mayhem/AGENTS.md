@@ -12,6 +12,11 @@ lib/game/levels.dart and generated_content.dart, with authoring sources and the
 per-board QUALITY_LEDGER.md under tools/content/. The original design briefs are
 historical intent; they are not a second runtime registry.
 
+For a new session, also read ../../docs/PROJECT_HANDOFF.md and the current
+docs/RELEASE_ACCEPTANCE.md record. docs/ARCHITECTURE.md maps code and required
+checks by task; docs/PLAY_CONSOLE_HANDOFF.md separates current Console actions
+from the historical setup checklist. Do not restart completed account/app setup.
+
 ## Current software
 
 - 144 campaign levels in six worlds, 30 separate daily levels, 60 Craft and 51 Remix
@@ -36,8 +41,11 @@ build_release.sh use local JDK 17; release packaging uses the private upload key
 Signing material is under ~/.mellowtock/signing and ignored android/key.properties;
 never commit it or print passwords. The current package remains
 com.mellowtock.games.pocketmayhem, version 1.0.0+5, for a fresh app on the
-restored older account. Play must confirm availability on first upload; consult
-docs/RELEASE_ACCEPTANCE.md for the artifact and acceptance record. The old unpublished prototype package
+restored older account. Play accepted this package and Production release 5
+(1.0.0) is In review in the owner's 10 December 2026 screenshot, supplied after
+commit 3065c6e. Do not rebuild or re-upload version code 5 without a concrete
+need; any changed upload must use code 6 or higher. Preserve the submitted
+artifacts and hashes in docs/RELEASE_ACCEPTANCE.md. The old unpublished prototype package
 has its own Android sandbox; it cannot automatically share data with the new one.
 
 The native smoke tool may clear data only on the dedicated PocketMayhem_API34
@@ -50,9 +58,14 @@ The owner's 2020/2021 Play account is restored and account Policy status is clea
 The chosen route is a fresh app/package there, not a transfer. The newer account's
 com.mellowtock.pocketmayhem draft remains untouched. Do not repair, delete or
 unpublish the two older apps: the owner declined that work.
+The same user-supplied screenshot shows 178 countries/regions, 0 installs and
+a temporary package-based unreviewed app name. It establishes accepted upload
+and production review, not public approval, an internal-track run, physical-phone
+testing, the exact country list or the submitted declaration answers. Record new
+Console evidence before changing that status; do not claim the game is live yet.
 AdMob payments are complete, high-engagement ads are off and the consent message
-is a draft. Product activation, final publisher configuration and real store
-testing remain external tasks.
+is a draft. Product activation, commercial publisher configuration and real
+purchase/ad testing remain deferred external tasks, not first-release blockers.
 
 The owner confirmed ages 6 and up as the intended audience, including children
 and families. Future advertising builds give every selected age band child
@@ -80,10 +93,11 @@ Preserve the first 10-completion / 10-active-minute protection, 4-new-win/5-acti
 spacing, 2/session and 4 per rolling 24 hours limits, consent/foreground/readiness gates and
 suppression while ownership is unresolved. Retries remain immediate and free.
 
-The signed +5 ad-free candidate passes gameplay/persistence and launch UI checks
+The signed +5 ad-free release submitted for review passes gameplay/persistence and launch UI checks
 on API 36 with 16 KiB pages. The exact-build data review supports no required
 off-device data collection/sharing in this mode; see docs/AD_FREE_DATA_REVIEW.md. The earlier +3 official-sample SDK probe passes UMP/ad load/show/
 dismiss there; production and current-package real billing still need acceptance.
-Complete physical-device, live billing/refunds/consent/ad and store review checks
-before calling the commercial release ready. iOS still needs
-its native validation, store setup and Apple receipt verification.
+Physical-device and Play-installed gameplay acceptance are not yet evidenced;
+Google's production review is in progress. Live billing/refunds/consent/ad checks
+belong to a later monetized update. iOS still needs native validation, store setup
+and Apple receipt verification; its scaffold retains com.mellowtock.pocketmayhem.

@@ -1,7 +1,10 @@
 # Pocket Mayhem purchase verification
 
 Firebase Functions v2 service for the Android one-time **Remove Ads** purchase.
-The first store release is intentionally ad-free, with purchases disabled.
+The first store release, **Pocket Mayhem 1.0.0+5**, is intentionally ad-free,
+with purchases disabled. The owner's Play Console screenshot dated 10 December
+2026 shows its production submission **In review**; this is not approval or
+confirmation that the game is publicly available.
 **Cloud deployment and commerce setup are deferred to a later monetized update**;
 this service is not required to release or play the initial game.
 
@@ -10,14 +13,18 @@ Play API access, or tested against a real store purchase.** Sales must remain
 disabled until those release checks pass. No cloud API or billed resource was
 enabled while implementing this service.
 
+Read [AGENTS.md](AGENTS.md) for the source map and successor instructions,
+and [ACCEPTANCE.md](ACCEPTANCE.md) before any future store-payment exercise.
+
 The core game remains offline. This service has no player accounts, game saves,
 advertising endpoint or Apple receipt support.
 
-## Fixed identities and client contract
+## Fixed identities
 
 | Setting | Value |
 | --- | --- |
 | Google Cloud / Firebase project | `mellowtock` |
+| Public project number | `606932787459` |
 | Android package allowlist | `com.mellowtock.games.pocketmayhem` |
 | Product allowlist | `pocket_mayhem_remove_ads` |
 | Entitlement | `remove_ads` |
@@ -26,13 +33,36 @@ advertising endpoint or Apple receipt support.
 | Runtime identity to provision | `purchase-verifier@mellowtock.iam.gserviceaccount.com` |
 | RTDN topic to provision | `projects/mellowtock/topics/pocket-mayhem-play-purchases` |
 
-The owner has confirmed restoration of the older Play developer account and
-chosen a fresh app there using this package, starting with client version
-`1.0.0+5`. This is the local configuration, not a guarantee of package
-availability: the first accepted Play upload must confirm it. The previous
-draft on the new account is a separate app. Its events and purchase tokens are
-not accepted as this app's entitlements. This service was never deployed for
+The owner has restored the older Play developer account and submitted the fresh
+app there using this package and client version `1.0.0+5`. The reported accepted
+upload and production review supersede the earlier package-availability check;
+they do not establish billing-product activation or purchase acceptance. The
+previous `com.mellowtock.pocketmayhem` draft on the newer account remains a
+separate app. Its events and purchase tokens are not accepted as this app's
+entitlements. This service was never deployed for
 the draft, so no production purchase-ledger migration is being performed.
+
+## Cloud readiness at handoff
+
+The last discovery was read-only and stopped when the owner chose the ad-free
+launch. The owner said Blaze was being enabled; completion was not verified.
+
+| Item | Known state |
+| --- | --- |
+| Existing Firebase project | The authenticated Firebase CLI listed `mellowtock` as active with the project number above. |
+| Google Cloud CLI access | Its active identity differed from the Firebase identity with project access. Billing and enabled-API reads were permission denied. |
+| Billing, Firestore database/location, enabled APIs | Unverified; do not treat denied metadata reads as evidence that resources are absent. |
+| Dedicated service account, RTDN topic, deployed functions | Not created or deployed by this work; their project-wide existence was not verified. |
+| Purchase-service deployment and Play API grant | Not performed; there is no accepted live verifier endpoint or live purchase evidence. |
+| Cloud changes | No APIs enabled, resources created, IAM changed or backend deployed during this work. |
+
+Do not switch CLI accounts, create resources or run deployment commands merely
+because the repository contains a runbook. The current launch does not use this
+service. Resume cloud setup when the owner requests the monetized update and
+settles its billing and database choices; preserve any authorization already
+given for that resumed work.
+
+## Client contract
 
 The client posts JSON to the deployed `verifyPurchase` HTTPS URL. Copy the
 actual URL reported by deployment into the game's `PURCHASE_VERIFICATION_URL`;
@@ -68,6 +98,26 @@ Only `valid` grants ownership. Retryable responses may include
 as unavailable and can retry through restore or subsequent store events.
 HTTP failures must also grant nothing. This service never returns receipt
 contents, transaction IDs, Google error bodies or token hashes to the client.
+
+## Server configuration
+
+Copy `.env.example` to ignored `.env.mellowtock` only when preparing that later
+deployment. Firebase parameters are read by `src/index.mjs`:
+
+| Parameter | Default / purpose |
+| --- | --- |
+| `PURCHASE_SERVICE_ENABLED` | `false`; gates HTTP verification, notification processing and reconciliation. It is not a billing shutdown. |
+| `PURCHASE_ALLOW_TEST` | `false`; use `true` only for controlled license-test acceptance, then return to `false` before real sales. |
+| `PURCHASE_REQUIRE_APP_CHECK` | `false`; the current client does not send App Check tokens. Enabling this now would reject its purchases. |
+| `PURCHASE_SERVICE_ACCOUNT` | Dedicated runtime identity from the table above; grant minimum access before deployment. |
+| `PURCHASE_RATE_LIMIT_SALT` | Secret Manager secret, bound only to the HTTPS function; never put its value in an environment file. |
+
+Project, package, product, region, service-account email and the eventual HTTPS
+endpoint are public configuration, not credentials. Purchase tokens/receipts,
+private order or tester information, the rate-limit salt and any credentials
+are private. Do not put private values in Git, URLs, logs, screenshots or the
+Flutter build. Production authentication uses Application Default Credentials;
+no service-account key download is required.
 
 ## Verification and recovery
 
@@ -149,7 +199,7 @@ access. The Admin SDK bypasses rules, so restrict runtime IAM and operator
 access. Do not grant the app access to this ledger. Do not export receipts in
 support logs. Code logs only enumerated event names and aggregate counters;
 Cloud Run, Firebase, Pub/Sub and Google API infrastructure can separately handle
-request metadata. The studio/preview policy must be updated before deployment
+request metadata. The current ad-free app's policy must be updated before deployment
 and sales to describe actual purchase verification, token storage, providers,
 retention, security and privacy-request handling.
 
@@ -175,6 +225,13 @@ reads/writes. Firebase CLI and a compatible Java runtime are needed for
 the emulator; the current development machine already has the emulator JAR.
 No store credentials or real purchase tokens are needed for these tests.
 
+Recorded verification from the implementation/package-migration work: syntax
+checks passed, **26 unit/adapter/probe tests passed**, and **4 Firestore emulator
+tests passed**. These are historical results, not new runs for this handoff and
+not cloud or store acceptance. The verified local toolchain used Node 22 and
+JDK 17; select them for the shell without changing global defaults. Rerun the
+relevant checks after future code or dependency changes.
+
 Unit/adapter tests cover pending, wrong product, quantity, consumed/rental/test
 purchases, refund, duplicate restore, concurrent requests, stale leases,
 acknowledgement retry, lost responses, storage failure and log redaction.
@@ -199,11 +256,13 @@ free operation.
 
 Required external setup:
 
-1. In the restored Play account, create the fresh app and upload the matching
-   `com.mellowtock.games.pocketmayhem` AAB. Confirm Play accepts that package.
-   Complete the payments profile for this account and publish a build containing
-   the billing library to an internal track to enable product setup. The app's
-   purchase UI can remain disabled during this initial upload.
+1. Use the existing fresh Pocket Mayhem app in the restored Play account,
+   package `com.mellowtock.games.pocketmayhem`; its ad-free +5 production
+   submission is already in review. Do not create another app or touch the
+   previous draft/older unrelated apps. Verify the payments profile for this
+   account and prepare the later billing-test release with a higher version
+   code on an internal track. Billing-product readiness remains unverified;
+   the app's purchase UI stays disabled until the verifier is ready.
    [Official billing setup](https://developer.android.com/google/play/billing/getting-ready)
    In **Monetize with Play > Products > One-time products**, create
    `pocket_mayhem_remove_ads` and a single **Buy** purchase option (suggested ID

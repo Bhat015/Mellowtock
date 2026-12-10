@@ -10,6 +10,15 @@ Games for a few spare minutes, a clever idea, and one more try.
 
 </div>
 
+**Continuing the project? Start with the [project handoff](docs/PROJECT_HANDOFF.md)
+and [agent instructions](AGENTS.md).** They document completed work, current release
+evidence, where to make changes, and what remains. The [decision record](docs/DECISIONS.md)
+explains the choices and links the development milestones.
+
+**10 December 2026:** Pocket Mayhem **1.0.0, build 5 is in Production review** on
+Google Play, configured for 178 countries/regions. The first release is ad-free
+with no in-app purchases. Approval and public availability are not yet confirmed.
+
 ## Meet Pocket Mayhem
 
 A biscuit. A few clever changes. An unnecessarily brilliant machine.
@@ -45,8 +54,8 @@ The game includes six worlds, ramps, springs, fans, bounce pads, conveyor belts,
 lettered switches and timed shutters. Optional authored mastery routes, nine
 earned biscuit styles, a seven-day daily archive and local saves give players
 reasons to return. The daily collection rotates; it is not infinite generated
-content. Android release artifacts are built locally, with advertising and sales
-gated until the Play product and verification service are configured. iOS has a
+content. The ad-free Android release has been built, checked and submitted.
+Advertising and purchases are deferred to a later update. iOS has a
 scaffold but remains a later native-validation and release step. There is no
 public app-store release yet.
 
@@ -85,7 +94,9 @@ For Android builds, device setup, and verification commands, see the [game READM
 
 ```text
 Mellowtock/
+├── AGENTS.md
 ├── README.md
+├── docs/               # Project handoff and durable decision history
 ├── apps/
 │   └── website/        # Static studio, game, support and policy pages
 │       ├── src/        # HTML templates, shared metadata and policy content
@@ -111,6 +122,8 @@ the first game in this monorepo.
 
 | Explore | What you will find |
 | --- | --- |
+| [Project handoff](docs/PROJECT_HANDOFF.md) | Current state, evidence boundaries, resource identities, code map and next steps for another agent. |
+| [Decision record](docs/DECISIONS.md) | Product, technical and publishing decisions, including the ad-free first release and restored account route. |
 | [Studio website](apps/website/README.md) | Static-site development, asset provenance, policy scope and Firebase Hosting deployment. |
 | [Architecture](games/pocket_mayhem/docs/ARCHITECTURE.md) | The fixed-step physics kernel, rendering, local saves, and platform boundaries. |
 | [Game design](games/pocket_mayhem/docs/GAME_DESIGN.md) | The experience, visual direction, and product goals. |
@@ -120,15 +133,19 @@ the first game in this monorepo.
 
 ## Project status
 
-Pocket Mayhem's current source is **1.0.0+5** and passes **1,367 Flutter tests and
-17 Python configuration tests**. The purchase service passes **26 unit/adapter/probe
-tests and 4 Firestore emulator tests**, retained for the later monetized update.
+Pocket Mayhem's current source is **1.0.0+5**. The release work recorded **1,367
+passing Flutter tests and 17 Python configuration tests**. The purchase service
+recorded **26 passing unit/adapter/probe tests and 4 Firestore emulator tests**,
+retained for the later monetized update. These are recorded release checks, not
+new test runs made by the documentation update.
 The signed ad-free AAB/APK use `com.mellowtock.games.pocketmayhem`, target API 36,
 and pass signature, merged-manifest, ZIP and 16 KiB native-library alignment checks.
 Exact artifact and native acceptance evidence is in the
 [release record](games/pocket_mayhem/docs/RELEASE_ACCEPTANCE.md).
-Physical-device playtesting, Play delivery and Google review remain first-release
-steps; iOS validation and real commerce acceptance are separate later work.
+The exact APK also passed the documented API 36 / 16 KiB emulator acceptance.
+Physical-device playtesting, public Play delivery and Google's review outcome
+remain unconfirmed; iOS validation and real commerce acceptance are separate
+later work.
 
 Core gameplay needs no account or backend. The owner confirmed ages 6 and up, including
 children and families, as the intended audience. The ad-free launch hides
@@ -139,11 +156,13 @@ are no banner ads. The first public release is ad-free with no purchases.
 Occasional interstitials and a one-time Remove Ads purchase are planned for a
 later update; cloud purchase verification is deferred until then.
 
-The owner's older Play account is restored. The selected publishing route is a
-fresh app there using `com.mellowtock.games.pocketmayhem`; the previous draft on
-the newly created account remains separate. Package availability still needs
-confirmation through the first accepted Play upload. No public release or live
-purchase acceptance is claimed.
+The owner's older Play account is restored. The fresh app using
+`com.mellowtock.games.pocketmayhem` has been accepted for upload and submitted to
+Production review. The owner-provided screenshot on 10 December shows release 5
+**In review**, 178 countries/regions and 0 installs at that moment. The previous
+draft on the newly created account and two unrelated older apps remain untouched.
+No public release or live purchase acceptance is claimed. Preserve the submitted
+candidate; a necessary subsequent upload must use version code 6 or higher.
 
 ## Purchase verification
 

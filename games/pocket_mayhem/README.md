@@ -14,7 +14,7 @@ A cozy physics puzzle game from [MellowtockGames](../../README.md).
 
 Deliver a biscuit through a delightfully overcomplicated little machine. Move a few pieces, choose an angle, and press **Let it roll**. A missed shot is an invitation to experiment: tweak, undo, and try again immediately.
 
-**144 campaign puzzles across six worlds and a separate 30-puzzle daily collection are implemented.** This is an Android-first Flutter project with a browser preview; iOS has a scaffold but has not been built or tested. There is no app-store release yet.
+**144 campaign puzzles across six worlds and a separate 30-puzzle daily collection are implemented.** This is an Android-first Flutter project with a browser preview; iOS has a scaffold but has not been built or tested. The ad-free Android release **1.0.0 (code 5) is in Google Play production review**, confirmed by the owner's 10 December 2026 screenshot. Public approval and availability are not yet confirmed.
 
 ## See it play
 
@@ -115,29 +115,35 @@ On macOS it can locate an installed JDK 17. Elsewhere, or to choose a specific i
 
 The helper creates ignored `android/local.properties` for a fresh clone. Set `ANDROID_HOME` if your Android SDK is outside its default macOS/Linux location. If `flutter` on `PATH` is a wrapper rather than the SDK executable, set `POCKET_MAYHEM_FLUTTER_ROOT` to the SDK directory. Python 3 is required by the helper.
 
-For the signed first-release candidate, with no ads or purchases (AAB and APK):
+For future signed ad-free builds (AAB and APK), preserve the already submitted
++5 artifacts and increment the version code to at least 6 before a changed upload:
 
 ```sh
-# Once per developer setup; never overwrite an existing upload key.
-python3 tools/create_upload_key.py
+# Requires the established private upload key and ignored android/key.properties.
 bash tools/build_release.sh ad-free
 ```
 
 The current development machine already has its private upload key under
 `~/.mellowtock/signing/`; back it up securely. `android/key.properties` is ignored.
+On another machine, restore that existing signing configuration securely. Do not
+run `create_upload_key.py` to replace the submitted app's signing identity; it is
+an initial-setup utility, not a per-developer onboarding step.
 Release signing never falls back to the Android development key. Use the named
 copies and hash records under `build/releases/ad-free/`, `preview/` or `ad-test/`;
 generic `build/app/outputs/` files are overwritten by the next build mode.
 These are local files, not hosted GitHub downloads. The current
-package is **`com.mellowtock.games.pocketmayhem`**, version **1.0.0+5**, for a
-fresh app on the restored older developer account. Play confirms availability
-when the first bundle is accepted. The newer account's draft remains unchanged.
+package is **`com.mellowtock.games.pocketmayhem`**, version **1.0.0+5**, on the
+restored older developer account. Play has accepted the upload and its Production
+release is **In review**. The newer account's draft remains unchanged.
 [Release acceptance](docs/RELEASE_ACCEPTANCE.md) records that decision and the
 separate ad-free, preview, official-test-ad, billing-test and monetized production
 build modes. `ad-free` and `preview` share `config/android.pending.json`; both
 reject enabled ad flags or a purchase-verifier endpoint. The first-release files
 are `build/releases/ad-free/pocket-mayhem-ad-free.aab` and the matching `.apk`.
 The adjacent manifest records the actual build time, identity and hashes.
+Preserve these submitted artifacts. Do not rebuild or re-upload code 5 without
+a concrete need; a changed upload must use **version code 6 or higher**. The
+commands above are reproducibility instructions, not an outstanding upload task.
 
 The release helper synchronizes the version, uses JDK 17, builds both artifacts,
 and checks signatures, APK ZIP alignment and 64-bit native-library alignment.
@@ -201,7 +207,10 @@ Core gameplay and the ad-free release need no Firebase project or server. Future
 
 | Guide | Contents |
 | --- | --- |
+| [Project handoff](../../docs/PROJECT_HANDOFF.md) | Cross-repository continuation context, owner decisions and open work. |
 | [Implementation status](docs/IMPLEMENTATION_STATUS.md) | Shipped inventory, verification evidence, and external release work. |
+| [Release acceptance](docs/RELEASE_ACCEPTANCE.md) | Canonical artifact hashes, submitted production status and evidence limits. |
+| [Play Console handoff](docs/PLAY_CONSOLE_HANDOFF.md) | What to do while review is pending and the retained setup reference. |
 | [Architecture](docs/ARCHITECTURE.md) | Simulation, rendering, persistence, platform services, and engine limits. |
 | [Game design](docs/GAME_DESIGN.md) | The experience, controls, accessibility, progression, and acceptance gates. |
 | [Content plan](docs/CONTENT_PLAN.md) | Original editorial direction and the implemented content decision. |

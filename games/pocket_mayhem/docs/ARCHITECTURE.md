@@ -1,6 +1,10 @@
 # Pocket Mayhem — Architecture
 
-Snapshot: 9 December 2026. The game contains 144 campaign puzzles, 30 separate daily remixes and validated optional mastery. See IMPLEMENTATION_STATUS.md for evidence and external release gates.
+Architecture reconciled 10 December 2026. The game contains 144 campaign puzzles,
+30 separate daily remixes and validated optional mastery. The ad-free +5 Android
+release is in production review. See [Implementation status](IMPLEMENTATION_STATUS.md)
+for current evidence and [release acceptance](RELEASE_ACCEPTANCE.md) for the
+canonical artifact record; local tests and accepted upload are not public approval.
 
 ## Current implementation
 
@@ -19,16 +23,18 @@ The kernel is deliberately narrow: one moving circular biscuit interacting with 
 | `lib/game/levels.dart` | Registry for 144 campaign and 30 daily boards, combining preserved workshop records and explicit compiled content. |
 | `lib/game/simulation.dart` | Fixed-step motion, collisions, forces, goals, failures. |
 | `lib/game/game.dart` | Exports and solution-based hints. |
-| `lib/ui/home_screen.dart` | Continue, grid, daily entry, settings, purchase/restore controls. |
+| `lib/ui/home_screen.dart` | Continue, worlds/daily entry, settings and gated future purchase/restore controls; monetization/age controls are hidden in ad-free mode. |
 | `lib/ui/game_screen.dart` | Input, planning, ticker, pause/retry/results, save integration. |
 | `lib/ui/contraption_painter.dart` | Scene, mechanisms, biscuit, bowl, mascot, effects. |
 | `lib/ui/theme.dart` | Shared colors, fonts, panels, widget styling. |
 | `lib/services/game_store.dart`, `game_progress.dart` | Versioned progress/mastery, world unlocks, drafts, daily archive/history, cosmetics, settings and failed-save recovery. |
 | `lib/services/sound_service.dart` | Independent effects/music playback and lifecycle control. |
 | `lib/services/monetization/` | Ad policy, SDK lifecycle, store events, verifier client, configuration. |
-| `tools/check_release_config.py` | Production configuration/native-artifact validation. |
+| `tools/check_release_config.py` | Configuration/native-artifact validation for ad-free, preview, ad-test, billing-test and future monetized production modes. |
 | `tools/build_android.sh`, `build_release.sh` | Debug and privately signed release builds using local JDK 17. |
 | `../../services/purchase_verifier/` | Locally implemented Firebase Functions/Firestore service for Android purchase verification, acknowledgement and refunds. |
+| `tools/content/` | Authored candidates, compiler, validation and per-board quality ledger; preserve stable IDs and legacy solutions. |
+| `tools/android_smoke.py`, `tools/browser/` | Native emulator and actual browser-control checks/captures, with per-build evidence directories. |
 | `test/game/`, `test/monetization/`, `test/ui/`, `test/services/` | Separate behavioral verification. |
 
 ## Runtime flow
@@ -124,14 +130,32 @@ See [Monetization and release](MONETIZATION_AND_RELEASE.md) for policy, restorat
 
 ## Builds and evidence
 
-- Android targets API 36, minSdk 24. The dedicated API 34 emulator passed launch, tutorial win, next, failure, retry, and saved progress using the signed release preview; commercial configuration remains disabled.
-- Signed AAB/APK builds use permanent package `com.mellowtock.games.pocketmayhem`, version `1.0.0+5`, and the private upload key. `tools/build_release.sh` requires local signing configuration; there is no debug-key fallback. Commerce stays disabled in the current signed preview.
+- Android targets API 36, minSdk 24. The exact signed +5 ad-free APK passed seven
+  native gameplay/persistence checks on `PocketMayhem_API36_16K`, with API 36,
+  16,384-byte pages, matching installed APK hash and empty crash buffer. The
+  earlier API 34 and +3/+4 evidence is historical and retained separately.
+- Signed AAB/APK builds use package `com.mellowtock.games.pocketmayhem`, version
+  `1.0.0+5`, and the private upload key. `tools/build_release.sh` requires local
+  signing configuration; there is no debug-key fallback. Ads and purchases are
+  disabled in the submitted `ad-free` build. Its Play Production track is distinct
+  from the helper's future monetized mode named `production`.
+- The owner's 10 December screenshot confirms Production 5 is In review. Preserve
+  those submitted artifacts and use code 6 or higher for a changed upload; do not
+  rebuild/re-upload code 5 merely to resume development.
 - The debug helper selects local JDK 17 without changing globally configured Java 25.
 - Optimized browser smoke passed with zero JavaScript errors. Native and browser screenshots were inspected.
-- Physical Android devices, an API 36 runtime, real billing/consent, and iOS remain untested. The iOS scaffold exists, but no successful iOS build is claimed.
+- Physical Android/Play-installed gameplay acceptance and live billing/consent
+  acceptance remain unevidenced; future commerce is not a first-release blocker.
+  The iOS scaffold retains `com.mellowtock.pocketmayhem`; no successful iOS native
+  build or device validation is claimed.
 - Configuration validation checks values/artifact consistency, not backend security or store approval.
 
-Frozen source baseline on 9 December 2026: **1,308 Flutter tests passed (1,221 physics/content, 47 persistence/progression, 23 UI/gestures and 17 monetization)**, plus **5 Python configuration tests**. The backend has **19 unit/adapter and 3 Firestore emulator tests**. `flutter analyze` reports no issues. These checks do not substitute for the physical-device and real-store acceptance listed in [Implementation status](IMPLEMENTATION_STATUS.md).
+Historical frozen source baseline on 9 December 2026: **1,308 Flutter tests passed
+(1,221 physics/content, 47 persistence/progression, 23 UI/gestures and 17
+monetization)**, plus **5 Python configuration tests**, **19 backend unit/adapter
+and 3 Firestore emulator tests**, with analyzer clean. This is not the current
+suite count. [Implementation status](IMPLEMENTATION_STATUS.md) records the +5
+baseline and remaining physical-device/real-store evidence gaps.
 
 | Change | Required evidence |
 | --- | --- |

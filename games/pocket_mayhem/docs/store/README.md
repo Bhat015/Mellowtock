@@ -20,8 +20,11 @@ node tools/browser/create_store_assets.cjs
 This uses the existing local Playwright/Chromium installation and self-hosted
 fonts/art. No external image/font download occurs. Generated artwork provenance
 and font licences are documented in [Art direction](../ART_DIRECTION.md).
-The assets are prepared for later store setup; their presence does not mean the
-app or listing has been submitted or approved.
+These are the prepared +5 submission assets. Separately, the owner's 10 December
+2026 Console screenshot confirms Production 5 (1.0.0) is In review; public
+approval/availability is not confirmed. The screenshot does not verify the exact
+listing fields or which uploaded image slots were selected. See the
+[release record](../RELEASE_ACCEPTANCE.md).
 
 ## Reproduce the Android screenshots
 
@@ -51,10 +54,11 @@ and graphics are local submission assets, not evidence of Play acceptance.
 - `tester-invitation.txt`: message template; replace the explicit opt-in-link placeholder after the closed track is available. Nothing has been sent to testers.
 - `testing-feedback-template.csv`: empty issue log. Keep actual tester addresses and private reports outside the public repository.
 
-The copy describes the actual preview. It does not certify the target-audience,
-Advertising ID or Data safety declarations. The packaged native ad SDK and its
-permissions still require disclosure review before closed-track submission.
-Internal-only testing can start while that review and audience decisions finish.
+The testing copy remains a reference, not the submitted public listing or evidence
+that testers were invited. The owner confirmed ages 6 and up; the exact +5 native
+SDK/startup audit is recorded in [the data review](../AD_FREE_DATA_REVIEW.md).
+Prepared text does not prove the answers selected in Console. Internal-track and
+physical-phone execution remain unevidenced by the production-review screenshot.
 
 ## Ad-free first public release
 

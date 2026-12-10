@@ -6,14 +6,22 @@ is the restored 2020/2021 personal Play account: identity verification succeeded
 on 10 December 2026 and account Policy status reports no issues. Leave its older
 apps and the newer account's draft untouched. No app transfer is needed.
 
-## Release identity
+**Current evidence, 10 December 2026:** the owner's screenshot supplied after
+commit `3065c6e` shows **Production 5 (1.0.0) — In review**, the exact package
+below, **178 countries/regions**, **0 installs**, and a temporary package-based
+unreviewed name. App creation, accepted upload and production review are confirmed.
+Approval/public availability, an internal-test run, physical-device execution,
+the individual country list and submitted form answers are not established by it.
+See [release acceptance](RELEASE_ACCEPTANCE.md) for the canonical artifact record.
+
+## Release identity and intended listing
 
 | Field | Value |
 | --- | --- |
 | Developer display name | MellowtockGames |
 | App title | Pocket Mayhem |
 | Fresh Android package | `com.mellowtock.games.pocketmayhem` |
-| Launch build | `1.0.0+5`, signed `ad-free` mode |
+| Submitted launch build | `1.0.0+5`, signed `ad-free` mode; Production In review |
 | Default language | English (United States) |
 | Type / category | Game / Puzzle |
 | Price | Free; no ads or purchases in the first release |
@@ -23,14 +31,40 @@ apps and the newer account's draft untouched. No app transfer is needed.
 | Terms | https://mellowtock.web.app/terms |
 | Support | https://mellowtock.web.app/support |
 
-The package is implemented in Android and the future purchase verifier; Play
-Console must confirm its availability and accept the matching bundle. It is separate from the newer
+The package is implemented in Android and the future purchase verifier, and Play
+has accepted its Production release. It is separate from the newer
 account's `com.mellowtock.pocketmayhem` draft and does not inherit that app's
 purchases or Android local storage. Keep the existing private upload key. The
-verified publisher's legal name remains the individual owner's name; Mellowtock
-Games is the public brand.
+verified publisher's legal name remains the individual owner's name;
+MellowtockGames is the selected public brand. The intended app title remains
+Pocket Mayhem; the screenshot's temporary name does not replace that decision.
 
-## Do now in the restored account
+## Continue from the submitted release
+
+1. Monitor Publishing overview and Production for the existing release. Record
+   any review message, rejection, approval or public listing as new evidence;
+   do not claim the app is downloadable until that is observed.
+2. Preserve the submitted +5 artifacts, manifest and private upload key. Do not
+   recreate the app, switch packages or rebuild/re-upload code 5 merely to repeat
+   setup. If a correction needs a changed binary, use **code 6 or higher** and
+   validate that new build. Listing-only corrections do not themselves require
+   an app rebuild.
+3. Retain real-phone and Play-installed gameplay checks. Their execution and any
+   internal-track test are still unconfirmed. If setting up an internal track,
+   select the existing accepted artifact from Play's library where available;
+   keep track membership and actual installation evidence separate.
+4. When needed, inspect and record the exact country list and submitted App
+   content answers. The count of 178 does not identify individual regions, and
+   this guide's recommended answers are not proof of selections in Console.
+
+No AdMob, purchase-product or backend task blocks this ad-free submission.
+
+## Setup reference — not a list of unfinished tasks
+
+The following preserves the original setup guidance and intended declarations.
+The app and production release have now been created. The recommended internal
+testing route below is **not** a claim that internal testing happened. Do not
+repeat completed steps simply because they remain in this reference.
 
 1. **Change the public developer name.** Sign in as the account owner. Open
    Manage account → Account details → About you → Developer name, enter
@@ -53,9 +87,9 @@ Games is the public brand.
    `ganeshbhat051@gmail.com` for the contact email. Do not change or delete the
    newer account's draft.
    [Create-app instructions](https://support.google.com/googleplay/android-developer/answer/9859152?hl=en).
-4. **Upload to Internal testing first.** Open Test and release → Testing →
-   Internal testing → Create release. Use Google-managed Play App Signing and
-   upload `build/releases/ad-free/pocket-mayhem-ad-free.aab` from the game folder.
+4. **Internal testing, if needed for quality checks.** Open Test and release →
+   Testing → Internal testing → Create release. Select the already accepted
+   bundle from the library; do not upload a different binary with code 5.
    Confirm **com.mellowtock.games.pocketmayhem**, **version code 5**, and
    **version name 1.0.0**. Read and resolve actual upload errors. Use
    `docs/store/release-notes-launch.txt`, save and review the release, then roll
@@ -98,13 +132,11 @@ Games is the public brand.
      a generic Yes or No for unrelated questions.
    [App content](https://support.google.com/googleplay/android-developer/answer/9859455?hl=en),
    [Data safety scope](https://support.google.com/googleplay/android-developer/answer/10787469?hl=en).
-8. **Submit the ad-free production release.** After real-phone acceptance and
-   declarations are complete, open Test and release → Production, choose the
-   intended countries, and create a release. Promote/select the same tested
-   version-code-5 bundle from the library; do not try to re-upload a different
-   binary with the same code. Use the launch release notes, review the changes,
-   and send them for review in Publishing overview. Review any Console errors or
-   warnings. Google says managed publishing cannot be used for an app's first
+8. **Production submission is now recorded.** Version 5 (1.0.0) is In review;
+   monitor that existing submission instead of creating a duplicate release.
+   The prepared launch notes are in `docs/store/release-notes-launch.txt`.
+   Review any actual Console errors or warnings. Google says managed publishing
+   cannot be used for an app's first
    publication; expect approved first-release changes to publish automatically.
    Google still reviews the app, so an upload is not a promise of same-day
    publication. [Publishing controls](https://support.google.com/googleplay/android-developer/answer/9859654?hl=en).
@@ -117,7 +149,9 @@ any actual tasks shown in its Console, and retain normal release quality checks.
 
 ## Exact artifacts and validation
 
-Build from `games/pocket_mayhem` with:
+The submitted +5 build is already prepared; do not run a rebuild merely to resume
+this handoff. For a future changed version, bump its code to at least 6 and build
+from `games/pocket_mayhem` with:
 
 ```sh
 bash tools/build_release.sh ad-free
@@ -180,4 +214,4 @@ None of these steps blocks the ad-free first release:
 Keep the upload keystore, alias and passwords in a private backup outside Git.
 The current key is under `~/.mellowtock/signing/`; local `android/key.properties`
 is ignored. Never attach keys or receipts to a public issue or commit. Retain
-Google Play App Signing records after the first upload.
+Google Play App Signing records associated with the accepted upload.

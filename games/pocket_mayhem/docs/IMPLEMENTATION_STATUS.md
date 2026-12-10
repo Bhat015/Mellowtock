@@ -1,8 +1,11 @@
 # Pocket Mayhem — implementation status
 
-Development snapshot for **1.0.0+5**, the ad-free first-release candidate. The complete game content and
-Android software are implemented. Store configuration, physical-device acceptance,
-store testing and public release remain separate steps.
+Snapshot: **10 December 2026**, **1.0.0+5**, the ad-free first release submitted
+to Google Play. The owner's screenshot supplied after commit `3065c6e` shows
+Production **5 (1.0.0) — In review**, package `com.mellowtock.games.pocketmayhem`,
+178 countries/regions and 0 installs. Upload acceptance and current review are
+confirmed; public approval and availability are not. Physical-device and
+Play-installed testing are not established by this screenshot.
 
 ## Implemented game inventory
 
@@ -48,13 +51,11 @@ key is private and outside Git. Signature checks, APK ZIP alignment, and 16 KiB
 ELF LOAD alignment for all 12 packaged 64-bit native libraries pass for +5.
 The actual artifact's native configuration check also passes for the new package.
 The launch candidate has ads and sales disabled. It hides unused age/advertising
-and purchase controls; privacy/terms/support stay available. It is not yet
-approved by Google Play. Its `build/releases/ad-free/manifest.json` records:
-
-| Artifact | SHA-256 |
-| --- | --- |
-| `pocket-mayhem-ad-free.aab` | `377f567411ffe0c69bed5d8b07e5d7cd8be1d995d716b9ebb1ee94361fad55e4` |
-| `pocket-mayhem-ad-free.apk` | `697b86713237cf4447476a935c36d67a98ccc25e68775c58682b6c98ddd45a4d` |
+and purchase controls; privacy/terms/support stay available. It is in production
+review, not yet confirmed approved. [Release acceptance](RELEASE_ACCEPTANCE.md)
+is the canonical artifact-hash and Console-evidence record, corresponding to
+the local `build/releases/ad-free/manifest.json`. Preserve code 5 and its tested
+binaries; any changed upload must use code 6 or higher.
 
 The exact +5 ad-free APK passes seven native gameplay/persistence checks on the
 dedicated API 36 emulator, which reports 16,384-byte pages. These cover launch,
@@ -88,7 +89,8 @@ rating. It uses Google's sample configuration; it does not establish the
 publisher's production consent configuration or live ad readiness. The normal
 game's separate ad-test build acceptance is not claimed by that probe.
 
-The confirmed audience is ages 6 and up, including children and families. The age band is optional, coarse
+The confirmed audience is ages 6 and up, including children and families. In future
+advertising-enabled builds, the age band is optional, coarse
 and local; no birthday is requested or uploaded. Ad requests retain child
 treatment for every age choice, with G-rated ad content and under-age UMP
 treatment. Advertising-ID and Android Ad Services permissions are removed in
@@ -129,24 +131,28 @@ of every commerce service.
 - Physical Android playtesting: touch feel, readable cause/effect, difficulty,
   campaign duration, audio/haptics and sustained performance. Automated solution
   search is not human enjoyment or retention evidence.
-- Confirm the selected package through its first accepted upload on the restored
-  account and complete its internal track and ad-free launch setup.
+- Monitor the submitted Production release in Publishing overview and respond to
+  concrete review findings. Record approval/public availability only when observed.
+- Physical-phone installation through Play and any internal-track execution are
+  not yet evidenced. Retain these quality checks without claiming they occurred.
 - For the later monetized update only: create the purchase product, deploy and
   authorize the verifier, configure consent, link the listing in AdMob, and
   verify real licensed purchases, restoration, refunds and ad/consent behavior.
-- Complete Data safety, content rating, the account's required testing and store
-  review. [The handoff guide](PLAY_CONSOLE_HANDOFF.md) contains the exact identity,
-  listing copy and setup sequence.
+- The screenshot does not expose the exact 178-country list, submitted Data safety,
+  audience/IARC or other declaration answers. Preserve the intended answers and
+  audited build scope in [the handoff guide](PLAY_CONSOLE_HANDOFF.md); inspect the
+  actual forms before asserting their contents or making later changes.
 - iOS native build/device checks, Apple store setup and Apple purchase verification.
   The shared Dart game is cross-platform; the current backend is Android-only.
 
 The owner's older 2020/2021 Play account is now restored, confirmed by the
 identity email and an unrestricted dashboard. The authorized route is a fresh
 app there using `com.mellowtock.games.pocketmayhem`, with the ad-free client version +5.
-The previous draft on the newly created account remains separate. The first
-accepted Play upload must confirm package availability; local configuration
-does not reserve it. This fresh app does not inherit the old draft's purchases
-or local app storage. Account restoration is not app-review approval.
+The previous draft on the newly created account remains separate. The accepted
+Production upload confirms this package is in use for the fresh app. It does not
+inherit the old draft's purchases or local app storage. The screenshot's temporary
+package-based unreviewed name is not evidence of a changed intended title or brand.
+Account restoration and upload acceptance are not app-review approval.
 
 AdMob payments were reported complete, high-engagement ads off, and the consent
 message saved as a draft. No active commercial product, deployed verifier, live

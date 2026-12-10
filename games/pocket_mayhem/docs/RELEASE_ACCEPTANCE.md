@@ -3,7 +3,16 @@
 Working record, 10 December 2026. Local verification and store acceptance are
 different evidence. A successful build is not permission to enable live sales.
 
-## Current ad-free launch candidate 1.0.0+5
+## Current ad-free release 1.0.0+5 — in production review
+
+**User-supplied Console evidence, 10 December 2026, after commit `3065c6e`:**
+Production release **5 (1.0.0)** is **In review** for
+`com.mellowtock.games.pocketmayhem`. The screenshot shows **178 countries/regions**,
+**0 installs**, and a temporary package-based unreviewed name. This establishes
+app/package creation, accepted bundle upload and current production review.
+It does **not** establish public approval/availability, internal-track execution,
+physical-device testing, the exact country list or individual declaration answers.
+This record transcribes the owner's evidence; it is not an independent Console login.
 
 The owner chose **MellowtockGames** as the exact public developer name and
 **ages 6 and up** as the intended audience. The first public release has no ads
@@ -31,19 +40,25 @@ intentionally deferred to a later update. The restored older account is selected
   ad-free configuration. A runtime UID-counter check did not expose reliable
   byte totals, so no zero-traffic observation or packet-capture claim is made.
 
-Exact upload artifacts in local `build/releases/ad-free/`:
+Canonical artifact-hash record, corresponding to local
+`build/releases/ad-free/manifest.json` (built at `2026-12-10T07:16:50.540613+00:00`):
 
 | Artifact | SHA-256 |
 | --- | --- |
 | `pocket-mayhem-ad-free.aab` | `377f567411ffe0c69bed5d8b07e5d7cd8be1d995d716b9ebb1ee94361fad55e4` |
 | `pocket-mayhem-ad-free.apk` | `697b86713237cf4447476a935c36d67a98ccc25e68775c58682b6c98ddd45a4d` |
 
-Use **this +5 ad-free AAB** for the first internal upload, then promote the same
-accepted/tested bundle for production after real-phone checks and declarations.
+The Console screenshot identifies the accepted release by package/version; it
+does not display its SHA-256. The table records the locally prepared and tested
+submission artifacts. Preserve them and the manifest; do not rebuild or re-upload
+version code 5 without a concrete need. Any changed upload must use **code 6 or
+higher**, with fresh checks appropriate to the change. An unchanged bundle can be
+selected from Play's artifact library when a track operation is actually needed.
 Evidence is in ignored `artifacts/native-qa/ad-free-v5/` and the adjacent build
 manifest. The dedicated emulator was stopped; unrelated devices were untouched.
 No backend deployment, AdMob approval or paid product is needed for this release.
-Play upload, physical-device acceptance and Google's review are still pending.
+Play upload is accepted and Google's production review is in progress.
+Physical-device and Play-installed gameplay acceptance remain unevidenced.
 
 ## Historical new-package preview 1.0.0+4
 
@@ -54,8 +69,9 @@ owner chose to leave the two older apps untouched. The newer account's draft
 
 The selected new package is **`com.mellowtock.games.pocketmayhem`**. Android
 applicationId/namespace, MainActivity path, concrete configurations, verifier
-allowlist and native QA scripts now agree. Play package availability is confirmed
-only by the first accepted upload; this local build cannot reserve the name.
+allowlist and native QA scripts agreed for +4. At that historical build step,
+package availability still awaited an accepted upload; the +5 production-review
+evidence above now confirms acceptance. Local builds alone cannot reserve a name.
 The existing private upload key is reused. This is a separate Android app sandbox,
 with no automatic transfer of the draft app's progress or purchases.
 
@@ -167,8 +183,9 @@ backend must explicitly accept test purchases during the controlled test.
 
 Outputs are copied to `build/releases/<mode>/`, with mode-labelled names and
 SHA-256 hashes in `manifest.json`. These are local ignored artifacts, not GitHub
-downloads. Preserve the exact tested AAB and its hash. Build version codes must
-increase for later uploads of the same package.
+downloads. Preserve the exact submitted +5 AAB and its hash. A changed later
+upload must use version code 6 or higher; do not run a rebuild merely to repeat
+the already accepted upload.
 
 `tools/qa/build_ad_probe.sh` makes a separate debug-only diagnostic APK under
 `artifacts/native-ad-probe/`. It invokes the real SDK with official sample ads,
@@ -241,14 +258,18 @@ within that window. Test immediate client Restore/retry and RTDN recovery and in
 the real acknowledgement state. Never infer successful charging/refunding from a
 unit test. See [Play Billing tests](https://developer.android.com/google/play/billing/test).
 
-## External release inputs still required
+## Current external work and evidence gaps
 
 For the first ad-free release:
 
-- Accepted upload of the fresh package in the restored account.
-- Store listing, confirmed ages 6+ groups, IARC questionnaire, privacy notice and
-  Data safety answers for this exact ad-free artifact.
-- Physical-device and Play-delivered build acceptance, then Google's app review.
+- Monitor the Production review and handle actual Console findings; approval and
+  public availability have not yet been shown.
+- Physical-device and Play-delivered build acceptance remain quality checks with
+  no recorded execution. Internal testing is not proved by the screenshot.
+- The screenshot shows a count of 178 countries/regions, not the list or submitted
+  listing/declaration answers. Intended ages 6+ groups, IARC questionnaire guidance,
+  privacy and exact-build Data safety guidance remain in the handoff; do not
+  transcribe them as verified Console selections without inspecting those forms.
 
 Deferred to the monetized update:
 
