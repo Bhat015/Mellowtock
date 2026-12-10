@@ -1,0 +1,7 @@
+<en-US>
+Welcome to Pocket Mayhem!
+Build biscuit contraptions across 144 campaign puzzles and six worlds.
+Discover daily puzzles, optional mastery goals and collectible biscuit styles.
+Enjoy offline progress, free hints and retries, music and accessibility settings.
+This release has no ads or in-app purchases.
+</en-US>

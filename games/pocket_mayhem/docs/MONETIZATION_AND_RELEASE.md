@@ -1,10 +1,19 @@
 # Pocket Mayhem: monetization and release
 
+The first public release is **ad-free with no in-app purchases**. The commercial
+plan and integrations below apply to a later update. Firebase purchase deployment,
+merchant setup and AdMob readiness are not prerequisites for the first release.
+The confirmed intended audience is ages 6 and up.
+
 Decision record and implementation contract. Researched December 8, 2026; implementation status reconciled December 10, 2026.
 
 ## Product promise
 
-Pocket Mayhem is free to play. A single non-consumable store purchase removes all forced advertising. There are no subscriptions, purchased lives, paid retry buttons, or energy timers in the initial release. A failed attempt can be retried immediately. Core play and saved progress work without a backend connection.
+Pocket Mayhem is free to play. In the later monetized update, a single
+non-consumable store purchase will remove automatic advertising. The first
+release has no purchases or advertising. There are no subscriptions, purchased
+lives, paid retry buttons or energy timers. A failed attempt can be retried
+immediately. Core play and saved progress work without a backend connection.
 
 The commercial build uses occasional interstitials between completed levels. No banners, rewarded ads, app-open ads, or advertising during a contraption simulation are included. The first release does not need Firebase for gameplay. A small secure purchase-verification service is a separate requirement for enabling sales in this implementation.
 
@@ -53,7 +62,7 @@ The app uses `MonetizationController` in `lib/services/monetization/monetization
 | `adsRemoved` | True only after the verifier accepts store purchase evidence in this running app session. |
 | `purchaseAvailable`, `priceLabel` | Show a usable purchase button only when the product and store are available; render the store-localized price. |
 | `buyRemoveAds()` | Starts the store's non-consumable purchase flow. A tap never grants ownership. |
-| `restorePurchases()` | Requeries the same store and verifies restored evidence. Expose a Restore purchases control. |
+| `restorePurchases()` | Requeries the same store and verifies restored evidence. Expose Restore purchases only in billing-configured builds. |
 | `privacyOptionsRequired`, `showPrivacyOptions()` | Expose Privacy choices when required by UMP. |
 | `statusMessage` | Concise purchase/restoration feedback; do not show it as a gameplay-blocking alert. |
 
@@ -70,8 +79,14 @@ Restoration waits for both successful native method completion and an explicit r
 An ordinary build has **advertising and purchases disabled**. It has no fake price, fake buy success, or development entitlement toggle. The game is fully playable in that mode.
 
 Owner-supplied Android AdMob IDs are recorded, with both ad flags disabled, in
-[`config/android.pending.json`](../config/android.pending.json). The newer Play account is verified and holds a draft; the older publisher account is pending identity review. AdMob payments are complete. Final app/product setup, privacy-message configuration and commercial service configuration remain pending. See the [pending setup record](../config/README.md).
-The signed preview helper reads this file explicitly; ordinary builds keep ads disabled.
+[`config/android.pending.json`](../config/android.pending.json). The older Play
+account is restored and selected for a fresh app; the newer account's draft
+remains untouched. The owner chose an ad-free first release and ages 6 and up.
+Ads, Remove Ads and the purchase backend are deferred to a later update. AdMob
+payments are complete; remaining commercial setup does not block the ad-free
+launch. See the [setup record](../config/README.md).
+The signed preview and ad-free helpers read this file explicitly and keep both
+ads and sales disabled.
 
 To exercise the real advertising adapter in a development build, set `--dart-define=ENABLE_TEST_ADS=true`. The controller then uses Google's platform-specific interstitial test units:
 
@@ -204,7 +219,15 @@ The repository tests cover policy thresholds/persistence, response validation, h
 
 ## Owner-provided release inputs
 
-Already confirmed: a verified newer Play account with the current draft, package `com.mellowtock.pocketmayhem`, AdMob IDs/payments, disabled high-engagement ads, a saved consent draft, family audience and live support/privacy pages. The older 2020/2021 publisher account is under identity review. The proposed fresh package on that account has not yet been applied. Remaining inputs are restored publishing access/final package, product/merchant configuration, privacy-message configuration, verifier deployment/Play API permissions and real store testers. The current preparation build is `1.0.0+3`.
+Already confirmed: the older 2020/2021 Play account is restored and account
+Policy status is clear. The new source package is `com.mellowtock.games.pocketmayhem`,
+version `1.0.0+5`; first Play upload must confirm package availability. The newer
+account's draft and older apps stay untouched. AdMob IDs/payments, disabled
+high-engagement ads, a saved consent draft, family audience and live policy pages
+are confirmed. First-release inputs are the fresh app listing, declarations,
+Play upload and physical-phone acceptance. Merchant/product configuration,
+privacy messaging, Blaze/backend deployment, Play API permissions and actual
+commerce acceptance are deferred to the monetized update.
 
 No credentials should be pasted into source files. App and ad-unit IDs are safe configuration; service-account private keys and signing secrets are not. Account creation, identity checks, payment-profile setup and store review are external steps. Keep a working ad-free development build available while those steps proceed.
 

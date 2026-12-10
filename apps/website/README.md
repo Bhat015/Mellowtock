@@ -1,11 +1,11 @@
-# Mellowtock Games website
+# MellowtockGames website
 
-[![Mellowtock Games studio homepage](docs/media/studio.webp)](https://mellowtock.web.app/)
+[![MellowtockGames studio homepage](docs/media/studio.webp)](https://mellowtock.web.app/)
 
 Actual desktop website capture, 10 December 2026. The hero uses Pocket Mayhem's
 workshop artwork; the game page contains the actual gameplay footage.
 
-A small, static studio website for Mellowtock Games and the current Pocket
+A small, static studio website for MellowtockGames and the current Pocket
 Mayhem preview. It contains the studio profile, a game page, support details,
 privacy policy and terms. The game page shows recorded gameplay; it does not
 embed a playable browser build or offer an app-store download.
@@ -15,10 +15,15 @@ no npm dependencies. Fonts, screenshots, artwork and video are served from the
 same site. There are no website accounts, forms, analytics, advertising trackers
 or added browser-storage features.
 
+The exact public publisher name is **MellowtockGames**. Pocket Mayhem is being
+prepared for players ages **6 and up**. Its first public Android release will be
+ad-free with no in-app purchases; it is not yet available in app stores. Ads and
+an optional remove-ads purchase are deferred to a possible later update.
+
 ## Public locations
 
 The configured Firebase project and Hosting site are both `mellowtock`.
-The first release was deployed on 9 December 2026. These public routes were
+The website was first deployed on 9 December 2026. These public routes were
 checked over HTTPS after deployment:
 
 | Page | URL |
@@ -36,8 +41,9 @@ configured canonical origin.
 The owner completed website verification in Search Console and Play Console on
 9 December 2026. The Google Search Console HTML verification tag remains in the
 generated HTML head. Keep it in `src/site.mjs` and future deployments to preserve
-the verification method. The newer Play developer account is verified. Restoration of the owner’s older
-account is pending identity review; website verification is separate.
+the verification method. The older Play developer account is now restored and
+selected for publication. Website ownership must also be associated with that
+account through Search Console; the existing verified website is reusable.
 
 ## Advertising seller declaration
 
@@ -52,8 +58,11 @@ store-listing website field. The verified private Play account website field
 does not replace that listing field. File publication alone does not confirm
 AdMob app verification or readiness approval. The owner confirmed on 9 December 2026 that AdMob payments are complete,
 high-engagement ads are off and the consent message is saved as a draft. The
-Android app and interstitial IDs are recorded; app readiness and consent-message
-publication remain release tasks.
+Android app and interstitial IDs are recorded. Store linkage, app-ads.txt
+verification, app readiness, consent-message configuration and purchase-service
+acceptance are deferred until work on a later monetized update. They do not block
+the planned ad-free release. Keep the seller file available without implying that
+advertising is enabled or approved.
 See [Google's app-ads.txt setup instructions](https://support.google.com/admob/answer/9363762).
 
 ## Build and preview
@@ -136,16 +145,26 @@ mobile review images stay in ignored `artifacts/`.
 ## Policy scope and release checks
 
 The current notices describe this informational website and Pocket Mayhem's
-development preview. They are an initial, factual policy version to maintain
-as the product changes, not a certification of legal or store compliance.
-Mellowtock Games is the publisher's brand; no incorporated company is claimed.
+ad-free app, including the 1.0.0+5 launch candidate and planned first public
+release. They must be maintained as the product changes and are not a
+certification of legal or store compliance.
+MellowtockGames is the publisher's brand; no incorporated company is claimed.
 
 The preview has 144 campaign puzzles, six worlds and 30 separate daily puzzles.
-Android store acceptance and the later iOS release remain pending. Ads and in-app purchases are disabled in ordinary preview builds, but
-native third-party SDKs are present. Their actual data handling must be
-verified before final store disclosures or a commercial release. The game
-has no Mellowtock account or cloud-save backend. Android automatic app backup is disabled; other device and browser features
-can still affect local save retention.
+Android store acceptance and the later iOS release remain pending. The intended
+audience is ages 6 and up, including children and families. The first public
+release will have no ads or in-app purchases, and its ordinary interface will
+not show age-selection, advertising-privacy or purchase controls. Native
+third-party SDKs remain present, with their online features inactive. The
+[ad-free data review](../../games/pocket_mayhem/docs/AD_FREE_DATA_REVIEW.md)
+examined the +5 configuration, application call paths and native startup code;
+it supports no off-device collection or sharing through this app. This was a
+source and native-startup audit, not a runtime packet capture. Keep the policy
+and store answers matched to the submitted artifact, and repeat the assessment
+when configuration or dependencies change. The game has no MellowtockGames
+account or cloud-save backend.
+Android automatic app backup is disabled; other device and browser features can
+still affect local save retention.
 
 Although the website adds no analytics trackers, Firebase Hosting processes
 visitor IP addresses for abuse detection and usage analysis, retaining them
@@ -174,6 +193,8 @@ handling before enabling commercial features. Google requires an accessible
 privacy policy even for apps that collect no personal or sensitive data:
 [Google Play User Data policy](https://support.google.com/googleplay/android-developer/answer/10144311).
 
-The 10 December policy update records the family audience, local-only age-range
-choice, universal child-directed ad treatment and current preview limitations.
-It does not claim that live advertising, purchases or store certification are complete.
+The current policy records the ages 6+ family audience and ad-free first-release
+plan. Local age selection and universal child-directed ad treatment are described
+only for separate advertising-test builds. Later advertising or purchases require
+updated disclosures and acceptance checks; no store or legal certification is
+claimed.

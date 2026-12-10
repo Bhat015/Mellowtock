@@ -1,6 +1,6 @@
 <div align="center">
 
-# Mellowtock Games
+# MellowtockGames
 
 **Little games. Lovely moments.**
 
@@ -54,9 +54,9 @@ public app-store release yet.
 
 ## Studio website
 
-[![Mellowtock Games studio homepage](apps/website/docs/media/studio.webp)](https://mellowtock.web.app/)
+[![MellowtockGames studio homepage](apps/website/docs/media/studio.webp)](https://mellowtock.web.app/)
 
-The [Mellowtock Games website](apps/website/README.md) introduces the studio and
+The [MellowtockGames website](apps/website/README.md) introduces the studio and
 Pocket Mayhem, with actual gameplay footage, support details, a privacy policy
 and terms. It is a static site built with Node.js 20 or newer and no npm
 dependencies. It is live at
@@ -120,26 +120,30 @@ the first game in this monorepo.
 
 ## Project status
 
-Pocket Mayhem's current source is **1.0.0+3** and passes **1,364 Flutter tests and
-15 Python configuration tests**. The purchase service passes **26 unit/adapter/probe
-tests and 4 Firestore emulator tests**. The signed +3 preview passes signature,
-ZIP alignment and 16 KiB native-library alignment checks. Browser, API 34 and
-API 36 gameplay smoke checks passed; the latter ran with verified 16,384-byte
-pages and covered real delivery, failure/retry, pause/resume and saved progress.
-Physical-device profiling, iOS validation and real-store acceptance remain
-release work.
+Pocket Mayhem's current source is **1.0.0+5** and passes **1,367 Flutter tests and
+17 Python configuration tests**. The purchase service passes **26 unit/adapter/probe
+tests and 4 Firestore emulator tests**, retained for the later monetized update.
+The signed ad-free AAB/APK use `com.mellowtock.games.pocketmayhem`, target API 36,
+and pass signature, merged-manifest, ZIP and 16 KiB native-library alignment checks.
+Exact artifact and native acceptance evidence is in the
+[release record](games/pocket_mayhem/docs/RELEASE_ACCEPTANCE.md).
+Physical-device playtesting, Play delivery and Google review remain first-release
+steps; iOS validation and real commerce acceptance are separate later work.
 
-Core gameplay needs no account or backend. Children and families are included
-in the intended audience. A coarse age choice stays on the device, all ad
-requests use child treatment, and purchase entry has a grown-up check. These
-controls do not certify age or establish verifiable parental consent. There
-are no banner ads. Ads and purchases remain disabled in the preview; the
-intended model is occasional interstitials plus a one-time Remove Ads purchase.
+Core gameplay needs no account or backend. The owner confirmed ages 6 and up, including
+children and families, as the intended audience. The ad-free launch hides
+age/advertising and purchase controls. Future advertising builds retain a local
+age choice, child/G ad treatment and grown-up purchase entry; these do not
+certify age or establish verifiable parental consent. There
+are no banner ads. The first public release is ad-free with no purchases.
+Occasional interstitials and a one-time Remove Ads purchase are planned for a
+later update; cloud purchase verification is deferred until then.
 
-A Play draft exists on the newly created account. The owner's older account
-is awaiting identity review; publishing there with a fresh package is a
-conditional next step after restoration and a final account/package decision.
-No production access, new package or public release is assumed.
+The owner's older Play account is restored. The selected publishing route is a
+fresh app there using `com.mellowtock.games.pocketmayhem`; the previous draft on
+the newly created account remains separate. Package availability still needs
+confirmation through the first accepted Play upload. No public release or live
+purchase acceptance is claimed.
 
 ## Purchase verification
 

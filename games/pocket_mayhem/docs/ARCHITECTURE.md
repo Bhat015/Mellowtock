@@ -125,7 +125,7 @@ See [Monetization and release](MONETIZATION_AND_RELEASE.md) for policy, restorat
 ## Builds and evidence
 
 - Android targets API 36, minSdk 24. The dedicated API 34 emulator passed launch, tutorial win, next, failure, retry, and saved progress using the signed release preview; commercial configuration remains disabled.
-- Signed AAB/APK builds use permanent package `com.mellowtock.pocketmayhem`, version `1.0.0+2`, and the private upload key. `tools/build_release.sh` requires local signing configuration; there is no debug-key fallback. Commerce stays disabled in the current signed preview.
+- Signed AAB/APK builds use permanent package `com.mellowtock.games.pocketmayhem`, version `1.0.0+5`, and the private upload key. `tools/build_release.sh` requires local signing configuration; there is no debug-key fallback. Commerce stays disabled in the current signed preview.
 - The debug helper selects local JDK 17 without changing globally configured Java 25.
 - Optimized browser smoke passed with zero JavaScript errors. Native and browser screenshots were inspected.
 - Physical Android devices, an API 36 runtime, real billing/consent, and iOS remain untested. The iOS scaffold exists, but no successful iOS build is claimed.

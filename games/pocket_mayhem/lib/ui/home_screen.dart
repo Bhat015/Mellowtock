@@ -238,7 +238,8 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                       ),
                     ),
                   ),
-                  if (widget.monetization.needsAgeChoice &&
+                  if (widget.monetization.adsConfigured &&
+                      widget.monetization.needsAgeChoice &&
                       !_agePromptDismissed)
                     SliverToBoxAdapter(
                       child: Padding(
@@ -551,7 +552,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                             onPressed: _interactionBusy
                                 ? null
                                 : () => _openUrl('https://mellowtock.web.app'),
-                            child: const Text('Made by Mellowtock Games'),
+                            child: const Text('Made by MellowtockGames'),
                           ),
                         ],
                       ),
@@ -892,14 +893,15 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                             widget.store.setOption('reducedMotion', v),
                       ),
                       const Divider(height: 28),
-                      ListTile(
-                        contentPadding: EdgeInsets.zero,
-                        title: const Text('Age group'),
-                        subtitle: Text(m.ageBand?.label ?? 'Not chosen'),
-                        trailing: const Icon(Icons.chevron_right_rounded),
-                        onTap: _interactionBusy ? null : _chooseAgeGroup,
-                      ),
-                      if (m.adsRemoved)
+                      if (m.adsConfigured)
+                        ListTile(
+                          contentPadding: EdgeInsets.zero,
+                          title: const Text('Age group'),
+                          subtitle: Text(m.ageBand?.label ?? 'Not chosen'),
+                          trailing: const Icon(Icons.chevron_right_rounded),
+                          onTap: _interactionBusy ? null : _chooseAgeGroup,
+                        ),
+                      if (m.billingConfigured && m.adsRemoved)
                         const ListTile(
                           contentPadding: EdgeInsets.zero,
                           leading: Icon(
@@ -911,7 +913,9 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                             'Thank you for supporting Pocket Mayhem.',
                           ),
                         ),
-                      if (!m.adsRemoved && m.purchaseAvailable) ...[
+                      if (m.billingConfigured &&
+                          !m.adsRemoved &&
+                          m.purchaseAvailable) ...[
                         Text(
                           'An uninterrupted little escape',
                           style: Theme.of(context).textTheme.titleLarge,
@@ -929,13 +933,14 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                           label: Text('Remove ads · ${m.priceLabel ?? ''}'),
                         ),
                       ],
-                      TextButton(
-                        onPressed: _interactionBusy
-                            ? null
-                            : () => _adultAction(m.restorePurchases),
-                        child: const Text('Restore purchases'),
-                      ),
-                      if (m.privacyOptionsRequired)
+                      if (m.billingConfigured)
+                        TextButton(
+                          onPressed: _interactionBusy
+                              ? null
+                              : () => _adultAction(m.restorePurchases),
+                          child: const Text('Restore purchases'),
+                        ),
+                      if (m.adsConfigured && m.privacyOptionsRequired)
                         TextButton(
                           onPressed: _interactionBusy
                               ? null

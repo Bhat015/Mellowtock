@@ -1,10 +1,22 @@
 # Pocket Mayhem — Account Setup
 
-Updated 9 December 2026: Play account verification and AdMob payments are complete, high-engagement ads are off, and a consent draft is saved. The Firebase website is live and verified. The game app/product have not been created in Play yet. Custom-domain purchase remains unconfirmed. The walkthrough below is reference material; resume at the [Play Console handoff](PLAY_CONSOLE_HANDOFF.md).
+Updated 10 December 2026: the owner's older personal Play account is restored,
+identity verified and account Policy status clear. Use that account for a fresh
+Pocket Mayhem app, package `com.mellowtock.games.pocketmayhem`, launch version `1.0.0+5`.
+The newer account's existing draft and the older apps remain untouched. AdMob
+payments are complete, high-engagement ads are off and a consent draft is saved.
+The Firebase website is live. The owner chose an ad-free first release for ages
+6 and up. Ads, purchases, Blaze-backed verification and merchant setup are
+deferred to a later update; the purchase backend is not deployed. Follow the current [Play Console handoff](PLAY_CONSOLE_HANDOFF.md).
+The signup walkthrough below is historical reference, not a request to create
+another account.
 
 ## Owner decisions
 
-The user selected **Mellowtock Games** as the umbrella publisher brand and **mellowtock.com** as the domain to register. The user confirmed they will register as an individual resident in India, without a registered company. The owner subsequently requested full development before further Play app setup.
+The user selected **MellowtockGames** as the exact public developer name after
+Play reported that the spaced name was unavailable. The selected domain is
+**mellowtock.com**, but its purchase/connection remains unconfirmed. The owner
+is an individual resident in India, without a registered company.
 
 On 9 December, an exact-name web screen found no obvious matching game/studio, and the [Verisign .com registry lookup](https://rdap.verisign.com/com/v1/domain/mellowtock.com) returned HTTP 404 (no registration record). This is a preliminary screen, not trademark clearance or a reservation. The registrar must confirm availability and price at checkout.
 
@@ -12,7 +24,7 @@ Use one publisher account for the game portfolio. Personal accounts support mone
 
 | Field | Intended value |
 | --- | --- |
-| Public developer name | Mellowtock Games |
+| Public developer name | MellowtockGames |
 | Developer account type | Personal |
 | Country | India |
 | Legal/payment-profile name | Owner's full legal name, matching verification documents |
@@ -20,9 +32,9 @@ Use one publisher account for the game portfolio. Personal accounts support mone
 | Public developer email | `ganeshbhat051@gmail.com`, the approved current support address |
 | Future domain email | `support@mellowtock.com`, only after it can receive and send mail |
 | Current website | `https://mellowtock.web.app`, live and verified |
-| Permanent game package | `com.mellowtock.pocketmayhem` |
+| Permanent game package | `com.mellowtock.games.pocketmayhem` |
 
-The unpublished prototype package was migrated to `com.mellowtock.pocketmayhem`. Buying a domain does not create mailboxes or a website automatically.
+The unpublished prototype package was migrated to `com.mellowtock.games.pocketmayhem`. Buying a domain does not create mailboxes or a website automatically.
 
 ## Domain and Google login
 
@@ -39,7 +51,7 @@ The studio name is separate from the verified legal identity. Google displays th
 ## Play Console
 
 1. Open [Play Console registration](https://play.google.com/console/signup) with the Google account that should own the app.
-2. Choose **Personal**, with **India** as the country and **Mellowtock Games** as the public developer name. Put the owner's real identity in legal/payment fields.
+2. Choose **Personal**, with **India** as the country and **MellowtockGames** as the public developer name. Put the owner's real identity in legal/payment fields.
 3. Complete Google's agreement, payment, identity/contact, and device checks. The listed fee is **US$25 once**. [Official signup guide](https://support.google.com/googleplay/android-developer/answer/6112435?hl=en).
 4. Complete the dashboard verification tasks using the documents Google accepts for India. The legal name/address must match the linked individual payments profile. Follow the exact requested document list. [Identity verification](https://support.google.com/googleplay/android-developer/answer/10841920?hl=en).
 5. For device verification, open the Home task, scan its QR code and sign in to the Play Console mobile app as the owner. Use a non-rooted physical Android device running Android 10 or newer. [Device verification](https://support.google.com/googleplay/android-developer/answer/14316361).
@@ -50,9 +62,9 @@ Registration may ask about prior Play Console experience, other accounts and pla
 
 New accounts must now declare trader status during creation. Personal account type does not imply non-trader status: Google includes intended regular commercial ad/IAP revenue among trader indicators. For the proposed commercial portfolio distributed in the EEA/UK, Trader is the likely fit; the owner must assess their actual plans. Google permits a non-trader declaration if apps are not distributed in those regions. Personal traders must provide a public phone number/address, with expanded public display described from 1 March 2027. [Official trader guidance](https://support.google.com/googleplay/android-developer/answer/17594752?hl=en).
 
-A new **personal** account currently needs **12 testers continuously opted in for 14 days** in a closed test before applying for production access. Internal testing alone does not satisfy this gate; Google then assesses the production-access application. This is an external dependency independent of coding speed. [Official testing requirements](https://support.google.com/googleplay/android-developer/answer/14151465?hl=en).
+A **personal** account created after 13 November 2023 currently needs **12 testers continuously opted in for 14 days** in a closed test before applying for production access. Internal testing alone does not satisfy this gate; Google then assesses the production-access application. This specific gate does not apply to the restored 2020/2021 account selected here. [Official testing requirements](https://support.google.com/googleplay/android-developer/answer/14151465?hl=en).
 
-The Play account is verified; app creation is the next Console step. Use permanent package `com.mellowtock.pocketmayhem`, version `1.0.0+2`. Signed Android AAB/APK builds, actual gameplay captures and listing material are prepared. Confirm the display name, support email, countries and audience before upload, then complete the required declarations and testing. The old unpublished prototype used a different package and Android data sandbox.
+The Play account is verified; app creation is the next Console step. Use permanent package `com.mellowtock.games.pocketmayhem`, launch version `1.0.0+5`. Signed Android AAB/APK builds, actual gameplay captures and listing material are prepared. Confirm the display name, support email, countries and audience before upload, then complete the required declarations and testing. The old unpublished prototype used a different package and Android data sandbox.
 
 ## One-time Remove Ads
 
@@ -76,7 +88,7 @@ Use official test ads during development. Production ads stay off until accounts
 
 | Item | Needed configuration or decision |
 | --- | --- |
-| Play | Verified personal account; create the app with `com.mellowtock.pocketmayhem`. |
+| Play | Verified personal account; create the app with `com.mellowtock.games.pocketmayhem`. |
 | Remove Ads | Create `pocket_mayhem_remove_ads`; configure regional prices and availability. |
 | AdMob | IDs are recorded in `config/android.pending.json`; publish consent and complete app readiness checks. |
 | Public destinations | Approved support email and live `https://mellowtock.web.app` pages; use them in the app listing. |

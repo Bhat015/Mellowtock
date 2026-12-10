@@ -1,7 +1,7 @@
-# Mellowtock Games monorepo
+# MellowtockGames monorepo
 
 This repository contains independent games and studio applications published
-under Mellowtock Games.
+under MellowtockGames.
 Each game lives at `games/<game_slug>/` with its own dependencies, build tools,
 tests, README and detailed instructions. Keep one Git repository at this root;
 do not create nested repositories or submodules for games or studio apps.
@@ -42,15 +42,18 @@ commits and push, and building and deploying the studio website to the existing
 Firebase Hosting project/site `mellowtock`. Account setup does not block these
 authorized repository and website tasks.
 
-As of 10 December 2026 the newer Play account is verified and holds a Pocket
-Mayhem draft. The owner is recovering a 2020/2021 personal account; new identity
-documents are under review. After restoration, use a fresh app/package there,
-proposed com.mellowtock.games.pocketmayhem, subject to availability. Do not rename
-the source package or remove the existing draft until restoration is confirmed.
+On 10 December 2026 the owner's 2020/2021 personal Play account was restored.
+The identity email confirms verification and account Policy status reports no
+issues. Publish a fresh app there using com.mellowtock.games.pocketmayhem; first
+Play upload confirms package availability. The newer account's existing draft
+remains untouched. The owner explicitly declined work on the two older apps.
 The user authorized gameplay, ads/consent, purchase and release-preparation work
 while waiting. Store publication is not complete.
 
-The intended audience includes children and families. All ad age bands receive
+The owner chose an ad-free first public release, with ads and Remove Ads deferred
+to a later update. No purchase backend, merchant setup or AdMob approval blocks
+this initial release. The confirmed target audience is ages 6 and up, including
+children and families. All ad age bands in future advertising builds receive
 child-directed/G-rated treatment, UMP has its separate under-age flag, and a
 neutral age-band choice stays on the device. Unknown age disables ad requests.
 Preserve the no-banner decision and conservative interstitial limits. Website ownership verification in Search Console and Play Console is
@@ -59,7 +62,7 @@ complete. AdMob's Android Pocket Mayhem app and interstitial were created on
 AdMob payment setup is complete and high-engagement ads are off. The consent
 message is saved as a draft, not published. App-ads.txt verification and app
 readiness approval remain pending. Purchase/connection of the selected `mellowtock.com`
-domain remains unconfirmed. Treat Mellowtock Games as the selected publisher brand of an
+domain remains unconfirmed. Treat MellowtockGames as the selected publisher brand of an
 individual in India, not as a registered legal company. Preserve licensing for
 bundled third-party assets; publishing source does not authorize choosing an
 open-source license on the owner's behalf.

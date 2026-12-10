@@ -1,17 +1,24 @@
 # Remove Ads store acceptance
 
-Status: local implementation and simulated tests only. No deployed verifier,
+Status: intentionally deferred for the ad-free first store release, which has
+purchases disabled. Cloud deployment and the following commerce acceptance
+steps belong to a later monetized update; they are not prerequisites for the
+initial game release.
+
+Local implementation and simulated tests only. No deployed verifier,
 real Play purchase, refund, acknowledgement or restore is certified by this file.
-Keep commercial release disabled until the evidence below is collected.
+Keep purchases disabled until the evidence below is collected.
 
 ## Prepare the actual account and service
 
-1. Confirm which Play developer account will publish this game and its final
-   package. Current source allowlists `com.mellowtock.pocketmayhem`; creating a
-   fresh package requires coordinated app/backend/store changes first. An old
-   account or a local signed APK does not supply the new app's product setup.
+1. Use the owner's restored older Play account and the authorized fresh package
+   `com.mellowtock.games.pocketmayhem`, starting at client version `1.0.0+5`.
+   Confirm the package through the first accepted Play upload; local code cannot
+   prove its availability. The previous draft remains a separate app. Account
+   restoration or a local signed APK does not create this new app's products.
 2. Create the one-time permanent `pocket_mayhem_remove_ads` product for that app.
-   Activate its purchase option/offer and intended regions and price. Do not
+   Create one Buy purchase option (suggested ID `buy`), keep its default
+   backwards-compatible setting, and activate its intended regions and price. Do not
    configure rental, preorder, multi-quantity or consumption for Remove Ads.
    Complete the account's payments requirements and create an internal test
    release. Use adult-controlled test accounts for these payment exercises.

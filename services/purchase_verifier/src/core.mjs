@@ -1,6 +1,6 @@
 import { createHash, randomUUID } from 'node:crypto';
 
-export const PACKAGE = 'com.mellowtock.pocketmayhem';
+export const PACKAGE = 'com.mellowtock.games.pocketmayhem';
 export const PRODUCT = 'pocket_mayhem_remove_ads';
 export const MAX_BODY_BYTES = 16 * 1024;
 export const LEASE_MS = 60_000;

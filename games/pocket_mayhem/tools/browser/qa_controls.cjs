@@ -8,6 +8,7 @@ const assert = require('node:assert/strict');
 const root = path.resolve(__dirname, '../..');
 const output = path.join(root, 'artifacts/controls-qa');
 const url = process.env.POCKET_MAYHEM_PREVIEW_URL || 'http://127.0.0.1:8765';
+const expectAdsUi = process.env.POCKET_MAYHEM_QA_ADS_UI === '1';
 const browserPath = process.env.POCKET_MAYHEM_BROWSER ||
   '/Applications/Brave Browser.app/Contents/MacOS/Brave Browser';
 const labels = { ramp: 'ramp', spring: 'spring', fan: 'fan', bumper: 'bounce pad', belt: 'belt', gate: 'shutter' };
@@ -79,14 +80,21 @@ async function main() {
   try {
     const first = await open();
     const page = first.page;
-    const age = page.getByRole('button', { name: 'Choose age group', exact: true });
-    await reveal(page, age);
-    await age.tap();
-    for (const name of ['Under 13', '13–15', '16–17', '18 or older', 'Not now']) {
-      assert.equal(await page.getByRole('button', { name, exact: true }).count(), 1);
+    if (expectAdsUi) {
+      const age = page.getByRole('button', { name: 'Choose age group', exact: true });
+      await reveal(page, age);
+      await age.tap();
+      for (const name of ['Under 13', '13–15', '16–17', '18 or older', 'Not now']) {
+        assert.equal(await page.getByRole('button', { name, exact: true }).count(), 1);
+      }
+      await shot(page, 'age-choice');
+      await page.getByRole('button', { name: 'Not now', exact: true }).tap();
+      report.checks.push('Neutral age choice / skip');
+    } else {
+      await reveal(page, page.getByText('A little challenge for today', { exact: true }));
+      assert.equal(await page.getByRole('button', { name: 'Choose age group', exact: true }).count(), 0);
+      report.checks.push('Ad-free home hides age prompt');
     }
-    await shot(page, 'age-choice');
-    await page.getByRole('button', { name: 'Not now', exact: true }).tap();
     await page.getByRole('button', { name: /Let.s make a little mayhem/ }).tap();
     await page.getByRole('button', { name: 'Let it roll', exact: true }).tap();
     await page.getByRole('button', { name: 'Pause', exact: true }).tap();
@@ -104,7 +112,13 @@ async function main() {
     await page.mouse.wheel(0, -1500);
     await page.waitForTimeout(300);
     await page.getByRole('button', { name: 'Settings', exact: true }).tap();
-    await page.getByRole('button', { name: 'Restore purchases', exact: true }).tap();
+    if (!expectAdsUi) {
+      for (const label of ['Age group', 'Privacy choices', 'Restore purchases']) {
+        assert.equal(await page.getByText(label, { exact: true }).count(), 0);
+      }
+      report.checks.push('Ad-free Settings hide ad and purchase controls');
+    }
+    await page.getByRole('button', { name: 'Support', exact: true }).tap();
     await page.getByRole('textbox', { name: 'Answer', exact: true }).fill('1');
     await page.getByRole('button', { name: 'Continue', exact: true }).tap();
     await page.getByText('Please try again.', { exact: true }).waitFor();
@@ -123,7 +137,7 @@ async function main() {
       assert.equal(await page.getByText('For grown-ups', { exact: true }).count(), 0);
       await destination.close();
     }
-    report.checks.push('Neutral age choice / skip', 'Real pause and resume', 'Tutorial delivery',
+    report.checks.push('Real pause and resume', 'Tutorial delivery',
       'Level 2 rotation and real delivery', 'Wrong grown-up answer and cancellation',
       'Privacy and Terms open directly without a grown-up gate');
     await first.context.close();

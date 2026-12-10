@@ -20,7 +20,7 @@ function legalPage(title, introduction, sections) {
   }
   // Paragraph markup is trusted, locally authored source (including links).
   return `<section class="legal-hero container">
-  <p class="eyebrow">Mellowtock Games</p><h1>${escape(title)}</h1>
+  <p class="eyebrow">MellowtockGames</p><h1>${escape(title)}</h1>
   <p>${escape(introduction)}</p><p class="policy-date">Effective date: ${escape(effectiveDate)}</p>
 </section>
 <div class="legal-layout container">
@@ -37,25 +37,25 @@ function legalPage(title, introduction, sections) {
 
 const pages = [
   { file: 'index.html', url: '/', source: 'home.html', bodyClass: 'home-page',
-    title: 'Mellowtock Games — Little games. Lovely moments.',
+    title: 'MellowtockGames — Little games. Lovely moments.',
     description: 'An independent game publisher making curious puzzles and playful little worlds. Meet Pocket Mayhem, our first biscuit-delivery physics puzzle game.' },
   { file: 'games/pocket-mayhem.html', url: '/games/pocket-mayhem', source: 'game.html', bodyClass: 'game-page',
-    title: 'Pocket Mayhem — Mellowtock Games',
-    description: 'Move a ramp, aim a fan, tilt a spring, and deliver a biscuit. Explore Pocket Mayhem, a physics puzzle game with 24 playable puzzles in its current development preview.' },
+    title: 'Pocket Mayhem — MellowtockGames',
+    description: 'Move a ramp, aim a fan, tilt a spring, and deliver a biscuit. Explore Pocket Mayhem, a physics puzzle game with 144 campaign puzzles and 30 daily puzzles. Its first public release will be ad-free with no in-app purchases.' },
   { file: 'support.html', url: '/support', source: 'support.html', bodyClass: 'support-page',
-    title: 'Support & contact — Mellowtock Games',
-    description: 'Get in touch with Mellowtock Games for Pocket Mayhem preview support, feedback, and privacy questions.' },
+    title: 'Support & contact — MellowtockGames',
+    description: 'Get in touch with MellowtockGames for Pocket Mayhem preview support, feedback, and privacy questions.' },
   { file: 'privacy.html', url: '/privacy', bodyClass: 'legal-page',
-    title: 'Privacy policy — Mellowtock Games',
-    description: 'How Mellowtock Games handles information through its website, support email, and current Pocket Mayhem development preview.',
-    content: legalPage('Privacy policy', 'A clear look at the information handled by our website and current game preview.', privacySections) },
+    title: 'Privacy policy — MellowtockGames',
+    description: 'How MellowtockGames handles information through its website, support email, and ad-free Pocket Mayhem app.',
+    content: legalPage('Privacy policy', 'How information is handled by our website and the ad-free Pocket Mayhem app.', privacySections) },
   { file: 'terms.html', url: '/terms', bodyClass: 'legal-page',
-    title: 'Terms & conditions — Mellowtock Games',
-    description: 'Terms for using the Mellowtock Games website and current development previews, including Pocket Mayhem.',
-    content: legalPage('Terms & conditions', 'The terms for visiting our website and using our development previews.', termsSections) },
+    title: 'Terms & conditions — MellowtockGames',
+    description: 'Terms for using the MellowtockGames website and ad-free Pocket Mayhem app, including development previews.',
+    content: legalPage('Terms & conditions', 'The terms for visiting our website and using Pocket Mayhem, including its development previews.', termsSections) },
   { file: '404.html', url: '/404', source: 'not-found.html', bodyClass: 'not-found-page',
-    title: 'Page not found — Mellowtock Games',
-    description: 'This page is not here. Find your way back to Mellowtock Games.', noindex: true },
+    title: 'Page not found — MellowtockGames',
+    description: 'This page is not here. Find your way back to MellowtockGames.', noindex: true },
 ];
 
 const template = await readFile(path.join(root, 'src/layout.html'), 'utf8');

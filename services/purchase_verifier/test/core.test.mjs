@@ -261,6 +261,8 @@ test('RTDN parsing restricts package, product and notification kind; never trust
     oneTimeProductNotification: { notificationType: 1, sku: PRODUCT, purchaseToken: TOKEN } };
   assert.equal(notificationToken(event), TOKEN);
   assert.equal(notificationToken({ ...event, packageName: 'another.app' }), null);
+  // The abandoned draft package cannot deliver events to the new app's ledger.
+  assert.equal(notificationToken({ ...event, packageName: 'com.mellowtock.pocketmayhem' }), null);
   assert.equal(notificationToken({ ...event, oneTimeProductNotification: { ...event.oneTimeProductNotification, sku: 'other' } }), null);
   assert.equal(notificationToken({ version: '1.0', packageName: PACKAGE, testNotification: {} }), null);
   assert.equal(notificationToken({ version: '1.0', packageName: PACKAGE,

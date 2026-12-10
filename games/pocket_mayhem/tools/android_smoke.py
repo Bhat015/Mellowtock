@@ -12,9 +12,10 @@ parser.add_argument('--serial', default='emulator-5554')
 parser.add_argument('--reset', action='store_true')
 parser.add_argument('--expect-api', type=int)
 parser.add_argument('--expect-page-size', type=int, choices=[4096, 16384])
+parser.add_argument('--output-dir', type=Path, help='Separate evidence directory for this exact build.')
 args = parser.parse_args()
 root = Path(__file__).resolve().parents[1]
-package = 'com.mellowtock.pocketmayhem'
+package = 'com.mellowtock.games.pocketmayhem'
 
 def adb(*parts, binary=False):
     return subprocess.check_output(['adb', '-s', args.serial, *parts], text=not binary)
@@ -30,7 +31,7 @@ if args.expect_api is not None and api != args.expect_api:
     raise SystemExit(f'Expected API {args.expect_api}, got {api}.')
 if args.expect_page_size is not None and page_size != args.expect_page_size:
     raise SystemExit(f'Expected page size {args.expect_page_size}, got {page_size}.')
-out = root / 'artifacts' / 'native-qa' / avd
+out = args.output_dir or root / 'artifacts' / 'native-qa' / avd
 out.mkdir(parents=True, exist_ok=True)
 if args.reset:
     adb('shell', 'pm', 'clear', package)

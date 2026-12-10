@@ -2,14 +2,21 @@
 
 `android.pending.json` records the owner's public AdMob IDs and the current
 app identity. Both ad flags are **false** and there is no verifier URL, so this
-configuration cannot request ads or sell a product. `tools/build_release.sh preview`
-uses it to produce the signed, fully playable test build. Ordinary Flutter builds
-also default to disabled ads and purchases.
+configuration cannot request ads or sell a product. `tools/build_release.sh ad-free`
+uses it for the first public-release candidate; `preview` uses the same settings
+for development acceptance. Ordinary Flutter builds also default to disabled ads
+and purchases. No duplicate ad-free configuration is needed.
+
+The ad-free UI hides the age prompt, age/ad-privacy settings, purchase offer and
+Restore purchases. Privacy policy, Terms and Support remain available. The Dart
+controller makes no ad, UMP or store calls in this mode, including when an age
+choice was saved previously. Native SDKs and initialization providers remain
+packaged; this is not a claim of zero SDK data processing or store approval.
 
 | Setup | Status on 10 December 2026 |
 | --- | --- |
-| Play developer account | New account verified, current app is a draft; older account restoration pending |
-| Android package | `com.mellowtock.pocketmayhem` |
+| Play developer account | Older account restored and account policy clear; create a fresh app there |
+| Android package | `com.mellowtock.games.pocketmayhem` |
 | Remove Ads product | `pocket_mayhem_remove_ads`; chosen, not yet created in Play |
 | AdMob app and interstitial | Exact public IDs in `android.pending.json` |
 | AdMob payments | Complete, confirmed by owner |
@@ -26,7 +33,8 @@ active minutes between ads; two/session and four per rolling 24-hour period maxi
 retries, daily puzzles and replayed completions never invoke the ad hook. No banner,
 rewarded or app-open units are required.
 
-After Play app/product creation, follow the [backend runbook](../../../services/purchase_verifier/README.md),
+The first public version has no ads or purchases and does not need the purchase
+backend. For a later monetized update, after Play app/product creation, follow the [backend runbook](../../../services/purchase_verifier/README.md),
 deploy the verifier, configure privacy messages, and exercise test-track purchases,
 restoration, refunds and consent. Then create ignored `config/production.json`
 with the real HTTPS endpoint and enable production advertising. The localized
@@ -45,7 +53,20 @@ service-account credentials and production private configuration are not.
 ## Dedicated acceptance builds
 
 `AD_AUDIENCE=children_and_families` is required by all checked configurations.
-The ordinary preview stays ad/sales disabled. `android.ad-test.json` uses only
+Both `ad-free` and `preview` require explicit false ad flags and an empty verifier
+URL. The checker rejects either ads flag or a billing endpoint in an ad-free
+release. Build the first release with:
+
+```sh
+bash tools/build_release.sh ad-free
+```
+
+Its AAB, APK and exact build record are under `build/releases/ad-free/`, named
+`pocket-mayhem-ad-free.aab`, `pocket-mayhem-ad-free.apk` and `manifest.json`.
+This is an actual signed build, not a renamed test-ad artifact. Other modes stay
+separate and do not overwrite the previously verified preview.
+
+For later commercial acceptance, `android.ad-test.json` uses only
 Google sample IDs and enables no purchases. To test real store billing, copy
 `android.billing-test.example.json` to ignored `android.billing-test.json` and
 replace its endpoint with the deployed verifier. The example deliberately fails

@@ -1,6 +1,10 @@
 # Pocket Mayhem purchase verification
 
 Firebase Functions v2 service for the Android one-time **Remove Ads** purchase.
+The first store release is intentionally ad-free, with purchases disabled.
+**Cloud deployment and commerce setup are deferred to a later monetized update**;
+this service is not required to release or play the initial game.
+
 Implementation and local tests are present. **It has not been deployed, granted
 Play API access, or tested against a real store purchase.** Sales must remain
 disabled until those release checks pass. No cloud API or billed resource was
@@ -14,13 +18,21 @@ advertising endpoint or Apple receipt support.
 | Setting | Value |
 | --- | --- |
 | Google Cloud / Firebase project | `mellowtock` |
-| Android package allowlist | `com.mellowtock.pocketmayhem` |
+| Android package allowlist | `com.mellowtock.games.pocketmayhem` |
 | Product allowlist | `pocket_mayhem_remove_ads` |
 | Entitlement | `remove_ads` |
 | Functions region | `asia-south1` |
 | Runtime | Node.js 22 |
 | Runtime identity to provision | `purchase-verifier@mellowtock.iam.gserviceaccount.com` |
 | RTDN topic to provision | `projects/mellowtock/topics/pocket-mayhem-play-purchases` |
+
+The owner has confirmed restoration of the older Play developer account and
+chosen a fresh app there using this package, starting with client version
+`1.0.0+5`. This is the local configuration, not a guarantee of package
+availability: the first accepted Play upload must confirm it. The previous
+draft on the new account is a separate app. Its events and purchase tokens are
+not accepted as this app's entitlements. This service was never deployed for
+the draft, so no production purchase-ledger migration is being performed.
 
 The client posts JSON to the deployed `verifyPurchase` HTTPS URL. Copy the
 actual URL reported by deployment into the game's `PURCHASE_VERIFICATION_URL`;
@@ -187,10 +199,19 @@ free operation.
 
 Required external setup:
 
-1. Create the Play app using `com.mellowtock.pocketmayhem`; upload the billing-
-   enabled test build, configure merchant/payment requirements, and activate
-   `pocket_mayhem_remove_ads` as a one-time permanent purchase. Establish license
-   testers and a test track. Keep multi-quantity and rental offers off.
+1. In the restored Play account, create the fresh app and upload the matching
+   `com.mellowtock.games.pocketmayhem` AAB. Confirm Play accepts that package.
+   Complete the payments profile for this account and publish a build containing
+   the billing library to an internal track to enable product setup. The app's
+   purchase UI can remain disabled during this initial upload.
+   [Official billing setup](https://developer.android.com/google/play/billing/getting-ready)
+   In **Monetize with Play > Products > One-time products**, create
+   `pocket_mayhem_remove_ads` and a single **Buy** purchase option (suggested ID
+   `buy`). Configure regions/prices and activate it; a draft option is not
+   returned by billing queries. Keep the first Buy option's backwards-compatible
+   setting and leave multi-quantity, rental, preorder and extra offers off.
+   Establish license testers and the test track before purchase acceptance.
+   [Official one-time product setup](https://support.google.com/googleplay/android-developer/answer/16430488?hl=en)
 2. Select/confirm Blaze billing and the Firestore location. This configuration
    uses the default Firestore database. The bundled rules deny the entire
    database: review and merge them if the project later contains other data;
@@ -200,17 +221,23 @@ Required external setup:
    (`roles/datastore.user`) and only the secret access it needs. Do not grant it
    project Editor/Owner or download a JSON key. Google API authentication uses
    the runtime's Application Default Credentials.
-4. Invite that service-account email in Play Console Users and permissions with
-   app-scoped billing permissions. Google's setup guide specifies “View
-   financial data, orders, and cancellation survey responses” and “Manage orders
-   and subscriptions.” It does not require Play release/admin permissions or
-   linking the whole developer account to a Cloud project.
-   [Official API setup](https://developers.google.com/android-publisher/getting_started)
+4. In the **restored account's Users and permissions**, invite that service-account
+   email. Under **App permissions**, select only the fresh Pocket Mayhem app and
+   grant **View financial data** and **Manage orders and subscriptions**. The
+   former is the app-scoped equivalent of the broader account permission named
+   in Google's API setup guide. Keep account-wide financial/admin, release and
+   policy permissions off. Do not authorize access to the older unrelated apps.
+   No whole-developer-account/Cloud-project link is required.
+   [Official API setup](https://developers.google.com/android-publisher/getting_started),
+   [permission scopes](https://support.google.com/googleplay/android-developer/answer/9844686?hl=en)
 5. Create the RTDN topic above. Grant **Pub/Sub Publisher on that topic only**
    to `google-play-developer-notifications@system.gserviceaccount.com`. Do not
    grant `allUsers` access. The Firebase trigger manages its event subscription;
-   do not create a public HTTP RTDN endpoint. Select all notifications including
-   one-time products in Play Monetization setup and send a test notification.
+   do not create a public HTTP RTDN endpoint. In the fresh app's **Monetize >
+   Monetization setup > Real-time developer notifications**, enable notifications,
+   enter the full topic name, choose **Get all notifications for subscriptions
+   and one-time products**, send a test message, and save. Confirm delivery at
+   the deployed managed trigger as well as the Console's publish-success message.
    [Official RTDN setup](https://developer.android.com/google/play/billing/getting-ready)
 6. Provision the rate-limit salt using Secret Manager. Copy `.env.example` to
    ignored `.env.mellowtock`, confirm the service account, and keep

@@ -12,6 +12,9 @@ import 'package:shared_preferences/shared_preferences.dart';
 // Only platform monetization is replaced. Navigation, dialogs, text input,
 // local game preferences, and the game widgets are real.
 class _FamilyServices extends MonetizationController {
+  _FamilyServices({this.withAds = true, this.withBilling = true});
+  final bool withAds;
+  final bool withBilling;
   ConsentSurface surface = ConsentSurface.hidden;
   AudienceAgeBand? chosenBand;
   bool busy = false;
@@ -28,7 +31,13 @@ class _FamilyServices extends MonetizationController {
   @override
   bool get consentUiBusy => busy;
   @override
-  bool get purchaseAvailable => !busy;
+  bool get adsConfigured => withAds;
+  @override
+  bool get billingConfigured => withBilling;
+  @override
+  bool get privacyOptionsRequired => true;
+  @override
+  bool get purchaseAvailable => withBilling && !busy;
   @override
   String get priceLabel => '₹99';
   @override
@@ -134,6 +143,8 @@ void main() {
   Future<_FamilyServices> launch(
     WidgetTester tester, {
     double scale = 1,
+    bool ads = true,
+    bool billing = true,
   }) async {
     tester.view.physicalSize = const Size(320, 640);
     tester.view.devicePixelRatio = 1;
@@ -142,7 +153,7 @@ void main() {
     addTearDown(tester.view.resetDevicePixelRatio);
     addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
     final store = GameStore(await SharedPreferences.getInstance());
-    final services = _FamilyServices();
+    final services = _FamilyServices(withAds: ads, withBilling: billing);
     addTearDown(store.dispose);
     addTearDown(services.dispose);
     addTearDown(() async {
@@ -157,6 +168,62 @@ void main() {
     );
     await _settle(tester);
     return services;
+  }
+
+  for (final mode in [
+    (name: 'ad-free', ads: false, billing: false),
+    (name: 'ad-test', ads: true, billing: false),
+    (name: 'billing-test', ads: false, billing: true),
+  ]) {
+    testWidgets('${mode.name} exposes only its configured services', (
+      tester,
+    ) async {
+      final services = await launch(
+        tester,
+        ads: mode.ads,
+        billing: mode.billing,
+      );
+      if (mode.ads) {
+        await _tap(tester, find.text('Choose age group'));
+        expect(find.text('Under 13'), findsOneWidget);
+        await _tap(
+          tester,
+          find.descendant(
+            of: find.byType(AlertDialog),
+            matching: find.text('Not now'),
+          ),
+        );
+      } else {
+        await tester.scrollUntilVisible(
+          find.text('Six places to get carried away'),
+          200,
+          scrollable: find.byType(Scrollable).first,
+        );
+        await tester.pump();
+        expect(find.text('Choose age group'), findsNothing);
+      }
+      await _tap(tester, find.byTooltip('Settings'));
+      expect(find.text('Age group'), mode.ads ? findsOneWidget : findsNothing);
+      expect(
+        find.text('Privacy choices'),
+        mode.ads ? findsOneWidget : findsNothing,
+      );
+      expect(
+        find.text('Restore purchases'),
+        mode.billing ? findsOneWidget : findsNothing,
+      );
+      expect(
+        find.text('Remove ads · ₹99'),
+        mode.billing ? findsOneWidget : findsNothing,
+      );
+      for (final label in ['Privacy policy', 'Terms', 'Support']) {
+        expect(find.text(label), findsOneWidget);
+      }
+      expect(services.purchases, 0);
+      expect(services.restores, 0);
+      expect(services.choices, mode.ads ? [null] : isEmpty);
+      expect(tester.takeException(), isNull);
+    });
   }
 
   testWidgets(

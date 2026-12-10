@@ -3,63 +3,113 @@
 Working record, 10 December 2026. Local verification and store acceptance are
 different evidence. A successful build is not permission to enable live sales.
 
-## Verified in this pass
+## Current ad-free launch candidate 1.0.0+5
 
-- Flutter analysis is clean; all 1,364 tests pass. The later narrow HTTP URL guard
-  also passes its focused tests without changing that count.
-- All 15 release-configuration tests pass. Preview/ad-test preflight succeeds;
-  incomplete production and placeholder billing configurations are rejected.
-- Purchase service: 26 unit/adapter/probe tests and 4 Firestore emulator cases.
-- Real browser controls at 320 × 640 pass genuine wins on levels 1, 2 and 144
-  with no JavaScript errors; level 144 uses only a progress-unlock fixture.
-- Signed preview and official-test-ad builds of 1.0.0+3 pass AAB/APK signatures,
-  APK ZIP alignment and 64-bit ELF LOAD alignment checks across each bundle's
-  12 native libraries. Separate mode-labelled copies and manifests preserve both.
-- `PocketMayhem_API36_16K` reports API 36 and a 16,384-byte page size. That exact
-  installed preview passes launch, explicit resume after backgrounding, tutorial
-  physical delivery, next puzzle, wrong-layout failure, retry and saved progress
-  after a process restart. No game crash appears in its crash buffer.
-- The separate updated diagnostic passes native UMP, child/G initialization,
-  official sample-ad load, display and visible-X dismissal on the same emulator.
-  It does not verify publisher message configuration or production creatives.
-- The normal signed test-ad game also passes local age selection and persistence,
-  retained game progress, cancellation of the restore grown-up check, and a real
-  failed attempt followed by immediate retry. No forced ad appears in this bounded
-  first-session path; no quota overrides or actual purchases were used.
-- The website policy update is deployed at `mellowtock.web.app`; public routes,
-  Search Console verification metadata and app-ads.txt remain accessible.
+The owner chose **MellowtockGames** as the exact public developer name and
+**ages 6 and up** as the intended audience. The first public release has no ads
+or purchases; cloud purchase verification and monetization acceptance are
+intentionally deferred to a later update. The restored older account is selected.
 
-Exact preview artifacts (local `build/releases/preview/`):
+- Package `com.mellowtock.games.pocketmayhem`, version name `1.0.0`, code `5`.
+- **1,367 Flutter tests, 17 Python configuration tests**, and analyzer pass.
+- The `ad-free` mode rejects either enabled ad flag or a purchase-verifier URL.
+  UI tests verify that launch exposes no age/ad-privacy/purchase/restore controls,
+  while Privacy policy, Terms and Support remain available. A controller test
+  records zero ad, UMP or store gateway calls, including attempted gated actions.
+- Signed AAB/APK pass actual manifest/configuration, signature, ZIP and 16 KiB
+  ELF alignment checks for all 12 packaged 64-bit native libraries. The merged
+  artifact still has no AD_ID or three Ad Services permissions; backup is disabled.
+- The exact installed APK matches the build manifest. **All seven native checks
+  pass** on `PocketMayhem_API36_16K`, API 36 and 16,384-byte pages: launch,
+  background/resume, actual tutorial delivery, next puzzle, wrong-layout failure,
+  retry and progress after process restart. Crash buffer is empty.
+- Native Settings inspection also confirms monetization/age controls are absent
+  and ordinary privacy/terms/support remain. Fresh unedited 1080×1920 home,
+  planning and actual-delivery screenshots replace the store submission images.
+- The [data review](AD_FREE_DATA_REVIEW.md) covers the exact artifact and native
+  startup paths and supports **No required data collection/sharing** for this
+  ad-free configuration. A runtime UID-counter check did not expose reliable
+  byte totals, so no zero-traffic observation or packet-capture claim is made.
+
+Exact upload artifacts in local `build/releases/ad-free/`:
 
 | Artifact | SHA-256 |
 | --- | --- |
-| `pocket-mayhem-preview.aab` | `79b7841888b849265e7c035f5fdc32911087f3fd82e393e3198feaa734c12a4a` |
-| `pocket-mayhem-preview.apk` | `1b202c787a78130761916ca66156115463e2d2141531e56024f6cd9b776b4af8` |
+| `pocket-mayhem-ad-free.aab` | `377f567411ffe0c69bed5d8b07e5d7cd8be1d995d716b9ebb1ee94361fad55e4` |
+| `pocket-mayhem-ad-free.apk` | `697b86713237cf4447476a935c36d67a98ccc25e68775c58682b6c98ddd45a4d` |
 
-The installed APK hash matches the recorded preview. Local detailed reports are
-`artifacts/native-qa/PocketMayhem_API36_16K/report.json`,
-`artifacts/native-ad-probe/report-api36.json`,
-`artifacts/native-family-qa/report.json` and `artifacts/controls-qa/`.
-Reports and binaries are ignored local evidence, not hosted GitHub downloads.
+Use **this +5 ad-free AAB** for the first internal upload, then promote the same
+accepted/tested bundle for production after real-phone checks and declarations.
+Evidence is in ignored `artifacts/native-qa/ad-free-v5/` and the adjacent build
+manifest. The dedicated emulator was stopped; unrelated devices were untouched.
+No backend deployment, AdMob approval or paid product is needed for this release.
+Play upload, physical-device acceptance and Google's review are still pending.
 
-## Account and package decision
+## Historical new-package preview 1.0.0+4
 
-The newer personal account is verified and holds the draft
-`com.mellowtock.pocketmayhem`. The owner's 2020/2021 account is restricted pending
-review of newly submitted identity documents. After it is restored, the selected
-route is a fresh app with a new package, proposed
-`com.mellowtock.games.pocketmayhem`, subject to availability. No transfer or deletion
-is required for that route. The source package has **not** switched yet.
+The owner's 2020/2021 personal Play account was restored on 10 December 2026.
+Identity verification succeeded and account Policy status shows no issues. The
+owner chose to leave the two older apps untouched. The newer account's draft
+`com.mellowtock.pocketmayhem` also remains unchanged.
 
-When switching, change Gradle applicationId/namespace and MainActivity, each build
-configuration, the verifier's package allowlist, native QA scripts and release
-documentation together. Configure the new Play app/product/API permissions and
-AdMob store linkage. Rebuild and repeat native/purchase acceptance. Changing a
-JSON define alone does not change the compiled package; the preflight rejects it.
+The selected new package is **`com.mellowtock.games.pocketmayhem`**. Android
+applicationId/namespace, MainActivity path, concrete configurations, verifier
+allowlist and native QA scripts now agree. Play package availability is confirmed
+only by the first accepted upload; this local build cannot reserve the name.
+The existing private upload key is reused. This is a separate Android app sandbox,
+with no automatic transfer of the draft app's progress or purchases.
+
+- Full Flutter suite rerun: **1,364 passed**; analyzer clean.
+- **16 configuration tests** pass, including namespace/MainActivity mismatch
+  checks. New preview and ad-test source preflights pass.
+- Migrated backend: **26 unit/adapter/probe tests and 4 Firestore emulator tests**
+  pass, including rejection of notifications for the previous package.
+- Signed preview AAB/APK pass actual merged-manifest validation, signatures,
+  APK ZIP alignment and 64-bit ELF LOAD alignment across 12 native libraries.
+  AD_ID and the three AdServices permissions remain absent.
+- The exact installed +4 preview APK matches the manifest hash and passes all
+  seven native checks on `PocketMayhem_API36_16K`, API 36, 16,384-byte pages:
+  launch, planning background/resume, real tutorial delivery, next puzzle,
+  wrong-layout failure, retry and saved progress after process restart. Crash
+  buffer is empty; home, puzzle and delivery screenshots were visually inspected.
+- The +4 test-ad AAB/APK also pass merged-manifest, signature and alignment checks;
+  their native sample-ad/family-flow results remain the earlier +3 evidence.
+
+Exact new-package preview artifacts (local `build/releases/preview/`):
+
+| Artifact | SHA-256 |
+| --- | --- |
+| `pocket-mayhem-preview.aab` | `1c81bd8f3a438e995a7c1e14ec5a243b04e337d359e5989067ab008c9bed6ad5` |
+| `pocket-mayhem-preview.apk` | `f4d4e60ed9a7c2ceb7fd91da8a89e9dd8d55f608456dee506cd693def13c0ee8` |
+
+This preview was superseded by the +5 ad-free launch candidate above. Its
+separate files and test evidence remain available for provenance. The backend
+remains undeployed and is deferred to the later monetized update.
+
+## Prior-version evidence retained
+
+Before the identity-only migration, version 1.0.0+3 passed real browser controls
+at 320 × 640, genuine wins on levels 1, 2 and 144 (only a progress fixture unlocks
+144), native API 36 / 16 KiB gameplay/persistence, sample SDK UMP/load/show/dismiss,
+and the normal test-ad game's local age persistence, restore-gate cancellation
+and failure/retry. No live purchase or production ad approval was claimed.
+
+Those unchanged gameplay/commerce paths retain their regression coverage, but
+the prior results are not a substitute for installing the new package. Earlier
+AAB/APK/manifests are preserved in `build/releases/legacy-package-v3/`; previous
+native gameplay reports are in `artifacts/native-qa/legacy-package-v3/`.
+Sample SDK reports are in `artifacts/native-ad-probe/`, family UI reports in
+`artifacts/native-family-qa/`, browser evidence in `artifacts/controls-qa/`.
+These are local ignored artifacts, not GitHub downloads.
+
+The current website privacy update, Search Console metadata and app-ads.txt are
+live. The restored Play account can request an association approved by the
+existing Search Console owner. Website hosting does not need to move accounts.
 
 ## Audience and advertising
 
-The owner explicitly selected **children and families included**. All ad requests
+The owner explicitly selected **ages 6 and up, including children and families**.
+The advertising controls below apply only to later enabled builds. All ad requests
 use child age treatment and a G maximum content rating, including older age bands.
 UMP receives its separate under-age flag. No exact birthdays are collected. The
 neutral age-band choice stays in device preferences; missing/invalid/declined
@@ -69,7 +119,9 @@ of selecting an older band.
 Android removes AD_ID and the three AdServices permissions contributed by the ads
 SDK; release validation examines the merged manifest. This does not prove that
 all other SDK data collection is absent. The app still includes the native SDK.
-The privacy policy and Data safety form must describe its verified actual use.
+The privacy policy and Data safety form describe verified actual use. The
+[ad-free audit](AD_FREE_DATA_REVIEW.md) records why the current inactive startup
+path supports no app collection/sharing; enabled builds require a fresh review.
 
 No persistent banner is planned. Keep the existing interstitial protections:
 first ten wins and ten active minutes protected; four new wins and five active
@@ -101,6 +153,7 @@ Run from `games/pocket_mayhem`:
 
 | Mode | Command | Ads | Store purchase |
 | --- | --- | --- | --- |
+| Ad-free launch | `bash tools/build_release.sh ad-free` | Disabled | Disabled |
 | Preview | `bash tools/build_release.sh preview` | Disabled | Disabled |
 | Ad test | `bash tools/build_release.sh ad-test` | Official sample units only | Disabled |
 | Billing test | `bash tools/build_release.sh billing-test` | Disabled | Real Play flow against configured verifier |
@@ -141,14 +194,14 @@ Physical-phone work still needs a connected device and human play:
 | Offline launch, process kill and reopen | Local progress/drafts survive; unavailable commerce never blocks play |
 | Later-world circuit puzzles | Sensors, shutters, delayed relays and required props have understandable visual cause/effect |
 | Sustained play | Measure heat, frame pacing, battery impact and touch latency on a real phone |
-| Family settings | Age choice is neutral; adult actions are guarded; privacy policy remains accessible |
+| Launch settings | No age, advertising or purchase controls; ordinary privacy/terms/support remain accessible |
 
 Record device/OS, puzzle ID, reproducible steps and result in
 `docs/store/testing-feedback-template.csv`. Do not attach purchase receipts,
 identity documents or children's personal information. No campaign-duration or
 retention claim is supported until actual players provide that evidence.
 
-## Consent and ad acceptance
+## Later update: consent and ad acceptance
 
 - No selected age range: no consent/ad requests; core game remains playable.
 - Each range: identical child/G settings; no exact age leaves the device.
@@ -165,7 +218,7 @@ personalization consent. A missing adult-style dialog is not itself a failure.
 Record the native UMP status and test the configured publisher app; an official
 sample-app probe cannot establish that the saved AdMob message is published.
 
-## Store purchase acceptance
+## Later update: store purchase acceptance
 
 Complete the backend runbook, merchant setup, new app's permanent one-time product,
 license testers and Play track before these checks. Use the **billing-test** build.
@@ -190,13 +243,18 @@ unit test. See [Play Billing tests](https://developer.android.com/google/play/bi
 
 ## External release inputs still required
 
-- Restored publisher account and final new package registered in that account.
-- Play merchant/product/API access and licensed testers for actual purchases.
-- Confirmed Firebase Blaze billing, Firestore location and cost controls before
-  creating Functions/Firestore/Scheduler/PubSub/Secret Manager resources. The
-  existing Hosting deployment is separate; no purchase backend is deployed yet.
-- AdMob store linkage, readiness/seller verification and applicable privacy-message
-  configuration; check Families creative/dismissal behavior on real inventory.
-- Exact age-group declarations based on the game's intended users, IARC questionnaire,
-  native SDK data inventory, final privacy notice and Data safety answers.
-- Physical-device and Play-delivered build acceptance; Google's review after submission.
+For the first ad-free release:
+
+- Accepted upload of the fresh package in the restored account.
+- Store listing, confirmed ages 6+ groups, IARC questionnaire, privacy notice and
+  Data safety answers for this exact ad-free artifact.
+- Physical-device and Play-delivered build acceptance, then Google's app review.
+
+Deferred to the monetized update:
+
+- Play merchant/product/API access and licensed testers for purchases.
+- Firebase Blaze, Firestore location and cost controls before provisioning
+  Functions/Firestore/Scheduler/PubSub/Secret Manager. Website Hosting is separate.
+- AdMob store linkage, readiness/seller verification and applicable messaging;
+  Families creative/dismissal tests on real inventory.
+- Actual purchase/refund/restore tests and updated privacy/Data safety/ads declarations.

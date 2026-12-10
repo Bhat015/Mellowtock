@@ -4,6 +4,6 @@
   "ENABLE_TEST_ADS": false,
   "ADMOB_ANDROID_APP_ID": "ca-app-pub-6377179369797212~4095431635",
   "ADMOB_ANDROID_INTERSTITIAL_ID": "ca-app-pub-6377179369797212/2918081333",
-  "ANDROID_APPLICATION_ID": "com.mellowtock.pocketmayhem",
+  "ANDROID_APPLICATION_ID": "com.mellowtock.games.pocketmayhem",
   "REMOVE_ADS_PRODUCT_ID": "pocket_mayhem_remove_ads"
 }

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate a preview, test, or production build and its native application ID.
+"""Validate an ad-free, preview, test, or monetized production build.
 
 This is a local, read-only gate. It does not upload, sign, purchase, or contact
 any service. Pass the SAME JSON file to Flutter --dart-define-from-file.
@@ -19,7 +19,7 @@ from urllib.parse import urlsplit
 ROOT = Path(__file__).resolve().parents[1]
 ANDROID = "{http://schemas.android.com/apk/res/android}"
 TEST_PUBLISHER = "3940256099942544"
-MODES = ("preview", "ad-test", "billing-test", "production")
+MODES = ("preview", "ad-free", "ad-test", "billing-test", "production")
 SAMPLE_APP_IDS = {
     "android": "ca-app-pub-3940256099942544~3347511713",
     "ios": "ca-app-pub-3940256099942544~1458002511",
@@ -136,6 +136,16 @@ def validate_android(config: dict, artifact: Path | None, mode: str = "productio
     application_id = re.search(r'applicationId\s*=\s*"([^"]+)"', gradle)
     if not application_id or application_id.group(1) != config.get("ANDROID_APPLICATION_ID"):
         errors.append("Gradle applicationId differs from ANDROID_APPLICATION_ID; defines alone do not rename an app.")
+    namespace = re.search(r'namespace\s*=\s*"([^"]+)"', gradle)
+    if not namespace or not application_id or namespace.group(1) != application_id.group(1):
+        errors.append("Gradle namespace must match this app's applicationId and relative MainActivity.")
+    if namespace:
+        activity = ROOT / "android/app/src/main/kotlin" / Path(*namespace.group(1).split(".")) / "MainActivity.kt"
+        if not activity.is_file() or not re.search(
+            r"^package\s+" + re.escape(namespace.group(1)) + r"\s*$",
+            activity.read_text(), re.MULTILINE,
+        ):
+            errors.append("MainActivity Kotlin path and package must match the Android namespace.")
     if artifact is None:
         return errors
     root = ET.parse(artifact).getroot()

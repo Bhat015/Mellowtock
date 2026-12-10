@@ -171,6 +171,11 @@ class MonetizationController extends ChangeNotifier
   String? get statusMessage => _statusMessage;
   bool get privacyOptionsRequired => _privacyOptionsRequired;
 
+  /// Build capabilities, independent of temporary store/consent availability.
+  /// UI for a future monetized release must stay absent in the ad-free release.
+  bool get adsConfigured => _adsConfigured;
+  bool get billingConfigured => _billingConfigured;
+
   bool get _adsMayRun =>
       !_disposed &&
       _foreground &&

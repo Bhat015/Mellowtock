@@ -1,8 +1,9 @@
 import unittest
 import tempfile
 from pathlib import Path
+from unittest.mock import patch
 
-from check_release_config import validate_defines, validate_android, PROHIBITED_PERMISSIONS
+from check_release_config import validate_defines, validate_android, PROHIBITED_PERMISSIONS, ROOT
 
 
 class ReleaseConfigurationTests(unittest.TestCase):
@@ -14,7 +15,7 @@ class ReleaseConfigurationTests(unittest.TestCase):
             "ENABLE_TEST_ADS": False,
             "ADMOB_ANDROID_APP_ID": "ca-app-pub-1234567890123456~1234567890",
             "ADMOB_ANDROID_INTERSTITIAL_ID": "ca-app-pub-1234567890123456/1234567890",
-            "ANDROID_APPLICATION_ID": "com.mellowtock.pocketmayhem",
+            "ANDROID_APPLICATION_ID": "com.mellowtock.games.pocketmayhem",
             "REMOVE_ADS_PRODUCT_ID": "remove_ads",
             "PURCHASE_VERIFICATION_URL": "https://billing.pocketmayhem.app/verify",
         }
@@ -47,6 +48,19 @@ class ReleaseConfigurationTests(unittest.TestCase):
         self.config["PURCHASE_VERIFICATION_URL"] = ""
         self.assertEqual(validate_defines(self.config, "android", "preview"), [])
 
+    def test_ad_free_release_rejects_ads_or_a_billing_endpoint(self):
+        self.config.update(ENABLE_PRODUCTION_ADS=False, ENABLE_TEST_ADS=False,
+                           PURCHASE_VERIFICATION_URL="")
+        self.assertEqual(validate_defines(self.config, "android", "ad-free"), [])
+        for key, value in [
+            ("ENABLE_PRODUCTION_ADS", True),
+            ("ENABLE_TEST_ADS", True),
+            ("PURCHASE_VERIFICATION_URL", "https://billing.pocketmayhem.app/verify"),
+        ]:
+            with self.subTest(key=key):
+                changed = dict(self.config, **{key: value})
+                self.assertTrue(any(key in error for error in validate_defines(changed, "android", "ad-free")))
+
     def test_test_ads_cannot_use_real_ids_or_sell(self):
         self.config.update(ENABLE_PRODUCTION_ADS=False, ENABLE_TEST_ADS=True, PURCHASE_VERIFICATION_URL="")
         self.assertTrue(validate_defines(self.config, "android", "ad-test"))
@@ -68,11 +82,33 @@ class ReleaseConfigurationTests(unittest.TestCase):
 
     def test_source_check_catches_config_only_package_rename(self):
         self.assertEqual(validate_android(self.config, None), [])
-        self.config["ANDROID_APPLICATION_ID"] = "com.mellowtock.games.pocketmayhem"
+        self.config["ANDROID_APPLICATION_ID"] = "com.mellowtock.pocketmayhem"
         self.assertTrue(any("applicationId" in error for error in validate_android(self.config, None)))
 
+    def test_source_check_catches_incomplete_activity_namespace_migration(self):
+        activity_path = Path("android/app/src/main/kotlin/com/mellowtock/games/pocketmayhem/MainActivity.kt")
+        gradle_path = Path("android/app/build.gradle.kts")
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            for relative in [Path("android/app/src/main/AndroidManifest.xml"), gradle_path, activity_path]:
+                (root / relative).parent.mkdir(parents=True, exist_ok=True)
+                (root / relative).write_text((ROOT / relative).read_text())
+            with patch("check_release_config.ROOT", root):
+                self.assertEqual(validate_android(self.config, None), [])
+                original = (root / gradle_path).read_text()
+                (root / gradle_path).write_text(original.replace(
+                    'namespace = "com.mellowtock.games.pocketmayhem"',
+                    'namespace = "com.mellowtock.pocketmayhem"',
+                ))
+                self.assertTrue(any("namespace" in error for error in validate_android(self.config, None)))
+                (root / gradle_path).write_text(original)
+                (root / activity_path).write_text("package com.mellowtock.pocketmayhem\n")
+                self.assertTrue(any("MainActivity" in error for error in validate_android(self.config, None)))
+                (root / activity_path).unlink()
+                self.assertTrue(any("MainActivity" in error for error in validate_android(self.config, None)))
+
     def test_native_manifest_rejects_reintroduced_ad_identifiers(self):
-        template = '''<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="com.mellowtock.pocketmayhem">
+        template = '''<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="com.mellowtock.games.pocketmayhem">
           <uses-sdk android:minSdkVersion="24" android:targetSdkVersion="36" />
           {permission}
           <application android:allowBackup="false">
@@ -118,7 +154,7 @@ class ReleaseConfigurationTests(unittest.TestCase):
             self.assertEqual(validate_defines(self.config, "android"), [])
 
     def test_debug_probe_exception_is_never_a_release_bypass(self):
-        template = '''<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="com.mellowtock.pocketmayhem">
+        template = '''<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="com.mellowtock.games.pocketmayhem">
           <uses-sdk android:minSdkVersion="24" android:targetSdkVersion="36" />
           <application android:allowBackup="false" android:debuggable="true">
             <meta-data android:name="com.google.android.gms.ads.APPLICATION_ID" android:value="ca-app-pub-3940256099942544~3347511713" />

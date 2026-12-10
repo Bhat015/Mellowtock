@@ -353,9 +353,10 @@ void main() {
     await tester.tap(find.text('Gentle motion'));
     await tester.pump();
     expect(store.reducedMotion, isFalse);
-    await tester.ensureVisible(find.text('Restore purchases'));
+    await tester.ensureVisible(find.text('Support'));
     await tester.pump(const Duration(milliseconds: 250));
-    expect(find.text('Restore purchases').hitTestable(), findsOneWidget);
+    expect(find.text('Support').hitTestable(), findsOneWidget);
+    expect(find.text('Restore purchases'), findsNothing);
     expect(tester.takeException(), isNull);
     await tester.pumpWidget(const SizedBox.shrink());
     await tester.pump();

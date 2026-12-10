@@ -5,11 +5,11 @@ PROJECT_DIR="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$PROJECT_DIR"
 MODE="${1:-preview}"
 case "$MODE" in
-  preview) DEFAULT_CONFIG=config/android.pending.json ;;
+  preview|ad-free) DEFAULT_CONFIG=config/android.pending.json ;;
   ad-test) DEFAULT_CONFIG=config/android.ad-test.json ;;
   billing-test) DEFAULT_CONFIG=config/android.billing-test.json ;;
   production) DEFAULT_CONFIG=config/production.json ;;
-  *) echo 'Usage: bash tools/build_release.sh [preview|ad-test|billing-test|production] [defines.json]' >&2; exit 2 ;;
+  *) echo 'Usage: bash tools/build_release.sh [preview|ad-free|ad-test|billing-test|production] [defines.json]' >&2; exit 2 ;;
 esac
 CONFIG="${2:-$DEFAULT_CONFIG}"
 python3 tools/check_release_config.py --config "$CONFIG" --mode "$MODE" --source-only
@@ -41,7 +41,7 @@ cd "$PROJECT_DIR"
 python3 tools/check_release_config.py --config "$CONFIG" --mode "$MODE" --native-artifact build/app/intermediates/merged_manifests/release/processReleaseManifest/AndroidManifest.xml
 python3 tools/check_android_bundle.py build/app/outputs/bundle/release/app-release.aab --apk build/app/outputs/apk/release/app-release.apk
 # Keep each build mode separate so a later test-ad build cannot silently replace
-# the preview someone intends to upload. Hashes identify the exact tested files.
+# the release someone intends to upload. Hashes identify the exact tested files.
 python3 - "$MODE" "$CONFIG" <<'PY'
 import hashlib, json, shutil, sys, xml.etree.ElementTree as ET
 from datetime import datetime, timezone

@@ -6,7 +6,7 @@
 
 **A little tinkering goes a long way.**
 
-A cozy physics puzzle game from [Mellowtock Games](../../README.md).
+A cozy physics puzzle game from [MellowtockGames](../../README.md).
 
 [See it play](#see-it-play) · [How to play](#how-to-play) · [Run locally](#development) · [Design and architecture](#design-and-architecture)
 
@@ -115,24 +115,29 @@ On macOS it can locate an installed JDK 17. Elsewhere, or to choose a specific i
 
 The helper creates ignored `android/local.properties` for a fresh clone. Set `ANDROID_HOME` if your Android SDK is outside its default macOS/Linux location. If `flutter` on `PATH` is a wrapper rather than the SDK executable, set `POCKET_MAYHEM_FLUTTER_ROOT` to the SDK directory. Python 3 is required by the helper.
 
-For a signed, ad-free test build (AAB and APK):
+For the signed first-release candidate, with no ads or purchases (AAB and APK):
 
 ```sh
 # Once per developer setup; never overwrite an existing upload key.
 python3 tools/create_upload_key.py
-bash tools/build_release.sh preview
+bash tools/build_release.sh ad-free
 ```
 
 The current development machine already has its private upload key under
 `~/.mellowtock/signing/`; back it up securely. `android/key.properties` is ignored.
 Release signing never falls back to the Android development key. Use the named
-copies and hash records under `build/releases/preview/` or `build/releases/ad-test/`;
+copies and hash records under `build/releases/ad-free/`, `preview/` or `ad-test/`;
 generic `build/app/outputs/` files are overwritten by the next build mode.
 These are local files, not hosted GitHub downloads. The current
-package is **`com.mellowtock.pocketmayhem`**, version **1.0.0+3**. A fresh package
-for the older developer account will be finalized after its restoration.
+package is **`com.mellowtock.games.pocketmayhem`**, version **1.0.0+5**, for a
+fresh app on the restored older developer account. Play confirms availability
+when the first bundle is accepted. The newer account's draft remains unchanged.
 [Release acceptance](docs/RELEASE_ACCEPTANCE.md) records that decision and the
-separate preview, official-test-ad, billing-test and production build modes.
+separate ad-free, preview, official-test-ad, billing-test and monetized production
+build modes. `ad-free` and `preview` share `config/android.pending.json`; both
+reject enabled ad flags or a purchase-verifier endpoint. The first-release files
+are `build/releases/ad-free/pocket-mayhem-ad-free.aab` and the matching `.apk`.
+The adjacent manifest records the actual build time, identity and hashes.
 
 The release helper synchronizes the version, uses JDK 17, builds both artifacts,
 and checks signatures, APK ZIP alignment and 64-bit native-library alignment.
@@ -154,8 +159,11 @@ policy. UI tests run real simulation and cover small phones, enlarged text,
 dragging, pauses, final/daily exits and collection rendering. Exact final results
 and their limits are in [Implementation status](docs/IMPLEMENTATION_STATUS.md).
 
-The signed 1.0.0+3 preview passes gameplay and saved-progress checks on an API 36
-emulator running with 16 KiB pages. A separate native diagnostic passes official
+The exact signed 1.0.0+5 ad-free APK passes gameplay and saved-progress checks on an API 36
+emulator running with 16 KiB pages. Its installed hash matches the release manifest;
+native Settings also confirms the advertising and purchase controls are absent.
+The store phone screenshots are unedited 1080 × 1920 captures from this build.
+The earlier verified +4 preview remains separately preserved. An earlier native diagnostic passed official
 sample-ad loading, display and dismissal with child/G treatment. Physical Android
 devices, iOS, live payments and the publisher's production ad/consent setup still
 need acceptance checks; sample SDK results do not establish commercial readiness.
@@ -174,12 +182,20 @@ migrated without turning old timing stars into new mastery accomplishments.
 
 ## Monetization and release
 
-Ordinary builds have **ads and purchases disabled**. The intended audience
-includes children and families: a local-only age-range choice precedes advertising,
-and every range uses child-directed treatment and G-rated ads. No birthdays are
-collected and no persistent banner is planned. The intended release model uses occasional interstitials after successful play and a one-time **Remove Ads** purchase. Retries remain free, and the implementation includes explicit restoration and ad-frequency protections.
+The first public release is **ad-free, with no purchases**. Its age/ad-privacy
+prompts, purchase offer and Restore purchases controls are hidden; Privacy policy,
+Terms and Support remain available. The Dart controller does not start ad,
+consent or purchase services in this mode. Native SDKs remain packaged, so store
+disclosures still need to account for their presence and actual behavior.
 
-Core gameplay needs no Firebase project or server. Production sales require a secure service that verifies store evidence; both the client and the [verification backend](../../services/purchase_verifier/README.md) are implemented and locally tested. Backend deployment, Play product/API setup and real store acceptance remain release work. See the [monetization contract](docs/MONETIZATION_AND_RELEASE.md) and [account setup guide](docs/ACCOUNT_SETUP.md).
+A later update may add occasional interstitials after successful play and an
+optional one-time **Remove Ads** purchase. Children and families are included:
+advertising then requires a local-only age-range choice, and every range retains
+child-directed treatment and G-rated ads. No birthdays are collected or persistent
+banners planned. Retries remain free; restoration and ad-frequency protections
+are already implemented for that future mode.
+
+Core gameplay and the ad-free release need no Firebase project or server. Future sales require a secure service that verifies store evidence; both the client and the [verification backend](../../services/purchase_verifier/README.md) are implemented and locally tested. Backend deployment, Play product/API setup and actual purchase acceptance belong to the later monetized update. See the [monetization contract](docs/MONETIZATION_AND_RELEASE.md) and [account setup guide](docs/ACCOUNT_SETUP.md).
 
 ## Design and architecture
 
@@ -194,4 +210,4 @@ Core gameplay needs no Firebase project or server. Production sales require a se
 
 The `W1-01` style briefs preserve original editorial intent. The runtime campaign uses stable numeric IDs 1–144 and daily IDs 1001–1030. The current game registry is [`lib/game/levels.dart`](lib/game/levels.dart).
 
-[← Back to Mellowtock Games](../../README.md)
+[← Back to MellowtockGames](../../README.md)
