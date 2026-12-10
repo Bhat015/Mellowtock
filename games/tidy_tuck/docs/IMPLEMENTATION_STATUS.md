@@ -27,7 +27,7 @@ where they differ, this file wins.
 | Remove Ads purchase with server verification | Built, **off** (verifier for Tidy Tuck not deployed) | Shares Pocket Mayhem's tested client code |
 | Android release: package, signing, 16 KB alignment, release gate | Done | [RELEASE_ACCEPTANCE.md](RELEASE_ACCEPTANCE.md) |
 | Store listing text, feature graphic, screenshots | Prepared | [store/](store/README.md) |
-| Website page and privacy policy | See the root handoff for the deployed state | `apps/website` |
+| Website page and privacy policy | Live since 10 December 2026 | <https://mellowtock.web.app/games/tidy-tuck>; all six routes returned 200 over HTTPS after deployment |
 
 ## Not done or intentionally left out
 

@@ -38,7 +38,7 @@ an evergreen policy guarantee.
 | Area | Completed work | Remaining or intentionally deferred |
 | --- | --- | --- |
 | Studio and repository | Selected publisher identity; organized one Git monorepo; committed game/website media and development guides; pushed to GitHub. | No repository-wide open-source license selected. |
-| Tidy Tuck (second game) | Complete game: engine, 160 solver-checked boxes, Daily Tuck, 87 drawn objects, Tuck mascot, audio, UI, accessibility, family-safe ads/purchase code (off), signed ad-free 1.0.0+1 AAB/APK, emulator acceptance, store listing assets, website page source. See [Tidy Tuck status](../games/tidy_tuck/docs/IMPLEMENTATION_STATUS.md). | Play Console app creation and upload; physical-phone test; live website deployment of the new page; AdMob app, product and verifier for the monetised 1.1. |
+| Tidy Tuck (second game) | Complete game: engine, 160 solver-checked boxes, Daily Tuck, 87 drawn objects, Tuck mascot, audio, UI, accessibility, family-safe ads/purchase code (off), signed ad-free 1.0.0+1 AAB/APK, emulator acceptance, store listing assets, live website page. See [Tidy Tuck status](../games/tidy_tuck/docs/IMPLEMENTATION_STATUS.md). | Play Console app creation and upload; physical-phone test; AdMob app, product and verifier for the monetised 1.1. |
 | Pocket Mayhem | Authored campaign, rotating daily catalog, optional mastery, cosmetics, local saves, audio, accessibility controls, Android build tools and tests. | Physical-phone acceptance, player feedback and measured long-session performance are not established by automated tests. |
 | Website | Live Firebase Hosting studio/game/support/privacy/terms pages, actual gameplay media, Search Console tag and app-ads.txt. | Public Play download link after availability is verified; custom domain purchase/connection unconfirmed. |
 | Accounts | New personal Play account created earlier; older account subsequently recovered and verified. Owner reported AdMob payment setup complete. | Older apps and newer-account draft deliberately untouched. Do not infer all account fields from release submission. |
@@ -57,7 +57,7 @@ an evergreen policy guarantee.
 | Audience | All ages including children (Families program) |
 | Next step | [PLAY_CONSOLE_HANDOFF.md](../games/tidy_tuck/docs/PLAY_CONSOLE_HANDOFF.md) |
 | Monetisation | [MONETIZATION_PLAN.md](../games/tidy_tuck/docs/MONETIZATION_PLAN.md): ad-free 1.0, interstitials + Remove Ads in 1.1 |
-| Website | `/games/tidy-tuck` page and policy updates are in `apps/website` source; live deployment awaits the owner's go-ahead |
+| Website | <https://mellowtock.web.app/games/tidy-tuck>, home card and policy updates deployed to Firebase Hosting on 10 December 2026 (owner-approved) and checked over HTTPS |
 
 ## Identity and resources
 

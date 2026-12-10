@@ -74,7 +74,7 @@ account action described in their accompanying documentation.
 | 10 Dec 2026 | Prepared ad-free 1.0.0+5, fresh package for restored publisher account, current brand and matching policies. | [3065c6e](https://github.com/Bhat015/Mellowtock/commit/3065c6e) |
 | 10 Dec 2026 | Owner submitted build 5 to Production; Console showed In review, 178 countries/regions, 0 installs and a temporary unreviewed name. | Owner-provided Console screenshot after the source milestone; private screenshot is not committed. |
 | 10 Dec 2026 | Consolidated root and component handoffs and reconciled stale upload/setup instructions. | This documentation change; see [PROJECT_HANDOFF.md](PROJECT_HANDOFF.md). |
-| 10 Dec 2026 | Built Tidy Tuck: engine, 160 boxes, art, audio, UI, family-safe monetisation code, signed ad-free 1.0.0+1, store assets, website page source and documentation. | Tidy Tuck commit; [release record](../games/tidy_tuck/docs/RELEASE_ACCEPTANCE.md). |
+| 10 Dec 2026 | Built Tidy Tuck: engine, 160 boxes, art, audio, UI, family-safe monetisation code, signed ad-free 1.0.0+1, store assets, website page and documentation. Website deployed the same day with the owner's approval. | Tidy Tuck commits; [release record](../games/tidy_tuck/docs/RELEASE_ACCEPTANCE.md). |
 
 ## How to add a decision
 
