@@ -25,40 +25,59 @@ Future<void> showTeachCard(BuildContext context, {required String key, required 
     builder: (context) => Dialog(
       backgroundColor: TT.card,
       insetPadding: const EdgeInsets.symmetric(horizontal: 28),
-      child: Padding(
-        padding: const EdgeInsets.fromLTRB(22, 18, 22, 18),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Text(room.name.toUpperCase(), style: Theme.of(context).textTheme.labelMedium?.copyWith(color: style.accent, letterSpacing: 1.4)),
-            const SizedBox(height: 6),
-            Text(room.teachTitle, textAlign: TextAlign.center, style: Theme.of(context).textTheme.headlineSmall),
-            const SizedBox(height: 14),
-            Container(
-              padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 12),
-              decoration: BoxDecoration(color: style.felt, borderRadius: BorderRadius.circular(20), border: Border.all(color: style.frame, width: 5)),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                crossAxisAlignment: CrossAxisAlignment.end,
-                children: [
-                  for (final kind in items) ...[
-                    PieceArt(
-                      kind: kind,
-                      cell: 44,
-                      zone: zone,
-                      pinned: key == 'fixed',
-                      pairColor: key == 'pairs' || key == 'mix' ? pairColors.first : null,
-                    ),
-                    if (kind != items.last) const SizedBox(width: 10),
-                  ],
-                ],
+      child: SingleChildScrollView(
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(22, 18, 22, 18),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text(
+                room.name.toUpperCase(),
+                style: Theme.of(context).textTheme.labelMedium?.copyWith(color: style.accent, letterSpacing: 1.4),
               ),
-            ),
-            const SizedBox(height: 14),
-            Text(room.teachText, textAlign: TextAlign.center, style: Theme.of(context).textTheme.bodyLarge),
-            const SizedBox(height: 18),
-            PillButton(label: "Let's tidy", color: TT.sageDeep, textColor: Colors.white, onTap: () => Navigator.pop(context), expand: true),
-          ],
+              const SizedBox(height: 6),
+              Text(room.teachTitle, textAlign: TextAlign.center, style: Theme.of(context).textTheme.headlineSmall),
+              const SizedBox(height: 14),
+              Container(
+                padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 12),
+                decoration: BoxDecoration(
+                  color: style.felt,
+                  borderRadius: BorderRadius.circular(20),
+                  border: Border.all(color: style.frame, width: 5),
+                ),
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    crossAxisAlignment: CrossAxisAlignment.end,
+                    children: [
+                      for (final kind in items) ...[
+                        PieceArt(
+                          kind: kind,
+                          cell: 44,
+                          zone: zone,
+                          pinned: key == 'fixed',
+                          pairColor: key == 'pairs' || key == 'mix' ? pairColors.first : null,
+                        ),
+                        if (kind != items.last) const SizedBox(width: 10),
+                      ],
+                    ],
+                  ),
+                ),
+              ),
+              const SizedBox(height: 14),
+              Text(room.teachText, textAlign: TextAlign.center, style: Theme.of(context).textTheme.bodyLarge),
+              const SizedBox(height: 18),
+              PillButton(
+                label: "Let's tidy",
+                color: TT.sageDeep,
+                textColor: Colors.white,
+                onTap: () => Navigator.pop(context),
+                expand: true,
+              ),
+            ],
+          ),
         ),
       ),
     ),
@@ -112,7 +131,13 @@ Future<void> showOutOfHints(BuildContext context, AppServices s) {
                   ),
                   const SizedBox(height: 10),
                 ],
-                PillButton(label: 'Keep trying', color: TT.sageDeep, textColor: Colors.white, expand: true, onTap: () => Navigator.pop(context)),
+                PillButton(
+                  label: 'Keep trying',
+                  color: TT.sageDeep,
+                  textColor: Colors.white,
+                  expand: true,
+                  onTap: () => Navigator.pop(context),
+                ),
               ],
             );
           },

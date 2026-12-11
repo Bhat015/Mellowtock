@@ -18,9 +18,11 @@ Revenue figures below are an illustrative model, not a forecast.
 2. **Ads never interrupt a puzzle.** No banners. No ads at launch, at the start
    of a box, or mid-play. A full-screen ad can only appear at one natural break:
    after a new campaign box is tucked and the player taps **Next box**.
-3. **Children are always protected.** The audience includes children, so every
-   player gets child-directed ad treatment. There is no age screen to get around,
-   no personalised ads, no advertising ID, and the maximum ad rating is G.
+3. **Protect children before enabling ads.** The intended audience includes
+   children and older players. Requests use child-directed treatment, no
+   personalised ads, no advertising ID and a G maximum rating. Before a public
+   ads build, implement and test the mixed-audience age screening required by
+   Google's Families policy; universal child treatment does not replace it.
 4. **One honest purchase.** A single one-time **Remove Ads** purchase. No coins,
    no gems, no subscriptions, no loot boxes, no "limited time" pressure.
    It sits in Settings behind a grown-up check, and is never pushed at children.
@@ -35,9 +37,10 @@ Revenue figures below are an illustrative model, not a forecast.
 | **1.1 (monetised)** | Interstitials at natural breaks | Remove Ads | Once the AdMob app is approved, the purchase verifier is deployed and both are tested on a test track. |
 | Later, optional | Opt-in rewarded hints | — | Only if real AdMob rewarded ads for this app can be closed within 5 seconds (section 4.3). |
 
-The code for all of this is already in the game. Each part is switched on by
-build settings (`--dart-define` values from a JSON file), not by editing code.
-1.0 is built with `config/android.pending.json`, which switches everything off.
+Ads and purchase adapters exist, but a public monetised release still needs
+mixed-audience safeguards and acceptance testing. Build switches alone do not
+establish readiness. 1.0 uses `config/android.pending.json`, which switches
+ads, rewarded hints and purchases off. Its ad-free flow does not ask for age.
 
 ## 3. What is built (code map)
 
@@ -49,7 +52,7 @@ build settings (`--dart-define` values from a JSON file), not by editing code.
 | Consent | `monetization_controller.dart` | Google's User Messaging Platform (UMP), with the under-age-of-consent tag. Forms show only on Home or Settings, never during a puzzle. |
 | Controller | `lib/services/monetization/monetization_controller.dart` | Loads ads, applies pacing, shows the opt-in video, runs the purchase, restores it, keeps verified ownership. |
 | Purchase check | `purchase_verifier.dart`, `purchase_evidence.dart`, `purchase_store.dart` | Sends the Play purchase token to the server verifier. Ads stop only after the server says `valid`. |
-| Grown-up gate | `lib/ui/grown_up_gate.dart` | A simple maths question before purchases, restore, privacy choices and external links. |
+| Grown-up gate | `lib/ui/grown_up_gate.dart` | A simple maths question before purchases, restore, privacy choices and support contact. Privacy policy and Terms open directly. This check is not verified age or parental consent. |
 | Hint gift | `Progress.grantPurchaseBonus()` | Remove Ads also gives 15 hints, once. |
 | Opt-in video | `lib/ui/puzzle/teach.dart` (`showOutOfHints`) | Only when hints run out: "Watch an ad for 2 hints", clearly labelled as an ad. Reward is granted only when the ad SDK confirms it. |
 | Android manifest | `android/app/src/main/AndroidManifest.xml` | Removes `AD_ID` and Privacy Sandbox permissions. Delays AdMob measurement start-up. |
@@ -71,12 +74,18 @@ From Google Play's Families policy (re-read 10 December 2026):
   push ad views or purchases are not allowed.
 - Child-only apps must not send the advertising ID (AAID) and should not
   request the `AD_ID` permission when targeting API 33+. Mixed-audience apps
-  must not send it for children or unknown-age users, and need a neutral age
-  screen if they want to treat adults differently.
+  must not send it for children or unknown-age users.
+- When serving ads to an audience that includes children and older users,
+  implement age screening measures such as a neutral age screen. This is
+  required by the full policy's Ads SDKs section, even if requests use child
+  treatment for every player.
 
-Tidy Tuck's choice: **treat everyone as a child**. The game never asks for an
-age and never needs an age screen. AdMob (Google Mobile Ads SDK) is on Google's
-self-certified list. The manifest strips `AD_ID`.
+Tidy Tuck's future request policy remains **child-directed for every player**.
+The current client has no age-screening flow, so public advertising must remain
+off until appropriate mixed-audience handling is implemented and tested. Use a
+neutral local age-range choice with no default adult answer; skipped or unknown
+choices must not start ad requests. Verify the precise deployed SDK versions
+against Google's current self-certified list. The manifest strips `AD_ID`.
 
 ### 4.2 Interstitial pacing (the only ad format at 1.1)
 
@@ -211,6 +220,12 @@ D7 at least 12%, and no rise in uninstalls after ads switch on. If uninstalls
 rise, loosen the pacing first (for example, 6 boxes between ads).
 
 ## 9. Step-by-step: turning on ads and Remove Ads (1.1)
+
+**Before these account steps:** recheck the linked full Families policy,
+implement and test mixed-audience age screening and unknown-age suppression,
+and validate consent surfaces and real ad formats. The present ad-free release
+does not establish that acceptance. Keep all monetisation switches off until
+these requirements and the purchase acceptance below are complete.
 
 1. **Wait for 1.0 to be live** on Google Play (needed for AdMob app review).
 2. **AdMob**: create the app "Tidy Tuck" (Android, linked to the store

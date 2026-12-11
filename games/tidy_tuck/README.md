@@ -14,7 +14,7 @@ Drag spoons, pencils, socks and sandwiches into little boxes. Tap to turn them.
 When the last thing slides into the last gap, the lid closes and Tuck the
 dormouse stamps it **Tucked!** No timers, no lives, no way to lose.
 
-**160 boxes · 8 rooms · a new Daily Tuck every day · Android first · Flutter + Dart · offline**
+**160 boxes · 8 rooms · Daily Tuck · Android first · Flutter + Dart · offline**
 
 <p align="center">
   <img src="docs/media/gameplay.gif" width="270" alt="Actual Tidy Tuck gameplay: packing a toy chest with cars, a teddy and a duck who must sit next to her duckling">
@@ -43,6 +43,7 @@ dormouse stamps it **Tucked!** No timers, no lives, no way to lose.
 
 A room opens after 14 boxes in the one before. Every box was generated and
 checked by a solver ([how](docs/LEVEL_GENERATION.md), [all 160](docs/LEVEL_REPORT.md)).
+Daily Tuck is generated offline for the date; mechanical layouts can repeat.
 
 ## Run it
 
@@ -65,6 +66,13 @@ bash tools/build_release.sh ad-test        # Google sample ads, for testing only
 python3 tools/android_smoke.py --apk build/releases/ad-free/tidy-tuck-ad-free.apk --reset
 ```
 
+The original `1.0.0+1` artifacts are preserved in local
+`build/releases/ad-free-v1/`. Current **1.0.1+2** signed ad-free artifacts pass
+release and API 36 / 16 KiB native checks. The new artifacts are in
+`build/releases/ad-free/`. These ignored folders are not GitHub downloads.
+Consult [release acceptance](docs/RELEASE_ACCEPTANCE.md) before selecting an
+artifact, and preserve the existing upload key rather than creating another.
+
 ## Inside
 
 | Path | What |
@@ -77,12 +85,22 @@ python3 tools/android_smoke.py --apk build/releases/ad-free/tidy-tuck-ad-free.ap
 | `tools/store/` | Feature graphic and store screenshots |
 | `docs/` | Design, architecture, art, levels, monetisation, release, store |
 
-## Status (10 December 2026)
+## Status (11 December 2026)
 
-Game complete and tested; signed ad-free Android release built and played on
-an Android 16 (API 36, 16 KB pages) emulator. Store listing assets ready.
-**Not yet created in Play Console** — see [PLAY_CONSOLE_HANDOFF.md](docs/PLAY_CONSOLE_HANDOFF.md).
-iOS is a scaffold only.
+The source review fixes are complete: **58 Flutter tests**, **18 Python release
+checks** and analyzer pass. Saves now expose failures and support retry; hints
+and drafts retain correct state, policy links open directly, and reduced-motion
+and narrow-screen issues are corrected. See [the dated review](docs/REVIEW_2026-12-11.md).
+
+The signed **1.0.1+2** AAB/APK pass release checks, and the APK passes all nine
+native smoke checks on API 36 with 16 KiB pages. Installing it over +1 retained
+completed box 1 and a partial box 2 draft. The +1 artifacts remain preserved.
+See [release acceptance](docs/RELEASE_ACCEPTANCE.md) for exact evidence.
+The owner reports testing/review; the exact Play submission state and public
+availability remain unconfirmed. No physical-phone test or Play upload was
+performed for this patch. Follow the
+[Console handoff](docs/PLAY_CONSOLE_HANDOFF.md) after checking the existing app.
+Physical-phone testing is not recorded; iOS remains a scaffold.
 
 All art, sound and code are original to MellowtockGames. Fonts: Fredoka and
 DM Sans (SIL Open Font License).

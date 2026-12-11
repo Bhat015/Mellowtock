@@ -157,10 +157,13 @@ separate switches. No sound carries required information.
 
 ## 12. Audience and safety
 
-All ages, including children (owner decision, 10 December 2026). Every player
-gets child-directed ad treatment; there is no age screen to bypass and no
-personalised advertising. No accounts, analytics, chat or user content. Purchases
-sit behind a grown-up check. See [MONETIZATION_PLAN.md](MONETIZATION_PLAN.md).
+All ages, including children (owner decision, 10 December 2026). The first
+release has no ads or purchases and does not ask for an age. Any future ads
+release needs the mixed-audience age screening required by Google's Families
+policy, while retaining child-directed requests and no personalised advertising
+for every player. No accounts, active analytics, chat or user content. Future
+purchases sit behind a grown-up check; Privacy policy and Terms open directly.
+See [MONETIZATION_PLAN.md](MONETIZATION_PLAN.md).
 
 ## 13. Definition of done for 1.0
 

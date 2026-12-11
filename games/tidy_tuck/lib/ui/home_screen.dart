@@ -14,6 +14,7 @@ import 'settings_screen.dart';
 import 'theme.dart';
 import 'widgets/box_thumb.dart';
 import 'widgets/common.dart';
+import 'widgets/save_notice.dart';
 
 Route<void> fadeRoute(Widget page) => PageRouteBuilder<void>(
   transitionDuration: const Duration(milliseconds: 280),
@@ -108,6 +109,7 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
             builder: (context, _) => CustomScrollView(
               slivers: [
                 SliverToBoxAdapter(child: _header(context)),
+                SliverToBoxAdapter(child: SaveNotice(progress: s.progress)),
                 SliverToBoxAdapter(child: _continueCard(context)),
                 SliverToBoxAdapter(child: _dailyCard(context)),
                 SliverToBoxAdapter(
@@ -146,8 +148,8 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
       padding: const EdgeInsets.fromLTRB(20, 14, 14, 6),
       child: Row(
         children: [
-          const _Wordmark(),
-          const Spacer(),
+          const Expanded(child: Align(alignment: Alignment.centerLeft, child: FittedBox(fit: BoxFit.scaleDown, child: _Wordmark()))),
+          const SizedBox(width: 8),
           Semantics(
             container: true,
             label: '${s.progress.hints} hints',
@@ -502,6 +504,7 @@ class _Wordmark extends StatelessWidget {
       label: 'Tidy Tuck',
       excludeSemantics: true,
       child: Row(
+        mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.end,
         children: [
           for (final ch in word.characters)

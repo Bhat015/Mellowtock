@@ -31,8 +31,8 @@ lib/
     home_screen.dart            Continue card, Daily card, rooms
     room_screen.dart            the 20-box shelf of one room
     settings_screen.dart        sound, comfort, grown-up section, about
-    grown_up_gate.dart          maths question before purchases and links
-    widgets/                    Tuck, buttons, speech bubble, box thumbnails
+    grown_up_gate.dart          maths question before purchases and support contact
+    widgets/                    Tuck, buttons, speech bubble, box thumbnails, save-retry notice
     puzzle/
       puzzle_screen.dart        layout, gestures, ghosts, coach, finish trigger
       puzzle_controller.dart    one box's session: undo, hints, notes, finishing
@@ -58,10 +58,14 @@ daily.dart (compute) ────────────┘             │  �
 - **One source of truth per box.** `BoardState` owns the grid. The controller
   wraps it with undo snapshots, hint state, Tuck's notes and the finish step.
   The screen only reads state and sends intents (place, turn, return, undo).
-- **Drafts.** Every change saves a `BoardSnapshot` for that box, so a closed
-  app comes back to the same arrangement. Finishing clears it.
+- **Drafts.** Every change queues a `BoardSnapshot` for that box, including
+  tray-only rotations and optional `used_hint` attempt metadata. Old snapshots
+  without this field still load, with `used_hint` defaulting to false.
+  Completion is saved before removing its draft.
 - **Hints off the UI thread.** `requestHint` runs the solver in `compute()`.
-  On Android this is a background isolate; on the web it runs inline.
+  On Android this is a background isolate; on the web it runs inline. Results
+  are tied to the board revision: an intervening edit, undo or tip-out discards
+  the result without spending a hint.
 
 ## The play screen
 
@@ -105,6 +109,16 @@ replaces movement with fades.
 Room ids, box numbers and these keys are a compatibility contract. Never
 renumber shipped boxes; add new rooms after the existing eight.
 
+Writes are serialized and coalesced by key. Both a rejected write and an
+exception retain the pending operation for retry. `Progress` exposes
+`saveFailed`, `hasPendingWrites`, `isSaving`, `flush()` and `retrySaves()`.
+Home and Settings show a failure notice with a retry button. The puzzle's top
+bar shows a persistent warning that opens the same retry controls, without
+reducing the board's playable area. The warning remains until every queued
+write succeeds; an open save dialog then confirms success. Gameplay
+can continue in memory, but queued changes can be lost if the process exits
+before a successful save. The queue is not cloud backup or a disk transaction.
+
 ## Accessibility
 
 Every control and item is its own semantics node (`container: true`), for
@@ -122,6 +136,7 @@ hearts and threads.
 | `test/ui/layout_test.dart` | Every campaign tray fits a small phone; snapping; geometry |
 | `test/services/progress_test.dart` | Hints, Neat stars, room unlocks, daily streak, drafts, start over |
 | `test/widget/app_test.dart` | Home, the first box's rule card and accessible items, settings |
+| `test/widget/review_regressions_test.dart` | Direct policy links, reduced-motion coach, all room rule cards on a narrow screen, save failure and durable retry on three screens, unchanged large-board bounds during save failure |
 | `tools/test_release_config.py` | The release gate refuses unsafe build settings |
 | `tools/android_smoke.py` | The signed APK on a dedicated emulator, played with real touches |
 | `tools/android_ad_smoke.py` | The opt-in ad path with Google's sample ads |

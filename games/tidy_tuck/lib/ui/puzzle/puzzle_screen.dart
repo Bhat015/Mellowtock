@@ -9,6 +9,7 @@ import '../../services/app_services.dart';
 import '../../services/game_feel.dart';
 import '../palette.dart';
 import '../widgets/common.dart';
+import '../widgets/save_notice.dart';
 import 'finish.dart';
 import 'geometry.dart';
 import 'painters.dart';
@@ -305,6 +306,21 @@ class _PuzzleScreenState extends State<PuzzleScreen> with TickerProviderStateMix
 
   // ------------------------------------------------------------------ build
 
+  Future<void> _showSaveStatus() => showDialog<void>(
+    context: context,
+    builder: (context) => AlertDialog(
+      title: const Text('Save progress'),
+      scrollable: true,
+      content: ListenableBuilder(
+        listenable: s.progress,
+        builder: (context, _) => s.progress.saveFailed
+            ? SaveNotice(progress: s.progress)
+            : const Text('Progress saved on this device.'),
+      ),
+      actions: [TextButton(onPressed: () => Navigator.pop(context), child: const Text('Back to puzzle'))],
+    ),
+  );
+
   @override
   Widget build(BuildContext context) {
     final title = widget.dayKey != null ? 'Daily Tuck' : rooms[level.room].name;
@@ -326,6 +342,7 @@ class _PuzzleScreenState extends State<PuzzleScreen> with TickerProviderStateMix
                   busy: ctl.hintBusy,
                   onBack: () => Navigator.of(context).maybePop(),
                   onHint: ctl.finished ? null : _hint,
+                  onSaveError: s.progress.saveFailed ? _showSaveStatus : null,
                 ),
               ),
               Expanded(child: LayoutBuilder(builder: (context, c) => _playArea(c.biggest))),
@@ -654,7 +671,8 @@ class _PuzzleScreenState extends State<PuzzleScreen> with TickerProviderStateMix
         children.add(
           Positioned.fill(
             child: IgnorePointer(
-              child: _Coach(animation: _ambient, kind: kind, turns: ctl.visualTurns(coach), from: from, to: to, fromCell: trayCell, toCell: cell),
+              child: _Coach(animation: rm ? const AlwaysStoppedAnimation(.68) : _ambient,
+                  kind: kind, turns: ctl.visualTurns(coach), from: from, to: to, fromCell: trayCell, toCell: cell),
             ),
           ),
         );
@@ -784,6 +802,7 @@ class _TopBar extends StatelessWidget {
     required this.busy,
     required this.onBack,
     required this.onHint,
+    required this.onSaveError,
   });
   final String title;
   final String subtitle;
@@ -791,6 +810,7 @@ class _TopBar extends StatelessWidget {
   final bool busy;
   final VoidCallback onBack;
   final VoidCallback? onHint;
+  final VoidCallback? onSaveError;
 
   @override
   Widget build(BuildContext context) {
@@ -808,6 +828,16 @@ class _TopBar extends StatelessWidget {
               ],
             ),
           ),
+          if (onSaveError != null)
+            Semantics(
+              liveRegion: true,
+              child: RoundButton(
+                icon: Icons.warning_amber_rounded,
+                label: 'Progress not saved. Open save options',
+                color: TT.butter,
+                onTap: onSaveError,
+              ),
+            ),
           RoundButton(
             icon: Icons.lightbulb_rounded,
             label: 'Hint, $hints left',

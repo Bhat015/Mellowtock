@@ -6,13 +6,17 @@ enum TurnOutcome { turnedInTray, turnedInBox, poppedOut, upright }
 
 /// Immutable-ish snapshot used for undo and saving drafts.
 class BoardSnapshot {
-  const BoardSnapshot(this.placed, this.rotations);
+  const BoardSnapshot(this.placed, this.rotations, {this.usedHint = false});
   final Map<String, Placement> placed;
   final Map<String, int> rotations;
+
+  /// Attempt metadata retained with drafts. Old snapshots predate this field.
+  final bool usedHint;
 
   Map<String, Object> toJson() => {
     'placed': [for (final p in placed.values) p.toJson()],
     'rot': rotations,
+    'used_hint': usedHint,
   };
 
   static BoardSnapshot? fromJson(Map<String, dynamic>? j) {
@@ -24,6 +28,7 @@ class BoardSnapshot {
             (p as List)[0] as String: Placement.fromJson(p),
         },
         (j['rot'] as Map).map((k, v) => MapEntry(k as String, v as int)),
+        usedHint: (j['used_hint'] as bool?) ?? false,
       );
     } catch (_) {
       return null;
@@ -66,12 +71,12 @@ class BoardState {
       level.pieces.where((p) => !_placed.containsKey(p.id));
 
   /// Who occupies a square: a piece id, '#' for walls/fixed, or null if empty.
-  String? occupant(int x, int y) => (x < 0 || y < 0 || x >= level.width || y >= level.height)
+  String? occupant(int x, int y) =>
+      (x < 0 || y < 0 || x >= level.width || y >= level.height)
       ? '#'
       : _grid[_i(x, y)];
 
-  BoardSnapshot snapshot() =>
-      BoardSnapshot(Map.of(_placed), Map.of(_rot));
+  BoardSnapshot snapshot() => BoardSnapshot(Map.of(_placed), Map.of(_rot));
 
   void restore(BoardSnapshot s) {
     for (final id in _placed.keys.toList()) {
@@ -106,7 +111,9 @@ class BoardState {
       if (!level.isOpen(c.x, c.y)) return false;
       final who = _grid[_i(c.x, c.y)];
       if (who != null && who != id) return false;
-      if (level.hasZones && def.zone != 0 && level.zoneAt(c.x, c.y) != def.zone) {
+      if (level.hasZones &&
+          def.zone != 0 &&
+          level.zoneAt(c.x, c.y) != def.zone) {
         return false;
       }
     }
@@ -148,7 +155,15 @@ class BoardState {
     final bx = (cx - newShape.width / 2).round();
     final by = (cy - newShape.height / 2).round();
     const nudges = [
-      (0, 0), (-1, 0), (1, 0), (0, -1), (0, 1), (-1, -1), (1, -1), (-1, 1), (1, 1),
+      (0, 0),
+      (-1, 0),
+      (1, 0),
+      (0, -1),
+      (0, 1),
+      (-1, -1),
+      (1, -1),
+      (-1, 1),
+      (1, 1),
     ];
     for (final (dx, dy) in nudges) {
       if (fits(id, bx + dx, by + dy, rot: newRot)) {
@@ -177,7 +192,12 @@ class BoardState {
     if (pa == null || pb == null) return false;
     final cb = cellsAt(b, pb.x, pb.y, pb.rot).toSet();
     for (final c in cellsAt(a, pa.x, pa.y, pa.rot)) {
-      for (final n in [Cell(c.x + 1, c.y), Cell(c.x - 1, c.y), Cell(c.x, c.y + 1), Cell(c.x, c.y - 1)]) {
+      for (final n in [
+        Cell(c.x + 1, c.y),
+        Cell(c.x - 1, c.y),
+        Cell(c.x, c.y + 1),
+        Cell(c.x, c.y - 1),
+      ]) {
         if (cb.contains(n)) return true;
       }
     }
@@ -194,8 +214,10 @@ class BoardState {
     return out;
   }
 
-  List<(String, String)> get unmetPairs =>
-      [for (final pr in pairs) if (!touching(pr.$1, pr.$2)) pr];
+  List<(String, String)> get unmetPairs => [
+    for (final pr in pairs)
+      if (!touching(pr.$1, pr.$2)) pr,
+  ];
 
   bool get complete => allPlaced && unmetPairs.isEmpty;
 

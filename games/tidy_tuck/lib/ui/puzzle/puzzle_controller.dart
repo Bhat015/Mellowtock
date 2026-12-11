@@ -25,7 +25,8 @@ class PuzzleController extends ChangeNotifier {
     for (final p in level.pieces) {
       _turns[p.id] = board.rotationOf(p.id);
     }
-    _wasPlaced = board.placed.isNotEmpty;
+    usedHint = draft?.usedHint ?? false;
+    _wasPlaced = draft != null;
   }
 
   final Level level;
@@ -52,6 +53,7 @@ class PuzzleController extends ChangeNotifier {
   int moves = 0;
   int turnsMade = 0;
   bool _disposed = false;
+  int _boardRevision = 0;
 
   bool get canUndo => _undo.isNotEmpty && !finished;
   bool get anyPlaced => board.placed.isNotEmpty;
@@ -62,7 +64,8 @@ class PuzzleController extends ChangeNotifier {
   int pulseOf(String id) => _pulse[id] ?? 0;
   int wiggleOf(String id) => _wiggle[id] ?? 0;
 
-  int cellsOf(String id) => orientationsOf(level.piece(id).kind)[0].cells.length;
+  int cellsOf(String id) =>
+      orientationsOf(level.piece(id).kind)[0].cells.length;
 
   void _push() {
     _undo.add(board.snapshot());
@@ -80,10 +83,17 @@ class PuzzleController extends ChangeNotifier {
 
   void _saveDraft() {
     if (finished) return;
-    if (board.placed.isEmpty) {
+    final unchangedTurns = level.pieces.every(
+      (p) => board.rotationOf(p.id) == (p.upright ? 0 : p.startRot % 4),
+    );
+    if (board.placed.isEmpty && unchangedTurns && !usedHint) {
       progress.clearDraft(level.id);
     } else {
-      progress.saveDraft(level.id, board.snapshot());
+      final snapshot = board.snapshot();
+      progress.saveDraft(
+        level.id,
+        BoardSnapshot(snapshot.placed, snapshot.rotations, usedHint: usedHint),
+      );
     }
   }
 
@@ -164,6 +174,7 @@ class PuzzleController extends ChangeNotifier {
   void undo() {
     if (!canUndo) return;
     board.restore(_undo.removeLast());
+    _boardRevision++;
     _syncTurns();
     hint = null;
     feel.play('back');
@@ -174,6 +185,7 @@ class PuzzleController extends ChangeNotifier {
     if (finished || board.placed.isEmpty) return;
     _push();
     board.removeAll();
+    _boardRevision++;
     hint = null;
     feel.play('back');
     _changed();
@@ -186,6 +198,7 @@ class PuzzleController extends ChangeNotifier {
   }
 
   void _afterMove(String id) {
+    _boardRevision++;
     _wasPlaced = true;
     final h = hint;
     if (h != null) {
@@ -223,6 +236,7 @@ class PuzzleController extends ChangeNotifier {
     hintBusy = true;
     notifyListeners();
     final snapshot = board.snapshot();
+    final revision = _boardRevision;
     Hint? found;
     try {
       found = await compute(_hintFor, (level, snapshot));
@@ -231,7 +245,7 @@ class PuzzleController extends ChangeNotifier {
     }
     hintBusy = false;
     if (_disposed) return HintOutcome.none;
-    if (found == null || finished) {
+    if (found == null || finished || revision != _boardRevision) {
       notifyListeners();
       return HintOutcome.none;
     }
@@ -240,6 +254,7 @@ class PuzzleController extends ChangeNotifier {
       return HintOutcome.noTokens;
     }
     usedHint = true;
+    _boardRevision++;
     final target = found.target;
     final evict = {...found.evict};
     final current = board.placementOf(target.pieceId);
@@ -249,12 +264,19 @@ class PuzzleController extends ChangeNotifier {
       for (final id in evict) {
         board.remove(id);
       }
-      final names = evict.map((id) => level.piece(id).item.name.toLowerCase()).toSet().toList();
-      say(evict.length == 1
-          ? 'I moved the ${names.first} back to make room.'
-          : 'I moved a few things back to make room.');
+      final names = evict
+          .map((id) => level.piece(id).item.name.toLowerCase())
+          .toSet()
+          .toList();
+      say(
+        evict.length == 1
+            ? 'I moved the ${names.first} back to make room.'
+            : 'I moved a few things back to make room.',
+      );
     }
-    if (!board.isPlaced(target.pieceId)) board.setRotation(target.pieceId, target.rot);
+    if (!board.isPlaced(target.pieceId)) {
+      board.setRotation(target.pieceId, target.rot);
+    }
     _syncTurns();
     hint = Hint(target, const []);
     _pulse[target.pieceId] = pulseOf(target.pieceId) + 1;
@@ -303,4 +325,5 @@ Hint? _hintFor((Level, BoardSnapshot) input) {
 
 /// Kept for tests and tools that want a hint synchronously.
 @visibleForTesting
-Hint? hintNow(Level level, BoardSnapshot snapshot) => _hintFor((level, snapshot));
+Hint? hintNow(Level level, BoardSnapshot snapshot) =>
+    _hintFor((level, snapshot));

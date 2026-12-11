@@ -6,6 +6,7 @@ import '../services/monetization/monetization_controller.dart';
 import 'grown_up_gate.dart';
 import 'palette.dart';
 import 'widgets/common.dart';
+import 'widgets/save_notice.dart';
 
 /// Public addresses. Never put private values here.
 abstract final class Links {
@@ -40,8 +41,9 @@ class _SettingsScreenState extends State<SettingsScreen> {
     super.dispose();
   }
 
-  Future<void> _link(Uri uri) async {
-    if (!await confirmGrownUp(context)) return;
+  Future<void> _link(Uri uri, {bool grownUpCheck = true}) async {
+    if (grownUpCheck && !await confirmGrownUp(context)) return;
+    if (!mounted) return;
     final ok = await launchUrl(uri, mode: LaunchMode.externalApplication).catchError((Object _) => false);
     if (!ok && mounted) {
       ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('Could not open ${uri.scheme == 'mailto' ? 'email' : 'the page'}.')));
@@ -66,7 +68,11 @@ class _SettingsScreenState extends State<SettingsScreen> {
     );
     if (ok == true) {
       await s.progress.startOver();
-      if (mounted) ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('All tidy. A fresh start!')));
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(
+          s.progress.saveFailed ? 'A fresh start for this session. Please retry saving.' : 'All tidy. A fresh start!',
+        )));
+      }
     }
   }
 
@@ -91,6 +97,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   ],
                 ),
                 const SizedBox(height: 16),
+                SaveNotice(progress: p),
                 _Section(
                   title: 'Sound and feel',
                   children: [
@@ -148,8 +155,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 _Section(
                   title: 'About',
                   children: [
-                    _Action('Privacy policy', Icons.shield_outlined, onTap: () => _link(Links.privacy)),
-                    _Action('Terms', Icons.description_outlined, onTap: () => _link(Links.terms)),
+                    _Action('Privacy policy', Icons.shield_outlined, onTap: () => _link(Links.privacy, grownUpCheck: false)),
+                    _Action('Terms', Icons.description_outlined, onTap: () => _link(Links.terms, grownUpCheck: false)),
                     _Action('Help and feedback', Icons.mail_outline_rounded, onTap: () => _link(Links.support)),
                     _Action(
                       'Licences',

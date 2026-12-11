@@ -43,6 +43,16 @@ class Progress extends ChangeNotifier {
   static const removeAdsBonusHints = 15;
 
   final SharedPreferences _prefs;
+  final Map<String, _SaveOperation> _pendingWrites = {};
+  final Map<String, BoardSnapshot?> _drafts = {};
+  Future<void>? _saving;
+  bool _saveFailed = false;
+  bool _disposed = false;
+
+  /// Gameplay remains usable, but queued changes are not yet durable.
+  bool get hasPendingWrites => _pendingWrites.isNotEmpty;
+  bool get saveFailed => _saveFailed;
+  bool get isSaving => _saving != null;
 
   final Set<String> _tucked = {};
   final Set<String> _neat = {};
@@ -72,13 +82,17 @@ class Progress extends ChangeNotifier {
   bool dailyDone(String dayKey) => _dailyDone.contains(dayKey);
 
   void _load() {
-    List<String> list(String key) => _prefs.getStringList('$_p$key') ?? const [];
+    List<String> list(String key) =>
+        _prefs.getStringList('$_p$key') ?? const [];
     _tucked.addAll(list('tucked'));
     _neat.addAll(list('neat'));
     _dailyDone.addAll(list('daily'));
     _teachSeen.addAll(list('teach'));
     _hints = (_prefs.getInt('${_p}hints') ?? startingHints).clamp(0, 99);
-    _towardHint = (_prefs.getInt('${_p}toward_hint') ?? 0).clamp(0, boxesPerHint);
+    _towardHint = (_prefs.getInt('${_p}toward_hint') ?? 0).clamp(
+      0,
+      boxesPerHint,
+    );
     _topUpDay = _prefs.getString('${_p}topup_day');
     _lastLevel = _prefs.getString('${_p}last_level');
     _bonusGranted = _prefs.getBool('${_p}bonus_hints') ?? false;
@@ -90,14 +104,82 @@ class Progress extends ChangeNotifier {
   }
 
   void _saveSets() {
-    _prefs.setStringList('${_p}tucked', _tucked.toList());
-    _prefs.setStringList('${_p}neat', _neat.toList());
-    _prefs.setStringList('${_p}daily', _dailyDone.toList());
+    _queue('tucked', _tucked.toList());
+    _queue('neat', _neat.toList());
+    _queue('daily', _dailyDone.toList());
   }
 
   void _saveHints() {
-    _prefs.setInt('${_p}hints', _hints);
-    _prefs.setInt('${_p}toward_hint', _towardHint);
+    _queue('hints', _hints);
+    _queue('toward_hint', _towardHint);
+  }
+
+  void _queue(String key, Object? value) {
+    final fullKey = '$_p$key';
+    // The latest intent replaces an older queued value and takes its new place
+    // in the sequence. In particular, completion saves precede draft removal.
+    _pendingWrites.remove(fullKey);
+    _pendingWrites[fullKey] = _SaveOperation(value);
+    _startSaving();
+  }
+
+  void _startSaving({bool retry = false}) {
+    if (_saving != null || (_saveFailed && !retry) || _pendingWrites.isEmpty) {
+      return;
+    }
+    _saving = Future<void>.microtask(_drainWrites).whenComplete(() {
+      _saving = null;
+      _notify();
+      if (!_saveFailed && _pendingWrites.isNotEmpty) _startSaving();
+    });
+  }
+
+  Future<void> _drainWrites() async {
+    while (_pendingWrites.isNotEmpty) {
+      final entry = _pendingWrites.entries.first;
+      bool saved;
+      try {
+        saved = await _write(entry.key, entry.value.value);
+      } on Object {
+        saved = false;
+      }
+      if (!saved) {
+        _saveFailed = true;
+        return;
+      }
+      // A newer value may have been queued while the write was in flight.
+      if (identical(_pendingWrites[entry.key], entry.value)) {
+        _pendingWrites.remove(entry.key);
+      }
+    }
+    _saveFailed = false;
+  }
+
+  Future<bool> _write(String key, Object? value) => switch (value) {
+    null => _prefs.remove(key),
+    bool v => _prefs.setBool(key, v),
+    int v => _prefs.setInt(key, v),
+    String v => _prefs.setString(key, v),
+    List<String> v => _prefs.setStringList(key, v),
+    _ => throw ArgumentError('Unsupported saved value'),
+  };
+
+  /// Waits for the active write attempt; a failure stays queued, never hidden.
+  Future<void> flush() async {
+    while (_saving != null) {
+      await _saving;
+    }
+  }
+
+  Future<bool> retrySaves() async {
+    _startSaving(retry: true);
+    _notify();
+    await flush();
+    return !_saveFailed && !hasPendingWrites;
+  }
+
+  void _notify() {
+    if (!_disposed) notifyListeners();
   }
 
   // ---------------------------------------------------------------- rooms
@@ -112,7 +194,8 @@ class Progress extends ChangeNotifier {
     return _neat.where((id) => id.startsWith(prefix)).length;
   }
 
-  bool roomUnlocked(int room) => room <= 0 || tuckedInRoom(room - 1) >= unlockThreshold;
+  bool roomUnlocked(int room) =>
+      room <= 0 || tuckedInRoom(room - 1) >= unlockThreshold;
 
   /// In a room, every tucked box plus the next two untucked boxes are open,
   /// so one tricky box never stops play.
@@ -131,12 +214,15 @@ class Progress extends ChangeNotifier {
     return open;
   }
 
-  static String boxId(int room, int n) => '${rooms[room].id}-${n.toString().padLeft(2, '0')}';
+  static String boxId(int room, int n) =>
+      '${rooms[room].id}-${n.toString().padLeft(2, '0')}';
 
   /// The next box to play: first untucked open box, preferring the last room played.
   String? nextBoxId() {
     final last = _lastLevel;
-    if (last != null && !last.startsWith('daily-') && !_tucked.contains(last)) return last;
+    if (last != null && !last.startsWith('daily-') && !_tucked.contains(last)) {
+      return last;
+    }
     var startRoom = 0;
     if (last != null) {
       final i = rooms.indexWhere((r) => last.startsWith('${r.id}-'));
@@ -154,12 +240,13 @@ class Progress extends ChangeNotifier {
 
   void setLastLevel(String id) {
     _lastLevel = id;
-    _prefs.setString('${_p}last_level', id);
+    _queue('last_level', id);
   }
 
   // ---------------------------------------------------------------- drafts
 
   BoardSnapshot? draft(String id) {
+    if (_drafts.containsKey(id)) return _drafts[id];
     final raw = _prefs.getString('${_p}draft.$id');
     if (raw == null) return null;
     try {
@@ -170,16 +257,31 @@ class Progress extends ChangeNotifier {
   }
 
   void saveDraft(String id, BoardSnapshot snapshot) {
-    _prefs.setString('${_p}draft.$id', jsonEncode(snapshot.toJson()));
+    final saved = BoardSnapshot(
+      Map.unmodifiable(snapshot.placed),
+      Map.unmodifiable(snapshot.rotations),
+      usedHint: snapshot.usedHint,
+    );
+    _drafts[id] = saved;
+    _queue('draft.$id', jsonEncode(saved.toJson()));
   }
 
-  void clearDraft(String id) => _prefs.remove('${_p}draft.$id');
+  void clearDraft(String id) {
+    _drafts[id] = null;
+    _queue('draft.$id', null);
+  }
 
   // ---------------------------------------------------------------- finishing
 
-  TuckResult recordTucked(Level level, {required bool usedHint, String? dayKey}) {
+  TuckResult recordTucked(
+    Level level, {
+    required bool usedHint,
+    String? dayKey,
+  }) {
     final id = level.id;
-    final roomsOpenBefore = [for (var r = 0; r < rooms.length; r++) roomUnlocked(r)];
+    final roomsOpenBefore = [
+      for (var r = 0; r < rooms.length; r++) roomUnlocked(r),
+    ];
     final firstTime = _tucked.add(id);
     final newNeat = !usedHint && _neat.add(id);
     var hintEarned = false;
@@ -202,10 +304,14 @@ class Progress extends ChangeNotifier {
     for (var r = 0; r < rooms.length; r++) {
       if (!roomsOpenBefore[r] && roomUnlocked(r)) opened = r;
     }
-    final roomFinished = level.room >= 0 && dayKey == null && firstTime && tuckedInRoom(level.room) == boxesPerRoom;
-    clearDraft(id);
+    final roomFinished =
+        level.room >= 0 &&
+        dayKey == null &&
+        firstTime &&
+        tuckedInRoom(level.room) == boxesPerRoom;
     _saveSets();
     _saveHints();
+    clearDraft(id);
     notifyListeners();
     return TuckResult(
       firstTime: firstTime,
@@ -223,7 +329,9 @@ class Progress extends ChangeNotifier {
   int dailyStreak(String todayKey) {
     final parsed = DateTime.parse(todayKey);
     var day = DateTime.utc(parsed.year, parsed.month, parsed.day);
-    if (!_dailyDone.contains(todayKey)) day = day.subtract(const Duration(days: 1));
+    if (!_dailyDone.contains(todayKey)) {
+      day = day.subtract(const Duration(days: 1));
+    }
     var n = 0;
     while (_dailyDone.contains(dailyKey(day))) {
       n++;
@@ -253,7 +361,7 @@ class Progress extends ChangeNotifier {
   void dailyTopUp(String todayKey) {
     if (_topUpDay == todayKey) return;
     _topUpDay = todayKey;
-    _prefs.setString('${_p}topup_day', todayKey);
+    _queue('topup_day', todayKey);
     if (_hints < dailyHintFloor) {
       _hints = dailyHintFloor;
       _saveHints();
@@ -265,7 +373,7 @@ class Progress extends ChangeNotifier {
   bool grantPurchaseBonus() {
     if (_bonusGranted) return false;
     _bonusGranted = true;
-    _prefs.setBool('${_p}bonus_hints', true);
+    _queue('bonus_hints', true);
     addHints(removeAdsBonusHints);
     return true;
   }
@@ -273,7 +381,7 @@ class Progress extends ChangeNotifier {
   // ---------------------------------------------------------------- misc
 
   void markTeachSeen(String key) {
-    if (_teachSeen.add(key)) _prefs.setStringList('${_p}teach', _teachSeen.toList());
+    if (_teachSeen.add(key)) _queue('teach', _teachSeen.toList());
   }
 
   void setSetting(String key, bool value) {
@@ -291,17 +399,24 @@ class Progress extends ChangeNotifier {
       default:
         return;
     }
-    _prefs.setBool('$_p$key', value);
+    _queue(key, value);
     notifyListeners();
   }
 
   /// Forget all progress on this device (settings and purchases are kept).
   Future<void> startOver() async {
-    for (final key in _prefs.getKeys().toList()) {
+    for (final key in {..._prefs.getKeys(), ..._pendingWrites.keys}) {
       if (!key.startsWith(_p)) continue;
       if (key.startsWith('${_p}draft.') ||
-          const ['tucked', 'neat', 'daily', 'teach', 'toward_hint', 'last_level'].any((k) => key == '$_p$k')) {
-        await _prefs.remove(key);
+          const [
+            'tucked',
+            'neat',
+            'daily',
+            'teach',
+            'toward_hint',
+            'last_level',
+          ].any((k) => key == '$_p$k')) {
+        _queue(key.substring(_p.length), null);
       }
     }
     _tucked.clear();
@@ -310,7 +425,15 @@ class Progress extends ChangeNotifier {
     _teachSeen.clear();
     _towardHint = 0;
     _lastLevel = null;
+    _drafts.clear();
+    // Cache these removals immediately even if storage needs a later retry.
+    for (final key in _pendingWrites.keys) {
+      if (key.startsWith('${_p}draft.')) {
+        _drafts[key.substring('${_p}draft.'.length)] = null;
+      }
+    }
     notifyListeners();
+    await flush();
   }
 
   @visibleForTesting
@@ -319,4 +442,15 @@ class Progress extends ChangeNotifier {
     _saveSets();
     notifyListeners();
   }
+
+  @override
+  void dispose() {
+    _disposed = true;
+    super.dispose();
+  }
+}
+
+class _SaveOperation {
+  const _SaveOperation(this.value);
+  final Object? value;
 }

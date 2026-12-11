@@ -1,8 +1,18 @@
 # Tidy Tuck — Play Console handoff
 
-Everything needed to publish the **ad-free 1.0** on Google Play from the same
-restored personal developer account that published Pocket Mayhem. Nothing in
-this list has been done in Play Console yet (10 December 2026).
+Current handoff, **11 December 2026**. The owner reports Tidy Tuck is in
+testing/review on the restored personal developer account, but the exact track,
+uploaded version, review state and public availability have not been confirmed.
+The old “nothing created/uploaded” statement was a 10 December snapshot.
+
+Source **1.0.1+2** contains the completed [review fixes](REVIEW_2026-12-11.md),
+with 58 Flutter tests, 18 Python checks and analyzer passing. Its signed ad-free
+AAB/APK pass release checks; the APK passes nine native smoke checks on API 36 /
+16 KiB pages and a +1→+2 saved-progress/draft upgrade check. Physical-phone testing
+and Play upload were not performed for this patch. Check
+[release acceptance](RELEASE_ACCEPTANCE.md) for exact artifacts before an upload.
+Do not recreate the app or
+repeat an existing submission without first inspecting Console.
 
 ## Identity
 
@@ -11,7 +21,8 @@ this list has been done in Play Console yet (10 December 2026).
 | Developer name | MellowtockGames |
 | App name | **Tidy Tuck: Cosy Packing Puzzle** (30 characters) |
 | Package | `com.mellowtock.games.tidytuck` (permanent once uploaded) |
-| First build | `1.0.0+1`, signed **ad-free** mode |
+| Patch candidate | `1.0.1+2`, signed **ad-free** mode; release/native/upgrade checks passed locally |
+| Preserved earlier candidate | `1.0.0+1`, archived under `build/releases/ad-free-v1/` |
 | Default language | English (United States) |
 | App or game / Category | Game / Puzzle |
 | Free or paid | Free |
@@ -22,6 +33,12 @@ this list has been done in Play Console yet (10 December 2026).
 | Privacy policy | https://mellowtock.web.app/privacy |
 
 ## Files to upload
+
+The table gives the checked +2 artifact and prepared asset locations, not proof
+of a Play upload or approval. New +2 output uses `build/releases/ad-free/`;
+the archived +1 bytes stay in `build/releases/ad-free-v1/`. Compare the package,
+version and canonical hash record before choosing a file. Existing store images
+retain their original browser-capture provenance.
 
 | What | File |
 | --- | --- |
@@ -39,9 +56,13 @@ and `android/key.properties`, which is ignored). **Back up that folder now.**
 It is a different key from Pocket Mayhem's. Use Play App Signing (the default):
 Google holds the app-signing key and this file is only the upload key.
 
-## Steps
+## Continue from the actual Console state
 
-1. **Create app** → name, English (US), Game, Free. Accept the declarations.
+1. **Find the existing app** by package `com.mellowtock.games.tidytuck`. Record its
+   actual track, highest used version code, review status and any requested
+   changes. If an app has not in fact been created, use Create app → name,
+   English (US), Game, Free, and the required declarations. The owner report
+   alone does not identify which of those steps has already happened.
 2. **App content** (Policy → App content):
    - **Privacy policy**: https://mellowtock.web.app/privacy
    - **Ads**: "No, my app does not contain ads" (1.0 only).
@@ -65,14 +86,21 @@ Google holds the app-signing key and this file is only the upload key.
    descriptions; upload icon, feature graphic and the 8 screenshots. Category
    Puzzle; tags such as *Puzzle*, *Casual*, *Relaxing*, *Logic*.
    Contact email ganeshbhat051@gmail.com, website as above.
-4. **Store settings**: Game, Puzzle. Countries: the same list as Pocket Mayhem
-   (178 countries/regions) unless you want fewer.
-5. **Testing → Internal testing**: create a release, upload the AAB, add your
-   own Google account as a tester, install from the Play link on a real phone
-   and play the first three boxes. Record what you saw in
+4. **Store settings**: Game, Puzzle. Confirm Tidy Tuck's actual selected
+   countries/regions against the owner's intended distribution. The exact list
+   has not been captured in this handoff; another game's country count is not
+   evidence of Tidy Tuck's selections.
+5. **Testing → Internal testing**, if a test release is needed: reuse the existing
+   app/track. Upload the +2 AAB only after its build checks and version availability
+   are confirmed; a changed binary cannot reuse an already consumed version code.
+   Add your own Google account as a tester, install from the Play link on a real
+   phone and play the first three boxes. Record what you saw in
    [RELEASE_ACCEPTANCE.md](RELEASE_ACCEPTANCE.md).
-6. **Production**: promote the same release (don't rebuild), paste the release
-   notes, roll out to 100% (or 20% first), and send for review.
+6. **Production**: inspect the current submission before changing it. When a
+   tested update is ready and a production change is intended, select/promote
+   that same accepted artifact instead of rebuilding it. Use appropriate release
+   notes and the publishing controls actually offered by Console. An owner report
+   of “review” is not proof that this patch is already submitted or approved.
 
 ## After approval
 
@@ -89,4 +117,5 @@ Google holds the app-signing key and this file is only the upload key.
   by build settings), and the manifest removes `AD_ID` and Privacy Sandbox
   permissions. If a reviewer asks, the release build mode is recorded in
   `build/releases/ad-free/manifest.json`.
-- External links (privacy, terms, email) sit behind a grown-up maths check.
+- Privacy policy and Terms open directly. Support email uses a local grown-up
+  maths check, which is not verified age or parental consent.

@@ -3,7 +3,7 @@ description: "Tuck every little thing into its perfect place."
 publish_to: 'none'
 
 # Store version name + build number. Bump both for every Play upload.
-version: 1.0.0+1
+version: 1.0.1+2
 
 environment:
   sdk: ^3.11.1
