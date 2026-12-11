@@ -41,7 +41,7 @@ candidate evidence. A proposal below is not proof it was deployed or accepted.
 | No banners | Preserve game space and avoid accidental taps. The implemented future policy uses occasional interstitials at explicit progression boundaries with strict initial/session/day spacing. No automatic interstitial on retry, failure, replay or daily play. |
 | Conservative advertising for family audience | Neutral local age selection, unknown-age suppression, child-directed/G-rated requests for every implemented band and separate UMP under-age treatment. A grown-up UI check does not establish legal consent or verified age. |
 | Optional one-time Remove Ads later | Planned nonconsumable `pocket_mayhem_remove_ads`, backed by server-verified ownership and restoration. Earlier suggested prices are proposals, not confirmed product activation or store prices. |
-| Purchase service stays deferred | Client/service and recovery/refund handling are implemented and locally tested. Blaze status, resource provisioning, Play permissions, deployment and real-store acceptance remain unconfirmed. Do not incur cloud costs just to unblock an ad-free game. |
+| Purchase service remains unprovisioned | Client/service and recovery/refund handling are implemented and locally tested. On 11 December the owner authorized preparation for the next ads update and plans to enable Blaze. Read-only discovery still found billing disabled and required cloud resources absent; Play permissions, deployment and real-store acceptance remain pending. Do not incur cloud costs just to unblock an ad-free game. |
 | Do not confuse In review with launch | The latest owner screenshot establishes production submission of 1.0.0+5 to 178 countries/regions. Approval, public listing and Play installation remain to be observed. Preserve the candidate; a needed next upload uses code 6+. |
 
 ## Tidy Tuck (second game)
@@ -49,7 +49,7 @@ candidate evidence. A proposal below is not proof it was deployed or accepted.
 | Decision | Reason and consequence |
 | --- | --- |
 | Build Tidy Tuck as the second game | Researched on 10 December 2026 and chosen by the owner: a real packing puzzle (exact-fit, solver-checked) dressed as everyday objects, between abstract block puzzles and shallow "tidy" ASMR apps. |
-| All ages including children | Owner decision. Every player gets child-directed ad treatment in any ads build; there is no age screen; `AD_ID` and Privacy Sandbox permissions are removed; purchases and external links sit behind a grown-up check. |
+| All ages including children | Owner decision. Future ads must include appropriate mixed-audience age screening and child-directed treatment (11 December correction to the earlier no-age-screen plan); `AD_ID` and Privacy Sandbox permissions are removed. Purchases and support use a grown-up check; Privacy policy and Terms open directly. |
 | Generated, solver-verified content | 160 boxes made by `tools/generate_campaign.dart` with a fixed seed, rated by an exact-cover solver and stored in `campaign.json`. Box ids are a save contract; never regenerate shipped boxes. Daily Tuck is generated on the device. |
 | Own package and upload key | `com.mellowtock.games.tidytuck`; key `tidy-tuck-upload.jks`, separate from Pocket Mayhem's. |
 | Ad-free 1.0, monetised 1.1 | Same route as Pocket Mayhem: AdMob app review needs a live listing, and the verifier is not deployed. Interstitials only after a new campaign box when tapping Next box, with the shared conservative pacing. |
@@ -75,6 +75,26 @@ account action described in their accompanying documentation.
 | 10 Dec 2026 | Owner submitted build 5 to Production; Console showed In review, 178 countries/regions, 0 installs and a temporary unreviewed name. | Owner-provided Console screenshot after the source milestone; private screenshot is not committed. |
 | 10 Dec 2026 | Consolidated root and component handoffs and reconciled stale upload/setup instructions. | This documentation change; see [PROJECT_HANDOFF.md](PROJECT_HANDOFF.md). |
 | 10 Dec 2026 | Built Tidy Tuck: engine, 160 boxes, art, audio, UI, family-safe monetisation code, signed ad-free 1.0.0+1, store assets, website page and documentation. Website deployed the same day with the owner's approval. | Tidy Tuck commits; [release record](../games/tidy_tuck/docs/RELEASE_ACCEPTANCE.md). |
+
+## 11 December continuation
+
+The owner requested the next Pocket Mayhem ads build while the ad-free release
+remains in review, and a review of Claude's Tidy Tuck implementation. Preserve
+both games' initial artifacts and stable content IDs. Prepare source fixes,
+regressions and official-sample-ad acceptance independently of external setup.
+Do not treat a sample ad or fake unit-test verifier as live commerce acceptance.
+
+The new `monetization-test` mode combines Google's official sample ad units with
+a real configured verifier and Play Billing so Remove Ads suppression can be
+tested end to end. Sample ads do not make purchases free: use authorized Play
+license testers and explicitly enabled test-purchase verification. Each different
+bundle uploaded to Play needs a fresh version code.
+
+The Tidy Tuck no-age-screen advertising plan was corrected after reviewing
+[Google's full Families policy](https://support.google.com/googleplay/android-developer/answer/9893335?hl=en).
+The ad-free launch still has no age question; mixed-audience advertising is a
+separate future implementation/review requirement. This does not change the
+owner's intended all-ages audience.
 
 ## How to add a decision
 

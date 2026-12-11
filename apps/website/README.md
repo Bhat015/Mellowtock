@@ -36,6 +36,12 @@ For successor agents, start with [AGENTS.md](AGENTS.md), the repository
 belong under [Pocket Mayhem](../../games/pocket_mayhem/README.md); this site does not
 build, sign or publish the Android app.
 
+On **11 December 2026**, a Hosting-only policy correction replaced Tidy Tuck's
+future no-age-screen advertising promise with an explicit requirement to address
+age screening and child safeguards before monetization. Ad-free disclosures
+remain current; no ads, purchases or store-download link were enabled. All six
+public pages and app-ads.txt were checked over HTTPS against the built files.
+
 ## Public locations
 
 The configured Firebase project and Hosting site are both `mellowtock`.

@@ -260,12 +260,13 @@ the actual order; an automatic refund is not a successful recovery test.
 
 ## Native evidence and release decision
 
-New 1.1.0+6 native build/acceptance work is in progress while this guide is
-prepared. **No new native or real-store pass is asserted here.** Add the exact
-mode, version, hash, device/OS/page size, SDK behavior and limitations to
-[RELEASE_ACCEPTANCE.md](RELEASE_ACCEPTANCE.md) when observed, then link that
-record from the handoff. A signed build or emulator sample-ad check alone does
-not complete publisher consent, Play purchase, physical-device or review gates.
+The signed **1.1.0+6 ad-test** AAB/APK passed packaging checks and native gameplay
+on API 36 with 16 KiB pages. Direct upgrade from +5 retained progress; the local
+age choice survived restart. A separate debug diagnostic exercised real UMP and
+official test-ad load/show/dismiss callbacks. Exact hashes, scopes and limitations
+are recorded in [RELEASE_ACCEPTANCE.md](RELEASE_ACCEPTANCE.md). This does not
+complete publisher consent, natural gameplay ad-placement acceptance, Play
+purchase, physical-device or review gates. No new store upload was performed.
 
 During a service incident, stopping the verifier does not stop sales or Google's
 acknowledgement clock. Follow the service incident runbook, preserve its durable

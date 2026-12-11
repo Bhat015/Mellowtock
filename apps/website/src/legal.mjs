@@ -1,4 +1,4 @@
-export const effectiveDate = '10 December 2026';
+export const effectiveDate = '11 December 2026';
 
 const contact = '<a href="mailto:ganeshbhat051@gmail.com">ganeshbhat051@gmail.com</a>';
 
@@ -70,9 +70,9 @@ export const privacySections = [
     paragraphs: [
       'The website does not ask for an age, child profile or other account information. Parents and guardians should supervise support messages and avoid including unnecessary information about a child. If you believe a child has sent us personal information that should be removed, contact us so we can review and address it.',
       'Pocket Mayhem is being prepared for players ages 6 and up, including children and families. The ad-free launch candidate and planned first public release do not ask players for an age or birthday and do not collect or share children’s personal data off the device through the game.',
-      'Tidy Tuck is being prepared for players of all ages, including children and families. Its ad-free candidate and planned first public release do not ask players for an age or birthday and do not collect or share children’s personal data off the device through the game. If a later Tidy Tuck update adds advertising, it is designed to treat every player as a child: child-directed advertising treatment, no personalised advertising and a G maximum ad content rating, with no age screen. That update will include accurate provider disclosures first.',
+      'Tidy Tuck is being prepared for players of all ages, including children and families. Its ad-free candidate and planned first public release do not ask players for an age or birthday and do not collect or share children’s personal data off the device through the game. Any later update with advertising will require appropriate age screening, child-directed advertising safeguards and accurate provider disclosures before it is made available.',
       'Separate Pocket Mayhem advertising-test builds are not the ad-free first release. Those builds offer a neutral, local-only age-range choice, suppress advertising requests for missing or skipped choices, and apply child-directed advertising treatment and a G maximum ad content rating to every chosen range. Android builds remove advertising-ID and AdServices permissions. These safeguards do not describe all processing by an active advertising provider. Any later public update with advertising will need accurate provider disclosures and the required privacy choices before it is made available.',
-      'Parents and guardians should handle support contact for children. A local grown-up check guards support and certain other external actions in each game; it does not establish a person’s identity or replace legally required parental consent. The privacy notice remains accessible without that check. There is no purchase to make in the ordinary preview or planned first public release. Store review is still pending.',
+      'Parents and guardians should handle support contact for children. A local grown-up check guards support and certain other external actions in each game; it does not establish a person’s identity or replace legally required parental consent. You can read this privacy notice on our website without an account or age check. There is no purchase to make in the ordinary preview or planned first public release. Store review is still pending.',
     ],
   },
   {

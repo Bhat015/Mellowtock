@@ -19,7 +19,8 @@ release or completed store-purchase acceptance.
 
 ## Current direction
 
-As of 10 December 2026, the owner's screenshot confirms **Pocket Mayhem 1.0.0+5
+As of 11 December 2026, the latest owner report still says review is pending.
+The 10 December screenshot confirms **Pocket Mayhem 1.0.0+5
 in Production review**, package `com.mellowtock.games.pocketmayhem`, configured
 for 178 countries/regions on the restored older personal Play account. First
 upload and submission are complete; approval/public availability remain unconfirmed.
@@ -29,6 +30,9 @@ the same package and established signing identity. Do not recreate the app.
 The first release is **ad-free, without in-app purchases**, for **ages 6 and up,
 including children and families**. Ads/consent/purchase controls are hidden in
 that build. Backend, AdMob and merchant setup do not block this initial release.
+The owner authorized preparation of the next advertising update on 11 December.
+Pocket Mayhem source is now 1.1.0+6; sample-ad testing is separate from the
+preserved submitted +5 artifacts. Start with games/pocket_mayhem/docs/NEXT_RELEASE.md.
 Future monetization retains no banners, conservative interstitial limits,
 family-audience safeguards and server-verified Remove Ads ownership.
 
@@ -43,9 +47,18 @@ explicitly declined work on them. There is no automatic review-monitoring task.
 
 **Tidy Tuck** (second game, added 10 December 2026) is a cosy packing puzzle
 for **all ages, including children**. Package `com.mellowtock.games.tidytuck`,
-its own upload key under `~/.mellowtock/signing/`, ad-free 1.0.0+1 candidate
-built and emulator-tested, not yet created in Play Console. Every player gets
-child-directed ad treatment in any future ads build (no age screen). Its
+its own upload key under `~/.mellowtock/signing/`. Source **1.0.1+2** contains the
+completed [review fixes](games/tidy_tuck/docs/REVIEW_2026-12-11.md): **58 Flutter
+tests, 18 Python checks and analyzer pass**. Signed +2 release checks, nine API 36 /
+16 KiB native smoke checks and the +1→+2 progress/draft upgrade check passed;
+see its [release record](games/tidy_tuck/docs/RELEASE_ACCEPTANCE.md). No physical-phone
+test or Play upload was performed for this patch. The
+signed/emulator-tested +1 is preserved in that game's `build/releases/ad-free-v1/`;
+new +2 output goes to `build/releases/ad-free/`. The owner reports testing/review,
+but its exact Play submission state and public availability remain unconfirmed.
+Future advertising needs mixed-audience
+age screening and child-directed treatment; the former no-age-screen plan is
+superseded by the 11 December policy review. Its
 monetisation plan is in `games/tidy_tuck/docs/MONETIZATION_PLAN.md`.
 
 ## Repository and implementation rules
@@ -87,7 +100,9 @@ requests. Website deployment is **Hosting only**; verify the public result. Do
 not deploy because a task asks only for documentation or read-only review.
 
 The purchase backend remains locally implemented, undeployed and unaccepted by
-the real store. Blaze and cloud resource state are unconfirmed. Follow the service
+the real store. Read-only discovery on 11 December found billing disabled, required APIs disabled,
+and the intended verifier service account/topic absent. The owner plans to enable
+Blaze; deployment and real-store acceptance remain pending. Follow the service
 runbook for later work; do not invent an endpoint, grant broad account permissions,
 overwrite unrelated Firestore configuration or enable paid resources simply to
 unblock an ad-free release.

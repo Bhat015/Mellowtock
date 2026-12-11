@@ -1,6 +1,6 @@
 # MellowtockGames — project and agent handoff
 
-Last reconciled: **10 December 2026 (Asia/Kolkata)**. This document combines the
+Last reconciled: **11 December 2026 (Asia/Kolkata)**. This document combines the
 repository implementation, recorded verification and the owner's latest Console
 screenshots. It is a dated handoff, not a live connection to Google Play.
 
@@ -8,13 +8,24 @@ screenshots. It is a dated handoff, not a live connection to Google Play.
 Android release 1.0.0, version code 5, is in Production review** on the owner's
 restored older Play account. Upload and submission are complete. Google approval,
 public availability and a public-store installation are not confirmed.
-Ads and purchases are intentionally deferred to a later update.
+The owner now authorized the next advertising update: Pocket Mayhem source is
+**1.1.0+6**, using a separate official-test-ad build; live monetization remains
+disabled until cloud/store/SDK acceptance. Start with
+[NEXT_RELEASE.md](../games/pocket_mayhem/docs/NEXT_RELEASE.md).
+Tidy Tuck's source review fixes are complete in **1.0.1+2**, with **58 Flutter
+tests, 18 Python checks and analyzer passing**. Signed ad-free release checks,
+nine API 36 / 16 KiB native checks and a +1→+2 save-upgrade check passed. No
+physical-phone test or Play upload was performed for this patch. The owner
+reports testing/review, but its exact Play
+submission state and public availability are not confirmed by Console evidence.
+See [the dated Tidy review](../games/tidy_tuck/docs/REVIEW_2026-12-11.md).
 
 ## Read first
 
 1. Read the root [AGENTS.md](../AGENTS.md) and this handoff.
 2. Read the nearest component instructions and README before editing:
    [game](../games/pocket_mayhem/AGENTS.md),
+   [Tidy Tuck](../games/tidy_tuck/AGENTS.md),
    [website](../apps/website/AGENTS.md),
    [purchase service](../services/purchase_verifier/AGENTS.md).
 3. Use the [decision record](DECISIONS.md) for scope choices and their reasons.
@@ -38,7 +49,7 @@ an evergreen policy guarantee.
 | Area | Completed work | Remaining or intentionally deferred |
 | --- | --- | --- |
 | Studio and repository | Selected publisher identity; organized one Git monorepo; committed game/website media and development guides; pushed to GitHub. | No repository-wide open-source license selected. |
-| Tidy Tuck (second game) | Complete game: engine, 160 solver-checked boxes, Daily Tuck, 87 drawn objects, Tuck mascot, audio, UI, accessibility, family-safe ads/purchase code (off), signed ad-free 1.0.0+1 AAB/APK, emulator acceptance, store listing assets, live website page. See [Tidy Tuck status](../games/tidy_tuck/docs/IMPLEMENTATION_STATUS.md). | Play Console app creation and upload; physical-phone test; AdMob app, product and verifier for the monetised 1.1. |
+| Tidy Tuck (second game) | Complete game and signed ad-free 1.0.1+2 review patch: 58 Flutter/18 Python checks, analyzer, release checks, nine API 36 / 16 KiB smoke checks and +1→+2 progress/draft upgrade passed. Earlier +1 preserved; store assets and live website page prepared. See [review](../games/tidy_tuck/docs/REVIEW_2026-12-11.md) and [status](../games/tidy_tuck/docs/IMPLEMENTATION_STATUS.md). | Confirm actual Play status and upload the intended patch only after inspecting it; physical-phone test; future mixed-audience ad flow, AdMob app, product and separate verifier. |
 | Pocket Mayhem | Authored campaign, rotating daily catalog, optional mastery, cosmetics, local saves, audio, accessibility controls, Android build tools and tests. | Physical-phone acceptance, player feedback and measured long-session performance are not established by automated tests. |
 | Website | Live Firebase Hosting studio/game/support/privacy/terms pages, actual gameplay media, Search Console tag and app-ads.txt. | Public Play download link after availability is verified; custom domain purchase/connection unconfirmed. |
 | Accounts | New personal Play account created earlier; older account subsequently recovered and verified. Owner reported AdMob payment setup complete. | Older apps and newer-account draft deliberately untouched. Do not infer all account fields from release submission. |
@@ -52,12 +63,44 @@ an evergreen policy guarantee.
 | --- | --- |
 | Folder | [games/tidy_tuck](../games/tidy_tuck/README.md) |
 | Package | `com.mellowtock.games.tidytuck` |
-| Candidate | `1.0.0+1`, signed ad-free; hashes in [RELEASE_ACCEPTANCE.md](../games/tidy_tuck/docs/RELEASE_ACCEPTANCE.md) |
+| Patch candidate | `1.0.1+2`, signed ad-free; release checks, nine API 36 / 16 KiB native checks and +1→+2 save-upgrade check passed. Exact evidence is in [RELEASE_ACCEPTANCE.md](../games/tidy_tuck/docs/RELEASE_ACCEPTANCE.md). |
+| Preserved candidate | Signed/emulator-tested `1.0.0+1` under the game's `build/releases/ad-free-v1/`; new +2 output uses `build/releases/ad-free/`. |
+| Source verification | 58 Flutter tests, 18 Python checks, analyzer clean; [dated review and limitations](../games/tidy_tuck/docs/REVIEW_2026-12-11.md). |
 | Upload key | `~/.mellowtock/signing/tidy-tuck-upload.jks` (private, back it up) |
 | Audience | All ages including children (Families program) |
-| Next step | [PLAY_CONSOLE_HANDOFF.md](../games/tidy_tuck/docs/PLAY_CONSOLE_HANDOFF.md) |
+| Console reference (confirm current state first) | [PLAY_CONSOLE_HANDOFF.md](../games/tidy_tuck/docs/PLAY_CONSOLE_HANDOFF.md) |
 | Monetisation | [MONETIZATION_PLAN.md](../games/tidy_tuck/docs/MONETIZATION_PLAN.md): ad-free 1.0, interstitials + Remove Ads in 1.1 |
 | Website | <https://mellowtock.web.app/games/tidy-tuck>, home card and policy updates deployed to Firebase Hosting on 10 December 2026 (owner-approved) and checked over HTTPS |
+
+## 11 December next-update work
+
+- Pocket Mayhem: bounded store connection/product queries; retry after transient
+  unavailability; suppress ads immediately during reconnect and purchase receipt.
+  Regression tests cover late responses, cached ads and restored ownership.
+- Added `monetization-test`: official Google test ads plus a real verifier/Play
+  purchase path, separate from ads-only and billing-only tests. Product/endpoint
+  placeholders fail validation. Test ads do not make store purchases free.
+- Source checks: clean analyzer, **1,373 Flutter tests**, **19 Python config
+  tests**. Backend: **31 unit/config tests + 4 Firestore emulator tests**, audit 0.
+  Fresh native candidate evidence belongs in the game release record, not the
+  historical build-5 table below.
+- Read-only Firebase discovery found billing disabled; required purchase APIs
+  disabled; intended runtime service account/topic absent. No cloud resources,
+  APIs or IAM grants were changed. The service now has a tested local deployment
+  preflight requiring an explicit disabled/test/production choice.
+- Tidy Tuck's save failure, stale hint, hint-history, draft-rotation, privacy
+  access, reduced-motion and small-screen fixes are complete in source 1.0.1+2.
+  The [review](../games/tidy_tuck/docs/REVIEW_2026-12-11.md) records 58 Flutter /
+  18 Python checks, the independent layout recheck and bounded content audit.
+  Shipped board IDs remain stable. Signed +2 release checks and nine native smoke
+  checks passed; installing over +1 retained completed box 1 and a partial box 2
+  legacy draft. Reports are in that game's local `artifacts/native-qa/ad-free-1.0.1+2/`
+  and `artifacts/native-qa/v2-upgrade/`. Physical-phone testing and Play upload were
+  not performed for this patch.
+- Corrected the website's future Tidy advertising promise: mixed-audience age
+  screening must be addressed before enabling ads. Hosting-only correction
+  deployed 11 December and all six public routes plus app-ads.txt matched the
+  built files over HTTPS. Current app policy scope remains the ad-free releases.
 
 ## Identity and resources
 
@@ -189,7 +232,8 @@ separate UMP under-age flag. The grown-up entry check is not identity verificati
 or a claim of legally verified parental consent. Audience handling must remain
 consistent with the confirmed ages 6+ family audience.
 
-The planned nonconsumable is `pocket_mayhem_remove_ads`. A proposed price in design
+The planned nonconsumable is `pocket_mayhem_remove_ads`; the owner confirmed
+on 11 December that it is not created yet. A proposed price in design
 documents is not a configured store price. Ownership must come from valid server
 verification, not a local boolean or fabricated success response.
 
@@ -201,13 +245,13 @@ remain unconfirmed. Keep the existing AdMob record; changing Play accounts did
 not by itself require another advertising account.
 
 The purchase backend is implemented but **not deployed or Play-authorized**.
-Blaze activation was proposed by the owner but not confirmed. A prior Firebase
-read saw project `mellowtock`; a different gcloud identity lacked metadata access.
-Neither establishes billing, APIs, Firestore, IAM or a deployed endpoint. None is
-needed for the initial ad-free release. Follow the
-[service handoff](../services/purchase_verifier/README.md) and
-[acceptance runbook](../services/purchase_verifier/ACCEPTANCE.md) when working
-on the later monetized update; cloud work can incur costs.
+The owner plans to enable Blaze. Read-only discovery on 11 December using the
+existing Firebase login found billing disabled, required purchase-service APIs
+disabled, and the intended service account/topic absent. Database existence and
+location remain uninspected because the API is disabled. No cloud mutations were
+performed. This supersedes the earlier gcloud identity's permission-denied read.
+Use [NEXT_RELEASE.md](../games/pocket_mayhem/docs/NEXT_RELEASE.md) and the service
+runbook for configuration and acceptance; no deployed endpoint is claimed.
 
 ## Where to work
 
@@ -244,7 +288,7 @@ flutter run -d web-server --web-hostname 127.0.0.1 --web-port 8765
 Android helpers are `bash tools/build_android.sh` for debug and
 `bash tools/build_release.sh ad-free` for a deliberately needed signed ad-free
 candidate. **Do not use mode `production` for the ad-free launch**: that mode is
-the future monetized configuration. Preview, ad-free, ad-test, billing-test and
+the future monetized configuration. Preview, ad-free, ad-test, billing-test, monetization-test and
 production outputs are isolated under their own `build/releases/<mode>/` folders.
 Read the game instructions before building; a build overwrites that mode's local
 artifact paths. The helper selects JDK 17 without changing global Flutter/Java

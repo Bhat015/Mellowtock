@@ -19,9 +19,19 @@ explains the choices and links the development milestones.
 Google Play, configured for 178 countries/regions. The first release is ad-free
 with no in-app purchases. Approval and public availability are not yet confirmed.
 
-**Also 10 December 2026:** our second game, **Tidy Tuck**, is built, tested and
-packaged as a signed ad-free Android candidate (1.0.0+1). It is not yet created
-in Play Console. [Meet Tidy Tuck →](games/tidy_tuck/README.md)
+**11 December 2026:** the next Pocket Mayhem update is being prepared as
+**1.1.0+6**, with official test ads and stronger purchase recovery. Live ads and
+purchases await configuration and acceptance; the submitted ad-free +5 is preserved.
+[Next-update runbook →](games/pocket_mayhem/docs/NEXT_RELEASE.md)
+
+**Tidy Tuck**, the second game, has completed its review fixes in source
+**1.0.1+2**: **58 Flutter tests, 18 Python checks and analyzer pass**. Signed
+ad-free release checks, nine API 36 / 16 KiB native checks and the +1→+2
+save-upgrade check passed; the earlier +1 is preserved. This patch has not been
+tested on a physical phone or uploaded to Play by this task.
+The owner reports testing/review, while exact Play status and public availability
+remain unconfirmed. [Review and fixes →](games/tidy_tuck/docs/REVIEW_2026-12-11.md)
+[Meet Tidy Tuck →](games/tidy_tuck/README.md)
 
 ## Meet Pocket Mayhem
 
@@ -103,7 +113,7 @@ little boxes, tap to turn them, and find the arrangement where everything fits.
 When the last thing slides in, the lid closes and Tuck the dormouse stamps it
 **Tucked!**
 
-**160 boxes in 8 rooms · a new Daily Tuck every day** · **Android first** · **Flutter + Dart** · **Offline**
+**160 boxes in 8 rooms · Daily Tuck** · **Android first** · **Flutter + Dart** · **Offline**
 
 <p align="center">
   <img src="games/tidy_tuck/docs/media/gameplay.gif" width="250" alt="Actual Tidy Tuck gameplay: packing a toy chest">
@@ -157,11 +167,11 @@ the first game in this monorepo and Tidy Tuck the second.
 
 ## Project status
 
-Pocket Mayhem's current source is **1.0.0+5**. The release work recorded **1,367
-passing Flutter tests and 17 Python configuration tests**. The purchase service
-recorded **26 passing unit/adapter/probe tests and 4 Firestore emulator tests**,
-retained for the later monetized update. These are recorded release checks, not
-new test runs made by the documentation update.
+Pocket Mayhem's next-update source is **1.1.0+6**. On 11 December, the updated
+source passed **1,373 Flutter tests and 19 Python configuration tests**, with a
+clean analyzer. The purchase service passed **31 unit/configuration tests and
+4 Firestore emulator tests**. These local checks do not establish live billing.
+The submitted **1.0.0+5** remains separately preserved and in review.
 The signed ad-free AAB/APK use `com.mellowtock.games.pocketmayhem`, target API 36,
 and pass signature, merged-manifest, ZIP and 16 KiB native-library alignment checks.
 Exact artifact and native acceptance evidence is in the
@@ -178,7 +188,7 @@ age choice, child/G ad treatment and grown-up purchase entry; these do not
 certify age or establish verifiable parental consent. There
 are no banner ads. The first public release is ad-free with no purchases.
 Occasional interstitials and a one-time Remove Ads purchase are planned for a
-later update; cloud purchase verification is deferred until then.
+later update; cloud purchase verification is being prepared, with deployment still pending.
 
 The owner's older Play account is restored. The fresh app using
 `com.mellowtock.games.pocketmayhem` has been accepted for upload and submitted to
