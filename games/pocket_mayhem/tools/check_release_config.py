@@ -19,7 +19,7 @@ from urllib.parse import urlsplit
 ROOT = Path(__file__).resolve().parents[1]
 ANDROID = "{http://schemas.android.com/apk/res/android}"
 TEST_PUBLISHER = "3940256099942544"
-MODES = ("preview", "ad-free", "ad-test", "billing-test", "production")
+MODES = ("preview", "ad-free", "ad-test", "billing-test", "monetization-test", "production")
 SAMPLE_APP_IDS = {
     "android": "ca-app-pub-3940256099942544~3347511713",
     "ios": "ca-app-pub-3940256099942544~1458002511",
@@ -51,7 +51,7 @@ def validate_defines(config: dict, platform: str, mode: str = "production") -> l
         return [f"Unknown build mode: {mode}"]
     expected_flags = {
         "ENABLE_PRODUCTION_ADS": mode == "production",
-        "ENABLE_TEST_ADS": mode == "ad-test",
+        "ENABLE_TEST_ADS": mode in {"ad-test", "monetization-test"},
     }
     for key, expected in expected_flags.items():
         if config.get(key) is not expected:
@@ -65,21 +65,21 @@ def validate_defines(config: dict, platform: str, mode: str = "production") -> l
             key = f"ADMOB_{prefix}_{suffix}"
             if not real_ad_id(config.get(key), separator):
                 errors.append(f"{key} must be a real AdMob ID, not a sample or placeholder.")
-    elif mode == "ad-test":
+    elif mode in {"ad-test", "monetization-test"}:
         if config.get(app_key) != SAMPLE_APP_IDS[platform]:
-            errors.append(f"{app_key} must be Google's sample app ID in ad-test mode.")
+            errors.append(f"{app_key} must be Google's sample app ID in {mode} mode.")
         unit = config.get(f"ADMOB_{prefix}_INTERSTITIAL_ID", "")
         sample_unit = ("ca-app-pub-3940256099942544/1033173712" if platform == "android"
                        else "ca-app-pub-3940256099942544/4411468910")
         if unit != sample_unit:
-            errors.append("ad-test must record the official interstitial test unit used by the client.")
+            errors.append(f"{mode} must record the official interstitial test unit used by the client.")
     elif not (real_ad_id(config.get(app_key), "~") or config.get(app_key) == SAMPLE_APP_IDS[platform]):
         errors.append(f"{app_key} must be a valid real or official sample app ID.")
     product = config.get("REMOVE_ADS_PRODUCT_ID", "")
     if not isinstance(product, str) or re.fullmatch(r"[a-z0-9][a-z0-9._]{2,}", product) is None:
         errors.append("REMOVE_ADS_PRODUCT_ID must be the active store product ID.")
     endpoint = config.get("PURCHASE_VERIFICATION_URL", "")
-    billing = mode in {"billing-test", "production"}
+    billing = mode in {"billing-test", "monetization-test", "production"}
     try:
         uri = urlsplit(endpoint if isinstance(endpoint, str) else "")
         host = uri.hostname or ""

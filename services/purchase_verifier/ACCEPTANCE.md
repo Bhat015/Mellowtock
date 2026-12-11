@@ -1,6 +1,8 @@
 # Remove Ads store acceptance
 
-Status: intentionally deferred. The ad-free first release, **1.0.0+5**, has
+Status: the later monetized update is now in local preparation at the owner's
+request on 11 December. Cloud provisioning/deployment and live store acceptance
+remain incomplete. The ad-free first release, **1.0.0+5**, has
 purchases disabled and its production submission is **In review**, according to
 the owner's Play Console screenshot dated 10 December 2026. Review is not an
 approval or public-availability claim. Cloud deployment and the following
@@ -11,13 +13,14 @@ Local implementation and simulated tests only. No deployed verifier,
 real Play purchase, refund, acknowledgement or restore is certified by this file.
 Keep purchases disabled until the evidence below is collected.
 
-The implementation/package-migration checks previously passed **26 unit/adapter/probe
-tests and 4 Firestore emulator tests**. No new tests or cloud operations
-were performed for this handoff. Blaze completion, database location, APIs,
-runtime identity/topic and backend deployment metadata remain unverified; see
-the [cloud readiness record](README.md#cloud-readiness-at-handoff). A Firebase
-project listing succeeded, while a different gcloud identity was denied billing
-and API metadata reads. No cloud resources were changed.
+The earlier implementation/package-migration passed **26 unit/adapter/probe tests
+and 4 Firestore emulator tests**. The 11 December local preparation now passes
+syntax, **31 unit/adapter/probe/preflight tests and 4 Firestore emulator tests**;
+the production-dependency audit reports zero known vulnerabilities. A read-only
+check using existing Firebase authentication reports `billingEnabled: false`,
+Firestore/Functions APIs disabled, and the intended runtime identity/topic absent.
+See the [cloud readiness record](README.md#cloud-readiness-at-handoff). No cloud
+resources, APIs, IAM or global authentication were changed.
 
 ## Prepare the actual account and service
 
@@ -39,6 +42,9 @@ and API metadata reads. No cloud resources were changed.
    Pub/Sub delivery. Deploy only after the owner authorizes those resources.
    Initially keep `PURCHASE_SERVICE_ENABLED=false`. No key file belongs in the
    app, repository, support conversation or test evidence.
+   Run the local preflight with `--mode disabled` and use
+   `PURCHASE_DEPLOY_MODE=disabled` for the initial function deployment, as shown
+   in the README. It checks local configuration only, not cloud authorization.
 4. Record the actual HTTPS function URL. Confirm its route without sending a
    purchase token, from this directory:
 
@@ -52,6 +58,8 @@ and API metadata reads. No cloud resources were changed.
    Play permissions, product configuration, persistence or acknowledgement.
 5. For controlled license tests, deploy the service with
    `PURCHASE_SERVICE_ENABLED=true` and `PURCHASE_ALLOW_TEST=true`.
+   Use `PURCHASE_DEPLOY_MODE=license-test` for this deployment; the hook rejects
+   a mismatch between the selected mode and `.env.mellowtock`.
    Keep `PURCHASE_REQUIRE_APP_CHECK=false`: the client does not yet send an
    App Check token. Run the probe again with `enabled`; its empty POST must
    be rejected before any Play lookup or ledger write.
@@ -68,6 +76,14 @@ and API metadata reads. No cloud resources were changed.
    Upload the resulting `build/releases/billing-test/pocket-mayhem-billing-test.aab`
    to the selected test track. Record its version, package and manifest hash.
    The endpoint is public configuration; never put credentials in its URL.
+   After isolated billing succeeds, also prepare
+   `config/android.monetization-test.json` from its matching `.example.json`,
+   with the same verifier/product and Google's official sample ad IDs. Build
+   with `bash tools/build_release.sh monetization-test` for combined acceptance:
+   ownership uncertainty and verified Remove Ads must both suppress test ads.
+   Keep the verifier in `license-test` mode for both client test modes. Preserve
+   build 5 and use an unused higher version code for each distinct Play upload;
+   do not upload different test bundles using an already consumed version code.
 7. Add the tester to **license testing** and the app's **test track**, opt in,
    and install from Google Play for this acceptance pass. Confirm the purchase
    dialog shows the intended test account and a test payment method before
@@ -102,6 +118,7 @@ Record backend state names and counts, not document IDs or evidence contents.
 | Acknowledgement uncertainty | In an isolated integration environment, interrupt a server response after durable delivery; use the included failure tests for deterministic acknowledgement faults. | Retry reads Play's acknowledgement state; it never consumes or charges again. Ledger retains `ackPending` through later lookup failures and process restart. Do not install a fault-injection endpoint in production. |
 | Refund and revoke | Use Play Console to refund **and revoke** the test purchase; verify notification delivery, then Restore while online. | Backend records terminal revocation; the app clears that purchase after verification. An offline device is not promised immediate revocation. |
 | Replacement purchase | After revocation, buy again, then repeat restoration. Exercise delayed old-token revocation in the deterministic client tests. | Replacement ownership survives a late revocation for the old token. |
+| Combined ad/purchase behavior | In the `monetization-test` build, use only official sample ads; test an eligible Next before purchasing, during verification, after verified ownership and after same-account reinstall/restore. | Unknown/pending ownership never shows an ad. Verified ownership disposes any loaded ad and suppresses later requests/shows. The ordinary campaign opening/session/day limits remain intact; do not add an ad-frequency bypass to a store build. |
 | Retryable RTDN | In a controlled test window, disable processing, issue a refund/revoke, then promptly re-enable. | Recognized event fails for retry while disabled; after recovery it revokes. Malformed/unrelated events are discarded without exposing receipts. |
 | Unknown ownership | Delay the restored-purchase batch or verification and try opening the purchase entry. | No new purchase or forced ad is offered while ownership is unresolved. Remaining unverified tokens retain uncertainty even if another token verifies. |
 
@@ -135,7 +152,8 @@ does not authorize enabling sales. Keep this first ad-free release independent
 of the deferred commerce work; do not deploy resources to complete its review.
 
 Before live sales, set `PURCHASE_ALLOW_TEST=false`, use the production build
-mode/config, and repeat a deliberately authorized real payment/refund check.
+mode/config, deploy the verifier with `PURCHASE_DEPLOY_MODE=production`, and
+repeat a deliberately authorized real payment/refund check.
 License-test evidence is deliberately not a production entitlement. Update
 the privacy policy and Play Data safety for purchase-token processing and
 retention, and finish the children's/families audience and purchase-flow review.

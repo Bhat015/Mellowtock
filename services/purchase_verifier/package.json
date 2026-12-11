@@ -7,7 +7,7 @@
   "engines": { "node": "22" },
   "scripts": {
     "test": "node --test test/*.test.mjs",
-    "check": "node --check src/index.mjs && node --check src/core.mjs && node --check src/firestore-store.mjs && node --check src/google-play.mjs",
+    "check": "node --check src/index.mjs && node --check src/core.mjs && node --check src/firestore-store.mjs && node --check src/google-play.mjs && node --check tools/check_deploy_config.mjs && node --check tools/probe_endpoint.mjs",
     "test:firestore": "node --test test/firestore.integration.mjs"
   },
   "dependencies": {

@@ -48,6 +48,31 @@ class ReleaseConfigurationTests(unittest.TestCase):
         self.config["PURCHASE_VERIFICATION_URL"] = ""
         self.assertEqual(validate_defines(self.config, "android", "preview"), [])
 
+    def test_combined_acceptance_requires_sample_ads_and_real_verifier(self):
+        self.config.update(
+            ENABLE_PRODUCTION_ADS=False, ENABLE_TEST_ADS=True,
+            ADMOB_ANDROID_APP_ID="ca-app-pub-3940256099942544~3347511713",
+            ADMOB_ANDROID_INTERSTITIAL_ID="ca-app-pub-3940256099942544/1033173712",
+        )
+        self.assertEqual(validate_defines(self.config, "android", "monetization-test"), [])
+        for key, value in [
+            ("ENABLE_PRODUCTION_ADS", True),
+            ("ENABLE_TEST_ADS", False),
+            ("ADMOB_ANDROID_APP_ID", "ca-app-pub-1234567890123456~1234567890"),
+            ("ADMOB_ANDROID_INTERSTITIAL_ID", "ca-app-pub-1234567890123456/1234567890"),
+            ("PURCHASE_VERIFICATION_URL", ""),
+            ("PURCHASE_VERIFICATION_URL", "https://example.invalid/verify"),
+        ]:
+            with self.subTest(key=key, value=value):
+                self.assertTrue(validate_defines(dict(self.config, **{key: value}), "android", "monetization-test"))
+
+    def test_combined_acceptance_example_is_blocked_until_configured(self):
+        import json
+        example = json.loads((ROOT / "config/android.monetization-test.example.json").read_text())
+        errors = validate_defines(example, "android", "monetization-test")
+        self.assertEqual(len(errors), 1)
+        self.assertIn("PURCHASE_VERIFICATION_URL", errors[0])
+
     def test_ad_free_release_rejects_ads_or_a_billing_endpoint(self):
         self.config.update(ENABLE_PRODUCTION_ADS=False, ENABLE_TEST_ADS=False,
                            PURCHASE_VERIFICATION_URL="")

@@ -1,0 +1,10 @@
+{
+  "AD_AUDIENCE": "children_and_families",
+  "ENABLE_PRODUCTION_ADS": false,
+  "ENABLE_TEST_ADS": true,
+  "ANDROID_APPLICATION_ID": "com.mellowtock.games.pocketmayhem",
+  "ADMOB_ANDROID_APP_ID": "ca-app-pub-3940256099942544~3347511713",
+  "ADMOB_ANDROID_INTERSTITIAL_ID": "ca-app-pub-3940256099942544/1033173712",
+  "REMOVE_ADS_PRODUCT_ID": "pocket_mayhem_remove_ads",
+  "PURCHASE_VERIFICATION_URL": "https://example.invalid/replace-with-deployed-verifier"
+}

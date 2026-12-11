@@ -259,11 +259,17 @@ class MonetizationController extends ChangeNotifier
     await _refreshConsent();
   }
 
-  Future<void> _connectStore() async {
+  Future<void> _connectStore({bool showFeedback = false}) async {
     if (_connectingStore || _disposed) return;
     _connectingStore = true;
+    // Reconnecting may discover ownership from another device/store session.
+    // Close the ad gate before the first platform await, not just at restore.
+    _ownershipUncertain = true;
+    _disposeLoadedAd();
+    if (showFeedback) _statusMessage = 'Checking your purchases…';
+    _notify();
     try {
-      _storeAvailable = await _store.isAvailable();
+      _storeAvailable = await _store.isAvailable().timeout(_serviceTimeout);
       if (_disposed) return;
       if (!_storeAvailable) {
         _ownershipUncertain = true;
@@ -271,8 +277,11 @@ class MonetizationController extends ChangeNotifier
         _notify();
         return;
       }
-      final response = await _store.queryProducts({_productId});
+      final response = await _store
+          .queryProducts({_productId})
+          .timeout(_serviceTimeout);
       if (_disposed) return;
+      _removeAdsProduct = null;
       for (final product in response.productDetails) {
         if (product.id == _productId) {
           _removeAdsProduct = product;
@@ -280,9 +289,16 @@ class MonetizationController extends ChangeNotifier
       }
       if (_removeAdsProduct == null) {
         _statusMessage = 'Purchases are not available right now.';
+      } else if (_statusMessage == 'Purchases are not available right now.' ||
+          _statusMessage == 'The store is unavailable. You can keep playing.') {
+        _statusMessage = null;
       }
-      await _restore(showFeedback: false);
+      await _restore(showFeedback: showFeedback);
     } on Object {
+      // A timed-out platform call may finish later, but cannot unblock this
+      // attempt. Allow Restore / foreground resume to open a fresh connection.
+      _storeAvailable = false;
+      _removeAdsProduct = null;
       _ownershipUncertain = true;
       _statusMessage = 'The store is unavailable. You can keep playing.';
     } finally {
@@ -631,8 +647,8 @@ class MonetizationController extends ChangeNotifier
       _notify();
       return;
     }
-    if (!_storeAvailable) {
-      await _connectStore();
+    if (!_storeAvailable || _removeAdsProduct == null) {
+      await _connectStore(showFeedback: true);
       return;
     }
     await _restore(showFeedback: true);
@@ -818,7 +834,9 @@ class MonetizationController extends ChangeNotifier
       _policy.observeActivity(DateTime.now());
       if (_billingConfigured && !_showingAd) {
         unawaited(
-          _storeAvailable ? _restore(showFeedback: false) : _connectStore(),
+          _storeAvailable && _removeAdsProduct != null
+              ? _restore(showFeedback: false)
+              : _connectStore(),
         );
       }
       if (_consentRefreshRequested ||

@@ -173,6 +173,12 @@ and limits. Future commercial controls stay in source but are inactive for launc
 
 ## Later update: advertising and optional Remove Ads
 
+**11 December:** work is now authorized on source 1.1.0+6; follow
+[NEXT_RELEASE.md](NEXT_RELEASE.md) for the current configuration and acceptance
+sequence. +5 remains the submitted ad-free release; no further store upload or
+live monetization is implied by preparing the next build.
+
+
 None of these steps blocks the ad-free first release:
 
 1. Link the publicly discoverable new Play listing to the existing AdMob Pocket

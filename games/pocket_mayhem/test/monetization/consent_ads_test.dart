@@ -5,11 +5,14 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
+import 'package:in_app_purchase/in_app_purchase.dart';
 import 'package:pocket_mayhem/services/monetization/ad_policy.dart';
 import 'package:pocket_mayhem/services/monetization/ad_privacy.dart';
 import 'package:pocket_mayhem/services/monetization/audience.dart';
 import 'package:pocket_mayhem/services/monetization/monetization_config.dart';
 import 'package:pocket_mayhem/services/monetization/monetization_controller.dart';
+import 'package:pocket_mayhem/services/monetization/purchase_store.dart';
+import 'package:pocket_mayhem/services/monetization/purchase_verifier.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 const _ageKey = 'pocket_mayhem.audience.age_band.v1';
@@ -125,6 +128,57 @@ class _Ads implements AdsGateway {
   }
 }
 
+class _Store implements PurchaseStore {
+  final events = StreamController<List<PurchaseDetails>>.broadcast(sync: true);
+  List<PurchaseDetails> owned = [];
+  Future<ProductDetailsResponse> Function()? productQuery;
+  @override
+  Stream<List<PurchaseDetails>> get purchases => events.stream;
+  @override
+  Future<bool> isAvailable() async => true;
+  @override
+  Future<ProductDetailsResponse> queryProducts(Set<String> ids) async =>
+      productQuery != null
+      ? await productQuery!()
+      : ProductDetailsResponse(
+          productDetails: [
+            ProductDetails(
+              id: 'remove_ads',
+              title: 'Remove Ads',
+              description: 'Test fixture',
+              price: '₹149',
+              rawPrice: 149,
+              currencyCode: 'INR',
+            ),
+          ],
+          notFoundIDs: [],
+        );
+  @override
+  Future<void> restore() async => events.add(owned);
+  @override
+  Future<bool> buy(ProductDetails product) async => true;
+  @override
+  Future<void> complete(PurchaseDetails purchase) async {}
+}
+
+class _Verifier implements PurchaseVerifier {
+  final result = Completer<PurchaseVerification>();
+  @override
+  Future<PurchaseVerification> verify(PurchaseDetails purchase) =>
+      result.future;
+}
+
+PurchaseDetails _purchase(PurchaseStatus status) => PurchaseDetails(
+  productID: 'remove_ads',
+  verificationData: PurchaseVerificationData(
+    localVerificationData: '',
+    serverVerificationData: 'synthetic-test-token',
+    source: 'google_play',
+  ),
+  transactionDate: null,
+  status: status,
+);
+
 class _FailingPrefs implements SharedPreferences {
   _FailingPrefs(this.delegate);
   final SharedPreferences delegate;
@@ -184,6 +238,125 @@ Future<void> _start(MonetizationController controller) async {
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
+
+  test(
+    'reconnection closes ad gate while product availability is pending',
+    () async {
+      _seed();
+      final store = _Store()
+        ..productQuery = () async => ProductDetailsResponse(
+          productDetails: [],
+          notFoundIDs: ['remove_ads'],
+        );
+      final ads = _Ads();
+      final c = MonetizationController(
+        store: store,
+        verifier: _Verifier(),
+        productId: 'remove_ads',
+        billingEnabled: true,
+        consent: _Consent(),
+        ads: ads,
+        adsEnabled: true,
+      );
+      await _start(c);
+      final ad = _Ad();
+      ads.loads.single.complete(ad);
+      await _flush();
+      expect(c.ownershipUnresolved, isFalse);
+      final pending = Completer<ProductDetailsResponse>();
+      store.productQuery = () => pending.future;
+      final restore = c.restorePurchases();
+      await c.beforeNextLevel(firstCompletion: true);
+      expect(c.ownershipUnresolved, isTrue);
+      expect(ad.disposed, isTrue);
+      expect(ad.shows, 0);
+      pending.complete(
+        ProductDetailsResponse(productDetails: [], notFoundIDs: ['remove_ads']),
+      );
+      await restore;
+      expect(c.ownershipUnresolved, isFalse);
+      c.dispose();
+      await store.events.close();
+    },
+  );
+
+  test(
+    'purchase receipt closes the ad gate before server verification',
+    () async {
+      _seed();
+      final store = _Store();
+      final verifier = _Verifier();
+      final ads = _Ads();
+      final c = MonetizationController(
+        store: store,
+        verifier: verifier,
+        productId: 'remove_ads',
+        billingEnabled: true,
+        consent: _Consent(),
+        ads: ads,
+        adsEnabled: true,
+      );
+      await _start(c);
+      final ad = _Ad();
+      ads.loads.single.complete(ad);
+      await _flush();
+      store.events.add([_purchase(PurchaseStatus.purchased)]);
+      // No event-loop yield: Next must be safe even before verification starts.
+      await c.beforeNextLevel(firstCompletion: true);
+      expect(ad.disposed, isTrue);
+      expect(ad.shows, 0);
+      expect(c.ownershipUnresolved, isTrue);
+      expect(c.adsRemoved, isFalse);
+      verifier.result.complete(
+        const PurchaseVerification(VerificationStatus.valid),
+      );
+      await _flush();
+      expect(c.adsRemoved, isTrue);
+      expect(c.ownershipUnresolved, isFalse);
+      c.trackActivePlay(const Duration(seconds: 1));
+      await c.beforeNextLevel(firstCompletion: true);
+      expect(ads.loads, hasLength(1));
+      expect(ad.shows, 0);
+      c.dispose();
+      await store.events.close();
+    },
+  );
+
+  test(
+    'startup restoration suppresses ads while unresolved and after ownership',
+    () async {
+      _seed();
+      final store = _Store()..owned = [_purchase(PurchaseStatus.restored)];
+      final verifier = _Verifier();
+      final consent = _Consent();
+      final ads = _Ads();
+      final c = MonetizationController(
+        store: store,
+        verifier: verifier,
+        productId: 'remove_ads',
+        billingEnabled: true,
+        consent: consent,
+        ads: ads,
+        adsEnabled: true,
+      );
+      await c.initialize();
+      await _flush();
+      await c.beforeNextLevel(firstCompletion: true);
+      expect(c.ownershipUnresolved, isTrue);
+      expect(ads.loads, isEmpty);
+      verifier.result.complete(
+        const PurchaseVerification(VerificationStatus.valid),
+      );
+      await c.platformServicesReady;
+      await _flush();
+      expect(c.adsRemoved, isTrue);
+      expect(consent.updates, 0);
+      expect(ads.initializations, 0);
+      expect(ads.loads, isEmpty);
+      c.dispose();
+      await store.events.close();
+    },
+  );
 
   test(
     'family configuration always applies both separate SDK age controls',

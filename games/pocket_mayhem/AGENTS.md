@@ -2,9 +2,10 @@
 
 The owner chose Pocket Mayhem under MellowtockGames and authorized end-to-end
 implementation, design, tests, commits/push and Firebase website deployment.
-The latest instruction is an ad-free first public release on the restored older
-publisher account. Ads and Remove Ads purchases, cloud verification and related
-store acceptance are deferred to a later update. Do not stop coding because
+The first public release remains ad-free on the restored older publisher account.
+On 11 December the owner authorized preparing the next ads/Remove Ads update
+while +5 is reviewed. Read docs/NEXT_RELEASE.md; cloud configuration and real
+store acceptance remain pending, not presumed complete. Do not stop coding because
 an external store task is pending. iOS is a later native-release step.
 
 Read README.md and docs/IMPLEMENTATION_STATUS.md first. Actual content is in
@@ -31,8 +32,8 @@ from the historical setup checklist. Do not restart completed account/app setup.
  device performance. Do not claim an 8–12-hour duration without player evidence.
 
 Run flutter analyze, flutter test and python3 tools/test_release_config.py. The
-current suite has 1,367 passing Flutter tests and 17 Python configuration tests.
-Backend tests have 26 unit/adapter/probe cases plus 4 Firestore emulator cases. These
+11 December suite has 1,373 passing Flutter tests and 19 Python configuration tests.
+Backend tests have 31 unit/adapter/probe/configuration cases plus 4 Firestore emulator cases. These
 counts are a baseline; update them when meaningful coverage changes.
 
 Use installed tools. Notify the owner of substantial downloads/resource use.
@@ -40,8 +41,8 @@ Do not change global Flutter/JDK settings. tools/build_android.sh and
 build_release.sh use local JDK 17; release packaging uses the private upload key.
 Signing material is under ~/.mellowtock/signing and ignored android/key.properties;
 never commit it or print passwords. The current package remains
-com.mellowtock.games.pocketmayhem, version 1.0.0+5, for a fresh app on the
-restored older account. Play accepted this package and Production release 5
+com.mellowtock.games.pocketmayhem. Source for the next local candidate is
+1.1.0+6; the submitted ad-free version is 1.0.0+5 on the restored account. Play accepted this package and Production release 5
 (1.0.0) is In review in the owner's 10 December 2026 screenshot, supplied after
 commit 3065c6e. Do not rebuild or re-upload version code 5 without a concrete
 need; any changed upload must use code 6 or higher. Preserve the submitted

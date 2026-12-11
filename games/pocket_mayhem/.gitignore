@@ -26,4 +26,5 @@ tools/browser/*.log
 artifacts/
 *.log
 config/android.billing-test.json
+config/android.monetization-test.json
 config/production.json

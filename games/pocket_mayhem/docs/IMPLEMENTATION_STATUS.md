@@ -1,7 +1,7 @@
 # Pocket Mayhem — implementation status
 
-Snapshot: **10 December 2026**, **1.0.0+5**, the ad-free first release submitted
-to Google Play. The owner's screenshot supplied after commit `3065c6e` shows
+Snapshot: **11 December 2026**. Next-update source is **1.1.0+6**; the
+ad-free **1.0.0+5** remains the submitted first release. The owner's screenshot supplied after commit `3065c6e` shows
 Production **5 (1.0.0) — In review**, package `com.mellowtock.games.pocketmayhem`,
 178 countries/regions and 0 installs. Upload acceptance and current review are
 confirmed; public approval and availability are not. Physical-device and
@@ -32,9 +32,9 @@ No campaign-duration claim has been established by player sessions.
 
 ## Verification evidence
 
-The complete Flutter suite passes **1,367 tests** after the ad-free UI and
-publisher-name changes. Python configuration and backend/emulator tests also pass against the
-updated identity. Coverage includes:
+The complete Flutter suite passes **1,373 tests** after store recovery and
+combined ads/purchase regression work. Analyzer, Python configuration and
+backend/emulator checks also pass on 11 December. Coverage includes:
 
 | Suite | Evidence |
 | --- | --- |
@@ -42,8 +42,8 @@ updated identity. Coverage includes:
 | Persistence/progression | Migration, corrupt data, worlds, daily dates/catalog changes, selected cosmetics and queued write recovery |
 | UI/gestures | Real wins and failures, drag/swap/cancel, small phones and large text, all 144 campaign control layouts, final/daily ad exclusion, cosmetic rendering, midnight, lifecycle, age choice and grown-up purchase entry |
 | Monetization | Ad eligibility/history, delayed consent surfaces, stale ad callbacks, unresolved/replacement ownership, restore failures, native billing result codes, malformed evidence and unsafe verifier URLs |
-| Python configuration | 17 passing tests for ad-free/preview/ad-test/billing-test/production modes, audience/permission requirements and native configuration validation |
-| Purchase backend | 26 unit/adapter/probe + 4 emulator tests: refund ordering, duplicate/stale work, acknowledgement recovery through lookup outages/incomplete responses/process restarts, Firestore contention/rules and request limits |
+| Python configuration | 19 passing tests for ad-free/preview/ad-test/billing-test/monetization-test/production modes, audience/permission requirements and native configuration validation |
+| Purchase backend | 31 unit/adapter/probe/configuration + 4 emulator tests: refund ordering, duplicate/stale work, acknowledgement recovery through lookup outages/incomplete responses/process restarts, Firestore contention/rules and request limits |
 
 The signed Android ad-free AAB/APK builds with JDK 17, package
 `com.mellowtock.games.pocketmayhem`, version 1.0.0+5, minSdk 24 and targetSdk 36. The upload
@@ -100,6 +100,16 @@ or verifiable parental consent. Ordinary preview builds request neither ads
 nor purchases. The [ad-free data review](AD_FREE_DATA_REVIEW.md) traces the inactive native
 startup and app call paths and supports no required data collection/sharing for
 this exact build. Future enabled SDK paths require updated disclosures.
+
+## Next update
+
+Read [NEXT_RELEASE.md](NEXT_RELEASE.md) for the ordered cloud/store acceptance
+work and current owner inputs. Store availability/product queries now time out
+without freezing ownership recovery; Restore and foreground resume reconnect.
+Reconnection suppresses ads before any asynchronous work. A purchase event
+immediately disposes a cached ad before verification; valid restored ownership
+suppresses ads/consent startup. Combined sample-ad plus real-Play acceptance has
+its own validated build mode. No fake endpoint or ownership is used in builds.
 
 ## Content and architecture decisions
 

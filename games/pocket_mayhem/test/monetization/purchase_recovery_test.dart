@@ -11,6 +11,8 @@ import 'package:shared_preferences/shared_preferences.dart';
 class _Store implements PurchaseStore {
   final events = StreamController<List<PurchaseDetails>>.broadcast(sync: true);
   final restores = Queue<Future<void> Function()>();
+  final availability = Queue<Future<bool> Function()>();
+  final products = Queue<Future<ProductDetailsResponse> Function()>();
   int restoreCount = 0;
   int completionCount = 0;
   bool failCompletion = false;
@@ -18,22 +20,25 @@ class _Store implements PurchaseStore {
   @override
   Stream<List<PurchaseDetails>> get purchases => events.stream;
   @override
-  Future<bool> isAvailable() async => true;
+  Future<bool> isAvailable() async =>
+      availability.isEmpty ? true : await availability.removeFirst()();
   @override
   Future<ProductDetailsResponse> queryProducts(Set<String> ids) async =>
-      ProductDetailsResponse(
-        productDetails: [
-          ProductDetails(
-            id: 'remove_ads',
-            title: 'Remove ads',
-            description: 'Test fixture only',
-            price: '₹149',
-            rawPrice: 149,
-            currencyCode: 'INR',
-          ),
-        ],
-        notFoundIDs: [],
-      );
+      products.isNotEmpty
+      ? await products.removeFirst()()
+      : ProductDetailsResponse(
+          productDetails: [
+            ProductDetails(
+              id: 'remove_ads',
+              title: 'Remove ads',
+              description: 'Test fixture only',
+              price: '₹149',
+              rawPrice: 149,
+              currencyCode: 'INR',
+            ),
+          ],
+          notFoundIDs: [],
+        );
   @override
   Future<void> restore() async {
     restoreCount++;
@@ -84,17 +89,76 @@ MonetizationController _controller(
   _Store store,
   _Verifier verifier, {
   Duration timeout = const Duration(seconds: 1),
+  Duration serviceTimeout = const Duration(seconds: 1),
 }) => MonetizationController(
   store: store,
   verifier: verifier,
   billingEnabled: true,
   productId: 'remove_ads',
   restoreTimeout: timeout,
+  serviceTimeout: serviceTimeout,
 );
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   setUp(() => SharedPreferences.setMockInitialValues({}));
+
+  for (final stage in ['availability', 'product query']) {
+    test('stalled $stage is bounded and restore can reconnect', () async {
+      final store = _Store();
+      final availability = Completer<bool>();
+      final products = Completer<ProductDetailsResponse>();
+      if (stage == 'availability') {
+        store.availability.add(() => availability.future);
+      } else {
+        store.products.add(() => products.future);
+      }
+      final controller = _controller(
+        store,
+        _Verifier(),
+        serviceTimeout: const Duration(milliseconds: 10),
+      );
+      await controller.initialize();
+      await controller.platformServicesReady.timeout(
+        const Duration(seconds: 1),
+      );
+      expect(controller.ownershipUnresolved, isTrue);
+      expect(controller.purchaseAvailable, isFalse);
+      expect(controller.statusMessage, contains('store is unavailable'));
+      await controller.restorePurchases();
+      expect(controller.ownershipUnresolved, isFalse);
+      expect(controller.purchaseAvailable, isTrue);
+      // An abandoned platform response cannot replace the recovered state.
+      availability.complete(false);
+      products.complete(
+        ProductDetailsResponse(productDetails: [], notFoundIDs: ['remove_ads']),
+      );
+      await Future<void>.delayed(Duration.zero);
+      expect(controller.purchaseAvailable, isTrue);
+      controller.dispose();
+      await store.events.close();
+    });
+  }
+
+  test('a temporarily missing product is queried again on restore', () async {
+    final store = _Store()
+      ..products.add(
+        () async => ProductDetailsResponse(
+          productDetails: [],
+          notFoundIDs: ['remove_ads'],
+        ),
+      );
+    final controller = _controller(store, _Verifier());
+    await controller.initialize();
+    await controller.platformServicesReady;
+    expect(controller.purchaseAvailable, isFalse);
+    await controller.restorePurchases();
+    expect(controller.purchaseAvailable, isTrue);
+    expect(controller.priceLabel, '₹149');
+    expect(controller.statusMessage, contains('No ad-free purchase was found'));
+    controller.dispose();
+    await store.events.close();
+  });
 
   test(
     'native completion without its delayed batch keeps ownership unknown',

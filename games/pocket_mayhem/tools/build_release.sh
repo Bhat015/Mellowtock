@@ -8,8 +8,9 @@ case "$MODE" in
   preview|ad-free) DEFAULT_CONFIG=config/android.pending.json ;;
   ad-test) DEFAULT_CONFIG=config/android.ad-test.json ;;
   billing-test) DEFAULT_CONFIG=config/android.billing-test.json ;;
+  monetization-test) DEFAULT_CONFIG=config/android.monetization-test.json ;;
   production) DEFAULT_CONFIG=config/production.json ;;
-  *) echo 'Usage: bash tools/build_release.sh [preview|ad-free|ad-test|billing-test|production] [defines.json]' >&2; exit 2 ;;
+  *) echo 'Usage: bash tools/build_release.sh [preview|ad-free|ad-test|billing-test|monetization-test|production] [defines.json]' >&2; exit 2 ;;
 esac
 CONFIG="${2:-$DEFAULT_CONFIG}"
 python3 tools/check_release_config.py --config "$CONFIG" --mode "$MODE" --source-only

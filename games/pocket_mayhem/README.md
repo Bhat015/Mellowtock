@@ -16,6 +16,11 @@ Deliver a biscuit through a delightfully overcomplicated little machine. Move a 
 
 **144 campaign puzzles across six worlds and a separate 30-puzzle daily collection are implemented.** This is an Android-first Flutter project with a browser preview; iOS has a scaffold but has not been built or tested. The ad-free Android release **1.0.0 (code 5) is in Google Play production review**, confirmed by the owner's 10 December 2026 screenshot. Public approval and availability are not yet confirmed.
 
+**Next update (11 December):** source is **1.1.0+6** with a separate signed
+sample-ad candidate. Store recovery and Remove Ads/ad interaction tests are
+strengthened. Live ads/purchases still need external configuration and acceptance.
+Follow the [next-update runbook](docs/NEXT_RELEASE.md); preserve submitted +5.
+
 ## See it play
 
 <p align="center">
@@ -132,11 +137,11 @@ Release signing never falls back to the Android development key. Use the named
 copies and hash records under `build/releases/ad-free/`, `preview/` or `ad-test/`;
 generic `build/app/outputs/` files are overwritten by the next build mode.
 These are local files, not hosted GitHub downloads. The current
-package is **`com.mellowtock.games.pocketmayhem`**, version **1.0.0+5**, on the
+package is **`com.mellowtock.games.pocketmayhem`**. Submitted version **1.0.0+5** is on the
 restored older developer account. Play has accepted the upload and its Production
 release is **In review**. The newer account's draft remains unchanged.
 [Release acceptance](docs/RELEASE_ACCEPTANCE.md) records that decision and the
-separate ad-free, preview, official-test-ad, billing-test and monetized production
+separate ad-free, preview, official-test-ad, billing-test, combined monetization-test and production
 build modes. `ad-free` and `preview` share `config/android.pending.json`; both
 reject enabled ad flags or a purchase-verifier endpoint. The first-release files
 are `build/releases/ad-free/pocket-mayhem-ad-free.aab` and the matching `.apk`.
@@ -144,6 +149,12 @@ The adjacent manifest records the actual build time, identity and hashes.
 Preserve these submitted artifacts. Do not rebuild or re-upload code 5 without
 a concrete need; a changed upload must use **version code 6 or higher**. The
 commands above are reproducibility instructions, not an outstanding upload task.
+
+The next-update source is **1.1.0+6**. Run `bash tools/build_release.sh ad-test`
+for official sample ads without billing. Combined acceptance uses
+`monetization-test` and a real verifier endpoint; see the next-update runbook.
+These modes do not overwrite `build/releases/ad-free/`. Do not run the ad-free
+helper against current source if you intend to retain that directory's +5 files.
 
 The release helper synchronizes the version, uses JDK 17, builds both artifacts,
 and checks signatures, APK ZIP alignment and 64-bit native-library alignment.

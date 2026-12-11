@@ -19,15 +19,17 @@ granted Play API access by this work. No real purchase, acknowledgement, refund
 or restore has passed acceptance. Backend deployment and commerce are explicitly
 deferred to a later monetized update, not prerequisites for the current release.
 
-The owner said Blaze was being enabled; completion is unverified. The Firebase
-CLI could list project `mellowtock` as active. A different gcloud identity was
-denied billing and enabled-API metadata reads. Database/location, enabled APIs,
-dedicated identity/topic and deployed functions remain unverified, not known
-absent. No cloud resources, IAM or APIs were modified. Do not change accounts,
-enable APIs, create billed resources or deploy merely to advance the ad-free
-launch. When the owner resumes commerce, use existing authorization and confirm
-the concrete billing/database choices before those dependent changes. Do not
-introduce repeated approval prompts for already authorized local work.
+On 11 December the owner requested preparation of that monetized update and
+said Blaze was being enabled. Local fixes/tooling/tests and read-only cloud
+discovery are authorized; cloud mutations/deployment have not been performed.
+The fresh check using existing Firebase authentication found project active,
+`billingEnabled: false`, Firestore/Functions APIs disabled, and exact runtime
+identity/topic GETs returning 404. Database location and deployed functions remain
+uninspected because their APIs are disabled. This supersedes the earlier gcloud
+access failure; do not switch global authentication. Confirm billing/database
+choices and cloud scope before the dependent operations. Do not introduce
+repeated approval prompts for already authorized local work or expand this
+Pocket Mayhem verifier to Tidy Tuck without a separate design/instruction.
 
 ## Source map
 
@@ -41,6 +43,7 @@ introduce repeated approval prompts for already authorized local work.
 | `firestore.rules`, `firestore.indexes.json` | Deny client ledger access, omit raw-token indexing and configure TTL fields. Rules cover the entire default database. |
 | `.env.example` | Nonsecret deployment parameters; copy only to ignored `.env.mellowtock` for authorized setup. |
 | `tools/probe_endpoint.mjs` | Token-free HTTPS wiring probe; never evidence that billing works. |
+| `tools/check_deploy_config.mjs` | Offline configuration guard invoked by the function predeploy hook; exact project, runtime identity, env file and disabled/test/live mode. |
 | `test/*.test.mjs` | Deterministic core, Google adapter and probe regressions. |
 | `test/firestore.integration.mjs` | Real local-emulator contention, lease fencing, rate limiting, recovery and client-denial checks. |
 
@@ -64,6 +67,10 @@ statuses or entitlement semantics.
   `PURCHASE_RATE_LIMIT_SALT` belongs only in Secret Manager. Client public defines
   are `PURCHASE_VERIFICATION_URL` and `REMOVE_ADS_PRODUCT_ID`; never confuse the
   endpoint name with `PURCHASE_VERIFIER_URL`.
+- The predeploy hook requires command-scoped `PURCHASE_DEPLOY_MODE=disabled`,
+  `license-test` or `production`. Store only the four runtime parameters in
+  `.env.mellowtock`; no competing `.env` files or shell purchase overrides.
+  A preflight pass is not cloud/store acceptance and must not be bypassed.
 - Public IDs and an HTTPS endpoint are not secrets. Purchase tokens, receipts,
   private order/tester details, salt and credentials must never enter Git,
   client builds, logs, screenshots or support transcripts. No JSON service-account
@@ -117,8 +124,10 @@ firebase emulators:exec --only firestore --project demo-purchase-verifier 'npm r
 ```
 
 The previous implementation/package-migration run passed syntax checks,
-**26 unit/adapter/probe tests and 4 Firestore emulator tests**. This handoff did
-not rerun them. The development Mac already has Node 22, JDK 17 and the emulator
+**26 unit/adapter/probe tests and 4 Firestore emulator tests**. The 11 December
+preparation reran syntax, **31 unit/adapter/probe/preflight tests and 4 Firestore
+emulator tests**, all passing, with zero known production-dependency audit findings.
+The development Mac already has Node 22, JDK 17 and the emulator
 JAR. Integration tests require a localhost `FIRESTORE_EMULATOR_HOST`, use a
 `demo-` project and synthetic tokens, and need no store credentials. Never aim
 them at the real Firestore database. Keep the lockfile and the documented Node

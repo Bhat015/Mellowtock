@@ -1,7 +1,50 @@
 # Release acceptance — Pocket Mayhem
 
-Working record, 10 December 2026. Local verification and store acceptance are
+Working record, 11 December 2026. Local verification and store acceptance are
 different evidence. A successful build is not permission to enable live sales.
+
+## Next-update candidate 1.1.0+6 — local sample ads only
+
+Built on 11 December at `2026-12-11T03:13:14.126007+00:00`, using
+`bash tools/build_release.sh ad-test`. No Play upload or live monetization was
+performed. The submitted ad-free +5 files below retain their original hashes.
+The new build uses official Google sample IDs and disables purchases until the
+product and verifier are ready. See [NEXT_RELEASE.md](NEXT_RELEASE.md).
+
+| Artifact under `build/releases/ad-test/` | Bytes | SHA-256 |
+| --- | --- | --- |
+| `pocket-mayhem-ad-test.aab` | 55,300,648 | `7b9e5fd9568f604fd30bd7117850f7b6d5faf84f99c78339c4879772e08c40f3` |
+| `pocket-mayhem-ad-test.apk` | 63,156,501 | `a67662905563137c9c0514eea0e0926156c0716a2986c25e341801398de496d2` |
+
+- Clean analyzer; **1,373 Flutter tests**, **19 Python configuration tests**.
+  New regressions cover stalled/retried store queries, abandoned late responses,
+  and immediate cached-ad disposal during reconnect, purchase and restoration.
+- Signed AAB/APK pass actual merged-manifest checks (package, API 36/minimum 24,
+  removed advertising permissions), signatures, ZIP alignment and all 12
+  packaged 64-bit native libraries' ELF LOAD alignment of at least 16 KiB.
+- Installed the exact APK on `PocketMayhem_API36_16K`, API 36, 16,384-byte pages,
+  serial `emulator-5580`. All seven gameplay smoke checks passed: launch,
+  background/resume, actual tutorial delivery, next puzzle, wrong-layout failure,
+  retry and progress after process restart. Choosing Under 13 also persisted
+  across restart and appeared in Settings; purchases stayed hidden in this mode.
+- **Upgrade:** played a win on the preserved +5 APK, then installed +6 with
+  `adb install -r` and no intervening clear/uninstall. Android accepted the same
+  signer; the win remained and Continue opened level 2. This exercises direct
+  APK upgrade, not Play distribution or Play App Signing.
+- A separate debug-only SDK probe recorded UMP success (`form=false`,
+  `canRequestAds=true`, `privacyOptions=false`), child/G configuration and the
+  official test interstitial's load/show/dismiss callbacks. The probe APK hash is
+  `f2c2a1de0ece23d137d90c4da86eb7ea1cf3ca6c7718cb9c3b3dc0286e1fdd43`;
+  it is **never a store artifact**. The normal signed game was reinstalled
+  afterward. No publisher consent-message acceptance, natural gameplay quota-to-ad
+  observation, live purchase or measured five-second dismissal guarantee is claimed.
+
+Local ignored evidence: `artifacts/native-qa/ad-free-v5-upgrade-baseline/`,
+`artifacts/native-qa/ad-test-v6-upgrade/`, `artifacts/native-qa/ad-test-v6/`, and
+`artifacts/native-ad-probe/v6-report.json`. These files are not hosted downloads.
+The remaining configured-ad, physical-phone and real-store checks are listed in
+the next-update runbook. Once code 6 is uploaded, any different uploaded binary
+must use a higher code.
 
 ## Current ad-free release 1.0.0+5 — in production review
 
@@ -173,11 +216,14 @@ Run from `games/pocket_mayhem`:
 | Preview | `bash tools/build_release.sh preview` | Disabled | Disabled |
 | Ad test | `bash tools/build_release.sh ad-test` | Official sample units only | Disabled |
 | Billing test | `bash tools/build_release.sh billing-test` | Disabled | Real Play flow against configured verifier |
+| Combined monetization test | `bash tools/build_release.sh monetization-test` | Official sample units only | Real Play flow against configured verifier |
 | Production | `bash tools/build_release.sh production` | Real approved IDs | Real verified purchase |
 
 Copy `config/android.billing-test.example.json` to ignored
 `config/android.billing-test.json`, then supply the deployed HTTPS verifier.
-The placeholder deliberately fails validation. Billing-test mode **does not make
+For combined acceptance, copy `android.monetization-test.example.json` to
+ignored `android.monetization-test.json` and supply the same real endpoint.
+The placeholders deliberately fail validation. These test modes **do not make
 purchases free**: the buyer must be an authorized Play license tester and the
 backend must explicitly accept test purchases during the controlled test.
 

@@ -8,6 +8,12 @@ confirmation that the game is publicly available.
 **Cloud deployment and commerce setup are deferred to a later monetized update**;
 this service is not required to release or play the initial game.
 
+**11 December preparation:** the owner has now requested that later ads/purchase
+update. Local service review, deployment safeguards and tests are authorized.
+Cloud deployment, API/IAM changes and resource creation have not been performed;
+the read-only billing check below still reports billing disabled. Do not enable
+sales from this preparation work or change the preserved ad-free candidate.
+
 Implementation and local tests are present. **It has not been deployed, granted
 Play API access, or tested against a real store purchase.** Sales must remain
 disabled until those release checks pass. No cloud API or billed resource was
@@ -44,23 +50,26 @@ the draft, so no production purchase-ledger migration is being performed.
 
 ## Cloud readiness at handoff
 
-The last discovery was read-only and stopped when the owner chose the ad-free
-launch. The owner said Blaze was being enabled; completion was not verified.
+The 11 December preparation check used the existing Firebase CLI authentication
+for read-only Google API requests, without changing the global account. It
+supersedes the earlier discovery blocked by a different gcloud identity. The
+owner said Blaze was being enabled; the response at this check was still false.
 
 | Item | Known state |
 | --- | --- |
 | Existing Firebase project | The authenticated Firebase CLI listed `mellowtock` as active with the project number above. |
-| Google Cloud CLI access | Its active identity differed from the Firebase identity with project access. Billing and enabled-API reads were permission denied. |
-| Billing, Firestore database/location, enabled APIs | Unverified; do not treat denied metadata reads as evidence that resources are absent. |
-| Dedicated service account, RTDN topic, deployed functions | Not created or deployed by this work; their project-wide existence was not verified. |
+| Billing | Cloud Billing returned `billingEnabled: false`. Recheck after the owner completes the upgrade. |
+| Firestore / Functions | Both metadata reads returned `SERVICE_DISABLED`; database existence/location and deployed functions could not be inspected. |
+| Relevant APIs | Pub/Sub is enabled. The complete enabled-service list does not include Android Publisher, Firestore, Cloud Functions, Cloud Run, Cloud Build, Artifact Registry, Cloud Scheduler, Eventarc or Secret Manager. |
+| Dedicated service account / RTDN topic | Both exact resource GETs returned 404: the intended runtime identity and topic are not provisioned. |
 | Purchase-service deployment and Play API grant | Not performed; there is no accepted live verifier endpoint or live purchase evidence. |
 | Cloud changes | No APIs enabled, resources created, IAM changed or backend deployed during this work. |
 
-Do not switch CLI accounts, create resources or run deployment commands merely
-because the repository contains a runbook. The current launch does not use this
-service. Resume cloud setup when the owner requests the monetized update and
-settles its billing and database choices; preserve any authorization already
-given for that resumed work.
+This is a point-in-time readiness check, not a live monitor. Do not switch global
+CLI accounts or infer that API-disabled metadata establishes an absent database.
+The monetized update is now requested, but its cloud changes remain dependent on
+confirmed billing/location and deployment authorization. Keep the first ad-free
+release independent of that work.
 
 ## Client contract
 
@@ -118,6 +127,34 @@ private order or tester information, the rate-limit salt and any credentials
 are private. Do not put private values in Git, URLs, logs, screenshots or the
 Flutter build. Production authentication uses Application Default Credentials;
 no service-account key download is required.
+
+### Local deployment preflight
+
+The function codebase's predeploy hook runs `tools/check_deploy_config.mjs`
+before its syntax/unit checks. It requires an explicit deployment mode, the
+exact `mellowtock` project, all four nonsecret settings in `.env.mellowtock`,
+and the dedicated runtime identity. It rejects competing `.env` files, shell
+`PURCHASE_*` overrides, unknown/duplicate settings, embedded secrets, unsupported
+App Check enforcement, and test/live flag mismatches. It never calls cloud APIs
+and reports only fixed public configuration, without echoing file contents or
+private values. Do not bypass it to make deployment pass.
+
+| Deployment mode | Service enabled | Test purchases allowed |
+| --- | --- | --- |
+| `disabled` | `false` | `false` |
+| `license-test` | `true` | `true` |
+| `production` | `true` | `false` |
+
+Run the local check without deploying:
+
+```sh
+node tools/check_deploy_config.mjs --project mellowtock --mode disabled
+```
+
+Set the command-scoped `PURCHASE_DEPLOY_MODE` when deploying below. This is a
+local predeploy selector, not a server parameter; do not put it in the `.env`
+file. A passing preflight establishes configuration consistency only, not
+billing readiness, IAM, Play permissions, actual purchases or authorization.
 
 ## Verification and recovery
 
@@ -232,6 +269,11 @@ not cloud or store acceptance. The verified local toolchain used Node 22 and
 JDK 17; select them for the shell without changing global defaults. Rerun the
 relevant checks after future code or dependency changes.
 
+The 11 December preparation reran syntax and unit checks: **31 tests passed**,
+including five new deployment-configuration regressions, and **all 4 Firestore
+emulator tests passed** using Node 22/JDK 17. `npm audit --omit=dev` reported zero
+known vulnerabilities. These checks do not certify live purchases.
+
 Unit/adapter tests cover pending, wrong product, quantity, consumed/rental/test
 purchases, refund, duplicate restore, concurrent requests, stale leases,
 acknowledgement retry, lost responses, storage failure and log redaction.
@@ -244,6 +286,32 @@ The service does not use Realtime Database. Revisit the override on upgrades;
 do not upgrade the runtime or dependency graph without testing.
 
 ## Deployment prerequisites — not yet performed
+
+The owner's remaining decisions/Console work can be kept to this checklist:
+
+1. Finish Blaze for **mellowtock** and confirm completion. Confirm the default
+   Firestore database location (proposed `asia-south1`, matching the functions)
+   before creation; inspect any existing database once its API is available.
+   The location cannot be changed after provisioning.
+   [Firestore location guidance](https://firebase.google.com/docs/firestore/locations)
+   Choose budget-alert recipients/thresholds; alerts do not cap charges.
+2. Confirm the restored Play account's merchant/payments profile, desired Remove
+   Ads price/regions, and active `pocket_mayhem_remove_ads` product with one
+   backward-compatible Buy option. AdMob payment completion does not establish
+   this separate Play merchant setup.
+3. Once the dedicated runtime identity is created, grant it the two app-scoped
+   Play permissions below. No private key, Firebase client configuration or
+   credentials need to be sent to the app/agent.
+4. After the topic/trigger exist, save its exact RTDN topic in this app's Console,
+   enable one-time notifications and send the test message. Add adult-controlled
+   license testers and test-track access; keep their addresses private.
+5. Have a Play-enabled Android device/account available for the acceptance
+   matrix. A real-payment/refund check needs an explicit owner decision before
+   live sales; simulated/emulator tests are not that evidence.
+
+API enablement, runtime identity/IAM, Firestore/secret/topic provisioning and
+deployment are the subsequent cloud operations, not requests for the owner to
+write backend code. They have not been executed by the local preparation work.
 
 Deployment adds potentially billable Functions, Firestore, Scheduler, Pub/Sub,
 Artifact Registry and Secret Manager usage to the existing project. Get the
@@ -312,7 +380,7 @@ openssl rand -hex 32 | firebase functions:secrets:set PURCHASE_RATE_LIMIT_SALT -
 
 # Review shared-database rules before this operation.
 firebase deploy --only firestore:rules,firestore:indexes --project mellowtock
-firebase deploy --only functions:purchase-verifier --project mellowtock
+PURCHASE_DEPLOY_MODE=disabled firebase deploy --only functions:purchase-verifier --project mellowtock
 ```
 
 These commands do not deploy or modify the studio Hosting site. Ensure the
@@ -320,6 +388,8 @@ deployer has the necessary IAM/service-account impersonation permissions.
 Firebase's CLI may provision required service agents and deployment resources;
 review that scope before running it. Runtime configuration uses supported
 [Firebase parameters and Secret Manager](https://firebase.google.com/docs/functions/config-env).
+The local guard is wired through supported
+[Firebase predeploy hooks](https://firebase.google.com/docs/cli#predeploy_and_postdeploy_hooks).
 
 ## Store acceptance and operations
 
