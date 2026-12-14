@@ -12,9 +12,10 @@ The owner now authorized the next advertising update: Pocket Mayhem source is
 **1.1.0+6**, using a separate official-test-ad build; live monetization remains
 disabled until cloud/store/SDK acceptance. Start with
 [NEXT_RELEASE.md](../games/pocket_mayhem/docs/NEXT_RELEASE.md).
-On 14 December the billing-test verifier went live in Mumbai, a Play Console
-test reached its receiver, and the separate internal billing bundle passed
-native checks. Continue from the [payment deployment handoff](../services/purchase_verifier/DEPLOYMENT.md).
+On 14 December the billing-test verifier went live in Mumbai. Play granted it
+product and order read access and delivered the owner's notification test. The
+signed internal bundle passed native gameplay checks. A Play license tester
+can now exercise the purchase. [Payment deployment handoff](../services/purchase_verifier/DEPLOYMENT.md)
 Tidy Tuck's source review fixes are complete in **1.0.1+2**, with **58 Flutter
 tests, 18 Python checks and analyzer passing**. Signed ad-free release checks,
 nine API 36 / 16 KiB native checks and a +1→+2 save-upgrade check passed. No
@@ -237,8 +238,9 @@ consistent with the confirmed ages 6+ family audience.
 
 The active nonconsumable is `pocket_mayhem_remove_ads` with the backward-compatible
 Buy option `buy` in 174 countries and regions. Its displayed US product age
-rating is 13+ where applicable. The screenshot does not show prices. Ownership
-requires server verification of a Play purchase.
+rating is 13+ where applicable. On 14 December Play returned configured prices
+of ₹150 in India and US$1.59 in the US. The app reads its local price from Play.
+Ownership requires server verification of a Play purchase.
 
 Owner-reported AdMob setup: Android app/interstitial created, payment setup fixed,
 high-engagement ads off, consent message saved **as a draft**. Public IDs and the
@@ -353,7 +355,7 @@ SDK/browser downloads or resource demands before starting them.
 | Approved and publicly available | Verify the actual Play listing/title/publisher/package and install from Play on a physical phone. Check core flow, persistence, no ads/purchase controls and accessible policies. Then add the verified Play link to the website, deploy Hosting, and update status/docs. |
 | Review requests a correction | Record Google's exact issue and affected artifact. Determine whether it needs a Console/copy fix or code change. If rebuilding, use code 6+, retain the package/signing/save compatibility, and update exact release evidence. |
 | Gameplay bug or feedback | Reproduce with puzzle ID, steps, device/build and expected/observed result. Add meaningful regression coverage, fix, run affected checks, and preserve the submitted candidate separately. |
-| Monetized update requested | Complete AdMob/consent/family-policy setup and native tests; verify actual Blaze/cloud/Play product setup; deploy and validate the verifier; complete real purchase/refund/restore cases; update policies and store answers before enabling flags. |
+| Monetized update requested | Use the deployed verifier and signed billing-test bundle for the Play purchase, acknowledgement, restore and refund checks. Complete AdMob readiness, consent and family-audience testing, and update the store declarations for the eventual ad-supported build. |
 | A second game is requested | Create `games/<slug>/` with its own instructions, dependencies, assets and release identity. Add it to the root catalog and studio site when appropriate; do not duplicate Pocket Mayhem's package, product or ad unit blindly. |
 | iOS requested | Treat it as its own native/store validation project. Existing Flutter source does not establish iOS readiness or cross-store ownership transfer. |
 

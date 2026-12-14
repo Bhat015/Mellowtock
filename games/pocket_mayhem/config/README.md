@@ -13,9 +13,9 @@ controller makes no ad, UMP or store calls in this mode, including when an age
 choice was saved previously. Native SDKs and initialization providers remain
 packaged; this is not a claim of zero SDK data processing or store approval.
 
-| Setup | Status on 10 December 2026 |
+| Setup | Status (Play checked 14 December 2026, AdMob settings reported 10 December) |
 | --- | --- |
-| Play developer account | Older account restored and account policy clear; create a fresh app there |
+| Play developer account | Older account restored. The fresh Pocket Mayhem app uses the package below. |
 | Android package | `com.mellowtock.games.pocketmayhem` |
 | Remove Ads product | `pocket_mayhem_remove_ads`, active backward-compatible Buy option in 174 countries/regions |
 | AdMob app and interstitial | Exact public IDs in `android.pending.json` |
@@ -33,10 +33,11 @@ active minutes between ads; two/session and four per rolling 24-hour period maxi
 retries, daily puzzles and replayed completions never invoke the ad hook. No banner,
 rewarded or app-open units are required.
 
-The first public version has no ads or purchases and does not need the purchase
-backend. For a later monetized update, after Play app/product creation, follow the [backend runbook](../../../services/purchase_verifier/README.md),
-deploy the verifier, configure privacy messages, and exercise test-track purchases,
-restoration, refunds and consent. Then create ignored `config/production.json`
+The internal billing candidate uses the deployed verifier. Exercise Play test
+purchases, restoration and refunds, then finish publisher privacy messaging and
+device consent tests for the ad-supported update. [Payment handoff](../../../services/purchase_verifier/DEPLOYMENT.md)
+
+After acceptance, create ignored `config/production.json`
 with the real HTTPS endpoint and enable production advertising. The localized
 price comes from Play; the app never invents a price or grants an unverified purchase.
 

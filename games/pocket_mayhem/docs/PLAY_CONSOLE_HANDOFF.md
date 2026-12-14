@@ -191,8 +191,8 @@ None of these steps blocks the ad-free first release:
 2. The one-time product `pocket_mayhem_remove_ads` has an active,
    backward-compatible `buy` option in 174 countries and regions.
 3. The verifier runs in Mumbai on the existing Firebase Blaze project.
-   Check the restored Play account's two app-scoped service-account
-   permissions. The deployed receiver logged the owner's Play Console test.
+   The owner saved both app-scoped billing permissions. The verifier read
+   the product and order metadata, and its receiver logged the owner's Play Console test.
    The [deployment handoff](../../../services/purchase_verifier/DEPLOYMENT.md)
    gives the exact identity and topic names.
 

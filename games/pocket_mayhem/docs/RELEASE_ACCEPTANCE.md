@@ -341,8 +341,9 @@ For the first ad-free release:
 
 Deferred to the monetized update:
 
-- The one-time product is active and the verifier is deployed. Confirm app-scoped
-  Play access, Play notification delivery and adult license-test acceptance.
+- The verifier read the active product and order metadata on 14 December.
+  Its receiver logged the owner's Play Console test notification. The next
+  check is a Play-installed adult license-test purchase and acknowledgement.
 - AdMob store linkage, readiness/seller verification and applicable messaging;
   Families creative/dismissal tests on real inventory.
 - Actual purchase/refund/restore tests and updated privacy/Data safety/ads declarations.

@@ -32,6 +32,7 @@ Use the existing package and project for this service.
 | `firestore.rules`, `firestore.indexes.json` | Deny client ledger access, omit raw-token indexing and configure TTL fields. Rules cover the entire default database. |
 | `.env.example` | Nonsecret deployment parameters; copy only to ignored `.env.mellowtock` for authorized setup. |
 | `tools/probe_endpoint.mjs` | Token-free HTTPS wiring probe; never evidence that billing works. |
+| `tools/probe_play_access.mjs` | On-demand private diagnostic using the verifier's attached identity. Reads product configuration and order-page metadata. |
 | `tools/check_deploy_config.mjs` | Offline configuration guard invoked by the function predeploy hook; exact project, runtime identity, env file and disabled/test/live mode. |
 | `test/*.test.mjs` | Deterministic core, Google adapter and probe regressions. |
 | `test/firestore.integration.mjs` | Real local-emulator contention, lease fencing, rate limiting, recovery and client-denial checks. |

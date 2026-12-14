@@ -128,7 +128,7 @@ Provide a public privacy-policy page and an in-app link, a support contact, accu
 
 ## Secure verification service: release gate for sales
 
-The [deployed purchase verifier](../../../services/purchase_verifier/DEPLOYMENT.md) and signed internal billing bundle are ready for license testing. The service identity needs the app-scoped Play grant. Complete the Play-delivered acceptance exercise before enabling public sales.
+The purchase verifier and signed internal billing bundle are ready for license testing. The service identity read the active product and order metadata in Play. Complete the Play-delivered purchase, acknowledgement, restore and refund exercise before enabling public sales. [Deployment record](../../../services/purchase_verifier/DEPLOYMENT.md)
 
 The implemented service uses Firebase Functions and a server-only Firestore purchase ledger. Its runbook covers the concrete deployment, service identity, permissions, notifications and cost controls. Core gameplay remains independent of this service. Deploying paid infrastructure and configuring access are separate from the completed local implementation.
 
@@ -230,9 +230,9 @@ internal-track execution are not yet evidenced; exact countries and submitted
 declaration answers are not exposed by the screenshot. Follow the existing review
 in [the current handoff](PLAY_CONSOLE_HANDOFF.md); do not repeat app creation or
 upload code 5 again without need. A changed upload must use code 6 or higher.
-Merchant/product configuration,
-privacy messaging, Blaze/backend deployment, Play API permissions and actual
-commerce acceptance are deferred to the monetized update.
+The Remove Ads product, Blaze deployment and app-scoped Play read access were
+verified on 14 December. Play-delivered purchase acceptance and publisher
+privacy-message testing remain open for the monetized update.
 
 No credentials should be pasted into source files. App and ad-unit IDs are safe configuration; service-account private keys and signing secrets are not. Account creation, identity checks, payment-profile setup and store review are external steps. Keep a working ad-free development build available while those steps proceed.
 

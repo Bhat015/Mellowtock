@@ -26,8 +26,8 @@ advertising endpoint or Apple receipt support.
 | Entitlement | `remove_ads` |
 | Functions region | `asia-south1` |
 | Runtime | Node.js 22 |
-| Runtime identity to provision | `purchase-verifier@mellowtock.iam.gserviceaccount.com` |
-| RTDN topic to provision | `projects/mellowtock/topics/pocket-mayhem-play-purchases` |
+| Deployed runtime identity | `purchase-verifier@mellowtock.iam.gserviceaccount.com` |
+| Deployed RTDN topic | `projects/mellowtock/topics/pocket-mayhem-play-purchases` |
 
 The owner has restored the older Play developer account and submitted the fresh
 app there using this package and client version `1.0.0+5`. The reported accepted

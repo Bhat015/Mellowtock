@@ -4,8 +4,9 @@ The owner chose Pocket Mayhem under MellowtockGames and authorized end-to-end
 implementation, design, tests, commits/push and Firebase website deployment.
 The first public release remains ad-free on the restored older publisher account.
 On 11 December the owner authorized preparing the next ads/Remove Ads update
-while +5 is reviewed. Read docs/NEXT_RELEASE.md; cloud configuration and real
-store acceptance remain pending, not presumed complete. Do not stop coding because
+while +5 is reviewed. The billing verifier is deployed with working Play read
+access. Real store checkout and ad acceptance remain pending. Read
+[the next release handoff](docs/NEXT_RELEASE.md). Do not stop coding because
 an external store task is pending. iOS is a later native-release step.
 
 Read README.md and docs/IMPLEMENTATION_STATUS.md first. Actual content is in

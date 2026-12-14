@@ -27,7 +27,8 @@ SDK sample results do not establish acceptance of the new monetized build.
 The game remains playable offline, with free hints/retries and no paid levels,
 energy, account or cloud-save requirement. The later update offers one permanent
 Remove Ads purchase, **`pocket_mayhem_remove_ads`**. The owner’s Console confirms that its backward-compatible **buy** option is active in **174 countries/regions**.
-The price is an owner/store decision; numbers in test fixtures are not configured prices.
+On 14 December the verifier read the configured prices from Play, including
+₹150 in India and US$1.59 in the US. Each device displays its Play-localized price.
 
 Preserve these existing constraints:
 
@@ -95,21 +96,17 @@ The [deployment record](../../../services/purchase_verifier/DEPLOYMENT.md) cover
 the actual cloud and release state. Blaze and the Play product are confirmed.
 For the restored Play account:
 
-1. **Grant app-scoped Play access.** In the
-   restored account's **Users and permissions**, invite the exact service-account
-   email in the deployment record for Pocket Mayhem only, with **View financial data** and
-   **Manage orders and subscriptions**. Do not grant account-wide administration
-   or unrelated apps. No JSON key is needed; the deployed service uses its
-   runtime identity. [API setup](https://developers.google.com/android-publisher/getting_started),
-   [Play permission scopes](https://support.google.com/googleplay/android-developer/answer/9844686?hl=en)
-2. **Configure notifications and adult-controlled testers.** Once the managed
-   topic/trigger are deployed, save the full RTDN topic from the deployment record in the app's Monetization
-   setup, enable notifications for one-time products, and send its test message.
-   Confirm trigger receipt, not just a Console publish-success message. Add the
-   chosen accounts to both **license testing** and the selected test track; have
-   them opt in and install through Play on a Play-enabled Android device. Keep
-   addresses, receipts and order details private.
-   [RTDN setup](https://developer.android.com/google/play/billing/getting-ready)
+1. **Play access and notification delivery are verified.** Both app-specific
+   billing permissions are saved. The runtime identity read the product and
+   order metadata. The deployed receiver received the owner's Play Console
+   test notification. A real order event still needs license-test evidence.
+   [Deployment evidence](../../../services/purchase_verifier/DEPLOYMENT.md)
+2. **Set up the internal purchase test.** Add the adult-controlled test account
+   to both **License testing** and **Internal testing → Testers**. Upload the
+   signed billing-test AAB to the internal track, opt in and install from Play
+   with that same account. Use a Play test card and record the acknowledgement,
+   reinstall/restore and refund/revocation outcomes.
+   [Google Play billing tests](https://developer.android.com/google/play/billing/test)
 3. **Finish the existing AdMob app's readiness.** Link the actual public Play
    app when available, verify the developer-site/app-ads.txt discovery, and obtain
    app-readiness approval. The public listing's developer website should lead to
@@ -177,21 +174,12 @@ exercise network SDK behavior; a test payment still exercises purchase evidence.
 
 ## Ordered path to the update
 
-1. **Finish local preparation.** Run current Flutter/analyzer/config checks and
-   service tests. Build the official-sample `ad-test` artifact and record its
-   native behavior separately. Keep production flags off and preserve +5.
-2. **Confirm cloud readiness and deploy disabled.** After the required owner
-   inputs and cloud authorization, enable prerequisites, provision the restricted
-   identity/Firestore/secret/topic, and deploy the service with processing off.
-   Run the offline preflight and token-free endpoint probe. The service requires
-   command-scoped `PURCHASE_DEPLOY_MODE=disabled`; this is distinct from the
-   client's build mode. Do not treat an HTTP probe as purchase acceptance.
-3. **Configure Play/RTDN and enable controlled license tests.** Confirm product
-   availability, app-scoped API access and managed notification receipt. Change
-   server configuration to enabled/test allowed, then deploy with
-   `PURCHASE_DEPLOY_MODE=license-test`. Finalize the policy/declaration work before
-   distributing the corresponding test build.
-4. **Accept billing alone, then ads and billing together.** Install the
+The signed billing and sample-ad candidates have separate local build records.
+The verifier was deployed disabled first, then enabled for license tests. Play
+catalog and order reads and delivery of the Console test have passed. Continue
+with the steps below. [Deployment record](../../../services/purchase_verifier/DEPLOYMENT.md)
+
+1. **Accept billing alone, then ads and billing together.** Install the
    `billing-test`, then `monetization-test` artifact from the chosen Play track
    using license testers. Follow the full
    [purchase acceptance matrix](../../../services/purchase_verifier/ACCEPTANCE.md):
@@ -200,13 +188,13 @@ exercise network SDK behavior; a test payment still exercises purchase evidence.
    revocation. Confirm unknown ownership and verified Remove Ads suppress all
    sample ads. Record exact artifact, device, results and elapsed acknowledgement
    time without private evidence.
-5. **Verify publisher-specific ads and production settings.** Sample ads cannot
+2. **Verify publisher-specific ads and production settings.** Sample ads cannot
    prove AdMob readiness or the publisher's privacy-message setup. After those
    external gates pass, validate the real configuration on registered test
    devices using the official testing workflow; never click live ads to test.
    Keep family flags and frequency protection intact.
    [Official ad-testing guidance](https://developers.google.com/admob/flutter/test-ads)
-6. **Complete real-payment acceptance and submit deliberately.** Switch the
+3. **Complete real-payment acceptance and submit deliberately.** Switch the
    server to test purchases disabled with `PURCHASE_DEPLOY_MODE=production`.
    Build the production configuration with an unused version code, complete the
    deliberately authorized real payment/refund/restore check using a designated
