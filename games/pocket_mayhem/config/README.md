@@ -17,7 +17,7 @@ packaged; this is not a claim of zero SDK data processing or store approval.
 | --- | --- |
 | Play developer account | Older account restored and account policy clear; create a fresh app there |
 | Android package | `com.mellowtock.games.pocketmayhem` |
-| Remove Ads product | `pocket_mayhem_remove_ads`; chosen, not yet created in Play |
+| Remove Ads product | `pocket_mayhem_remove_ads`, active backward-compatible Buy option in 174 countries/regions |
 | AdMob app and interstitial | Exact public IDs in `android.pending.json` |
 | AdMob payments | Complete, confirmed by owner |
 | High-engagement ads | Off, confirmed by owner |
@@ -25,7 +25,7 @@ packaged; this is not a claim of zero SDK data processing or store approval.
 | Consent message | Draft saved; publication and device testing remain |
 | Authorized sellers file | Live at https://mellowtock.web.app/app-ads.txt |
 | App readiness and seller verification | Pending published store listing and AdMob review |
-| Purchase verifier | Implemented in `services/purchase_verifier`; not deployed |
+| Purchase verifier | [Deployed for the internal billing test](../../../services/purchase_verifier/DEPLOYMENT.md) |
 
 The console cap supplements the stricter in-app policy: first ten completions
 protected; at least ten minutes of active play; four new completions and five

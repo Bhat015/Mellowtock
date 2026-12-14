@@ -1,7 +1,29 @@
 # Release acceptance — Pocket Mayhem
 
-Working record, 11 December 2026. Local verification and store acceptance are
+Working record, 14 December 2026. Local verification and store acceptance are
 different evidence. A successful build is not permission to enable live sales.
+
+## Internal billing candidate 1.1.0+6
+
+Built 14 December 2026 with `bash tools/build_release.sh billing-test`, configured
+for the verified HTTPS service and Google Play product. Both ad flags are off.
+This is the candidate for the internal track. The 11 December sample-ad bundle
+also carries code 6. Play accepts only one distinct bundle for a version code.
+
+| Local artifact under `build/releases/billing-test/` | Bytes | SHA-256 |
+| --- | ---: | --- |
+| `pocket-mayhem-billing-test.aab` | 55,284,381 | `59b43d1ce8628521b038fe0c6650c7ffc9104fb65023bcf23e0cba4288be38f1` |
+| `pocket-mayhem-billing-test.apk` | 63,156,501 | `33353175a686a14ae536f1702b3131178c5c2a6c649feb46686e33465452f277` |
+
+Both hashed files passed the package/merged-manifest, upload-certificate and
+native packaging checks. The 12 packaged native libraries passed the release
+alignment check. Seven native gameplay checks passed on the dedicated API 36,
+16 KiB Android emulator. With Play Store unavailable, Settings showed Restore
+purchases, opened the grown-up check on tap, and displayed no priced buy button.
+Local evidence is in `artifacts/native-qa/billing-test-1.1.0+6/`. The ad-free
++5 AAB and APK still match their recorded hashes. Play-delivered checkout,
+acknowledgement, restore and refund require an adult license tester. See the
+[payment deployment record](../../../services/purchase_verifier/DEPLOYMENT.md).
 
 ## Next-update candidate 1.1.0+6 — local sample ads only
 
@@ -143,7 +165,7 @@ Exact new-package preview artifacts (local `build/releases/preview/`):
 
 This preview was superseded by the +5 ad-free launch candidate above. Its
 separate files and test evidence remain available for provenance. The backend
-remains undeployed and is deferred to the later monetized update.
+was deferred when that preview was built. See the billing candidate above for subsequent work.
 
 ## Prior-version evidence retained
 
@@ -319,9 +341,8 @@ For the first ad-free release:
 
 Deferred to the monetized update:
 
-- Play merchant/product/API access and licensed testers for purchases.
-- Firebase Blaze, Firestore location and cost controls before provisioning
-  Functions/Firestore/Scheduler/PubSub/Secret Manager. Website Hosting is separate.
+- The one-time product is active and the verifier is deployed. Confirm app-scoped
+  Play access, Play notification delivery and adult license-test acceptance.
 - AdMob store linkage, readiness/seller verification and applicable messaging;
   Families creative/dismissal tests on real inventory.
 - Actual purchase/refund/restore tests and updated privacy/Data safety/ads declarations.

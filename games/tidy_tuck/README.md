@@ -60,7 +60,7 @@ flutter build web --release     # browser preview used for captures
 Signed release builds and checks:
 
 ```sh
-python3 tools/create_upload_key.py         # once; never twice for an uploaded app
+# Restore this game’s existing private upload key and android/key.properties on a fresh machine.
 bash tools/build_release.sh ad-free        # store candidate (no ads, no purchases)
 bash tools/build_release.sh ad-test        # Google sample ads, for testing only
 python3 tools/android_smoke.py --apk build/releases/ad-free/tidy-tuck-ad-free.apk --reset

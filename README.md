@@ -188,7 +188,7 @@ age choice, child/G ad treatment and grown-up purchase entry; these do not
 certify age or establish verifiable parental consent. There
 are no banner ads. The first public release is ad-free with no purchases.
 Occasional interstitials and a one-time Remove Ads purchase are planned for a
-later update; cloud purchase verification is being prepared, with deployment still pending.
+later update. See the [payment deployment record](services/purchase_verifier/DEPLOYMENT.md).
 
 The owner's older Play account is restored. The fresh app using
 `com.mellowtock.games.pocketmayhem` has been accepted for upload and submitted to
@@ -202,8 +202,8 @@ candidate; a necessary subsequent upload must use version code 6 or higher.
 
 The [Android purchase service](services/purchase_verifier/README.md) implements
 Google Play verification, durable acknowledgements, refund notifications and
-recovery. Its local tests pass; deployment, Play permissions and real store
-acceptance tests remain part of commercial setup. The
+recovery. The [deployment handoff](services/purchase_verifier/DEPLOYMENT.md) records
+cloud setup, signing and the remaining Play checks. The
 [purchase acceptance runbook](services/purchase_verifier/ACCEPTANCE.md) covers
 the separate billing-test build and actual purchase/refund/restore evidence.
 Gameplay needs no backend.

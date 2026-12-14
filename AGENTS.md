@@ -99,13 +99,11 @@ studio website. Continue within the active task without repeating permission
 requests. Website deployment is **Hosting only**; verify the public result. Do
 not deploy because a task asks only for documentation or read-only review.
 
-The purchase backend remains locally implemented, undeployed and unaccepted by
-the real store. Read-only discovery on 11 December found billing disabled, required APIs disabled,
-and the intended verifier service account/topic absent. The owner plans to enable
-Blaze; deployment and real-store acceptance remain pending. Follow the service
-runbook for later work; do not invent an endpoint, grant broad account permissions,
-overwrite unrelated Firestore configuration or enable paid resources simply to
-unblock an ad-free release.
+On 14 December the owner authorized payment deployment for the later Pocket Mayhem
+update. Blaze is active and the Play product is configured. The dated
+[payment deployment record](services/purchase_verifier/DEPLOYMENT.md) gives the
+actual cloud state, remaining owner actions and test evidence. Use this record
+before deploying or selecting a billing AAB.
 
 ## Documentation, data and publication
 

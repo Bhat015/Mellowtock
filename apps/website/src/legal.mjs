@@ -1,4 +1,4 @@
-export const effectiveDate = '11 December 2026';
+export const effectiveDate = '14 December 2026';
 
 const contact = '<a href="mailto:ganeshbhat051@gmail.com">ganeshbhat051@gmail.com</a>';
 
@@ -8,7 +8,7 @@ export const privacySections = [
     title: 'Who we are and what this covers',
     paragraphs: [
       'MellowtockGames is the publishing name of an individual based in India. This policy covers our studio website and our ad-free apps: Pocket Mayhem, including the version 1.0.0 (build 5) launch candidate prepared for its first public release, and Tidy Tuck, including the version 1.0.0 (build 1) candidate prepared for its first public release.',
-      `For privacy questions or requests, contact ${contact}. Neither game is yet available in app stores. These candidates and the planned first public releases have no advertising or in-app purchases. The game practices described below apply to these ad-free versions; any later update with online or commercial features will need updated disclosures.`,
+      `The first releases have no advertising or in-app purchases. If you are testing a Pocket Mayhem version with a Remove Ads button, the <a href="#purchase-verification">Google Play purchase verification</a> section also applies. For privacy questions or requests, contact ${contact}.`,
     ],
   },
   {
@@ -36,6 +36,16 @@ export const privacySections = [
       'Each native app includes advertising and store-billing libraries, but their advertising, consent and purchasing features are inactive in these ad-free versions. They do not initialize advertising or consent services, connect to billing or a purchase-verification service, or send personal data to those services. Including these libraries does not mean that their online features are enabled.',
       'If you choose a support or website link, a game opens your external email app or browser without attaching player data. Information you then send by email, or connection data processed when you visit the website, is covered by the separate website and support sections above. A separately provided browser preview keeps its game saves in browser storage; loading it also involves its hosting provider.',
       'The current Android builds disable automatic app backup. Your operating system, browser and app distribution service may still handle information through their own diagnostic, backup or other features under their settings and policies; this statement does not control those independent services.',
+    ],
+  },
+  {
+    id: 'purchase-verification',
+    title: 'Google Play purchase verification in Pocket Mayhem test builds',
+    paragraphs: [
+      'Google Play handles checkout. When Pocket Mayhem checks or restores a purchase, including after reopening the game, it sends the product ID, Play purchase token and, when supplied by Play, the purchase ID to our verifier over HTTPS. The game keeps purchase evidence on the device so an interrupted verification can finish. Card and bank details stay with the payment provider.',
+      'Our verifier uses Google Play to check ownership, acknowledge the purchase and process refunds or revocations. We store the token, status and timestamps in restricted Google Cloud Firestore records while we need them to restore or recheck an active purchase. We do not save the optional purchase ID in that database. The service does not receive puzzle progress, birthdays or a child profile.',
+      'When we reject a purchase or confirm revocation, we clear the raw token and schedule the remaining record for deletion after 90 days. Unresolved records that have never granted ownership are scheduled to expire after 30 days. To limit repeated requests, we keep counters based on a daily keyed hash of the connection IP address and a token fingerprint for up to one day before scheduled deletion. Database cleanup runs asynchronously.',
+      `Google Cloud and Firebase also process network request information to operate and protect the service. A parent, guardian or tester may contact ${contact} about a billing privacy request. Please do not send a purchase token, password or payment details by email.`,
     ],
   },
   {
@@ -90,7 +100,7 @@ export const termsSections = [
     id: 'about-terms',
     title: 'About these terms',
     paragraphs: [
-      'These terms apply to the MellowtockGames website and the ad-free Pocket Mayhem and Tidy Tuck apps, including development previews and the planned first public releases. MellowtockGames is the publishing name of an individual based in India. References to “we” and “us” mean that publisher, not an incorporated company.',
+      'These terms apply to the MellowtockGames website, Pocket Mayhem and Tidy Tuck, including the Pocket Mayhem Android billing test. MellowtockGames is the publishing name of an individual based in India.',
       `Please use the website and game in accordance with these terms and applicable law. For questions, contact ${contact}. Our <a href="/privacy">Privacy Policy</a> explains information handling. App-store terms or a separately supplied product license may also apply and will be identified when applicable.`,
     ],
   },
@@ -132,7 +142,8 @@ export const termsSections = [
     title: 'Purchases and advertising',
     paragraphs: [
       'The website does not accept payments. Advertising and in-app purchases are disabled in the ordinary current game previews, and the first public releases are planned to keep both disabled. Do not send payment information or money to the support email to unlock content.',
-      'A later update may add occasional advertising and an optional one-time remove-ads purchase. Neither is part of the planned first public releases or an offer to buy a currently available product. If added, we will explain the change, product, localized price, applicable store terms, restoration process and privacy choices before it becomes available. Mandatory cancellation, refund and consumer rights will continue to apply.',
+      'In a Pocket Mayhem Android build that offers Remove Ads, this is an optional one-time Google Play purchase that disables automatic ads. All puzzles remain free. A grown-up can review the local price in the Play checkout and restore ownership through the game using the same Google Play account. A revoked purchase no longer grants ad removal. Google Play’s purchase terms and applicable cancellation, refund and consumer rights apply.',
+      'The billing test is intended for adult license testers. Check that Google Play shows a test payment method before confirming a test transaction. An ordinary payment method can incur a charge.',
     ],
   },
   {

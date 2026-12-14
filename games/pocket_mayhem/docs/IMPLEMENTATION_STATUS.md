@@ -24,7 +24,7 @@ Play-installed testing are not established by this screenshot.
 | Accessibility | Independent music/effects/haptics, reduced motion, system animation preference, tap alternatives, enlarged text and local font licences |
 | Support | In-app privacy, terms, support and licence links |
 | Monetization | Conservative interstitials, consent/ad adapters, local age choice, universal child ad treatment, grown-up purchase check, store purchase/restore client and verified-ownership gating; no banners |
-| Server | Android Play verification, durable acknowledgement/recovery, refund handling, rate limits and server-only Firestore storage; implemented locally, not deployed |
+| Server | Android Play verification, durable acknowledgement/recovery, refund handling, rate limits and server-only Firestore storage; deployed for internal billing tests ([payment record](../../../services/purchase_verifier/DEPLOYMENT.md)) |
 
 The daily catalog repeats after 30 entries. No endless generation, global leaderboard,
 cloud save, player account, notifications, paid hints or energy system is present.

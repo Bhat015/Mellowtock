@@ -1,9 +1,7 @@
 # Pocket Mayhem — next monetized update
 
-Preparation record: **11 December 2026**. The owner requested work on the next
-ads/purchase update and is arranging Blaze billing. This guide covers local
-preparation and the remaining deployment/store work; it does not certify live
-advertising, purchases, Google approval or compliance.
+Updated **14 December 2026**. Use the [payment deployment record](../../../services/purchase_verifier/DEPLOYMENT.md)
+for the cloud configuration, test artifact and pending Play checks.
 
 ## Preserve the submitted release
 
@@ -28,7 +26,7 @@ SDK sample results do not establish acceptance of the new monetized build.
 
 The game remains playable offline, with free hints/retries and no paid levels,
 energy, account or cloud-save requirement. The later update offers one permanent
-Remove Ads purchase, **`pocket_mayhem_remove_ads`**. The owner confirmed on 11 December that this product is **not created yet**.
+Remove Ads purchase, **`pocket_mayhem_remove_ads`**. The owner’s Console confirms that its backward-compatible **buy** option is active in **174 countries/regions**.
 The price is an owner/store decision; numbers in test fixtures are not configured prices.
 
 Preserve these existing constraints:
@@ -52,8 +50,8 @@ The service preparation passed syntax checks, **31 unit/adapter/probe/preflight
 tests and 4 Firestore emulator tests** under Node 22/JDK 17; the dependency audit
 reported zero known vulnerabilities. The new local predeploy guard rejects
 wrong-project/account choices, conflicting environment files and mismatched
-test/live flags. An ignored disabled `.env.mellowtock` is prepared. These are
-local results, not deployed-service or real-payment acceptance.
+test/live flags. Those 11 December results cover local preparation. See the [deployment
+record](../../../services/purchase_verifier/DEPLOYMENT.md) for the currently deployed test mode.
 
 ## Choose the correct build mode
 
@@ -91,58 +89,28 @@ The verifier does not need a Firebase client configuration. The current client
 does not send App Check tokens; keep server enforcement false until that feature
 is deliberately implemented and tested.
 
-## Actual cloud readiness
+## Cloud setup and owner actions
 
-Read-only discovery on 11 December used the existing Firebase authentication
-without switching global accounts. No APIs, IAM, resources or deployment changed.
+The [deployment record](../../../services/purchase_verifier/DEPLOYMENT.md) covers
+the actual cloud and release state. Blaze and the Play product are confirmed.
+For the restored Play account:
 
-| Resource | Observed result |
-| --- | --- |
-| Firebase/GCP project | `mellowtock`, number `606932787459`, **ACTIVE**. |
-| Billing | Cloud Billing returned **`billingEnabled: false`**. Recheck after the owner completes Blaze. |
-| Firestore / Functions | Metadata requests returned **`SERVICE_DISABLED`**. Database existence/location and function inventory could not be inspected; this does not prove an empty database. |
-| Enabled services | Pub/Sub is enabled. The complete list lacked Android Publisher, Firestore, Cloud Functions, Cloud Run, Cloud Build, Artifact Registry, Cloud Scheduler, Eventarc and Secret Manager. |
-| Intended runtime identity | `purchase-verifier@mellowtock.iam.gserviceaccount.com` returned **404**; not provisioned. |
-| Intended RTDN topic | `projects/mellowtock/topics/pocket-mayhem-play-purchases` returned **404**; not provisioned. |
-| Store integration | No deployed verifier URL, Play API grant or successful real purchase/refund/restore acceptance is established. |
-
-This snapshot supersedes the earlier gcloud permission-denied discovery; it is
-not a continuously refreshed status. Functions, Firestore, Scheduler, Pub/Sub,
-Artifact Registry and secrets can incur charges. Instance/rate limits and budget
-alerts do not impose a spending cap.
-
-## Owner inputs and Console actions
-
-1. **Finish Blaze for `mellowtock`.** Confirm its activation and select budget-alert
-   recipients/thresholds. Confirm the default Firestore location before creation;
-   proposed **`asia-south1` (Mumbai)** matches the service region. Inspect any
-   existing database after the API becomes accessible. The database location
-   cannot be changed after provisioning.
-   [Firestore locations](https://firebase.google.com/docs/firestore/locations)
-2. **Configure the existing Play app's permanent product.** Confirm the restored
-   account's merchant/payments profile; AdMob payments are separate. In
-   **Monetize with Play → Products → One-time products**, create
-   `pocket_mayhem_remove_ads` with one **Buy** option (suggested option ID `buy`),
-   preserve its backward-compatible setting, choose price/regions and activate
-   it. No rental, preorder, multi-quantity or consumption. A draft option is not
-   a working purchasable product.
-   [Official one-time product setup](https://support.google.com/googleplay/android-developer/answer/16430488?hl=en)
-3. **Grant app-scoped Play access after the runtime identity exists.** In the
+1. **Grant app-scoped Play access.** In the
    restored account's **Users and permissions**, invite the exact service-account
-   email above for Pocket Mayhem only, with **View financial data** and
+   email in the deployment record for Pocket Mayhem only, with **View financial data** and
    **Manage orders and subscriptions**. Do not grant account-wide administration
    or unrelated apps. No JSON key is needed; the deployed service uses its
    runtime identity. [API setup](https://developers.google.com/android-publisher/getting_started),
    [Play permission scopes](https://support.google.com/googleplay/android-developer/answer/9844686?hl=en)
-4. **Configure notifications and adult-controlled testers.** Once the managed
-   topic/trigger are deployed, save the full RTDN topic in the app's Monetization
+2. **Configure notifications and adult-controlled testers.** Once the managed
+   topic/trigger are deployed, save the full RTDN topic from the deployment record in the app's Monetization
    setup, enable notifications for one-time products, and send its test message.
    Confirm trigger receipt, not just a Console publish-success message. Add the
    chosen accounts to both **license testing** and the selected test track; have
    them opt in and install through Play on a Play-enabled Android device. Keep
    addresses, receipts and order details private.
    [RTDN setup](https://developer.android.com/google/play/billing/getting-ready)
-5. **Finish the existing AdMob app's readiness.** Link the actual public Play
+3. **Finish the existing AdMob app's readiness.** Link the actual public Play
    app when available, verify the developer-site/app-ads.txt discovery, and obtain
    app-readiness approval. The public listing's developer website should lead to
    `https://mellowtock.web.app`; private Play account website verification is a
@@ -153,12 +121,9 @@ alerts do not impose a spending cap.
    [AdMob verification](https://support.google.com/admob/answer/14538460?hl=en),
    [UMP setup](https://developers.google.com/admob/flutter/privacy)
 
-The agent can prepare and carry out the authorized API, service-account/IAM,
-database, secret, topic and function setup after the dependent billing/location
-decisions. The owner does not need to write backend code or send private keys.
-Follow the [service deployment runbook](../../../services/purchase_verifier/README.md)
-for exact commands and restricted IAM; never overwrite unrelated default-database
-rules or deploy the studio Hosting site as part of a function deployment.
+Use the [service runbook](../../../services/purchase_verifier/README.md) for
+configuration and the [acceptance matrix](../../../services/purchase_verifier/ACCEPTANCE.md)
+for testing with Play.
 
 ## Policy and Data safety work before distribution
 

@@ -203,6 +203,19 @@ test('RTDN retries transient failures with sanitized errors and ignores unrelate
   assert.deepEqual(logs, ['notification_malformed']);
 });
 
+test('a scoped Play Console test notification records only a delivery marker without touching purchases', async () => {
+  const events = [];
+  const handle = createNotificationHandler({
+    enabled: () => false, service: {}, log: (...args) => events.push(args),
+  });
+  const sample = { version: '1.0', packageName: PACKAGE, testNotification: { version: '1.0' } };
+  for (const json of [sample, { ...sample, packageName: 'other.app' },
+    { ...sample, testNotification: {} }, { ...sample, voidedPurchaseNotification: { purchaseToken: TOKEN } }]) {
+    await handle({ data: Buffer.from(JSON.stringify(json)).toString('base64'), json });
+  }
+  assert.deepEqual(events, [['play_test_notification_received']]);
+});
+
 test('store lookup failures never revoke a previously granted purchase', async () => {
   const x = setup();
   await x.service.verify(TOKEN);

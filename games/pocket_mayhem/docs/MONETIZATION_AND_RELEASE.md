@@ -128,7 +128,7 @@ Provide a public privacy-policy page and an in-app link, a support contact, accu
 
 ## Secure verification service: release gate for sales
 
-The HTTP client and Android verification backend are implemented. The service in [`services/purchase_verifier`](../../../services/purchase_verifier/README.md) passes 26 unit/adapter/probe tests and 4 Firestore emulator tests, including acknowledgement recovery through lookup outages/process restarts, refund ordering, and disabled-service notification retries. **It is not deployed or authorized in Play yet.** Leave sales disabled until deployment, store configuration and live acceptance tests are complete.
+The [deployed purchase verifier](../../../services/purchase_verifier/DEPLOYMENT.md) and signed internal billing bundle are ready for license testing. The service identity needs the app-scoped Play grant. Complete the Play-delivered acceptance exercise before enabling public sales.
 
 The implemented service uses Firebase Functions and a server-only Firestore purchase ledger. Its runbook covers the concrete deployment, service identity, permissions, notifications and cost controls. Core gameplay remains independent of this service. Deploying paid infrastructure and configuring access are separate from the completed local implementation.
 

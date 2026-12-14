@@ -1,6 +1,6 @@
 # MellowtockGames — project and agent handoff
 
-Last reconciled: **11 December 2026 (Asia/Kolkata)**. This document combines the
+Last reconciled: **14 December 2026 (Asia/Kolkata)**. This document combines the
 repository implementation, recorded verification and the owner's latest Console
 screenshots. It is a dated handoff, not a live connection to Google Play.
 
@@ -12,6 +12,9 @@ The owner now authorized the next advertising update: Pocket Mayhem source is
 **1.1.0+6**, using a separate official-test-ad build; live monetization remains
 disabled until cloud/store/SDK acceptance. Start with
 [NEXT_RELEASE.md](../games/pocket_mayhem/docs/NEXT_RELEASE.md).
+On 14 December the billing-test verifier went live in Mumbai, a Play Console
+test reached its receiver, and the separate internal billing bundle passed
+native checks. Continue from the [payment deployment handoff](../services/purchase_verifier/DEPLOYMENT.md).
 Tidy Tuck's source review fixes are complete in **1.0.1+2**, with **58 Flutter
 tests, 18 Python checks and analyzer passing**. Signed ad-free release checks,
 nine API 36 / 16 KiB native checks and a +1→+2 save-upgrade check passed. No
@@ -54,7 +57,7 @@ an evergreen policy guarantee.
 | Website | Live Firebase Hosting studio/game/support/privacy/terms pages, actual gameplay media, Search Console tag and app-ads.txt. | Public Play download link after availability is verified; custom domain purchase/connection unconfirmed. |
 | Accounts | New personal Play account created earlier; older account subsequently recovered and verified. Owner reported AdMob payment setup complete. | Older apps and newer-account draft deliberately untouched. Do not infer all account fields from release submission. |
 | First release | Fresh package accepted; signed ad-free AAB/APK checked; native emulator acceptance recorded; production release 5 submitted for 178 countries/regions. | Google review outcome, exact public listing and Play-installed behavior. |
-| Future commerce | Conservative interstitial policy, consent/age handling, purchase client and Android verification service implemented and locally tested. | Live AdMob readiness/consent, cloud deployment/permissions, product activation and real purchase/refund/restore acceptance. |
+| Future commerce | Conservative interstitial policy, consent/age handling, purchase client and Android verification service implemented and locally tested. | The [deployment record](../services/purchase_verifier/DEPLOYMENT.md) tracks the active Play product, cloud resources and remaining Play purchase/refund/restore checks. Live AdMob readiness and consent are separate. |
 | iOS | Flutter/iOS scaffold retained for later expansion. | Native build, device validation, Apple account/store work and iOS purchase verification. |
 
 ## Tidy Tuck at a glance
@@ -232,10 +235,10 @@ separate UMP under-age flag. The grown-up entry check is not identity verificati
 or a claim of legally verified parental consent. Audience handling must remain
 consistent with the confirmed ages 6+ family audience.
 
-The planned nonconsumable is `pocket_mayhem_remove_ads`; the owner confirmed
-on 11 December that it is not created yet. A proposed price in design
-documents is not a configured store price. Ownership must come from valid server
-verification, not a local boolean or fabricated success response.
+The active nonconsumable is `pocket_mayhem_remove_ads` with the backward-compatible
+Buy option `buy` in 174 countries and regions. Its displayed US product age
+rating is 13+ where applicable. The screenshot does not show prices. Ownership
+requires server verification of a Play purchase.
 
 Owner-reported AdMob setup: Android app/interstitial created, payment setup fixed,
 high-engagement ads off, consent message saved **as a draft**. Public IDs and the
@@ -244,14 +247,10 @@ app-ads.txt verification, readiness approval and actual published consent behavi
 remain unconfirmed. Keep the existing AdMob record; changing Play accounts did
 not by itself require another advertising account.
 
-The purchase backend is implemented but **not deployed or Play-authorized**.
-The owner plans to enable Blaze. Read-only discovery on 11 December using the
-existing Firebase login found billing disabled, required purchase-service APIs
-disabled, and the intended service account/topic absent. Database existence and
-location remain uninspected because the API is disabled. No cloud mutations were
-performed. This supersedes the earlier gcloud identity's permission-denied read.
-Use [NEXT_RELEASE.md](../games/pocket_mayhem/docs/NEXT_RELEASE.md) and the service
-runbook for configuration and acceptance; no deployed endpoint is claimed.
+The owner confirmed Blaze and authorized payment deployment. The [14 December
+payment handoff](../services/purchase_verifier/DEPLOYMENT.md) records the real
+resources, release artifact, independently checked behavior and remaining steps.
+Only adult license testers should exercise the internal billing candidate.
 
 ## Where to work
 
@@ -294,12 +293,27 @@ Read the game instructions before building; a build overwrites that mode's local
 artifact paths. The helper selects JDK 17 without changing global Flutter/Java
 configuration. `POCKET_MAYHEM_JAVA_HOME` can supply its location.
 
-The existing upload key is privately held at
-`~/.mellowtock/signing/pocket-mayhem-upload.jks`, with ignored
-`android/key.properties`. Never commit, print or replace it. On another machine,
-restore the owner's established signing configuration securely; the helper's
-initial key-generation hint is not permission to create a replacement signing
-identity for this app.
+### Recover Android upload signing
+
+Each game has an existing upload identity. On 14 December both private keys on the
+development Mac signed a fresh temporary test file and matched the public
+certificates in their preserved signed AABs.
+The release check validates the AAB and APK signers. Pocket Mayhem's checker
+also rejected a valid Tidy Tuck bundle. These are upload certificates. In Play
+Console use **App integrity → App signing → Upload key certificate** for comparison.
+
+| Game | Private file under `~/.mellowtock/signing/` | Upload certificate SHA-256 |
+| --- | --- | --- |
+| Pocket Mayhem | `pocket-mayhem-upload.jks` | `C2:4F:61:20:6B:FA:7B:D6:22:94:BD:F0:E2:CD:74:18:D8:21:91:8A:9A:55:C3:97:98:87:8E:6A:EF:B7:9E:F2` |
+| Tidy Tuck | `tidy-tuck-upload.jks` | `F5:92:38:20:C8:E5:D6:B7:CC:60:B1:A9:B6:A5:77:7B:FD:6D:B6:EC:45:D7:89:2C:6D:A3:C6:1E:A0:64:9E:AB` |
+
+The matching `.password` files are in that private directory. Each game's ignored
+`android/key.properties` contains signing credentials and the local keystore path.
+Restore the keystores and credentials from an owner-controlled encrypted backup
+on a replacement Mac, adjust the private paths, and run the release checker.
+Public Git history contains the build tools and public fingerprints. An independent
+off-device recovery copy has not been verified. The owner should keep one and
+check that it can restore both established identities.
 
 For website implementation changes, from `apps/website`:
 
@@ -316,9 +330,8 @@ public routes after deployment. Do not deploy merely to update handoff markdown.
 
 For backend changes, follow its README for Node checks and Firestore emulator
 tests. Do not substitute the real project for its `demo-purchase-verifier` test
-project. Read existing cloud state and resolve missing cost/setup decisions
-before provisioning the deferred service; do not overwrite unrelated Firestore
-rules or use broad Play account administration just to verify one product.
+project. Use the [deployment record](../services/purchase_verifier/DEPLOYMENT.md) for
+the existing resources and app-specific permissions.
 
 The [GitHub Actions workflow](../.github/workflows/verify.yml) is configured for
 pushes to `main` and pull requests. It runs game analysis/tests/config checks/web

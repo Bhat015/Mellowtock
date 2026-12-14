@@ -207,6 +207,14 @@ export function createNotificationHandler({ service, enabled, log = () => {} }) 
     }
     let data;
     try { data = message.json; } catch { log('notification_malformed'); return; }
+    if (data?.testNotification) {
+      if (data.packageName === PACKAGE && data.version === '1.0' &&
+          data.testNotification.version === '1.0' && !data.oneTimeProductNotification &&
+          !data.voidedPurchaseNotification && !data.subscriptionNotification) {
+        log('play_test_notification_received');
+      }
+      return;
+    }
     const token = notificationToken(data);
     if (!token) return;
     // Returning success while disabled would permanently discard a refund.

@@ -9,7 +9,7 @@ The newer account's existing draft and the older apps remain untouched. AdMob
 payments are complete, high-engagement ads are off and a consent draft is saved.
 The Firebase website is live. The owner chose an ad-free first release for ages
 6 and up. Ads, purchases, Blaze-backed verification and merchant setup are
-deferred to a later update; the purchase backend is not deployed. Follow the current [Play Console handoff](PLAY_CONSOLE_HANDOFF.md).
+separate from the first release. See the [deployed internal billing configuration](../../../services/purchase_verifier/DEPLOYMENT.md). Follow the current [Play Console handoff](PLAY_CONSOLE_HANDOFF.md).
 The signup walkthrough below is historical reference, not a request to create
 another account.
 

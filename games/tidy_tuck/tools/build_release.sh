@@ -14,7 +14,7 @@ esac
 CONFIG="${2:-$DEFAULT_CONFIG}"
 python3 tools/check_release_config.py --config "$CONFIG" --mode "$MODE" --source-only
 if [[ ! -f android/key.properties ]]; then
-  echo 'Missing local upload key. Run python3 tools/create_upload_key.py first.' >&2
+  echo 'Restore Tidy Tuck’s existing upload keystore and android/key.properties from your private backup before signing.' >&2
   exit 1
 fi
 flutter pub get

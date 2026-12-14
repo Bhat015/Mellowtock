@@ -74,8 +74,9 @@ Distinguish the website, support email and the exact ad-free native app:
 - Future monetization, SDK upgrades or network features require a new assessment
   and appropriate policy/store updates. Do not copy future ad-provider data flows
   into the current ad-free release as if they are active.
-- The privacy policy applies to the ad-free app and first-release candidate, not
-  only the website. Keep its build scope and current release status accurate.
+- The public privacy policy and terms also cover the internal Pocket Mayhem
+  billing test as of 14 December. Keep the active purchase flow separately
+  identified from the ad-free launch releases. Keep its build scope and current release status accurate.
   Review effective dates when policy meaning changes; preserve consumer rights
   and do not invent approvals or legal compliance guarantees.
 

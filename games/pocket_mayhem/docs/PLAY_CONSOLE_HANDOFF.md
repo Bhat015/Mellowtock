@@ -188,23 +188,16 @@ None of these steps blocks the ad-free first release:
    alone is not seller verification or app-readiness approval. Complete AdMob
    review and applicable consent-message configuration.
    [AdMob store linkage](https://support.google.com/admob/answer/10037806?hl=en).
-2. Complete Play merchant/payment setup and create the one-time product
-   **pocket_mayhem_remove_ads**, name **Remove Ads**, description
-   **Permanently removes automatic ads from Pocket Mayhem.** Add one Buy option
-   (suggested ID `buy`), regional prices and countries, and activate it. Keep the
-   sole option backward compatible. No rental, consumable or multi-quantity
-   product is intended. The working price proposal is ₹149 / US$2.99, subject to
-   owner confirmation and regional pricing. AdMob payment setup is separate.
-   [One-time products](https://support.google.com/googleplay/android-developer/answer/16430488?hl=en).
-3. Enable Blaze when ready for cloud purchase verification, and follow the
-   [backend runbook](../../../services/purchase_verifier/README.md). Provision the
-   restricted runtime service account, Firestore ledger and authenticated RTDN
-   notifications. Grant that identity only the fresh app's **View financial
-   data** and **Manage orders and subscriptions** permissions in Play. Hosting
-   the studio website did not deploy this service. Never put private credentials
-   in the app or repository.
-4. Add test accounts both to Internal testing and License testing. Build
-   `billing-test` against the actual deployed verifier. Track membership alone
+2. The one-time product `pocket_mayhem_remove_ads` has an active,
+   backward-compatible `buy` option in 174 countries and regions.
+3. The verifier runs in Mumbai on the existing Firebase Blaze project.
+   Check the restored Play account's two app-scoped service-account
+   permissions. The deployed receiver logged the owner's Play Console test.
+   The [deployment handoff](../../../services/purchase_verifier/DEPLOYMENT.md)
+   gives the exact identity and topic names.
+
+4. Add adult test accounts both to Internal testing and License testing. Upload
+   the signed `billing-test` bundle identified in the deployment handoff. Track membership alone
    does not make purchases free. Confirm test payment labels and successful
    purchase, pending/cancelled payment, acknowledgement, restore/reinstall and
    refund revocation using the [acceptance runbook](../../../services/purchase_verifier/ACCEPTANCE.md).

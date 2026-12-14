@@ -42,6 +42,11 @@ age screening and child safeguards before monetization. Ad-free disclosures
 remain current; no ads, purchases or store-download link were enabled. All six
 public pages and app-ads.txt were checked over HTTPS against the built files.
 
+The 14 December Hosting release adds the Pocket Mayhem Android billing-test
+purchase, restoration and data-retention disclosures to the public privacy policy
+and terms. All six live HTML routes and `app-ads.txt` matched the build. The
+purchase section and terms rendered at 390px and 1440px.
+
 ## Public locations
 
 The configured Firebase project and Hosting site are both `mellowtock`.

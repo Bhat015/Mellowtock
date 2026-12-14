@@ -7,6 +7,8 @@ import re
 import subprocess
 import zipfile
 
+UPLOAD_CERT_SHA256 = 'c24f61206bfa7bd62294bdf0e2cd7418d821918a9a55c39798878e6aefb79ef2'
+
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument('bundle', type=Path)
 parser.add_argument('--apk', type=Path)
@@ -45,9 +47,14 @@ with zipfile.ZipFile(args.bundle) as archive:
         count += 1
 if not count:
     errors.append('No native libraries found')
-result = subprocess.run(['jarsigner', '-verify', str(args.bundle)], capture_output=True, text=True)
+result = subprocess.run(['jarsigner', '-J-Duser.language=en', '-verify', str(args.bundle)], capture_output=True, text=True)
 if result.returncode or 'jar verified' not in result.stdout:
     errors.append('JAR signature verification failed')
+cert = subprocess.run(['keytool', '-J-Duser.language=en', '-printcert', '-jarfile', str(args.bundle)],
+                      capture_output=True, text=True)
+fingerprints = re.findall(r'^\s*SHA256:\s*([\dA-Fa-f:]+)\s*$', cert.stdout, re.MULTILINE)
+if cert.returncode or [f.replace(':', '').lower() for f in fingerprints] != [UPLOAD_CERT_SHA256]:
+    errors.append('AAB signer does not match this game’s established upload certificate')
 if args.apk:
     root = Path(__file__).resolve().parents[1]
     local = dict(line.split('=', 1) for line in (root / 'android/local.properties').read_text().splitlines() if '=' in line)
@@ -63,8 +70,10 @@ if args.apk:
             checked = subprocess.run(command, capture_output=True, text=True)
             if checked.returncode:
                 errors.append(f'{label} failed')
-            elif label == 'APK signature' and 'CN=Android Debug' in checked.stdout:
-                errors.append('APK is signed with the Android development key')
+            elif label == 'APK signature' and re.findall(
+                    r'^Signer #\d+ certificate SHA-256 digest: ([\da-f]+)$',
+                    checked.stdout, re.MULTILINE) != [UPLOAD_CERT_SHA256]:
+                errors.append('APK signer does not match this game’s established upload certificate')
             else:
                 print(f'{label} verified')
 if errors:

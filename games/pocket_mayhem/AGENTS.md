@@ -65,8 +65,8 @@ and production review, not public approval, an internal-track run, physical-phon
 testing, the exact country list or the submitted declaration answers. Record new
 Console evidence before changing that status; do not claim the game is live yet.
 AdMob payments are complete, high-engagement ads are off and the consent message
-is a draft. Product activation, commercial publisher configuration and real
-purchase/ad testing remain deferred external tasks, not first-release blockers.
+is a draft. The owner confirmed product activation. The payment deployment record tracks
+Play permissions and real purchase testing. Live ad acceptance is separate.
 
 The owner confirmed ages 6 and up as the intended audience, including children
 and families. Future advertising builds give every selected age band child
@@ -83,11 +83,10 @@ AdMob's real public IDs and package/product choices are in
 config/android.pending.json, with both ad flags false and no verifier endpoint.
 The signed ad-free and preview helpers load this file explicitly; sales/ads
 remain disabled. The ad-free mode hides age, ad-privacy and purchase controls.
-Remove Ads product pocket_mayhem_remove_ads must be created in Play. The backend
-at ../../services/purchase_verifier is implemented and tested locally, not deployed
-or authorized in Play. Follow its runbook and docs/PLAY_CONSOLE_HANDOFF.md before
-enabling commerce. Never fake purchase success, trust local entitlement flags,
-log purchase tokens or add private credentials to the client/repository.
+The existing one-time product is `pocket_mayhem_remove_ads`. Read the
+[payment deployment record](../../services/purchase_verifier/DEPLOYMENT.md) for
+configuration, test results and the exact remaining Play tasks. Never grant from
+a local flag or log purchase evidence.
 
 Daily/final-campaign exits and replay completions cannot create ad opportunities.
 Preserve the first 10-completion / 10-active-minute protection, 4-new-win/5-active-minute

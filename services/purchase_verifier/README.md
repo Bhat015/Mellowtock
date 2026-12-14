@@ -5,19 +5,9 @@ The first store release, **Pocket Mayhem 1.0.0+5**, is intentionally ad-free,
 with purchases disabled. The owner's Play Console screenshot dated 10 December
 2026 shows its production submission **In review**; this is not approval or
 confirmation that the game is publicly available.
-**Cloud deployment and commerce setup are deferred to a later monetized update**;
-this service is not required to release or play the initial game.
-
-**11 December preparation:** the owner has now requested that later ads/purchase
-update. Local service review, deployment safeguards and tests are authorized.
-Cloud deployment, API/IAM changes and resource creation have not been performed;
-the read-only billing check below still reports billing disabled. Do not enable
-sales from this preparation work or change the preserved ad-free candidate.
-
-Implementation and local tests are present. **It has not been deployed, granted
-Play API access, or tested against a real store purchase.** Sales must remain
-disabled until those release checks pass. No cloud API or billed resource was
-enabled while implementing this service.
+The 14 December [deployment record](DEPLOYMENT.md) is the operational handoff for
+the separate billing-test update. Blaze and the active Play Buy option are
+confirmed. It records the deployed configuration and outstanding Play acceptance.
 
 Read [AGENTS.md](AGENTS.md) for the source map and successor instructions,
 and [ACCEPTANCE.md](ACCEPTANCE.md) before any future store-payment exercise.
@@ -50,26 +40,8 @@ the draft, so no production purchase-ledger migration is being performed.
 
 ## Cloud readiness at handoff
 
-The 11 December preparation check used the existing Firebase CLI authentication
-for read-only Google API requests, without changing the global account. It
-supersedes the earlier discovery blocked by a different gcloud identity. The
-owner said Blaze was being enabled; the response at this check was still false.
-
-| Item | Known state |
-| --- | --- |
-| Existing Firebase project | The authenticated Firebase CLI listed `mellowtock` as active with the project number above. |
-| Billing | Cloud Billing returned `billingEnabled: false`. Recheck after the owner completes the upgrade. |
-| Firestore / Functions | Both metadata reads returned `SERVICE_DISABLED`; database existence/location and deployed functions could not be inspected. |
-| Relevant APIs | Pub/Sub is enabled. The complete enabled-service list does not include Android Publisher, Firestore, Cloud Functions, Cloud Run, Cloud Build, Artifact Registry, Cloud Scheduler, Eventarc or Secret Manager. |
-| Dedicated service account / RTDN topic | Both exact resource GETs returned 404: the intended runtime identity and topic are not provisioned. |
-| Purchase-service deployment and Play API grant | Not performed; there is no accepted live verifier endpoint or live purchase evidence. |
-| Cloud changes | No APIs enabled, resources created, IAM changed or backend deployed during this work. |
-
-This is a point-in-time readiness check, not a live monitor. Do not switch global
-CLI accounts or infer that API-disabled metadata establishes an absent database.
-The monetized update is now requested, but its cloud changes remain dependent on
-confirmed billing/location and deployment authorization. Keep the first ad-free
-release independent of that work.
+The [deployment record](DEPLOYMENT.md) replaces the 11 December inventory.
+Only the Pocket Mayhem package/product listed above are in scope.
 
 ## Client contract
 
@@ -285,33 +257,13 @@ Dependencies are pinned in `package-lock.json`. The explicit
 The service does not use Realtime Database. Revisit the override on upgrades;
 do not upgrade the runtime or dependency graph without testing.
 
-## Deployment prerequisites — not yet performed
+## Deployment prerequisites
 
-The owner's remaining decisions/Console work can be kept to this checklist:
-
-1. Finish Blaze for **mellowtock** and confirm completion. Confirm the default
-   Firestore database location (proposed `asia-south1`, matching the functions)
-   before creation; inspect any existing database once its API is available.
-   The location cannot be changed after provisioning.
-   [Firestore location guidance](https://firebase.google.com/docs/firestore/locations)
-   Choose budget-alert recipients/thresholds; alerts do not cap charges.
-2. Confirm the restored Play account's merchant/payments profile, desired Remove
-   Ads price/regions, and active `pocket_mayhem_remove_ads` product with one
-   backward-compatible Buy option. AdMob payment completion does not establish
-   this separate Play merchant setup.
-3. Once the dedicated runtime identity is created, grant it the two app-scoped
-   Play permissions below. No private key, Firebase client configuration or
-   credentials need to be sent to the app/agent.
-4. After the topic/trigger exist, save its exact RTDN topic in this app's Console,
-   enable one-time notifications and send the test message. Add adult-controlled
-   license testers and test-track access; keep their addresses private.
-5. Have a Play-enabled Android device/account available for the acceptance
-   matrix. A real-payment/refund check needs an explicit owner decision before
-   live sales; simulated/emulator tests are not that evidence.
-
-API enablement, runtime identity/IAM, Firestore/secret/topic provisioning and
-deployment are the subsequent cloud operations, not requests for the owner to
-write backend code. They have not been executed by the local preparation work.
+Consult [DEPLOYMENT.md](DEPLOYMENT.md) before using the provisioning reference
+below. Existing resources, secrets and the active Buy option should be reused.
+For internal acceptance, the Play account owner grants per-app billing access,
+configures the notification topic and chooses adult license testers. The client
+and the verifier must use the same package, product and actual HTTPS endpoint.
 
 Deployment adds potentially billable Functions, Firestore, Scheduler, Pub/Sub,
 Artifact Registry and Secret Manager usage to the existing project. Get the

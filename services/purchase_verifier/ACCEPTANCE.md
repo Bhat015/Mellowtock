@@ -1,26 +1,10 @@
 # Remove Ads store acceptance
 
-Status: the later monetized update is now in local preparation at the owner's
-request on 11 December. Cloud provisioning/deployment and live store acceptance
-remain incomplete. The ad-free first release, **1.0.0+5**, has
-purchases disabled and its production submission is **In review**, according to
-the owner's Play Console screenshot dated 10 December 2026. Review is not an
-approval or public-availability claim. Cloud deployment and the following
-commerce acceptance steps belong to a later monetized update; they are not prerequisites for the
-initial game release.
-
-Local implementation and simulated tests only. No deployed verifier,
-real Play purchase, refund, acknowledgement or restore is certified by this file.
-Keep purchases disabled until the evidence below is collected.
-
-The earlier implementation/package-migration passed **26 unit/adapter/probe tests
-and 4 Firestore emulator tests**. The 11 December local preparation now passes
-syntax, **31 unit/adapter/probe/preflight tests and 4 Firestore emulator tests**;
-the production-dependency audit reports zero known vulnerabilities. A read-only
-check using existing Firebase authentication reports `billingEnabled: false`,
-Firestore/Functions APIs disabled, and the intended runtime identity/topic absent.
-See the [cloud readiness record](README.md#cloud-readiness-at-handoff). No cloud
-resources, APIs, IAM or global authentication were changed.
+The owner authorized cloud setup on 14 December. Start with the [deployment
+record](DEPLOYMENT.md) for the actual backend state and test bundle. The first
+ad-free 1.0.0+5 submission and the later internal purchase exercise are separate.
+Record Play-delivered purchase, acknowledgement, restore and refund results as
+they are observed.
 
 ## Prepare the actual account and service
 
@@ -30,40 +14,31 @@ resources, APIs, IAM or global authentication were changed.
    later billing-test build. The previous `com.mellowtock.pocketmayhem` draft
    remains a separate app. Neither the current submission nor account restoration
    proves that this app's payments profile, product or verifier is configured.
-2. Create the one-time permanent `pocket_mayhem_remove_ads` product for that app.
-   Create one Buy purchase option (suggested ID `buy`), keep its default
-   backwards-compatible setting, and activate its intended regions and price. Do not
-   configure rental, preorder, multi-quantity or consumption for Remove Ads.
-   Complete the account's payments requirements and create an internal test
-   release. Use adult-controlled test accounts for these payment exercises.
-3. Complete the service prerequisites in [README.md](README.md): approved Blaze
-   billing and database location, dedicated runtime identity, app-scoped Play
-   API access, Secret Manager salt, Firestore rules/indexes, and authenticated
-   Pub/Sub delivery. Deploy only after the owner authorizes those resources.
-   Initially keep `PURCHASE_SERVICE_ENABLED=false`. No key file belongs in the
-   app, repository, support conversation or test evidence.
-   Run the local preflight with `--mode disabled` and use
-   `PURCHASE_DEPLOY_MODE=disabled` for the initial function deployment, as shown
-   in the README. It checks local configuration only, not cloud authorization.
-4. Record the actual HTTPS function URL. Confirm its route without sending a
-   purchase token, from this directory:
+2. The owner’s Console shows one active, backward-compatible Buy option for
+   `pocket_mayhem_remove_ads` in 174 countries and regions. Use an adult-controlled
+   license tester with internal-track access.
+3. Use the [current infrastructure record](DEPLOYMENT.md) to confirm which
+   cloud and Play permissions are ready before trying checkout.
+
+4. Confirm the deployed route from this directory:
 
    ```sh
-   node tools/probe_endpoint.mjs 'https://ACTUAL-VERIFIER-URL' disabled
+   node tools/probe_endpoint.mjs https://asia-south1-mellowtock.cloudfunctions.net/verifyPurchase enabled
    ```
 
-   The probe checks method rejection, the configured disabled response and
+   The probe checks method rejection, the configured service response and
    `Cache-Control: no-store`. It performs two HTTP requests, does not follow
    redirects, and never submits a valid purchase request. It cannot verify
    Play permissions, product configuration, persistence or acknowledgement.
-5. For controlled license tests, deploy the service with
+5. The controlled license-test service currently uses
    `PURCHASE_SERVICE_ENABLED=true` and `PURCHASE_ALLOW_TEST=true`.
-   Use `PURCHASE_DEPLOY_MODE=license-test` for this deployment; the hook rejects
+   Use `PURCHASE_DEPLOY_MODE=license-test` when redeploying. The hook rejects
    a mismatch between the selected mode and `.env.mellowtock`.
    Keep `PURCHASE_REQUIRE_APP_CHECK=false`: the client does not yet send an
    App Check token. Run the probe again with `enabled`; its empty POST must
    be rejected before any Play lookup or ledger write.
-6. From `games/pocket_mayhem`, copy
+6. Use the signed artifact in the [release record](../../games/pocket_mayhem/docs/RELEASE_ACCEPTANCE.md).
+   To reproduce it from `games/pocket_mayhem`, copy
    `config/android.billing-test.example.json` to the ignored
    `config/android.billing-test.json`. Replace `PURCHASE_VERIFICATION_URL`
    with the deployed URL, retain the correct product/package and keep both

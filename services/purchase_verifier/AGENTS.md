@@ -14,22 +14,11 @@ Play Console screenshot dated 10 December 2026 shows its production submission
 now contains the fresh app `com.mellowtock.games.pocketmayhem`. The separate
 `com.mellowtock.pocketmayhem` draft and two unrelated older apps are outside scope.
 
-This service is implemented and locally tested, but has not been deployed or
-granted Play API access by this work. No real purchase, acknowledgement, refund
-or restore has passed acceptance. Backend deployment and commerce are explicitly
-deferred to a later monetized update, not prerequisites for the current release.
-
-On 11 December the owner requested preparation of that monetized update and
-said Blaze was being enabled. Local fixes/tooling/tests and read-only cloud
-discovery are authorized; cloud mutations/deployment have not been performed.
-The fresh check using existing Firebase authentication found project active,
-`billingEnabled: false`, Firestore/Functions APIs disabled, and exact runtime
-identity/topic GETs returning 404. Database location and deployed functions remain
-uninspected because their APIs are disabled. This supersedes the earlier gcloud
-access failure; do not switch global authentication. Confirm billing/database
-choices and cloud scope before the dependent operations. Do not introduce
-repeated approval prompts for already authorized local work or expand this
-Pocket Mayhem verifier to Tidy Tuck without a separate design/instruction.
+The owner authorized cloud deployment for the next update. See the
+[14 December deployment record](DEPLOYMENT.md) for completed resources, active
+configuration, owner actions and acceptance evidence. App-scoped Play access
+and an actual checkout, acknowledgement, restore and refund need distinct evidence.
+Use the existing package and project for this service.
 
 ## Source map
 
@@ -75,7 +64,7 @@ statuses or entitlement semantics.
   private order/tester details, salt and credentials must never enter Git,
   client builds, logs, screenshots or support transcripts. No JSON service-account
   key is needed: use runtime Application Default Credentials.
-- Future IAM: runtime Firestore access (`roles/datastore.user`), only its required
+- IAM scope: runtime Firestore access (`roles/datastore.user`), only its required
   secret access, and Play app-scoped **View financial data** plus **Manage orders
   and subscriptions** for Pocket Mayhem only. No project Owner/Editor, unrelated
   app access or account-wide financial/admin privileges. Grant the Google Play
@@ -133,9 +122,9 @@ JAR. Integration tests require a localhost `FIRESTORE_EMULATOR_HOST`, use a
 them at the real Firestore database. Keep the lockfile and the documented Node
 22 compatibility override until upgrades are verified.
 
-## Future deployment and acceptance
+## Deployment and acceptance
 
-Start at [README deployment prerequisites](README.md#deployment-prerequisites--not-yet-performed)
+Start at [README deployment prerequisites](README.md#deployment-prerequisites)
 and then [ACCEPTANCE.md](ACCEPTANCE.md). Use the existing project/app, verify
 current CLI access without exposing tokens, and inventory existing resources
 before creation. Review the default database's rules before any deploy: these
