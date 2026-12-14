@@ -36,12 +36,13 @@ Play-delivered license-test purchase, acknowledgement, restore and refund.
   requesting only page metadata returned 401 at 20:01:53 IST and HTTP 200 at
   20:04:07 IST. The successful job execution was
   `purchase-verifier-play-access-check-k4dn9`.
-- At 20:05 IST the receipt lookup (`purchases.productsv2.getproductpurchasev2`)
-  returned `401 permissionDenied` for deliberately nonexistent purchase
-  evidence. The probe contacted Play directly and made no ledger entry. Test
-  this endpoint and acknowledgement with a token issued to the adult license
-  tester. If that transaction also yields a permission error, retain the
-  timestamp and investigate before further purchases.
+- The receipt endpoint (`purchases.productsv2.getproductpurchasev2`) initially
+  returned `401 permissionDenied` at 20:05 IST. At **20:07:47 IST** Play
+  rejected the same deliberately nonexistent token with **400 invalid**.
+  With the same credentials in that execution (`purchase-verifier-play-access-check-d9r8h`),
+  both the catalog and order metadata returned **200**. The diagnostic contacted
+  Play directly and made no ledger entry. Verification and acknowledgement of
+  a Play-issued token still require an adult license-test purchase.
   [Google's purchase lookup reference](https://developers.google.com/android-publisher/api-ref/rest/v3/purchases.productsv2/getproductpurchasev2)
 - 32 backend tests, four Firestore emulator tests and 69 Flutter monetization
   tests passed. The [Android release record](../../games/pocket_mayhem/docs/RELEASE_ACCEPTANCE.md)
@@ -69,10 +70,12 @@ Play-delivered license-test purchase, acknowledgement, restore and refund.
    candidate with a higher code. The submitted ad-free 1.0.0+5 is a separate build.
 4. On a Play-enabled Android device, have that tester opt in, install from
    the internal link and open the game's settings. Confirm the price shown by
-   Play and use **Test card, always approves**. Confirm Play acknowledgement
-   and the in-game Remove Ads entitlement. Reinstall with the same account and
-   restore, then refund and revoke the test order and check the entitlement
-   clears. Record only outcomes. Follow the [acceptance matrix](ACCEPTANCE.md)
+   Play. In **Settings → Remove ads**, complete the grown-up prompt and choose
+   the Play test payment method labelled **always approves**. Confirm Play
+   acknowledgement and the game's **Your workshop is ad-free** message. Reinstall
+   with the same account and select **Restore purchases**. Then refund and
+   revoke the test order in Play and check that the entitlement clears.
+   Record only outcomes. Follow the [acceptance matrix](ACCEPTANCE.md)
    for pending, cancellation and recovery cases. [Google Play license testing](https://developer.android.com/google/play/billing/test)
 
 License-test mode allows Google test purchases. An ordinary Play payment method
