@@ -62,12 +62,16 @@ Play-delivered license-test purchase, acknowledgement, restore and refund.
    topic and the option covering one-time products. The test message verifies
    delivery. A test purchase and refund will verify the actual order events.
    [Google Play notification setup](https://developer.android.com/google/play/billing/getting-ready)
-3. Put an adult-controlled Google account on both **Settings → License testing**
-   and the app's **Internal testing → Testers** list. Use **Test and release → Testing
-   → Internal testing → Create new release**. Upload `build/releases/billing-test/pocket-mayhem-billing-test.aab`
+3. Choose an adult tester. The restored account's publisher Google account
+   already qualifies as a license tester. For a different account, open
+   **Manage account → Play apps settings → Monetization settings → License testing**,
+   select its email list and save. Add the chosen account to Pocket Mayhem's
+   **Test and release → Testing → Internal testing → Testers** and save.
+   On the same track, select **Create new release**. Upload `build/releases/billing-test/pocket-mayhem-billing-test.aab`
    from the game directory, confirm **1.1.0 (6)**, and roll it out on the internal
    track. If Play has already used code 6 for a different bundle, build a new
    candidate with a higher code. The submitted ad-free 1.0.0+5 is a separate build.
+   [Play license tester setup](https://support.google.com/googleplay/android-developer/answer/6062777)
 4. On a Play-enabled Android device, have that tester opt in, install from
    the internal link and open the game's settings. Confirm the price shown by
    Play. In **Settings → Remove ads**, complete the grown-up prompt and choose

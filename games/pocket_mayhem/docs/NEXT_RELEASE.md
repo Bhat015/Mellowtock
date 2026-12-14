@@ -101,8 +101,9 @@ For the restored Play account:
    order metadata. The deployed receiver received the owner's Play Console
    test notification. A real order event still needs license-test evidence.
    [Deployment evidence](../../../services/purchase_verifier/DEPLOYMENT.md)
-2. **Set up the internal purchase test.** Add the adult-controlled test account
-   to both **License testing** and **Internal testing → Testers**. Upload the
+2. **Set up the internal purchase test.** Add the tester to **Internal testing
+   → Testers**. The publisher Google account already qualifies for license testing.
+   Add any other adult test account to **License testing** as well. Upload the
    signed billing-test AAB to the internal track, opt in and install from Play
    with that same account. Use a Play test card and record the acknowledgement,
    reinstall/restore and refund/revocation outcomes.
