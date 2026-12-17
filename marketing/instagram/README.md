@@ -1,5 +1,7 @@
 # @mellowtockgames: Instagram launch kit for Pocket Mayhem
 
+The [One biscuit. One job. campaign](ad/ONE_BISCUIT_CAMPAIGN.md) includes a new 15-second recording from the live Android release, an Instagram cover, posting copy, and setup instructions for Instagram Reels and Google Play install ads on YouTube.
+
 Everything here is meant to be posted **after the Play listing is approved and public**: every call-to-action says "Free on Google Play".
 
 | Folder | What's inside |
