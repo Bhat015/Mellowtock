@@ -204,7 +204,7 @@ child-directed treatment and G-rated ads. No birthdays are collected or persiste
 banners planned. Retries remain free; restoration and ad-frequency protections
 are already implemented for that future mode.
 
-Core gameplay and the ad-free release need no Firebase project or server. Future sales require a secure service that verifies store evidence; both the client and the [verification backend](../../services/purchase_verifier/README.md) are implemented and locally tested. Backend deployment, Play product/API setup and actual purchase acceptance belong to the later monetized update. See the [monetization contract](docs/MONETIZATION_AND_RELEASE.md) and [account setup guide](docs/ACCOUNT_SETUP.md).
+Core gameplay and the ad-free release run offline. Build 7 uses the deployed [verification backend](../../services/purchase_verifier/README.md) for Remove Ads. The owner completed checkout and the backend recorded an acknowledged grant on 17 December. The [update checklist](docs/NEXT_RELEASE.md) covers same-account restore, test-order revocation, and the outstanding AdMob and Play checks.
 
 ## Design and architecture
 

@@ -159,7 +159,7 @@ the first game in this monorepo and Tidy Tuck the second.
 
 ## Project status
 
-The signed 1.1.0 (7) candidate passed the analyzer, 1,374 Flutter tests and 19 configuration tests. Its Android API 36 build passed signature, native packaging and 16 KB alignment checks. The dedicated emulator retained progress when updating directly from 1.0.0 (5). Play checkout, restore, refund and publisher-specific ad delivery need a Play-installed test. See the [release record](games/pocket_mayhem/docs/RELEASE_ACCEPTANCE.md).
+The signed 1.1.0 (7) candidate passed the analyzer, 1,374 Flutter tests and 19 configuration tests. Its Android API 36 build passed signature, native packaging and 16 KB alignment checks. The dedicated emulator retained progress when updating directly from 1.0.0 (5). The owner completed checkout on build 7 and the verifier confirmed acknowledgement. Same-account restore, test-order revocation and publisher-specific ad delivery remain to be checked. See the [release record](games/pocket_mayhem/docs/RELEASE_ACCEPTANCE.md).
 
 Core gameplay needs no account or backend. The owner confirmed ages 6 and up, including
 children and families, as the intended audience. The ad-free launch hides

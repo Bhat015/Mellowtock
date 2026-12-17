@@ -1,13 +1,12 @@
 # Pocket Mayhem payment deployment
 
-**17 December update.** The public ad-free app is live. Use the signed combined 1.1.0 (7) AAB for new internal tests, following the [current owner checklist](../../games/pocket_mayhem/docs/NEXT_RELEASE.md). The Firestore purchase ledger returned an aggregate count of zero on 17 December. Checkout, acknowledgement, restore and revocation are still pending. The 14 December details below describe the deployment and the historical billing-only candidate.
+**17 December update.** The owner completed Remove Ads checkout on build 7. The earlier empty-ledger check preceded this purchase. A later read-only query found one matching grant at 16:21 IST, with `state=valid` and `ackPending=false`. Restore on a fresh installation and revocation of a confirmed license-test order are the next checks. The public build is still ad-free. [Build 7 release checklist](../../games/pocket_mayhem/docs/NEXT_RELEASE.md)
 
 Verified on **14 December 2026**. The backend is running in **license-test
 mode** for Pocket Mayhem Android. The restored Play Console shows the service
 account as Active, and the owner confirmed both app permissions are saved.
 At 20:04 IST, Google Play accepted both the product-catalog read and the
-order-access check from the verifier's runtime identity. The next step is a
-Play-delivered license-test purchase, acknowledgement, restore and refund.
+order-access check from the verifier's runtime identity.
 
 ## Resources and access
 

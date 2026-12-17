@@ -77,8 +77,8 @@ suppression while ownership is unresolved. Retries remain immediate and free.
 The signed +5 ad-free release submitted for review passes gameplay/persistence and launch UI checks
 on API 36 with 16 KiB pages. The exact-build data review supports no required
 off-device data collection/sharing in this mode; see docs/AD_FREE_DATA_REVIEW.md. The earlier +3 official-sample SDK probe passes UMP/ad load/show/
-dismiss there; production and current-package real billing still need acceptance.
-Physical-device and Play-installed gameplay acceptance are not yet evidenced;
-the ad-free release is public. Live billing/refunds/consent/ad checks
-belong to a later monetized update. iOS still needs native validation, store setup
+dismiss there. On 17 December the owner completed Remove Ads checkout on build 7
+and the Mumbai verifier recorded an acknowledged grant. Continue with restore,
+ad suppression, test-order revocation, on-device gameplay and the publisher’s
+consent and interstitial checks. iOS still needs native validation, store setup
 and Apple receipt verification; its scaffold retains com.mellowtock.pocketmayhem.

@@ -21,7 +21,7 @@ release or completed store-purchase acceptance.
 
 The ad-free **Pocket Mayhem 1.0.0 (5)** is public on the restored older Play account, package `com.mellowtock.games.pocketmayhem`. On 17 December the owner confirmed launch and the Play listing showed Install in India and the US. The existing +5 upload certificate is required for future bundles.
 
-The next signed combined ads/Remove Ads candidate is **1.1.0 (7)**. See [games/pocket_mayhem/docs/NEXT_RELEASE.md](games/pocket_mayhem/docs/NEXT_RELEASE.md) for the exact internal-test and production checklist. The 6+ family audience, child/G ads for all choices, local neutral age choice, conservative interstitial limits and verified purchase ownership apply. Adult UMP messages follow the publisher's regional configuration. Before production, record a Play-issued test order and the corresponding restore/refund, publisher consent and ad evidence.
+The next signed combined ads/Remove Ads candidate is **1.1.0 (7)**. See [games/pocket_mayhem/docs/NEXT_RELEASE.md](games/pocket_mayhem/docs/NEXT_RELEASE.md) for the exact internal-test and production checklist. The 6+ family audience, child/G ads for all choices, local neutral age choice, conservative interstitial limits and verified purchase ownership apply. Adult UMP messages follow the publisher's regional configuration. Checkout and server acknowledgement passed on 17 December. Continue with same-account restore, ad suppression, revocation of a confirmed test order, AdMob verification, consent and ad delivery.
 
 The exact publisher brand is **MellowtockGames**, without a space. The repository
 and folder remain **Mellowtock**. It is an individual's publisher brand in India,
