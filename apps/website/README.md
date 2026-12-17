@@ -8,27 +8,20 @@ workshop artwork; the game page contains the actual gameplay footage.
 A small, static studio website for MellowtockGames and Pocket Mayhem. It
 contains the studio profile, a game page, support details,
 privacy policy and terms. The game page shows recorded gameplay; it does not
-embed a playable browser build or offer an app-store download.
+embed a playable browser build. The Pocket Mayhem page links to its official Android listing.
 
 The site builds with **Node.js 20 or newer**, using Node's built-in modules and
 no npm dependencies. Fonts, screenshots, artwork and video are served from the
 same site. There are no website accounts, forms, analytics, advertising trackers
 or added browser-storage features.
 
-The exact public publisher name is **MellowtockGames**. Pocket Mayhem is being
-prepared for players ages **6 and up**. Its first public Android release will be
-ad-free with no in-app purchases; it is not yet available in app stores. Ads and
-an optional remove-ads purchase are deferred to a possible later update.
+The exact public publisher name is **MellowtockGames**. Pocket Mayhem is for ages 6 and up, including children and families.
 
 ## Current publication state
 
-The **website is live**. The owner's Play Console screenshot on 10 December 2026
-shows Pocket Mayhem **1.0.0, build 5, Production: In review**, with distribution
-configured for **178 countries/regions**, under the restored older personal
-developer account. The package is `com.mellowtock.games.pocketmayhem`.
-This confirms submission, not approval or public availability. No public Play
-listing URL has been verified. Keep the game's unreleased wording and do not add
-a download button until the actual public listing and release status are checked.
+The **website is live**. On 17 December the [public Pocket Mayhem listing](https://play.google.com/store/apps/details?id=com.mellowtock.games.pocketmayhem) showed Install in India and the US. The ad-free first version is 1.0.0 (5). The privacy and terms sources now also cover the ad-supported Android update with optional Remove Ads. See the [release checklist](../../games/pocket_mayhem/docs/NEXT_RELEASE.md).
+
+The 17 December Hosting release links the game page to Google Play and publishes the version-specific ads and purchase notice. The public pages and seller file matched the local output after deployment.
 
 For successor agents, start with [AGENTS.md](AGENTS.md), the repository
 [project handoff](../../docs/PROJECT_HANDOFF.md) and
@@ -237,10 +230,9 @@ certification of legal or store compliance.
 MellowtockGames is the publisher's brand; no incorporated company is claimed.
 
 The preview has 144 campaign puzzles, six worlds and 30 separate daily puzzles.
-Android Production review and the later iOS release remain pending. The intended
+The ad-free Android release is public. iOS validation is pending. The intended
 audience is ages 6 and up, including children and families. The first public
-release will have no ads or in-app purchases, and its ordinary interface will
-not show age-selection, advertising-privacy or purchase controls. Native
+release has no ads or in-app purchases and its interface omits age-selection, advertising-privacy or purchase controls. Native
 third-party SDKs remain present, with their online features inactive. The
 [ad-free data review](../../games/pocket_mayhem/docs/AD_FREE_DATA_REVIEW.md)
 examined the +5 configuration, application call paths and native startup code;

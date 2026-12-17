@@ -2,9 +2,13 @@ import 'dart:async';
 
 import 'package:google_mobile_ads/google_mobile_ads.dart';
 
-/// Both controls are intentional: UMP does not forward its age flag to ads.
-ConsentRequestParameters familyConsentParameters() =>
-    ConsentRequestParameters(tagForUnderAgeOfConsent: true);
+import 'audience.dart';
+
+/// Adults can see their regional consent form. Ad requests stay child-directed.
+ConsentRequestParameters familyConsentParameters(AudienceAgeBand ageBand) =>
+    ConsentRequestParameters(
+      tagForUnderAgeOfConsent: ageBand != AudienceAgeBand.adult,
+    );
 
 RequestConfiguration familyAdConfiguration() => RequestConfiguration(
   ageRestrictedTreatment: AgeRestrictedTreatment.child,
@@ -28,7 +32,7 @@ abstract interface class PrivacyDialog {
 }
 
 abstract interface class ConsentGateway {
-  Future<void> update();
+  Future<void> update(AudienceAgeBand ageBand);
   Future<ConsentSnapshot> snapshot();
   Future<PrivacyDialog> loadForm();
   Future<void> showPrivacyOptions();
@@ -37,10 +41,10 @@ abstract interface class ConsentGateway {
 /// Loading and showing are separate so a slow load cannot interrupt gameplay.
 class GoogleConsentGateway implements ConsentGateway {
   @override
-  Future<void> update() {
+  Future<void> update(AudienceAgeBand ageBand) {
     final done = Completer<void>();
     ConsentInformation.instance.requestConsentInfoUpdate(
-      familyConsentParameters(),
+      familyConsentParameters(ageBand),
       () {
         if (!done.isCompleted) done.complete();
       },

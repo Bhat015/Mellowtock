@@ -1,228 +1,52 @@
-# Pocket Mayhem — next monetized update
+# Pocket Mayhem 1.1.0 advertising update
 
-Updated **14 December 2026**. Use the [payment deployment record](../../../services/purchase_verifier/DEPLOYMENT.md)
-for the cloud configuration, test artifact and pending Play checks.
+## Release decision on 17 December 2026
 
-## Preserve the submitted release
+The ad-free 1.0.0 (5) release is public. The [Google Play listing](https://play.google.com/store/apps/details?id=com.mellowtock.games.pocketmayhem) showed Install in India and the US under **MellowtockGames**. It links to the studio website and privacy notice. The existing app on the restored Play account is the target for this update.
 
-| Build | State and purpose |
+The signed **1.1.0 (7)** candidate combines publisher interstitial ads and the one-time Remove Ads product. Use the same bundle for the internal test and subsequent production submission. The most recent recorded Play production code is 5. Both earlier, separate local test bundles used code 6. Check the highest uploaded code across tracks before uploading 7. If Play already has another binary with that code, rebuild with a higher unused code and record its hashes. [Build and device evidence](RELEASE_ACCEPTANCE.md)
+
+| Ready | Still to verify before submitting for production |
 | --- | --- |
-| **1.0.0+5, ad-free** | Submitted on the restored older Play account. The owner's 10 December screenshot showed Production **In review**. Approval/public availability are not confirmed by that evidence. Preserve its signed files and manifest under `build/releases/ad-free/`. |
-| **1.1.0+6, current local source** | Preparation for the next update: store connection timeouts/recovery, immediate ad suppression during ownership rechecks, and a combined sample-ad/purchase acceptance mode. This source version is not a submitted monetized release. |
+| Production package and upload signer, API 36, 16 KB alignment, adult consent fix, family-safe ad requests and gameplay checks | On a Play-installed update, confirm the natural ad break and dismissal, privacy choices and the Remove Ads purchase lifecycle. |
+| Public seller file, exact store website, existing AdMob IDs and placement | In AdMob, check the linked app, seller authorization, app readiness, and publication of messages selected for this app. |
+| Play Buy option active in 174 regions. Mumbai verifier, order reads and Play notification delivery checked on 14 December | On 17 December the verifier had **zero purchase ledger records**. Confirm a test order, acknowledgement, restore and revocation using the same Play account. [Deployment evidence](../../../services/purchase_verifier/DEPLOYMENT.md) |
+| Revised privacy notice published, store-copy suggestions below | Save the new Play Ads, Data safety, audience/rating and listing answers, then send the complete changes together. |
 
-Keep package **`com.mellowtock.games.pocketmayhem`**, the established private
-upload key, and save/level compatibility. Use the existing Play app. Do not
-recreate it, transfer the other draft, or modify the owner's unrelated apps.
-Every distinct bundle uploaded to Play needs an unused version code: once code
-6 is uploaded, a different test/production bundle needs code 7 or higher. A local
-rebuild does not preserve artifact hashes. Follow the existing signing helpers;
-do not generate a replacement key on a new machine.
+## 1. Verify the AdMob app
 
-The canonical submitted-artifact hashes and later native evidence belong in
-[RELEASE_ACCEPTANCE.md](RELEASE_ACCEPTANCE.md). Its +5 ad-free results and earlier
-SDK sample results do not establish acceptance of the new monetized build.
+1. Open **AdMob → Apps → Pocket Mayhem → App settings → App store details**. Link the existing AdMob app to the Google Play listing for `com.mellowtock.games.pocketmayhem` if needed. Confirm the Android app ID ends in `~4095431635`. [Link a store listing](https://support.google.com/admob/answer/10037806)
+2. In **Apps → app-ads.txt**, inspect the status and discovery URL for Pocket Mayhem. The [public seller file](https://mellowtock.web.app/app-ads.txt) returns the correct DIRECT record. If the app overview offers **Verify app** or **Check for updates**, use it. In **Apps → View all apps**, record the exact readiness status. **Getting ready** means AdMob is still reviewing ad serving. Play review and AdMob review are separate, and limited fill is possible before readiness approval. A growing request count alone does not confirm verification. [AdMob verification](https://support.google.com/admob/answer/14538460)
+3. In **Privacy & messaging → European regulations → Messages**, open the existing message, select this app, check that it links to [its privacy notice](https://mellowtock.web.app/privacy), review the choices, and **Publish** if it is still a draft. Review any applicable US state messages for your distribution. Record the message status and selected app. [Create or publish the message](https://support.google.com/admob/answer/10113207)
+4. In **Ad units**, check the level-complete **Interstitial** ends in `/2918081333`; keep the 4/day cap and high-engagement ads off. In **Settings → Test devices** add the adult tester's Android phone before testing publisher ads. Use labeled test inventory. Android emulators are automatic test devices. If a creative is unmarked, stop interacting with it and check the test-device setup. [Test devices](https://support.google.com/admob/answer/9691433), [Google test ads](https://developers.google.com/admob/flutter/test-ads)
 
-## Local implementation and limits
+## 2. Install and test the exact candidate
 
-The game remains playable offline, with free hints/retries and no paid levels,
-energy, account or cloud-save requirement. The later update offers one permanent
-Remove Ads purchase, **`pocket_mayhem_remove_ads`**. The owner’s Console confirms that its backward-compatible **buy** option is active in **174 countries/regions**.
-On 14 December the verifier read the configured prices from Play, including
-₹150 in India and US$1.59 in the US. Each device displays its Play-localized price.
+1. On a physical Android phone with Google Play, install the live 1.0.0 and finish one puzzle. Keep this installation for the upgrade check. Use an adult Google account you control.
+2. In the restored publisher account, open **Pocket Mayhem → Test and release → App bundle explorer** (or **Latest releases and bundles → All app versions**) and check existing version codes, including internal releases. Under **Testing → Internal testing → Testers**, save a list with the tester. In the publisher account's **Manage account → Play apps settings → Monetization settings → License testing**, add and save the same email if it is not the publisher account. [Play billing test accounts](https://developer.android.com/google/play/billing/test)
+3. Under **Internal testing → Releases → Create new release**, upload `build/releases/production/pocket-mayhem-production.aab` from the game folder. Check **1.1.0 (7)**, review the internal release and roll it out to that track. From **Testers**, copy the opt-in link, open it on the phone under the same account, join, and **Update** the existing installation in Play. Confirm version 1.1.0 in Android app info or Play. If the price is missing, check the Play account, product region, installed version and network first.
+4. Check that **Continue tinkering** still opens the next puzzle. Before buying, test a skipped age choice, an under-18 choice and an adult choice. With no age choice, the game must continue without ads. All chosen ages get child-directed/G-rated ad requests. Under-18 choices get UMP's under-age flag. Confirm an adult can see the applicable consent form and reopen **Settings → Privacy choices** where Google requires it. An adult in India may correctly see no European form. Use an eligible-region adult tester or a separate UMP debug-geography QA run to test that path. Keep debug geography out of the store binary. [Google UMP age handling](https://developers.google.com/admob/flutter/privacy/gdpr)
+5. With a chosen age, store ownership resolved, privacy flow complete, and a test device, earn at least **11 distinct campaign wins and 10 minutes of active play** and tap **Next puzzle** after a new win. Confirm a labeled interstitial can close within five seconds and returns to the next board. Confirm no banner, startup, mid-puzzle or retry ad. With no network/ad fill, Next must still work. Later spacing is four new wins and five active minutes, capped at two per session and four per rolling day. If no test ad appears, report the region, age band tested, active minutes, wins and whether a Play price loaded. [Play Families ad formats](https://support.google.com/googleplay/android-developer/answer/9893335)
+6. Open **Settings → Remove ads**, pass the grown-up check, verify the localized price and select **Test card, always approves**. Cancel if the checkout shows an ordinary payment method. Expect **Your workshop is ad-free**. Check server acknowledgement promptly. The license-test acknowledgement deadline is three minutes. After restarting and reinstalling from Play with the same account, check **Restore purchases** and ad suppression. Reinstallation clears local gameplay progress, so use a test save. In **Play Console → Order management**, refund **the test order** with entitlement revocation. Reopen/restore online and check that the ad-free entitlement clears. Report outcomes and approximate times. Keep order IDs, tokens and payment details private. [Acceptance matrix, including pending and declined payments](../../../services/purchase_verifier/ACCEPTANCE.md)
 
-Preserve these existing constraints:
+The deployed verifier accepts license-test purchases. Ordinary payments can still charge. The release owner can switch the backend to its documented production setting after controlled tests and before public rollout. That switch does not require rebuilding the app. A separately approved real-money smoke test is an additional operational check. [Service deployment and configuration](../../../services/purchase_verifier/README.md)
 
-- No banners. Interstitials can appear only on explicit **Next** after a new
-  campaign completion: first ten wins and ten active minutes protected, then
-  at least four new wins/five active minutes between ads, maximum two per session
-  and four in a rolling 24 hours. Failure, retry, replay, daily play and final
-  exits do not create an ad opportunity.
-- Unknown/pending ownership suppresses ads and new purchases. Verification,
-  acknowledgement, replacement-token handling and restoration must finish
-  correctly; a local ownership flag or empty/missing callback is not proof.
-- The intended audience remains **ages 6+ including children and families**.
-  The neutral age choice stays local. Unknown age suppresses ads; all implemented
-  bands use child-directed/G-rated ads and the separate UMP under-age flag.
-  The grown-up purchase check does not verify identity or establish legal consent.
-- Core play continues through store, consent and network failures. No bypass of
-  the frequency, consent, ownership or family settings belongs in a store build.
+## 3. Update the Play declarations and listing
 
-The service preparation passed syntax checks, **31 unit/adapter/probe/preflight
-tests and 4 Firestore emulator tests** under Node 22/JDK 17; the dependency audit
-reported zero known vulnerabilities. The new local predeploy guard rejects
-wrong-project/account choices, conflicting environment files and mismatched
-test/live flags. Those 11 December results cover local preparation. See the [deployment
-record](../../../services/purchase_verifier/DEPLOYMENT.md) for the currently deployed test mode.
+Open the existing app's **Policy and programs → App content** and complete the following for this release.
 
-## Choose the correct build mode
+- **Ads**. Declare **Yes, contains ads**. The placement is a level-complete interstitial. The build has no banner or rewarded ads.
+- **Target audience and content**. Retain the chosen ages **6–8, 9–12, 13–15, 16–17 and 18+**. Recheck the ads and Families questions. The release classpath resolves Google Mobile Ads 25.5.0, UMP 4.0.0 and Play Billing 8.0.0. There are no external mediation adapters in that dependency tree. Check the SDK version's status in Play Console at submission. [Families program SDK list](https://support.google.com/googleplay/android-developer/answer/12955712)
+- **Data safety**. The public listing for build 5 says no data collected or shared. For the update, map AdMob's approximate location from IP, app interactions, diagnostics and device/other identifiers to the SDK's advertising, analytics and fraud-prevention purposes as applicable. Android's advertising-ID and AdServices permissions are absent. Other SDK identifiers can still apply. Review UMP consent processing, optional Play purchase history, verification and service-provider processing. Play handles card details. The verifier receives product, purchase token and optional order ID over HTTPS. It retains ownership evidence for restoration. Review collection, sharing, optionality, transport and retention against the [version-specific privacy notice](https://mellowtock.web.app/privacy), [Google Ads SDK disclosure](https://developers.google.com/admob/android/privacy/play-data-disclosure) and [Play Data safety definitions](https://support.google.com/googleplay/android-developer/answer/10787469). Submit answers covering distributed versions and regions.
+- **Content ratings**. Review and resubmit the IARC questionnaire where ads or digital purchases change answers. Confirm privacy policy, reviewer access to the game, in-app purchase availability and pricing. The product's regional purchase-age rating is separate from the game's target audience. Gameplay needs no account. The Buy option is active in 174 regions, while the first release was configured for 178. Check the intended selling regions.
+- **Grow users → Store presence → Main store listing**. The current English description promises no ads or in-app purchases. Replace that sentence and check translations/custom listings. Suggested replacement. “Pocket Mayhem is free to play. Occasional ads can appear between campaign puzzles. An optional one-time purchase removes automatic ads. Hints and retries are free.” Suggested **What's new** text. “Occasional ads can now appear between campaign puzzles. Remove Ads is available as a one-time purchase in Settings. Your progress carries over, and all puzzles, hints and retries remain free.”
 
-Run build commands from `games/pocket_mayhem`. Examples containing a placeholder
-verifier are intentionally rejected until configured. Configurations, outputs
-and manifests are separate per mode under `build/releases/<mode>/`.
+## 4. Send one update for review
 
-| Mode | Ads | Purchases | Configuration / use |
-| --- | --- | --- | --- |
-| `preview` / `ad-free` | Disabled | Disabled | `config/android.pending.json`. Preserve the submitted +5 ad-free directory; an unnecessary new ad-free build would overwrite its local paths. |
-| `ad-test` | Google's official sample IDs | Disabled | `config/android.ad-test.json`. Native sample-ad/age/consent checks without a billing backend. |
-| `billing-test` | Disabled | Real Play flow + deployed verifier | Copy `android.billing-test.example.json` to ignored `android.billing-test.json`; substitute the actual HTTPS URL. Use license testers. |
-| `monetization-test` | Google's official sample IDs | Real Play flow + deployed verifier | Copy `android.monetization-test.example.json` to ignored `android.monetization-test.json`. Tests ads and Remove Ads together. Use license testers. |
-| `production` | Publisher AdMob IDs | Real Play flow + deployed verifier | Ignored `config/production.json`, based on `production.example.json` and the approved public IDs in `android.pending.json`. Not the ad-free launch mode. |
+In **Publishing overview**, turn on **Managed publishing** if you want to choose the launch time after approval. In **Production → Create new release**, add the internally tested code from the bundle library or promote it from Internal testing. Check the signer, version, countries and displayed release notes. Prepare a **10% staged rollout** as a suggested starting point. In **Publishing overview**, review the bundle, listing and declarations together and select **Send changes for review**. Record the actual status and version. Allow a week in the schedule, although review may be shorter or longer. Further submissions can move the review clock. [Managed publishing and review timing](https://support.google.com/googleplay/android-developer/answer/9859654)
 
-```sh
-bash tools/build_release.sh ad-test
-# After the actual verifier/product and ignored configuration are ready:
-bash tools/build_release.sh billing-test
-bash tools/build_release.sh monetization-test
-# Only after the production acceptance gates below:
-bash tools/build_release.sh production
-```
+Once approved, check AdMob readiness and production verifier configuration, publish the staged update and watch Android vitals, verification/acknowledgement failures, refunds and ad dismissal before increasing rollout. Pause the staged rollout if paid players see ads or the next puzzle stalls. [Staged rollouts](https://support.google.com/googleplay/android-developer/answer/6346149)
 
-`monetization-test` combines sample ads with **real billing integration**; it
-does not make payments free by itself. Google's license-test account setup is
-what supplies test payment methods. Ordinary test-track users can be charged.
-Confirm the account and test-payment notice in the purchase dialog before
-proceeding. [Official billing testing guidance](https://developer.android.com/google/play/billing/test)
+## Build and recovery
 
-The client define is **`PURCHASE_VERIFICATION_URL`**, not
-`PURCHASE_VERIFIER_URL`. Do not use a placeholder, credential-bearing URL,
-redirect, service-account key or Firebase admin secret in a client build.
-The verifier does not need a Firebase client configuration. The current client
-does not send App Check tokens; keep server enforcement false until that feature
-is deliberately implemented and tested.
-
-## Cloud setup and owner actions
-
-The [deployment record](../../../services/purchase_verifier/DEPLOYMENT.md) covers
-the actual cloud and release state. Blaze and the Play product are confirmed.
-For the restored Play account:
-
-1. **Play access and notification delivery are verified.** Both app-specific
-   billing permissions are saved. The runtime identity read the product and
-   order metadata. The deployed receiver received the owner's Play Console
-   test notification. A real order event still needs license-test evidence.
-   [Deployment evidence](../../../services/purchase_verifier/DEPLOYMENT.md)
-2. **Set up the internal purchase test.** Add the tester to **Internal testing
-   → Testers**. The publisher Google account already qualifies for license testing.
-   Add any other adult test account to **License testing** as well. Upload the
-   signed billing-test AAB to the internal track, opt in and install from Play
-   with that same account. Use a Play test card and record the acknowledgement,
-   reinstall/restore and refund/revocation outcomes.
-   [Google Play billing tests](https://developer.android.com/google/play/billing/test)
-3. **Finish the existing AdMob app's readiness.** Link the actual public Play
-   app when available, verify the developer-site/app-ads.txt discovery, and obtain
-   app-readiness approval. The public listing's developer website should lead to
-   `https://mellowtock.web.app`; private Play account website verification is a
-   separate step. The hosted seller file alone is not approval. Review
-   and publish the appropriate Privacy & messaging configuration; the recorded
-   consent message is still a draft. Keep high-engagement ads off. Account/payment
-   completion does not prove app readiness.
-   [AdMob verification](https://support.google.com/admob/answer/14538460?hl=en),
-   [UMP setup](https://developers.google.com/admob/flutter/privacy)
-
-Use the [service runbook](../../../services/purchase_verifier/README.md) for
-configuration and the [acceptance matrix](../../../services/purchase_verifier/ACCEPTANCE.md)
-for testing with Play.
-
-## Policy and Data safety work before distribution
-
-The [ad-free audit](AD_FREE_DATA_REVIEW.md) applies only to inactive build 5.
-Do not reuse its **No collection / No sharing** conclusion for active ads and
-purchase verification. Complete a new evidence-based review for the resolved
-SDKs and actual deployment. This section is a checklist, not prefilled answers.
-
-| Area to inspect | Evidence needed for the new declaration/policy |
-| --- | --- |
-| Active Google Ads SDK | Reconfirm the packaged SDK/version and actual flags. Google's current 25.5.0 disclosure describes IP/general-location use, interactions, diagnostics and identifiers for advertising, analytics and fraud prevention. Record which apply under this app's configuration. Removing advertising-ID permission does not establish that all SDK data collection is absent. |
-| Consent/age flow | Verify UMP requests, expected form/no-form behavior, privacy-options availability and error handling under the real publisher configuration. Do not change age treatment merely to force a test form. The local age band is not sent as a birthday/profile. |
-| Purchase client and server | The client sends product, opaque purchase evidence and an optional purchase ID over HTTPS. The server retains purchase evidence/state for entitlement/acknowledgement/refund checks; it does not retain the optional client purchase ID. Review purchase-history/identifier categorization and provider request metadata from the actual deployment. |
-| Storage/retention | Active purchase evidence is retained for restore/refund checks. Rejected/revoked raw tokens are cleared, terminal metadata has a 90-day TTL, never-granted records 30 days, rate records one day. TTL is asynchronous; verify cloud logs/backups separately. |
-| Local gameplay and external links | Saves, cosmetics, audio and gameplay remain local. External browser/support-email processing remains separately described. Do not describe advertising SDK measurements as newly implemented gameplay analytics or invent accounts/cloud saves. |
-
-The SDK disclosure is the starting point for its active behavior, not a substitute
-for app-specific choices. [Google Mobile Ads data disclosure](https://developers.google.com/admob/android/privacy/play-data-disclosure)
-
-Before distributing a network-enabled build:
-
-- Map each actual data flow to its type, purpose, collection/sharing treatment,
-  optionality and retention. Check service-provider exceptions individually;
-  they do not automatically exempt an advertising SDK. Do not claim card-number
-  collection if Play alone processes it and the app never accesses it, but review
-  the purchase history/evidence the app does receive. Play's form covers the
-  relevant distributed versions, regions and age groups, not only the new build.
-  [Data safety definitions and payment guidance](https://support.google.com/googleplay/android-developer/answer/10787469?hl=en)
-- Update the public policy at `https://mellowtock.web.app/privacy` with the new
-  version's ads, verification providers, processing, retention and support/deletion
-  process while retaining truthful build-5 distinctions. Review HTTPS transport,
-  access restrictions and real operational deletion handling before checking
-  those form answers. Do not claim an independent security review or a deletion
-  capability that has not been established. Keep the public page accessible
-  without login and linked from the app and listing.
-  [Play review/privacy requirements](https://support.google.com/googleplay/android-developer/answer/9859455?hl=en)
-- Update **Contains ads**, target-audience/family declarations, Data safety and
-  relevant content-rating/purchase information for the intended distribution.
-  Keep the real ages 6+ audience. Verify the resolved ad SDK is on the current
-  Families self-certified list and that every added adapter is eligible; do not
-  add mediation casually. Check actual ad formats/content/dismissal, child data
-  restrictions and purchase presentation. Child tags or a grown-up arithmetic
-  screen alone do not establish compliance. State the ads/purchase change clearly
-  in release notes for existing users.
-  [Google Play Families policies](https://support.google.com/googleplay/android-developer/answer/9893335?hl=en)
-
-Publish revised policies and complete the applicable declarations in coordination
-with the first network-enabled test distribution. Do not label a sample-ad or
-billing test bundle as the previously audited ad-free artifact. Test ads still
-exercise network SDK behavior; a test payment still exercises purchase evidence.
-
-## Ordered path to the update
-
-The signed billing and sample-ad candidates have separate local build records.
-The verifier was deployed disabled first, then enabled for license tests. Play
-catalog and order reads and delivery of the Console test have passed. Continue
-with the steps below. [Deployment record](../../../services/purchase_verifier/DEPLOYMENT.md)
-
-1. **Accept billing alone, then ads and billing together.** Install the
-   `billing-test`, then `monetization-test` artifact from the chosen Play track
-   using license testers. Follow the full
-   [purchase acceptance matrix](../../../services/purchase_verifier/ACCEPTANCE.md):
-   approved/declined/pending, lost connection, timeout/reconnect, duplicate events,
-   reinstall/restore, replacement purchase, acknowledgement recovery and refund/
-   revocation. Confirm unknown ownership and verified Remove Ads suppress all
-   sample ads. Record exact artifact, device, results and elapsed acknowledgement
-   time without private evidence.
-2. **Verify publisher-specific ads and production settings.** Sample ads cannot
-   prove AdMob readiness or the publisher's privacy-message setup. After those
-   external gates pass, validate the real configuration on registered test
-   devices using the official testing workflow; never click live ads to test.
-   Keep family flags and frequency protection intact.
-   [Official ad-testing guidance](https://developers.google.com/admob/flutter/test-ads)
-3. **Complete real-payment acceptance and submit deliberately.** Switch the
-   server to test purchases disabled with `PURCHASE_DEPLOY_MODE=production`.
-   Build the production configuration with an unused version code, complete the
-   deliberately authorized real payment/refund/restore check using a designated
-   non-license-test account, and record final
-   native/configuration/signature/16 KiB evidence. Review the exact AAB, listing,
-   policy and declarations before submitting the update to Play. Do not promote
-   a sample-ad/test-purchase build as production. A submission remains pending
-   until Google's outcome and actual Play delivery are observed.
-
-License-test purchases have a three-minute acknowledgement deadline; ordinary
-purchases have three days. The 15-minute scheduled sweep cannot meet the test
-window by itself. Recover promptly through the client/notifications and inspect
-the actual order; an automatic refund is not a successful recovery test.
-[Billing test timing](https://developer.android.com/google/play/billing/test),
-[purchase lifecycle](https://developer.android.com/google/play/billing/lifecycle/one-time)
-
-## Native evidence and release decision
-
-The signed **1.1.0+6 ad-test** AAB/APK passed packaging checks and native gameplay
-on API 36 with 16 KiB pages. Direct upgrade from +5 retained progress; the local
-age choice survived restart. A separate debug diagnostic exercised real UMP and
-official test-ad load/show/dismiss callbacks. Exact hashes, scopes and limitations
-are recorded in [RELEASE_ACCEPTANCE.md](RELEASE_ACCEPTANCE.md). This does not
-complete publisher consent, natural gameplay ad-placement acceptance, Play
-purchase, physical-device or review gates. No new store upload was performed.
-
-During a service incident, stopping the verifier does not stop sales or Google's
-acknowledgement clock. Follow the service incident runbook, preserve its durable
-ledger and address affected orders. Offline devices are not promised instant
-refund propagation. Keep the core game usable throughout.
+Use the existing private upload key from the documented signing setup. A local build uses `bash tools/build_release.sh production` with ignored `config/production.json`. The public AdMob IDs and product are in `config/android.pending.json`; the endpoint is `https://asia-south1-mellowtock.cloudfunctions.net/verifyPurchase`. The production file enables production ads and disables sample ads. No Firebase client key is needed. Use the [configuration guide](../config/README.md) for isolated diagnostics. Preserve the original ad-free +5 and both diagnostic +6 artifacts. [Artifact hashes and native checks](RELEASE_ACCEPTANCE.md)

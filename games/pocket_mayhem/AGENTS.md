@@ -3,11 +3,7 @@
 The owner chose Pocket Mayhem under MellowtockGames and authorized end-to-end
 implementation, design, tests, commits/push and Firebase website deployment.
 The first public release remains ad-free on the restored older publisher account.
-On 11 December the owner authorized preparing the next ads/Remove Ads update
-while +5 is reviewed. The billing verifier is deployed with working Play read
-access. Real store checkout and ad acceptance remain pending. Read
-[the next release handoff](docs/NEXT_RELEASE.md). Do not stop coding because
-an external store task is pending. iOS is a later native-release step.
+The owner authorized preparation of the advertising and Remove Ads update. The signed 1.1.0 (7) production configuration is ready for Play internal testing. The verifier is deployed with Play read access. See the [release checklist](docs/NEXT_RELEASE.md) for the remaining store checks and exact artifact. iOS is a separate native release.
 
 Read README.md and docs/IMPLEMENTATION_STATUS.md first. Actual content is in
 lib/game/levels.dart and generated_content.dart, with authoring sources and the
@@ -32,22 +28,14 @@ from the historical setup checklist. Do not restart completed account/app setup.
 - Source/solution authoring checks do not establish human enjoyment or physical
  device performance. Do not claim an 8–12-hour duration without player evidence.
 
-Run flutter analyze, flutter test and python3 tools/test_release_config.py. The
-11 December suite has 1,373 passing Flutter tests and 19 Python configuration tests.
-Backend tests have 31 unit/adapter/probe/configuration cases plus 4 Firestore emulator cases. These
-counts are a baseline; update them when meaningful coverage changes.
+Run flutter analyze, flutter test and python3 tools/test_release_config.py. On 17 December, the analyzer, 1,374 Flutter tests and 19 configuration tests passed. See the purchase service's deployment record for its own test evidence.
 
 Use installed tools. Notify the owner of substantial downloads/resource use.
 Do not change global Flutter/JDK settings. tools/build_android.sh and
 build_release.sh use local JDK 17; release packaging uses the private upload key.
 Signing material is under ~/.mellowtock/signing and ignored android/key.properties;
 never commit it or print passwords. The current package remains
-com.mellowtock.games.pocketmayhem. Source for the next local candidate is
-1.1.0+6; the submitted ad-free version is 1.0.0+5 on the restored account. Play accepted this package and Production release 5
-(1.0.0) is In review in the owner's 10 December 2026 screenshot, supplied after
-commit 3065c6e. Do not rebuild or re-upload version code 5 without a concrete
-need; any changed upload must use code 6 or higher. Preserve the submitted
-artifacts and hashes in docs/RELEASE_ACCEPTANCE.md. The old unpublished prototype package
+com.mellowtock.games.pocketmayhem. The public first release is 1.0.0 (5). Source is now 1.1.0 (7). The local signed combined bundle uses the same package and established upload key. Check the newest uploaded Play version code before uploading. Preserve exact artifact hashes in docs/RELEASE_ACCEPTANCE.md. The old unpublished prototype package
 has its own Android sandbox; it cannot automatically share data with the new one.
 
 The native smoke tool may clear data only on the dedicated PocketMayhem_API34
@@ -60,19 +48,11 @@ The owner's 2020/2021 Play account is restored and account Policy status is clea
 The chosen route is a fresh app/package there, not a transfer. The newer account's
 com.mellowtock.pocketmayhem draft remains untouched. Do not repair, delete or
 unpublish the two older apps: the owner declined that work.
-The same user-supplied screenshot shows 178 countries/regions, 0 installs and
-a temporary package-based unreviewed app name. It establishes accepted upload
-and production review, not public approval, an internal-track run, physical-phone
-testing, the exact country list or the submitted declaration answers. Record new
-Console evidence before changing that status; do not claim the game is live yet.
-AdMob payments are complete, high-engagement ads are off and the consent message
-is a draft. The owner confirmed product activation. The payment deployment record tracks
-Play permissions and real purchase testing. Live ad acceptance is separate.
+The public listing showed Pocket Mayhem by MellowtockGames with Install in India and the US on 17 December. AdMob payments are complete. The last owner report confirmed high-engagement ads off and a draft consent message. Check the existing store link, app readiness, seller status and published message in AdMob. The Remove Ads Buy option is active in 174 regions.
 
 The owner confirmed ages 6 and up as the intended audience, including children
 and families. Future advertising builds give every selected age band child
-ad treatment, G content and UMP under-age treatment. Unknown age suppresses ads;
-no birthdays or age bands go to servers. Preserve Android AD_ID/AdServices
+ad treatment and G content. UMP receives the under-age flag for under-18 choices. An adult can receive the applicable consent form. Skipping the choice suppresses ads. The raw range stays on the device. Preserve Android AD_ID/AdServices
 permission removal, grown-up action checks, freely accessible privacy notice and
 no persistent banner. These controls are not a claim of legal certification.
 The publisher is an individual in India using MellowtockGames as a brand, not
@@ -99,6 +79,6 @@ on API 36 with 16 KiB pages. The exact-build data review supports no required
 off-device data collection/sharing in this mode; see docs/AD_FREE_DATA_REVIEW.md. The earlier +3 official-sample SDK probe passes UMP/ad load/show/
 dismiss there; production and current-package real billing still need acceptance.
 Physical-device and Play-installed gameplay acceptance are not yet evidenced;
-Google's production review is in progress. Live billing/refunds/consent/ad checks
+the ad-free release is public. Live billing/refunds/consent/ad checks
 belong to a later monetized update. iOS still needs native validation, store setup
 and Apple receipt verification; its scaffold retains com.mellowtock.pocketmayhem.

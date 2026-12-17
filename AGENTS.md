@@ -19,22 +19,9 @@ release or completed store-purchase acceptance.
 
 ## Current direction
 
-As of 11 December 2026, the latest owner report still says review is pending.
-The 10 December screenshot confirms **Pocket Mayhem 1.0.0+5
-in Production review**, package `com.mellowtock.games.pocketmayhem`, configured
-for 178 countries/regions on the restored older personal Play account. First
-upload and submission are complete; approval/public availability remain unconfirmed.
-Preserve this candidate. A necessary later upload needs version code 6 or higher,
-the same package and established signing identity. Do not recreate the app.
+The ad-free **Pocket Mayhem 1.0.0 (5)** is public on the restored older Play account, package `com.mellowtock.games.pocketmayhem`. On 17 December the owner confirmed launch and the Play listing showed Install in India and the US. The existing +5 upload certificate is required for future bundles.
 
-The first release is **ad-free, without in-app purchases**, for **ages 6 and up,
-including children and families**. Ads/consent/purchase controls are hidden in
-that build. Backend, AdMob and merchant setup do not block this initial release.
-The owner authorized preparation of the next advertising update on 11 December.
-Pocket Mayhem source is now 1.1.0+6; sample-ad testing is separate from the
-preserved submitted +5 artifacts. Start with games/pocket_mayhem/docs/NEXT_RELEASE.md.
-Future monetization retains no banners, conservative interstitial limits,
-family-audience safeguards and server-verified Remove Ads ownership.
+The next signed combined ads/Remove Ads candidate is **1.1.0 (7)**. See [games/pocket_mayhem/docs/NEXT_RELEASE.md](games/pocket_mayhem/docs/NEXT_RELEASE.md) for the exact internal-test and production checklist. The 6+ family audience, child/G ads for all choices, local neutral age choice, conservative interstitial limits and verified purchase ownership apply. Adult UMP messages follow the publisher's regional configuration. Before production, record a Play-issued test order and the corresponding restore/refund, publisher consent and ad evidence.
 
 The exact publisher brand is **MellowtockGames**, without a space. The repository
 and folder remain **Mellowtock**. It is an individual's publisher brand in India,

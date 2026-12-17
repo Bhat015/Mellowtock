@@ -8,9 +8,7 @@ product decisions; this file covers purchase verification only.
 
 ## Current scope and authority
 
-Pocket Mayhem `1.0.0+5` is an ad-free release with purchases disabled. The owner's
-Play Console screenshot dated 10 December 2026 shows its production submission
-**In review**, not approved or publicly live. The restored older Play account
+Pocket Mayhem `1.0.0+5` is an ad-free release with purchases disabled. The owner confirmed launch on 17 December and the public Play listing was independently checked in India and the US. The restored older Play account
 now contains the fresh app `com.mellowtock.games.pocketmayhem`. The separate
 `com.mellowtock.pocketmayhem` draft and two unrelated older apps are outside scope.
 

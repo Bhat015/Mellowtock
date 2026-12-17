@@ -14,12 +14,9 @@ A cozy physics puzzle game from [MellowtockGames](../../README.md).
 
 Deliver a biscuit through a delightfully overcomplicated little machine. Move a few pieces, choose an angle, and press **Let it roll**. A missed shot is an invitation to experiment: tweak, undo, and try again immediately.
 
-**144 campaign puzzles across six worlds and a separate 30-puzzle daily collection are implemented.** This is an Android-first Flutter project with a browser preview; iOS has a scaffold but has not been built or tested. The ad-free Android release **1.0.0 (code 5) is in Google Play production review**, confirmed by the owner's 10 December 2026 screenshot. Public approval and availability are not yet confirmed.
+**144 campaign puzzles across six worlds and a separate 30-puzzle daily collection are implemented.** This is an Android-first Flutter project with a browser preview; iOS has a scaffold but has not been built or tested. The ad-free Android version **1.0.0 (5)** is [available on Google Play](https://play.google.com/store/apps/details?id=com.mellowtock.games.pocketmayhem).
 
-**Next update (11 December):** source is **1.1.0+6** with a separate signed
-sample-ad candidate. Store recovery and Remove Ads/ad interaction tests are
-strengthened. Live ads/purchases still need external configuration and acceptance.
-Follow the [next-update runbook](docs/NEXT_RELEASE.md); preserve submitted +5.
+The signed **1.1.0 (7)** update adds interstitial ads and Remove Ads. See the [internal-test and production checklist](docs/NEXT_RELEASE.md) for the remaining phone and Console checks.
 
 ## See it play
 
@@ -138,8 +135,7 @@ copies and hash records under `build/releases/ad-free/`, `preview/` or `ad-test/
 generic `build/app/outputs/` files are overwritten by the next build mode.
 These are local files, not hosted GitHub downloads. The current
 package is **`com.mellowtock.games.pocketmayhem`**. Submitted version **1.0.0+5** is on the
-restored older developer account. Play has accepted the upload and its Production
-release is **In review**. The newer account's draft remains unchanged.
+restored older developer account. The ad-free version is available on Google Play. The newer account's draft remains unchanged.
 [Release acceptance](docs/RELEASE_ACCEPTANCE.md) records that decision and the
 separate ad-free, preview, official-test-ad, billing-test, combined monetization-test and production
 build modes. `ad-free` and `preview` share `config/android.pending.json`; both
@@ -150,11 +146,7 @@ Preserve these submitted artifacts. Do not rebuild or re-upload code 5 without
 a concrete need; a changed upload must use **version code 6 or higher**. The
 commands above are reproducibility instructions, not an outstanding upload task.
 
-The next-update source is **1.1.0+6**. Run `bash tools/build_release.sh ad-test`
-for official sample ads without billing. Combined acceptance uses
-`monetization-test` and a real verifier endpoint; see the next-update runbook.
-These modes do not overwrite `build/releases/ad-free/`. Do not run the ad-free
-helper against current source if you intend to retain that directory's +5 files.
+The signed 1.1.0 (7) combined candidate is in `build/releases/production/`. Use its AAB for internal testing and subsequent promotion. See [current release steps](docs/NEXT_RELEASE.md). Preserve the separate historical +5 and +6 artifacts.
 
 The release helper synchronizes the version, uses JDK 17, builds both artifacts,
 and checks signatures, APK ZIP alignment and 64-bit native-library alignment.

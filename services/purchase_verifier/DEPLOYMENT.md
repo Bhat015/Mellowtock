@@ -1,5 +1,7 @@
 # Pocket Mayhem payment deployment
 
+**17 December update.** The public ad-free app is live. Use the signed combined 1.1.0 (7) AAB for new internal tests, following the [current owner checklist](../../games/pocket_mayhem/docs/NEXT_RELEASE.md). The Firestore purchase ledger returned an aggregate count of zero on 17 December. Checkout, acknowledgement, restore and revocation are still pending. The 14 December details below describe the deployment and the historical billing-only candidate.
+
 Verified on **14 December 2026**. The backend is running in **license-test
 mode** for Pocket Mayhem Android. The restored Play Console shows the service
 account as Active, and the owner confirmed both app permissions are saved.
@@ -67,10 +69,7 @@ Play-delivered license-test purchase, acknowledgement, restore and refund.
    **Manage account → Play apps settings → Monetization settings → License testing**,
    select its email list and save. Add the chosen account to Pocket Mayhem's
    **Test and release → Testing → Internal testing → Testers** and save.
-   On the same track, select **Create new release**. Upload `build/releases/billing-test/pocket-mayhem-billing-test.aab`
-   from the game directory, confirm **1.1.0 (6)**, and roll it out on the internal
-   track. If Play has already used code 6 for a different bundle, build a new
-   candidate with a higher code. The submitted ad-free 1.0.0+5 is a separate build.
+   For the current combined update, upload `build/releases/production/pocket-mayhem-production.aab` on the internal track after checking that code 7 is free. Use the internally tested binary for production. The earlier billing-only +6 remains a diagnostic artifact.
    [Play license tester setup](https://support.google.com/googleplay/android-developer/answer/6062777)
 4. On a Play-enabled Android device, have that tester opt in, install from
    the internal link and open the game's settings. Confirm the price shown by

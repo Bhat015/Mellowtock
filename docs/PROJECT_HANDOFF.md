@@ -1,21 +1,11 @@
 # MellowtockGames — project and agent handoff
 
-Last reconciled: **14 December 2026 (Asia/Kolkata)**. This document combines the
-repository implementation, recorded verification and the owner's latest Console
-screenshots. It is a dated handoff, not a live connection to Google Play.
+Last reconciled **17 December 2026 (Asia/Kolkata)**.
 
-**Current position:** the studio website is live. Pocket Mayhem's **ad-free
-Android release 1.0.0, version code 5, is in Production review** on the owner's
-restored older Play account. Upload and submission are complete. Google approval,
-public availability and a public-store installation are not confirmed.
-The owner now authorized the next advertising update: Pocket Mayhem source is
-**1.1.0+6**, using a separate official-test-ad build; live monetization remains
-disabled until cloud/store/SDK acceptance. Start with
-[NEXT_RELEASE.md](../games/pocket_mayhem/docs/NEXT_RELEASE.md).
-On 14 December the billing-test verifier went live in Mumbai. Play granted it
-product and order read access and delivered the owner's notification test. The
-signed internal bundle passed native gameplay checks. A Play license tester
-can now exercise the purchase. [Payment deployment handoff](../services/purchase_verifier/DEPLOYMENT.md)
+The owner confirmed the ad-free **Pocket Mayhem 1.0.0 (5)** launch. The [public Play listing](https://play.google.com/store/apps/details?id=com.mellowtock.games.pocketmayhem) showed Install in India and the US and links to the correct developer website and privacy page. **1.1.0 (7)** is the signed combined ads/Remove Ads candidate for internal testing. Start with the [release checklist](../games/pocket_mayhem/docs/NEXT_RELEASE.md) and [artifact record](../games/pocket_mayhem/docs/RELEASE_ACCEPTANCE.md).
+
+The Mumbai verifier is deployed. Catalog and order API access and test notification delivery passed on 14 December. On 17 December the purchase ledger was still empty. A Play-issued purchase, acknowledgement, restore and refund remain to be demonstrated. [Payment deployment](../services/purchase_verifier/DEPLOYMENT.md)
+
 Tidy Tuck's source review fixes are complete in **1.0.1+2**, with **58 Flutter
 tests, 18 Python checks and analyzer passing**. Signed ad-free release checks,
 nine API 36 / 16 KiB native checks and a +1→+2 save-upgrade check passed. No
@@ -55,9 +45,9 @@ an evergreen policy guarantee.
 | Studio and repository | Selected publisher identity; organized one Git monorepo; committed game/website media and development guides; pushed to GitHub. | No repository-wide open-source license selected. |
 | Tidy Tuck (second game) | Complete game and signed ad-free 1.0.1+2 review patch: 58 Flutter/18 Python checks, analyzer, release checks, nine API 36 / 16 KiB smoke checks and +1→+2 progress/draft upgrade passed. Earlier +1 preserved; store assets and live website page prepared. See [review](../games/tidy_tuck/docs/REVIEW_2026-12-11.md) and [status](../games/tidy_tuck/docs/IMPLEMENTATION_STATUS.md). | Confirm actual Play status and upload the intended patch only after inspecting it; physical-phone test; future mixed-audience ad flow, AdMob app, product and separate verifier. |
 | Pocket Mayhem | Authored campaign, rotating daily catalog, optional mastery, cosmetics, local saves, audio, accessibility controls, Android build tools and tests. | Physical-phone acceptance, player feedback and measured long-session performance are not established by automated tests. |
-| Website | Live Firebase Hosting studio/game/support/privacy/terms pages, actual gameplay media, Search Console tag and app-ads.txt. | Public Play download link after availability is verified; custom domain purchase/connection unconfirmed. |
+| Website | Live Firebase Hosting studio/game/support/privacy/terms pages, actual gameplay media, Search Console tag and app-ads.txt. | Public Android listing verified. Custom domain purchase/connection unconfirmed. |
 | Accounts | New personal Play account created earlier; older account subsequently recovered and verified. Owner reported AdMob payment setup complete. | Older apps and newer-account draft deliberately untouched. Do not infer all account fields from release submission. |
-| First release | Fresh package accepted; signed ad-free AAB/APK checked; native emulator acceptance recorded; production release 5 submitted for 178 countries/regions. | Google review outcome, exact public listing and Play-installed behavior. |
+| First release | Fresh package accepted; signed ad-free AAB/APK checked; native emulator acceptance recorded; production release 5 submitted for 178 countries/regions. | Public Install listing checked in India and US on 17 December. Physical-phone upgrade and monetization acceptance are next. |
 | Future commerce | Conservative interstitial policy, consent/age handling, purchase client and Android verification service implemented and locally tested. | The [deployment record](../services/purchase_verifier/DEPLOYMENT.md) tracks the active Play product, cloud resources and remaining Play purchase/refund/restore checks. Live AdMob readiness and consent are separate. |
 | iOS | Flutter/iOS scaffold retained for later expansion. | Native build, device validation, Apple account/store work and iOS purchase verification. |
 
@@ -166,7 +156,7 @@ difficulty, enjoyment or a specific number of hours of entertainment.
 
 ## Current release and evidence boundaries
 
-The owner's latest screenshot on 10 December shows:
+The 10 December screenshot recorded the original submission. Public availability was confirmed on 17 December. The submission showed the following.
 
 - Production **release 5 (1.0.0), In review** for
   `com.mellowtock.games.pocketmayhem`.
@@ -232,7 +222,7 @@ Do not relax these limits as a routine configuration change.
 
 Advertising builds include a local neutral age choice; unknown age suppresses
 ads. All implemented age bands use child-directed/G-rated requests, with the
-separate UMP under-age flag. The grown-up entry check is not identity verification
+separate UMP flag for under-18 choices only. Adults can receive regional messages. The grown-up entry check is not identity verification
 or a claim of legally verified parental consent. Audience handling must remain
 consistent with the confirmed ages 6+ family audience.
 
@@ -351,11 +341,10 @@ SDK/browser downloads or resource demands before starting them.
 
 | Situation | Continue with |
 | --- | --- |
-| Review still pending | Preserve build 5 and current declarations. Check owner-provided status or authenticated Publishing overview when asked; there is no scheduled monitor. Address a specific Google request if one arrives. |
-| Approved and publicly available | Verify the actual Play listing/title/publisher/package and install from Play on a physical phone. Check core flow, persistence, no ads/purchase controls and accessible policies. Then add the verified Play link to the website, deploy Hosting, and update status/docs. |
+| First public release | Install the public ad-free build from Play to exercise the upgrade path. Use the 1.1.0 (7) internal candidate and steps linked above. |
 | Review requests a correction | Record Google's exact issue and affected artifact. Determine whether it needs a Console/copy fix or code change. If rebuilding, use code 6+, retain the package/signing/save compatibility, and update exact release evidence. |
 | Gameplay bug or feedback | Reproduce with puzzle ID, steps, device/build and expected/observed result. Add meaningful regression coverage, fix, run affected checks, and preserve the submitted candidate separately. |
-| Monetized update requested | Use the deployed verifier and signed billing-test bundle for the Play purchase, acknowledgement, restore and refund checks. Complete AdMob readiness, consent and family-audience testing, and update the store declarations for the eventual ad-supported build. |
+| Monetized update requested | Use the deployed verifier and signed combined candidate for the Play purchase, acknowledgement, restore and refund checks. Complete AdMob readiness, consent and family-audience testing, and update the store declarations for the eventual ad-supported build. |
 | A second game is requested | Create `games/<slug>/` with its own instructions, dependencies, assets and release identity. Add it to the root catalog and studio site when appropriate; do not duplicate Pocket Mayhem's package, product or ad unit blindly. |
 | iOS requested | Treat it as its own native/store validation project. Existing Flutter source does not establish iOS readiness or cross-store ownership transfer. |
 

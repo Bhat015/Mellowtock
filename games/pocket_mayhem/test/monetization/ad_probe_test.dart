@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:pocket_mayhem/services/monetization/ad_privacy.dart';
+import 'package:pocket_mayhem/services/monetization/audience.dart';
 
 import '../../tools/qa/ad_probe.dart';
 
@@ -11,7 +12,8 @@ class _Consent implements ConsentGateway {
   bool required = false;
   bool fail = false;
   @override
-  Future<void> update() async {
+  Future<void> update(AudienceAgeBand ageBand) async {
+    expect(ageBand, AudienceAgeBand.under13);
     if (fail) throw StateError('Offline');
   }
 

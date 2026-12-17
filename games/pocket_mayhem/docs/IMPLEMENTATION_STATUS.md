@@ -1,11 +1,6 @@
 # Pocket Mayhem — implementation status
 
-Snapshot: **11 December 2026**. Next-update source is **1.1.0+6**; the
-ad-free **1.0.0+5** remains the submitted first release. The owner's screenshot supplied after commit `3065c6e` shows
-Production **5 (1.0.0) — In review**, package `com.mellowtock.games.pocketmayhem`,
-178 countries/regions and 0 installs. Upload acceptance and current review are
-confirmed; public approval and availability are not. Physical-device and
-Play-installed testing are not established by this screenshot.
+Snapshot **17 December 2026**. Pocket Mayhem 1.0.0 (5) is public and ad-free. The signed 1.1.0 (7) candidate uses publisher ads and optional Remove Ads. The [current release checklist](NEXT_RELEASE.md) identifies the remaining Play and AdMob checks. The dated sections below preserve earlier milestones.
 
 ## Implemented game inventory
 
@@ -141,13 +136,8 @@ of every commerce service.
 - Physical Android playtesting: touch feel, readable cause/effect, difficulty,
   campaign duration, audio/haptics and sustained performance. Automated solution
   search is not human enjoyment or retention evidence.
-- Monitor the submitted Production release in Publishing overview and respond to
-  concrete review findings. Record approval/public availability only when observed.
-- Physical-phone installation through Play and any internal-track execution are
-  not yet evidenced. Retain these quality checks without claiming they occurred.
-- For the later monetized update only: create the purchase product, deploy and
-  authorize the verifier, configure consent, link the listing in AdMob, and
-  verify real licensed purchases, restoration, refunds and ad/consent behavior.
+- The public Play listing was confirmed in two countries. Physical-phone installation and Play checkout still need evidence on the signed 1.1.0 (7) update.
+- The product and verifier are configured. Use the [current AdMob, purchase-test and release steps](NEXT_RELEASE.md) for the publisher-specific settings and declarations.
 - The screenshot does not expose the exact 178-country list, submitted Data safety,
   audience/IARC or other declaration answers. Preserve the intended answers and
   audited build scope in [the handoff guide](PLAY_CONSOLE_HANDOFF.md); inspect the
@@ -165,7 +155,6 @@ package-based unreviewed name is not evidence of a changed intended title or bra
 Account restoration and upload acceptance are not app-review approval.
 
 AdMob payments were reported complete, high-engagement ads off, and the consent
-message saved as a draft. No active commercial product, deployed verifier, live
-billing acceptance or public game release is claimed. The
+message saved as a draft. The Buy option is active. The deployed verifier has Play access. A Play-issued test order is still needed. The
 [purchase acceptance runbook](../../../services/purchase_verifier/ACCEPTANCE.md)
 records the required real store tests and acknowledgement deadlines.

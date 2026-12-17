@@ -37,7 +37,7 @@ The internal billing candidate uses the deployed verifier. Exercise Play test
 purchases, restoration and refunds, then finish publisher privacy messaging and
 device consent tests for the ad-supported update. [Payment handoff](../../../services/purchase_verifier/DEPLOYMENT.md)
 
-After acceptance, create ignored `config/production.json`
+For the combined internal candidate and eventual rollout, use ignored `config/production.json`
 with the real HTTPS endpoint and enable production advertising. The localized
 price comes from Play; the app never invents a price or grants an unverified purchase.
 

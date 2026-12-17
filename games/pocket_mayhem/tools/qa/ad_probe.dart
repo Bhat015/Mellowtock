@@ -4,6 +4,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:pocket_mayhem/services/monetization/ad_privacy.dart';
+import 'package:pocket_mayhem/services/monetization/audience.dart';
 
 const _sampleApp = 'ca-app-pub-3940256099942544~3347511713';
 const _sampleUnit = 'ca-app-pub-3940256099942544/1033173712';
@@ -91,7 +92,9 @@ class _AdProbeState extends State<AdProbe> with WidgetsBindingObserver {
       _consentAllowsAds = false;
     });
     try {
-      await _consent.update().timeout(widget.serviceTimeout);
+      await _consent
+          .update(AudienceAgeBand.under13)
+          .timeout(widget.serviceTimeout);
       if (!_current(generation)) return;
       final value = await _consent.snapshot().timeout(widget.serviceTimeout);
       if (!_current(generation)) return;

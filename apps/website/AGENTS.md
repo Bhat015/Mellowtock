@@ -18,14 +18,7 @@ release work belong in `games/pocket_mayhem`, under that game's instructions.
 - MellowtockGames is an individual's publisher brand based in India. Do not invent
   an incorporated company, legal name, address or custom domain. Purchase or
   connection of `mellowtock.com` remains unconfirmed.
-- The owner screenshot on 10 December 2026 shows Pocket Mayhem 1.0.0 build 5 in
-  **Production: In review**, configured for 178 countries/regions, on the restored
-  older personal Play account. The package is `com.mellowtock.games.pocketmayhem`.
-  Submission is confirmed; approval and a public Play listing URL are not.
-- Keep the game marked unreleased until public availability is actually checked.
-  Do not fabricate a store URL or turn a local APK into a public download link.
-  The first release is ad-free with no in-app purchases, for players ages 6 and
-  up, including children and families. Ads and Remove Ads are deferred.
+- Pocket Mayhem 1.0.0 (5) is [live on Google Play](https://play.google.com/store/apps/details?id=com.mellowtock.games.pocketmayhem). Its website and privacy URLs were verified in the public listing on 17 December. The version-specific policy covers the public ad-free build and the 1.1.0 advertising/Remove Ads candidate.
 - The existing website verification and HTML tag are established. Association
   specifically with the restored Play account is not independently confirmed
   here. Do not claim it completed or demand re-verification without a relevant

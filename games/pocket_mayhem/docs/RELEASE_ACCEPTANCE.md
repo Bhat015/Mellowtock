@@ -1,13 +1,31 @@
 # Release acceptance — Pocket Mayhem
 
-Working record, 14 December 2026. Local verification and store acceptance are
+Working record, 17 December 2026. Local verification and store acceptance are
 different evidence. A successful build is not permission to enable live sales.
 
-## Internal billing candidate 1.1.0+6
+## Combined ads and Remove Ads candidate 1.1.0 (7)
+
+On 17 December the owner reported the first Android release live. The public [Pocket Mayhem listing](https://play.google.com/store/apps/details?id=com.mellowtock.games.pocketmayhem) showed Install in India and the US, published by MellowtockGames. It linked the studio website and privacy notice. Its launch description still advertised no ads or purchases, and its Data safety section showed no collection or sharing.
+
+The signed update was built on 17 December using `bash tools/build_release.sh production`, with publisher interstitials and the deployed Mumbai verifier enabled. These are local files in `build/releases/production/`.
+
+| File | Bytes | SHA-256 |
+| --- | ---: | --- |
+| `pocket-mayhem-production.aab` | 55,299,242 | `e6b92915e506bf3cfaca614f12f2d230a8762dbfe5e83305fa87210a5bab73f0` |
+| `pocket-mayhem-production.apk` | 63,156,501 | `ab1424519ea7413c57e486387f418f8a86ad2781148051eb57043522f731ef5a` |
+
+- Clean analyzer, **1,374 Flutter tests** and **19 Python configuration tests**. Regressions cover UMP's adult/minor distinction, all four choices and discarding a stale adult form after switching age. The child-directed ad request and G rating apply to every selected range.
+- Signed APK, AAB, ZIP alignment and 16 KB ELF checks passed for 12 native libraries. The bundle's upload certificate matches the public +5 artifact. Package `com.mellowtock.games.pocketmayhem`, min API 24, target 36. The merged manifest includes billing and the publisher app ID. It omits Android advertising ID and AdServices permissions. Gradle resolved Google Mobile Ads 25.5.0, UMP 4.0.0 and Play Billing 8.0.0.
+- On the dedicated API 36 emulator with 16,384-byte pages, installed the original +5 APK, played the tutorial, then upgraded directly to +7 without clearing it. Continue opened level 2. A fresh +7 install state then passed launch, background/resume, tutorial delivery, next puzzle, failed layout, retry and persistence after process restart. Reports are local under `artifacts/native-qa/production-1.1.0+7*`. The emulator has no Play Store.
+- The public verifier passed the documented no-receipt probes (GET 405, empty JSON POST 400, no-store). A read-only count of its Firestore purchase ledger returned zero. The earlier test notification, catalog/voided-order permissions and sample-ad SDK exercise remain separate from a Play-issued order, publisher-specific consent or a natural interstitial on the exact bundle.
+- The version-specific [privacy notice](https://mellowtock.web.app/privacy#mobile-ads) and public Play link were deployed to the studio's existing Firebase Hosting site. All seven checked URLs matched the built files, including privacy, terms and the seller declaration.
+- No Play upload or production submission was made by the agent. Check the highest uploaded code in the restored Play Console. The exact owner steps and suggested store copy are in [NEXT_RELEASE.md](NEXT_RELEASE.md).
+
+## Historical internal billing candidate 1.1.0+6
 
 Built 14 December 2026 with `bash tools/build_release.sh billing-test`, configured
 for the verified HTTPS service and Google Play product. Both ad flags are off.
-This is the candidate for the internal track. The 11 December sample-ad bundle
+This was the initial billing-only candidate for the internal track. The 11 December sample-ad bundle
 also carries code 6. Play accepts only one distinct bundle for a version code.
 
 | Local artifact under `build/releases/billing-test/` | Bytes | SHA-256 |
@@ -68,7 +86,7 @@ The remaining configured-ad, physical-phone and real-store checks are listed in
 the next-update runbook. Once code 6 is uploaded, any different uploaded binary
 must use a higher code.
 
-## Current ad-free release 1.0.0+5 — in production review
+## Ad-free release 1.0.0+5 — original production submission
 
 **User-supplied Console evidence, 10 December 2026, after commit `3065c6e`:**
 Production release **5 (1.0.0)** is **In review** for

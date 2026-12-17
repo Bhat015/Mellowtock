@@ -6,7 +6,9 @@ is the restored 2020/2021 personal Play account: identity verification succeeded
 on 10 December 2026 and account Policy status reports no issues. Leave its older
 apps and the newer account's draft untouched. No app transfer is needed.
 
-**Current evidence, 10 December 2026:** the owner's screenshot supplied after
+**17 December 2026.** [Pocket Mayhem is public on Google Play](https://play.google.com/store/apps/details?id=com.mellowtock.games.pocketmayhem). For the 1.1.0 ads update use [NEXT_RELEASE.md](NEXT_RELEASE.md). The account creation and first-submission instructions below are historical.
+
+**Submission evidence, 10 December 2026:** the owner's screenshot supplied after
 commit `3065c6e` shows **Production 5 (1.0.0) — In review**, the exact package
 below, **178 countries/regions**, **0 installs**, and a temporary package-based
 unreviewed name. App creation, accepted upload and production review are confirmed.
@@ -21,7 +23,7 @@ See [release acceptance](RELEASE_ACCEPTANCE.md) for the canonical artifact recor
 | Developer display name | MellowtockGames |
 | App title | Pocket Mayhem |
 | Fresh Android package | `com.mellowtock.games.pocketmayhem` |
-| Submitted launch build | `1.0.0+5`, signed `ad-free` mode; Production In review |
+| Submitted launch build | `1.0.0+5`, signed `ad-free` mode, public listing confirmed 17 December |
 | Default language | English (United States) |
 | Type / category | Game / Puzzle |
 | Price | Free; no ads or purchases in the first release |

@@ -54,13 +54,14 @@ class _Consent implements ConsentGateway {
   Completer<void>? optionsWait;
   bool updateFails = false;
   bool optionsFail = false;
-  int updates = 0;
+  final requestedBands = <AudienceAgeBand>[];
+  int get updates => requestedBands.length;
   int loads = 0;
   int options = 0;
   final dialog = _Dialog();
   @override
-  Future<void> update() async {
-    updates++;
+  Future<void> update(AudienceAgeBand ageBand) async {
+    requestedBands.add(ageBand);
     if (updateFails) throw StateError('Offline');
     await updateWait?.future;
   }
@@ -359,9 +360,15 @@ void main() {
   );
 
   test(
-    'family configuration always applies both separate SDK age controls',
+    'UMP age flag follows the local choice and ad targeting stays child-directed',
     () {
-      expect(familyConsentParameters().tagForUnderAgeOfConsent, isTrue);
+      for (final band in AudienceAgeBand.values) {
+        expect(
+          familyConsentParameters(band).tagForUnderAgeOfConsent,
+          band != AudienceAgeBand.adult,
+          reason: band.label,
+        );
+      }
       final ads = familyAdConfiguration();
       expect(ads.ageRestrictedTreatment, AgeRestrictedTreatment.child);
       expect(ads.maxAdContentRating, MaxAdContentRating.g);
@@ -412,6 +419,7 @@ void main() {
         await c.setAgeBand(band);
         await _flush();
         expect(c.ageBand, band);
+        expect(consent.requestedBands.last, band);
         expect(
           (await SharedPreferences.getInstance()).getString(_ageKey),
           band.storageValue,
@@ -438,6 +446,33 @@ void main() {
       reopened.dispose();
     },
   );
+
+  test('changing age discards an adult form before it can open', () async {
+    _seed(age: AudienceAgeBand.adult.storageValue);
+    final consent = _Consent()..state = _required;
+    final ads = _Ads();
+    final c = _create(consent, ads);
+    await _start(c);
+    expect(c.privacyOptionsRequired, isTrue);
+    expect(consent.dialog.shown, 0);
+    consent.state = const ConsentSnapshot(
+      requiresForm: false,
+      canRequestAds: false,
+      privacyOptionsRequired: false,
+    );
+    await c.setAgeBand(AudienceAgeBand.under13);
+    c.setConsentSurface(ConsentSurface.home);
+    await _flush();
+    expect(consent.requestedBands, [
+      AudienceAgeBand.adult,
+      AudienceAgeBand.under13,
+    ]);
+    expect(consent.dialog.disposed, isTrue);
+    expect(consent.dialog.shown, 0);
+    expect(c.privacyOptionsRequired, isFalse);
+    expect(ads.initializations, 0);
+    c.dispose();
+  });
 
   test(
     'saved coarse band restores; no other personal information is stored',

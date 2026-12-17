@@ -1,4 +1,4 @@
-export const effectiveDate = '14 December 2026';
+export const effectiveDate = '17 December 2026';
 
 const contact = '<a href="mailto:ganeshbhat051@gmail.com">ganeshbhat051@gmail.com</a>';
 
@@ -7,8 +7,8 @@ export const privacySections = [
     id: 'scope',
     title: 'Who we are and what this covers',
     paragraphs: [
-      'MellowtockGames is the publishing name of an individual based in India. This policy covers our studio website and our ad-free apps: Pocket Mayhem, including the version 1.0.0 (build 5) launch candidate prepared for its first public release, and Tidy Tuck, including the version 1.0.0 (build 1) candidate prepared for its first public release.',
-      `The first releases have no advertising or in-app purchases. If you are testing a Pocket Mayhem version with a Remove Ads button, the <a href="#purchase-verification">Google Play purchase verification</a> section also applies. For privacy questions or requests, contact ${contact}.`,
+      'MellowtockGames is the publishing name of an individual based in India. This policy covers our website, Pocket Mayhem and Tidy Tuck. Pocket Mayhem version 1.0.0 (build 5) on Google Play and the Tidy Tuck ad-free builds keep gameplay data on your device.',
+      `If your Pocket Mayhem build offers ads or Remove Ads, see <a href="#mobile-ads">Advertising and privacy choices</a> and <a href="#purchase-verification">Google Play purchase verification</a>. For privacy questions or requests, contact ${contact}.`,
     ],
   },
   {
@@ -39,8 +39,17 @@ export const privacySections = [
     ],
   },
   {
+    id: 'mobile-ads',
+    title: 'Advertising and privacy choices in Pocket Mayhem',
+    paragraphs: [
+      'In the ad-supported Android build, an interstitial ad can appear between campaign puzzles. You can skip the age question and play without ads. If you choose a range, the game saves it on this device. Google’s User Messaging Platform receives a signal indicating whether the player is under 18 and uses regional settings to determine which privacy choices to show. We do not ask for a birthday or send your selected age range to the studio.',
+      'Every ad request uses child-directed treatment and a G maximum ad content rating. In Settings you can change or clear your age choice and open Privacy choices when Google makes them available. The app requests no Android advertising-ID or AdServices permissions.',
+      'When advertising is active, Google Mobile Ads can collect and share IP addresses (which can indicate approximate location), app interactions, diagnostic data and device or account identifiers. Google uses these for advertising, analytics and fraud prevention. Google describes its SDK data practices in its <a href="https://developers.google.com/admob/android/privacy/play-data-disclosure">mobile ads disclosure</a> and its <a href="https://policies.google.com/privacy">Privacy Policy</a>. Puzzle solutions and saved progress stay on the device.',
+    ],
+  },
+  {
     id: 'purchase-verification',
-    title: 'Google Play purchase verification in Pocket Mayhem test builds',
+    title: 'Google Play purchase verification in Pocket Mayhem',
     paragraphs: [
       'Google Play handles checkout. When Pocket Mayhem checks or restores a purchase, including after reopening the game, it sends the product ID, Play purchase token and, when supplied by Play, the purchase ID to our verifier over HTTPS. The game keeps purchase evidence on the device so an interrupted verification can finish. Card and bank details stay with the payment provider.',
       'Our verifier uses Google Play to check ownership, acknowledge the purchase and process refunds or revocations. We store the token, status and timestamps in restricted Google Cloud Firestore records while we need them to restore or recheck an active purchase. We do not save the optional purchase ID in that database. The service does not receive puzzle progress, birthdays or a child profile.',
@@ -52,7 +61,7 @@ export const privacySections = [
     id: 'providers',
     title: 'Providers and other disclosures',
     paragraphs: [
-      'We use Google services for website hosting and support email. These providers process information to deliver and protect their services. Their infrastructure may process information outside India. See the <a href="https://policies.google.com/privacy">Google Privacy Policy</a> as well as the Firebase information linked above.',
+      'We use Google for website hosting, support email, mobile ads, privacy choices, checkout and purchase verification where those features are enabled. These services may process information outside India. See the <a href="https://policies.google.com/privacy">Google Privacy Policy</a> and the Firebase information above.',
       'We do not sell personal information or use it for targeted advertising in the website or ad-free games. We may disclose information we hold, such as support correspondence, where needed to comply with a legal obligation, respond to a lawful request or protect people and services from abuse, using only information relevant to that purpose.',
       'External links, including links to source code, app stores or other services, take you to services with their own privacy practices. This policy does not replace those notices.',
     ],
@@ -79,10 +88,10 @@ export const privacySections = [
     title: 'Children and family use',
     paragraphs: [
       'The website does not ask for an age, child profile or other account information. Parents and guardians should supervise support messages and avoid including unnecessary information about a child. If you believe a child has sent us personal information that should be removed, contact us so we can review and address it.',
-      'Pocket Mayhem is being prepared for players ages 6 and up, including children and families. The ad-free launch candidate and planned first public release do not ask players for an age or birthday and do not collect or share children’s personal data off the device through the game.',
+      'Pocket Mayhem is for players ages 6 and up, including children and families. Version 1.0.0 on Google Play works without an age choice, advertising or in-app purchases.',
       'Tidy Tuck is being prepared for players of all ages, including children and families. Its ad-free candidate and planned first public release do not ask players for an age or birthday and do not collect or share children’s personal data off the device through the game. Any later update with advertising will require appropriate age screening, child-directed advertising safeguards and accurate provider disclosures before it is made available.',
-      'Separate Pocket Mayhem advertising-test builds are not the ad-free first release. Those builds offer a neutral, local-only age-range choice, suppress advertising requests for missing or skipped choices, and apply child-directed advertising treatment and a G maximum ad content rating to every chosen range. Android builds remove advertising-ID and AdServices permissions. These safeguards do not describe all processing by an active advertising provider. Any later public update with advertising will need accurate provider disclosures and the required privacy choices before it is made available.',
-      'Parents and guardians should handle support contact for children. A local grown-up check guards support and certain other external actions in each game; it does not establish a person’s identity or replace legally required parental consent. You can read this privacy notice on our website without an account or age check. There is no purchase to make in the ordinary preview or planned first public release. Store review is still pending.',
+      'In Pocket Mayhem builds with ads, players can skip the age choice and keep playing. The advertising settings and information sent to Google are described under <a href="#mobile-ads">Advertising and privacy choices</a>.',
+      'Parents and guardians should handle support contact for children. A grown-up check guards purchases and certain external actions. You can open this privacy notice without an account or age check.',
     ],
   },
   {
@@ -106,9 +115,9 @@ export const termsSections = [
   },
   {
     id: 'development-preview',
-    title: 'Pocket Mayhem is a development preview',
+    title: 'Game versions and availability',
     paragraphs: [
-      'The current preview contains 144 campaign puzzles across six worlds and a separate rotating collection of 30 daily puzzles. The first public release is planned to be ad-free with no in-app purchases. The game is not yet available in app stores, and no particular release date is promised.',
+      'Pocket Mayhem is available on Google Play. Version 1.0.0 includes 144 campaign puzzles and 30 daily puzzles, with free hints and retries. Versions that offer ads or Remove Ads are covered by the purchases and advertising section below.',
       'The current Tidy Tuck preview contains 160 boxes across eight rooms and a daily box generated on the device. Its first public release is also planned to be ad-free with no in-app purchases. It is not yet available in app stores, and no particular release date is promised.',
       'Preview software may contain bugs, change in appearance or behavior, and work differently across devices. We may revise or discontinue a preview as development progresses. Screenshots and footage show the build identified alongside them; they do not guarantee identical behavior on every device.',
     ],
@@ -141,7 +150,7 @@ export const termsSections = [
     id: 'payments-advertising',
     title: 'Purchases and advertising',
     paragraphs: [
-      'The website does not accept payments. Advertising and in-app purchases are disabled in the ordinary current game previews, and the first public releases are planned to keep both disabled. Do not send payment information or money to the support email to unlock content.',
+      'The website does not accept payments. Pocket Mayhem version 1.0.0 and the ad-free Tidy Tuck builds have no in-app purchases. Google Play handles payments in Pocket Mayhem builds that offer Remove Ads.',
       'In a Pocket Mayhem Android build that offers Remove Ads, this is an optional one-time Google Play purchase that disables automatic ads. All puzzles remain free. A grown-up can review the local price in the Play checkout and restore ownership through the game using the same Google Play account. A revoked purchase no longer grants ad removal. Google Play’s purchase terms and applicable cancellation, refund and consumer rights apply.',
       'The billing test is intended for adult license testers. Check that Google Play shows a test payment method before confirming a test transaction. An ordinary payment method can incur a charge.',
     ],

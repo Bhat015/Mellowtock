@@ -15,14 +15,7 @@ and [agent instructions](AGENTS.md).** They document completed work, current rel
 evidence, where to make changes, and what remains. The [decision record](docs/DECISIONS.md)
 explains the choices and links the development milestones.
 
-**10 December 2026:** Pocket Mayhem **1.0.0, build 5 is in Production review** on
-Google Play, configured for 178 countries/regions. The first release is ad-free
-with no in-app purchases. Approval and public availability are not yet confirmed.
-
-**11 December 2026:** the next Pocket Mayhem update is being prepared as
-**1.1.0+6**, with official test ads and stronger purchase recovery. Live ads and
-purchases await configuration and acceptance; the submitted ad-free +5 is preserved.
-[Next-update runbook →](games/pocket_mayhem/docs/NEXT_RELEASE.md)
+**17 December 2026.** [Pocket Mayhem is available on Google Play](https://play.google.com/store/apps/details?id=com.mellowtock.games.pocketmayhem). Version **1.0.0 (5)** is ad-free. The signed **1.1.0 (7)** update introduces interstitials between campaign puzzles and an optional one-time Remove Ads purchase. The [release checklist](games/pocket_mayhem/docs/NEXT_RELEASE.md) covers the physical-phone test, store disclosures and submission.
 
 **Tidy Tuck**, the second game, has completed its review fixes in source
 **1.0.1+2**: **58 Flutter tests, 18 Python checks and analyzer pass**. Signed
@@ -70,8 +63,7 @@ earned biscuit styles, a seven-day daily archive and local saves give players
 reasons to return. The daily collection rotates; it is not infinite generated
 content. The ad-free Android release has been built, checked and submitted.
 Advertising and purchases are deferred to a later update. iOS has a
-scaffold but remains a later native-validation and release step. There is no
-public app-store release yet.
+scaffold but remains a later native-validation and release step. The Android release is available on Google Play.
 
 [Game overview and controls →](games/pocket_mayhem/README.md) · [What is implemented →](games/pocket_mayhem/docs/IMPLEMENTATION_STATUS.md)
 
@@ -167,19 +159,7 @@ the first game in this monorepo and Tidy Tuck the second.
 
 ## Project status
 
-Pocket Mayhem's next-update source is **1.1.0+6**. On 11 December, the updated
-source passed **1,373 Flutter tests and 19 Python configuration tests**, with a
-clean analyzer. The purchase service passed **31 unit/configuration tests and
-4 Firestore emulator tests**. These local checks do not establish live billing.
-The submitted **1.0.0+5** remains separately preserved and in review.
-The signed ad-free AAB/APK use `com.mellowtock.games.pocketmayhem`, target API 36,
-and pass signature, merged-manifest, ZIP and 16 KiB native-library alignment checks.
-Exact artifact and native acceptance evidence is in the
-[release record](games/pocket_mayhem/docs/RELEASE_ACCEPTANCE.md).
-The exact APK also passed the documented API 36 / 16 KiB emulator acceptance.
-Physical-device playtesting, public Play delivery and Google's review outcome
-remain unconfirmed; iOS validation and real commerce acceptance are separate
-later work.
+The signed 1.1.0 (7) candidate passed the analyzer, 1,374 Flutter tests and 19 configuration tests. Its Android API 36 build passed signature, native packaging and 16 KB alignment checks. The dedicated emulator retained progress when updating directly from 1.0.0 (5). Play checkout, restore, refund and publisher-specific ad delivery need a Play-installed test. See the [release record](games/pocket_mayhem/docs/RELEASE_ACCEPTANCE.md).
 
 Core gameplay needs no account or backend. The owner confirmed ages 6 and up, including
 children and families, as the intended audience. The ad-free launch hides
@@ -190,13 +170,7 @@ are no banner ads. The first public release is ad-free with no purchases.
 Occasional interstitials and a one-time Remove Ads purchase are planned for a
 later update. See the [payment deployment record](services/purchase_verifier/DEPLOYMENT.md).
 
-The owner's older Play account is restored. The fresh app using
-`com.mellowtock.games.pocketmayhem` has been accepted for upload and submitted to
-Production review. The owner-provided screenshot on 10 December shows release 5
-**In review**, 178 countries/regions and 0 installs at that moment. The previous
-draft on the newly created account and two unrelated older apps remain untouched.
-No public release or live purchase acceptance is claimed. Preserve the submitted
-candidate; a necessary subsequent upload must use version code 6 or higher.
+The restored publisher account owns the public listing for `com.mellowtock.games.pocketmayhem`. Use that existing app when uploading updates.
 
 ## Purchase verification
 

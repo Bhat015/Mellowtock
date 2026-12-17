@@ -76,10 +76,11 @@ class MonetizationController extends ChangeNotifier
     _presentPendingConsent();
   }
 
-  /// No birthday or band is sent to an SDK/backend. All bands use child treatment.
+  /// Only the derived under-age flag goes to UMP. All ads use child treatment.
   Future<void> setAgeBand(AudienceAgeBand? band) async {
     if (_disposed || _consentUiBusy) return;
     _ageBand = band;
+    _privacyOptionsRequired = false;
     _ageChoiceReady = true;
     _invalidateConsent();
     final preferences = _preferences;
@@ -463,6 +464,7 @@ class MonetizationController extends ChangeNotifier
   }
 
   Future<void> _refreshConsent() async {
+    final ageBand = _ageBand;
     if (_disposed ||
         !_initialized ||
         !_foreground ||
@@ -470,7 +472,7 @@ class MonetizationController extends ChangeNotifier
         _consentUiBusy ||
         !_adsConfigured ||
         _adsRemoved ||
-        _ageBand == null ||
+        ageBand == null ||
         !_consentRefreshRequested) {
       return;
     }
@@ -481,7 +483,7 @@ class MonetizationController extends ChangeNotifier
     bool current() => !_disposed && generation == _consentGeneration;
     var loadExpired = false;
     try {
-      await _consent.update().timeout(_serviceTimeout);
+      await _consent.update(ageBand).timeout(_serviceTimeout);
       if (!current()) return;
       final snapshot = await _consent.snapshot().timeout(_serviceTimeout);
       if (!current()) return;
