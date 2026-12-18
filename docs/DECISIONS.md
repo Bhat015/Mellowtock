@@ -1,6 +1,6 @@
 # MellowtockGames — decisions and project history
 
-Recorded through **10 December 2026**. This is the durable rationale/history
+Recorded through **18 December 2026**. This is the durable rationale/history
 ledger. Use [PROJECT_HANDOFF.md](PROJECT_HANDOFF.md) for the current state and
 the [release record](../games/pocket_mayhem/docs/RELEASE_ACCEPTANCE.md) for exact
 candidate evidence. A proposal below is not proof it was deployed or accepted.
@@ -95,6 +95,22 @@ The Tidy Tuck no-age-screen advertising plan was corrected after reviewing
 The ad-free launch still has no age question; mixed-audience advertising is a
 separate future implementation/review requirement. This does not change the
 owner's intended all-ages audience.
+
+## 18 December 2026 · Pondchime
+
+The owner requested a distinctive, relaxing single-player game with reasons
+to return, an ad-free first version and somewhat more frequent ads later.
+[Research and design](../games/pondchime/docs/DESIGN.md) led to a musical
+enclosure puzzle. The path is both the solution and the player's song.
+Layered Flutter artwork keeps every insect and destination visible on a
+small screen. A player can remix a tune or hear the whole collection.
+
+Android first, offline local saves, proposed audience 6+ including families.
+The proposed package is `com.mellowtock.games.pondchime`. Its debug build,
+artwork and future store identity are separate from the other games.
+The [later ad plan](../games/pondchime/docs/ADS.md) protects listening,
+daily play and replays. The new proposal leaves both earlier games unchanged.
+Actual milestones belong in the [dated log](../games/pondchime/docs/STATUS.md).
 
 ## How to add a decision
 

@@ -6,7 +6,7 @@
 
 Games for a few spare minutes, a clever idea, and one more try.
 
-[Explore Pocket Mayhem](games/pocket_mayhem/README.md) · [Explore Tidy Tuck](games/tidy_tuck/README.md) · [Studio website](apps/website/README.md) · [Run locally](#run-locally) · [Inside the project](#inside-the-project)
+[Pocket Mayhem](games/pocket_mayhem/README.md) · [Tidy Tuck](games/tidy_tuck/README.md) · [Pondchime](games/pondchime/README.md) · [Studio website](apps/website/README.md) · [Run locally](#run-locally) · [Inside the project](#inside-the-project)
 
 </div>
 
@@ -25,6 +25,23 @@ tested on a physical phone or uploaded to Play by this task.
 The owner reports testing/review, while exact Play status and public availability
 remain unconfirmed. [Review and fixes →](games/tidy_tuck/docs/REVIEW_2026-12-11.md)
 [Meet Tidy Tuck →](games/tidy_tuck/README.md)
+
+## Meet Pondchime
+
+Pip is an otter with a paper boat. Draw a loop around the fireflies and
+listen as Pip sails your melody. Try a shorter route for a pearl or keep
+the longer tune in your Songbook.
+
+**36 ponds · Daily variation · Solo concerts · Ad-free Android preview**
+
+<p align="center">
+  <img src="games/pondchime/docs/media/native-path.png" width="205" alt="Pip drawing a golden path around a firefly on Android">
+  <img src="games/pondchime/docs/media/native-song.png" width="205" alt="A finished loop blooming into flowers on Android">
+</p>
+
+Android emulator captures from the **0.1.0+1** debug preview on 18 December
+2026. Physical phone testing and Play release are pending.
+[Watch with sound](games/pondchime/docs/media/pondchime.mp4) · [Run it](games/pondchime/README.md) · [Research](games/pondchime/docs/DESIGN.md) · [Progress](games/pondchime/docs/STATUS.md) · [Release plan](games/pondchime/docs/PLAN.md)
 
 ## Meet Pocket Mayhem
 
@@ -130,6 +147,7 @@ Mellowtock/
 ├── services/
 │   └── purchase_verifier/ # Google Play verification, refunds and recovery
 └── games/
+    ├── pondchime/      # Musical lily-pad puzzle and local Songbook
     ├── tidy_tuck/      # Cosy packing puzzle (same layout as below)
     └── pocket_mayhem/
         ├── lib/        # Gameplay, interface, and platform services
@@ -144,7 +162,7 @@ Mellowtock/
 
 Each game lives in its own directory with its own dependencies, documentation,
 and build commands. Studio applications live under `apps/`. Pocket Mayhem is
-the first game in this monorepo and Tidy Tuck the second.
+the first game in this monorepo, Tidy Tuck the second and Pondchime the third.
 
 | Explore | What you will find |
 | --- | --- |

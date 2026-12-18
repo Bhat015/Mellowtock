@@ -2,6 +2,13 @@
 
 Last reconciled **18 December 2026 (Asia/Kolkata)**.
 
+**Pondchime**, the third game, is a playable ad-free **0.1.0+1 preview**.
+See its [README](../games/pondchime/README.md), [dated evidence](../games/pondchime/docs/STATUS.md)
+and [implementation plan](../games/pondchime/docs/PLAN.md). The preview
+uses `com.mellowtock.games.pondchime.debug`. No production upload identity,
+Play registration, release signing or website publication has been completed
+for this game. Continue with phone and player tests before content lock.
+
 The owner confirmed the ad-free **Pocket Mayhem 1.0.0 (5)** launch. The [public Play listing](https://play.google.com/store/apps/details?id=com.mellowtock.games.pocketmayhem) showed Install in India and the US and links to the correct developer website and privacy page. **1.1.0 (7)** is the signed combined ads/Remove Ads candidate for internal testing. Start with the [release checklist](../games/pocket_mayhem/docs/NEXT_RELEASE.md) and [artifact record](../games/pocket_mayhem/docs/RELEASE_ACCEPTANCE.md).
 
 The Mumbai verifier recorded a valid, acknowledged Remove Ads purchase after the owner completed checkout on build 7 on 17 December. Continue with same-account restore, ad suppression and refund/revocation of a confirmed license-test order. On 18 December the owner confirmed AdMob seller verification. Check the separate app readiness status and consent message publication in AdMob. [Payment deployment](../services/purchase_verifier/DEPLOYMENT.md)
@@ -20,6 +27,7 @@ See [the dated Tidy review](../games/tidy_tuck/docs/REVIEW_2026-12-11.md).
 2. Read the nearest component instructions and README before editing:
    [game](../games/pocket_mayhem/AGENTS.md),
    [Tidy Tuck](../games/tidy_tuck/AGENTS.md),
+   [Pondchime](../games/pondchime/AGENTS.md),
    [website](../apps/website/AGENTS.md),
    [purchase service](../services/purchase_verifier/AGENTS.md).
 3. Use the [decision record](DECISIONS.md) for scope choices and their reasons.
@@ -345,7 +353,8 @@ SDK/browser downloads or resource demands before starting them.
 | Review requests a correction | Record Google's exact issue and affected artifact. Determine whether it needs a Console/copy fix or code change. If rebuilding, use code 6+, retain the package/signing/save compatibility, and update exact release evidence. |
 | Gameplay bug or feedback | Reproduce with puzzle ID, steps, device/build and expected/observed result. Add meaningful regression coverage, fix, run affected checks, and preserve the submitted candidate separately. |
 | Monetized update requested | Resume at restore, ad suppression and test-order revocation on build 7. Check AdMob app readiness, consent and a level-complete test ad. Update the Play declarations and listing for the ad-supported build. |
-| A second game is requested | Create `games/<slug>/` with its own instructions, dependencies, assets and release identity. Add it to the root catalog and studio site when appropriate; do not duplicate Pocket Mayhem's package, product or ad unit blindly. |
+| Pondchime | Test first-loop clarity, real sound latency and voluntary replay. Follow the [planned release gates](../games/pondchime/docs/RELEASE.md). |
+| Another game is requested | Create `games/<slug>/` with its own instructions, dependencies, assets and release identity. Add it to the root catalog and studio site when appropriate. Keep product and ad identifiers separate. |
 | iOS requested | Treat it as its own native/store validation project. Existing Flutter source does not establish iOS readiness or cross-store ownership transfer. |
 
 The older two apps and the newer account's Pocket Mayhem draft are outside current

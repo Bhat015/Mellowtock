@@ -9,6 +9,7 @@ nearest component instructions and README before editing:
 
 - [Pocket Mayhem](games/pocket_mayhem/AGENTS.md)
 - [Tidy Tuck](games/tidy_tuck/AGENTS.md)
+- [Pondchime](games/pondchime/AGENTS.md)
 - [Studio website](apps/website/AGENTS.md)
 - [Purchase verification service](services/purchase_verifier/AGENTS.md)
 
@@ -47,6 +48,12 @@ Future advertising needs mixed-audience
 age screening and child-directed treatment; the former no-age-screen plan is
 superseded by the 11 December policy review. Its
 monetisation plan is in `games/tidy_tuck/docs/MONETIZATION_PLAN.md`.
+
+**Pondchime** is the third game, a single-player musical pond puzzle begun
+18 December 2026. The playable 0.1.0+1 preview uses a separate Android
+`.debug` identity. Keep the first public version ad-free. Follow the
+[work log](games/pondchime/docs/STATUS.md) and [release plan](games/pondchime/docs/RELEASE.md).
+Its proposed later ad limits apply only to this game.
 
 ## Repository and implementation rules
 
