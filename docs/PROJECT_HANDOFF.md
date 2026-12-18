@@ -1,10 +1,10 @@
 # MellowtockGames — project and agent handoff
 
-Last reconciled **17 December 2026 (Asia/Kolkata)**.
+Last reconciled **18 December 2026 (Asia/Kolkata)**.
 
 The owner confirmed the ad-free **Pocket Mayhem 1.0.0 (5)** launch. The [public Play listing](https://play.google.com/store/apps/details?id=com.mellowtock.games.pocketmayhem) showed Install in India and the US and links to the correct developer website and privacy page. **1.1.0 (7)** is the signed combined ads/Remove Ads candidate for internal testing. Start with the [release checklist](../games/pocket_mayhem/docs/NEXT_RELEASE.md) and [artifact record](../games/pocket_mayhem/docs/RELEASE_ACCEPTANCE.md).
 
-The Mumbai verifier recorded a valid, acknowledged Remove Ads purchase after the owner completed checkout on build 7 on 17 December. Continue with same-account restore, ad suppression and refund/revocation of a confirmed license-test order. AdMob seller verification is pending. The developer site linked in Google Play serves the matching seller record. [Payment deployment](../services/purchase_verifier/DEPLOYMENT.md)
+The Mumbai verifier recorded a valid, acknowledged Remove Ads purchase after the owner completed checkout on build 7 on 17 December. Continue with same-account restore, ad suppression and refund/revocation of a confirmed license-test order. On 18 December the owner confirmed AdMob seller verification. Check the separate app readiness status and consent message publication in AdMob. [Payment deployment](../services/purchase_verifier/DEPLOYMENT.md)
 
 Tidy Tuck's source review fixes are complete in **1.0.1+2**, with **58 Flutter
 tests, 18 Python checks and analyzer passing**. Signed ad-free release checks,
@@ -344,7 +344,7 @@ SDK/browser downloads or resource demands before starting them.
 | First public release | Install the public ad-free build from Play to exercise the upgrade path. Use the 1.1.0 (7) internal candidate and steps linked above. |
 | Review requests a correction | Record Google's exact issue and affected artifact. Determine whether it needs a Console/copy fix or code change. If rebuilding, use code 6+, retain the package/signing/save compatibility, and update exact release evidence. |
 | Gameplay bug or feedback | Reproduce with puzzle ID, steps, device/build and expected/observed result. Add meaningful regression coverage, fix, run affected checks, and preserve the submitted candidate separately. |
-| Monetized update requested | Resume at restore, ad suppression and test-order revocation on build 7. Check AdMob seller verification, app readiness, consent and a level-complete test ad. Update the Play declarations and listing for the ad-supported build. |
+| Monetized update requested | Resume at restore, ad suppression and test-order revocation on build 7. Check AdMob app readiness, consent and a level-complete test ad. Update the Play declarations and listing for the ad-supported build. |
 | A second game is requested | Create `games/<slug>/` with its own instructions, dependencies, assets and release identity. Add it to the root catalog and studio site when appropriate; do not duplicate Pocket Mayhem's package, product or ad unit blindly. |
 | iOS requested | Treat it as its own native/store validation project. Existing Flutter source does not establish iOS readiness or cross-store ownership transfer. |
 

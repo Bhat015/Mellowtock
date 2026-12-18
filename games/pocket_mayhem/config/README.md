@@ -24,7 +24,7 @@ packaged; this is not a claim of zero SDK data processing or store approval.
 | Console frequency cap | 4/day |
 | Consent message | Draft saved; publication and device testing remain |
 | Authorized sellers file | Live at https://mellowtock.web.app/app-ads.txt |
-| App readiness and seller verification | Pending published store listing and AdMob review |
+| App readiness and seller verification | Owner confirmed seller verification on 18 December. App readiness status still needs a Console check. |
 | Purchase verifier | [Deployed for the internal billing test](../../../services/purchase_verifier/DEPLOYMENT.md) |
 
 The console cap supplements the stricter in-app policy: first ten completions

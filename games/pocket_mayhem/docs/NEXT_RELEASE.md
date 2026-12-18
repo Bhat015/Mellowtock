@@ -1,6 +1,6 @@
 # Pocket Mayhem 1.1.0 advertising update
 
-## Release decision on 17 December 2026
+## Release status on 18 December 2026
 
 The ad-free 1.0.0 (5) release is public. The [Google Play listing](https://play.google.com/store/apps/details?id=com.mellowtock.games.pocketmayhem) showed Install in India and the US under **MellowtockGames**. It links to the studio website and privacy notice. The existing app on the restored Play account is the target for this update.
 
@@ -9,15 +9,14 @@ The signed **1.1.0 (7)** candidate combines publisher interstitial ads and the o
 | Ready | Still to verify before submitting for production |
 | --- | --- |
 | Production package and upload signer, API 36, 16 KB alignment, adult consent fix, family-safe ad requests and gameplay checks | On a Play-installed update, confirm the natural ad break and dismissal, privacy choices and the Remove Ads purchase lifecycle. |
-| AdMob saved the store details. The public seller file matches the publisher record and is reachable from the website linked on Google Play. | Seller verification is pending. Check AdMob’s crawl URL and time, app readiness and publication of the consent messages selected for Pocket Mayhem. |
+| Owner confirmed AdMob seller verification on 18 December. The public seller file matches the publisher record. | Check the separate app readiness status and confirm that the consent messages selected for Pocket Mayhem are published. |
 | Play Buy option active in 174 regions. On 17 December the owner completed checkout on build 7 and the Mumbai verifier recorded one valid, acknowledged Remove Ads purchase. | Restore using the same Play account and check ad suppression. Use a confirmed license-test order for the refund and revocation check. [Deployment evidence](../../../services/purchase_verifier/DEPLOYMENT.md) |
 | Revised privacy notice published, store-copy suggestions below | Save the new Play Ads, Data safety, audience/rating and listing answers, then send the complete changes together. |
 
-## 1. Verify the AdMob app
+## 1. Check AdMob readiness and consent
 
-1. Open **AdMob → Apps → Pocket Mayhem → App settings → App store details**. Link the existing AdMob app to the Google Play listing for `com.mellowtock.games.pocketmayhem` if needed. Confirm the Android app ID ends in `~4095431635`. [Link a store listing](https://support.google.com/admob/answer/10037806)
-2. In **Apps → app-ads.txt**, inspect the status and discovery URL for Pocket Mayhem. The [public seller file](https://mellowtock.web.app/app-ads.txt) returns the correct DIRECT record. If the app overview offers **Verify app** or **Check for updates**, use it. In **Apps → View all apps**, record the exact readiness status. **Getting ready** means AdMob is still reviewing ad serving. Play review and AdMob review are separate, and limited fill is possible before readiness approval. A growing request count alone does not confirm verification. [AdMob verification](https://support.google.com/admob/answer/14538460)
-   The owner last checked on the afternoon of 17 December IST. The original linking time is unknown. Allow at least 24 hours from that check. If verification still fails, compare the app’s **app-ads.txt URL** with `https://mellowtock.web.app/app-ads.txt` and check **Last crawled** and **Status details**. If the table is empty, check the linked Play package in **App store details**. [Google’s troubleshooting guide](https://support.google.com/admob/answer/9776740)
+1. Open **AdMob → Apps → View all apps** and find Pocket Mayhem for Android. The owner confirmed seller verification on 18 December. The existing AdMob app ID ends in `~4095431635`, and the live Play package is `com.mellowtock.games.pocketmayhem`.
+2. Read **App readiness**. **Ready** means Google approved the app to serve ads. **Getting ready** means review is underway. If it says **Requires review**, open the app, confirm the linked Play listing and submit for review. If **Needs attention** appears, open the issue details. Continue internal testing while Google reviews. [Google’s readiness statuses](https://support.google.com/admob/answer/10564477)
 3. In **Privacy & messaging → European regulations → Messages**, open the existing message, select this app, check that it links to [its privacy notice](https://mellowtock.web.app/privacy), review the choices, and **Publish** if it is still a draft. Review any applicable US state messages for your distribution. Record the message status and selected app. [Create or publish the message](https://support.google.com/admob/answer/10113207)
 4. In **Ad units**, check the level-complete **Interstitial** ends in `/2918081333`; keep the 4/day cap and high-engagement ads off. In **Settings → Test devices** add the adult tester's Android phone before testing publisher ads. Use labeled test inventory. Android emulators are automatic test devices. If a creative is unmarked, stop interacting with it and check the test-device setup. [Test devices](https://support.google.com/admob/answer/9691433), [Google test ads](https://developers.google.com/admob/flutter/test-ads)
 

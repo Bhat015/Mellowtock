@@ -48,7 +48,7 @@ The owner's 2020/2021 Play account is restored and account Policy status is clea
 The chosen route is a fresh app/package there, not a transfer. The newer account's
 com.mellowtock.pocketmayhem draft remains untouched. Do not repair, delete or
 unpublish the two older apps: the owner declined that work.
-The public listing showed Pocket Mayhem by MellowtockGames with Install in India and the US on 17 December. AdMob payments are complete. The last owner report confirmed high-engagement ads off and a draft consent message. Check the existing store link, app readiness, seller status and published message in AdMob. The Remove Ads Buy option is active in 174 regions.
+The public listing showed Pocket Mayhem by MellowtockGames with Install in India and the US on 17 December. AdMob payments are complete. The last owner report confirmed high-engagement ads off and a draft consent message. The owner confirmed AdMob seller verification on 18 December. Check app readiness and whether the consent message is published for Pocket Mayhem. The Remove Ads Buy option is active in 174 regions.
 
 The owner confirmed ages 6 and up as the intended audience, including children
 and families. Future advertising builds give every selected age band child
